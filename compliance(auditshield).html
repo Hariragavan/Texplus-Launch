@@ -2418,6 +2418,14 @@ h1, h2, h3, .font-head {
     $('#btn-next').disabled = cur === total - 1;
 
     if (hooks[cur]) hooks[cur]();
+    if (window.parent !== window) {
+      if (cur === total - 1) {
+        if (document.fullscreenElement) { try { document.exitFullscreen().catch(() => {}); } catch (_) {} }
+        window.parent.postMessage({ type: 'texplus:project-end', auto: true }, '*');
+      } else {
+        window.parent.postMessage({ type: 'texplus:project-not-end' }, '*');
+      }
+    }
   }
 
   $('#btn-prev').addEventListener('click', () => go(cur - 1));

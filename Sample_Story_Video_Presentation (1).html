@@ -687,12 +687,17 @@ function go(i,keep){
   pump();
   if(keep===false) setPlaying(false);
   syncUI();
+  if(window.parent!==window){window.parent.postMessage({type:'texplus:project-not-end'},'*')}
 }
 function finish(){
   playing=false; ended=true;
   if(synth) synth.cancel();
   setPlaying(false);
   $('end').classList.add('open');
+  if(window.parent!==window){
+    if(document.fullscreenElement){try{document.exitFullscreen().catch(()=>{})}catch(_){}}
+    window.parent.postMessage({type:'texplus:project-end',auto:true},'*');
+  }
 }
 function setPlaying(p){
   playing=p;
@@ -734,7 +739,7 @@ function syncUI(){
     const b=e.querySelector('b');
     b.style.width = k<idx ? '100%' : k===idx ? Math.min(100,el/SC[idx].dur*100)+'%' : '0%';
   });
-  const fn=$('tp-float-next'); if(fn) fn.style.display=(window.parent!==window && idx===N-1)?'inline-flex':'none';
+  const fn=$('tp-float-next'); if(fn) fn.style.display='none';
 }
 function osd(t){const o=$('osd');o.textContent=t;o.classList.add('show');clearTimeout(osd.t);osd.t=setTimeout(()=>o.classList.remove('show'),1100);}
 

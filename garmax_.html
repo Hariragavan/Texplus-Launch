@@ -741,7 +741,8 @@ function go(i){
   $("tag").textContent=`${i+1}/${SC.length} · ${SC[i].n}`;$("sn").textContent=`${i+1}/${SC.length}`;
   segs.forEach((e,k)=>e.firstChild.style.width=k<i?"100%":"0");
   ditems.forEach(e=>e.classList.toggle("act",+e.dataset.i===i));
-  const fnext=$("tp-float-next");if(fnext)fnext.style.display=(window.parent!==window&&i===SC.length-1)?"inline-flex":"none";
+  const fnext=$("tp-float-next");if(fnext)fnext.style.display="none";
+  if(window.parent!==window&&i<SC.length-1){window.parent.postMessage({type:"texplus:project-not-end"},"*")}
   requestAnimationFrame(syncAnimations);
 }
 function setPlay(p){playing=p;$("fit").classList.toggle("paused",!p);$("bt").innerHTML=p?"&#10074;&#10074;":"&#9654;";syncAnimations();if(!p)stopSpeech();else if(voiceEnabled&&cur>=0&&lastCap>=0)speakText(SC[cur].caps[lastCap][1])}
@@ -754,7 +755,7 @@ function tick(t){
     if(st>=SC[cur].dur){
       if(cur<SC.length-1)go(cur+1);
       else if(loopContinuous){cur=-1;go(0)}
-      else{st=SC[cur].dur;setPlay(false);$("end-overlay").classList.add("open")}
+      else{st=SC[cur].dur;setPlay(false);$("end-overlay").classList.add("open");if(window.parent!==window){if(document.fullscreenElement){try{document.exitFullscreen().catch(()=>{})}catch(_){}}window.parent.postMessage({type:"texplus:project-end",auto:true},"*")}}
     }
   }
   const s=SC[cur];segs[cur].firstChild.style.width=cl(st/s.dur)*100+"%";

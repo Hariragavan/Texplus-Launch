@@ -1856,6 +1856,14 @@ h2{
     $('#nx').disabled = cur === total - 1;
 
     if (slideTriggers[cur]) slideTriggers[cur]();
+    if (window.parent !== window) {
+      if (cur === total - 1) {
+        if (document.fullscreenElement) { try { document.exitFullscreen().catch(() => {}); } catch (_) {} }
+        window.parent.postMessage({ type: 'texplus:project-end', auto: true }, '*');
+      } else {
+        window.parent.postMessage({ type: 'texplus:project-not-end' }, '*');
+      }
+    }
   }
 
   $('#pv').addEventListener('click', () => go(cur - 1));

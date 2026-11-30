@@ -1250,7 +1250,8 @@ function show(i,manual){
   const tot=sent.join('').length;let t=500;
   cap.textContent='';
   sent.forEach(s=>{tm.push(setTimeout(()=>{if(g===gen)cap.textContent=s.trim()},t));t+=dur*1000*0.9*s.length/tot});
-  let done=false;const next=()=>{if(done||g!==gen)return;done=true;if(playing)tm.push(setTimeout(()=>{if(g===gen)show(i+1<slides.length?i+1:0)},i===slides.length-1?14000:1200))};
+  if(window.parent!==window&&i<slides.length-1){window.parent.postMessage({type:'texplus:project-not-end'},'*')}
+  let done=false;const next=()=>{if(done||g!==gen)return;done=true;if(!playing)return;if(i===slides.length-1&&window.parent!==window){tm.push(setTimeout(()=>{if(g!==gen)return;playing=false;$('#bplay').textContent='▶';dots.querySelector('.cur')&&(dots.querySelector('.cur').style.animationPlayState='paused');if(document.fullscreenElement){try{document.exitFullscreen().catch(()=>{})}catch(_){}}window.parent.postMessage({type:'texplus:project-end',auto:true},'*')},900));return}tm.push(setTimeout(()=>{if(g===gen)show(i+1<slides.length?i+1:0)},i===slides.length-1?14000:1200))};
   if(synth&&!muted&&started){
     const u=new SpeechSynthesisUtterance(NARR[i]);if(voice)u.voice=voice;u.rate=.97;u.lang=voice?voice.lang:'en-IN';
     u.onend=()=>{if(playing)next()};u.onerror=()=>{};

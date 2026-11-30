@@ -47,10 +47,7 @@ button,a{font-family:inherit;color:inherit;text-decoration:none;cursor:pointer;b
   overflow:hidden;
   background:radial-gradient(ellipse at 50% 35%,#0D1F42 0%,#060D1A 72%);
 }
-#bg-canvas{
-  position:absolute;inset:0;width:100%;height:100%;
-  pointer-events:none;z-index:0;
-}
+#bg-canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
 .bg-grid{
   position:absolute;inset:0;pointer-events:none;z-index:0;
   background-image:radial-gradient(circle at 1px 1px,rgba(56,189,248,.16) 1.2px,transparent 0);
@@ -160,40 +157,30 @@ button,a{font-family:inherit;color:inherit;text-decoration:none;cursor:pointer;b
 }
 
 /* Invisible Left-Wall Sensor + Subtle Edge Handle */
-#left-wall{
-  position:absolute;left:0;top:0;bottom:0;width:16px;
-  z-index:35;
-}
+#left-wall{position:absolute;left:0;top:0;bottom:0;width:16px;z-index:35}
 #wall-pill{
   position:absolute;left:0;top:50%;transform:translateY(-50%);
   width:6px;height:68px;border-radius:0 99px 99px 0;
   background:linear-gradient(180deg,var(--sky),var(--emerald));
   box-shadow:0 0 18px rgba(0,147,255,.55);
-  opacity:.72;
-  transition:width .2s ease,opacity .2s ease,height .2s ease;
+  opacity:.72;transition:width .2s ease,opacity .2s ease,height .2s ease;
   pointer-events:none;
 }
-#left-wall:hover #wall-pill{
-  width:9px;height:88px;opacity:1;
-}
+#left-wall:hover #wall-pill{width:9px;height:88px;opacity:1}
 
-/* Backdrop when drawer is open */
 #wall-backdrop{
   position:absolute;inset:0;z-index:38;
-  background:rgba(2,6,23,.28);
-  opacity:0;pointer-events:none;
-  transition:opacity .25s ease;
+  background:rgba(2,6,23,.32);
+  opacity:0;pointer-events:none;transition:opacity .25s ease;
 }
-#projects-section.drawer-open #wall-backdrop{
-  opacity:1;pointer-events:auto;
-}
+#projects-section.drawer-open #wall-backdrop{opacity:1;pointer-events:auto}
 
 /* Slide-out Left Sidebar Navbar */
 #sidebar{
   position:absolute;left:0;top:0;bottom:0;
-  width:280px;max-width:86vw;
+  width:290px;max-width:86vw;
   display:flex;flex-direction:column;justify-content:space-between;gap:12px;
-  padding:18px 14px;
+  padding:16px 14px;
   background:rgba(11,21,40,.96);
   backdrop-filter:blur(18px);
   -webkit-backdrop-filter:blur(18px);
@@ -206,16 +193,12 @@ button,a{font-family:inherit;color:inherit;text-decoration:none;cursor:pointer;b
   transform:translateX(0);
   box-shadow:24px 0 64px rgba(2,6,23,.62);
 }
-
-#sidebar > div:first-child{
-  min-height:0;flex:1;display:flex;flex-direction:column;
-}
+#sidebar > div:first-child{min-height:0;flex:1;display:flex;flex-direction:column}
 .side-brand{
   display:flex;align-items:center;gap:11px;
   padding:10px 12px;border-radius:14px;
   background:var(--panel-2);border:1px solid var(--line);
-  transition:border-color .2s ease,transform .2s ease;
-  flex-shrink:0;
+  transition:border-color .2s ease,transform .2s ease;flex-shrink:0;
 }
 .side-brand:hover{border-color:rgba(0,147,255,.5);transform:translateY(-1px)}
 .side-logo{
@@ -229,23 +212,22 @@ button,a{font-family:inherit;color:inherit;text-decoration:none;cursor:pointer;b
 .side-brand-txt span{font-size:11px;color:var(--mute);font-weight:600}
 
 .nav-label{
-  margin:16px 10px 8px;
+  margin:14px 10px 8px;
   display:flex;align-items:center;justify-content:space-between;
   font-family:var(--font-mono);font-size:11px;font-weight:700;
-  letter-spacing:.1em;text-transform:uppercase;color:var(--mute);
-  flex-shrink:0;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--mute);flex-shrink:0;
 }
 .side-nav{
-  display:flex;flex-direction:column;gap:6px;
-  overflow-y:auto;padding-right:2px;flex:1;min-height:0;
+  display:flex;flex-direction:column;gap:5px;
+  overflow-y:auto;padding-right:3px;flex:1;min-height:0;
   scrollbar-width:thin;scrollbar-color:rgba(148,163,184,.25) transparent;
 }
 .side-nav::-webkit-scrollbar{width:4px}
 .side-nav::-webkit-scrollbar-thumb{background:rgba(148,163,184,.25);border-radius:99px}
 
 .proj-link{
-  position:relative;display:flex;align-items:center;gap:12px;
-  padding:10px 13px;border-radius:13px;
+  position:relative;display:flex;align-items:center;gap:10px;
+  padding:9px 12px;border-radius:12px;
   border:1px solid transparent;color:var(--mute);flex-shrink:0;
   transition:all .2s cubic-bezier(.22,1,.36,1);
 }
@@ -255,26 +237,33 @@ button,a{font-family:inherit;color:inherit;text-decoration:none;cursor:pointer;b
   box-shadow:0 8px 22px rgba(0,0,0,.28);
 }
 .proj-link.active::before{
-  content:"";position:absolute;left:0;top:9px;bottom:9px;width:4px;border-radius:0 4px 4px 0;
+  content:"";position:absolute;left:0;top:8px;bottom:8px;width:4px;border-radius:0 4px 4px 0;
   background:var(--accent,var(--sky));
 }
-.proj-dot{
-  width:10px;height:10px;border-radius:50%;flex-shrink:0;
-  background:var(--accent,var(--sky));box-shadow:0 0 10px var(--accent,var(--sky));
+.proj-num{
+  font-family:var(--font-mono);font-size:11px;font-weight:700;
+  width:24px;height:24px;border-radius:8px;
+  display:grid;place-items:center;flex-shrink:0;
+  background:rgba(255,255,255,.06);color:var(--mute);
+  border:1px solid rgba(148,163,184,.15);
 }
-.proj-meta{min-width:0}
+.proj-link.active .proj-num{
+  background:var(--accent,var(--sky));color:#fff;border-color:transparent;
+  box-shadow:0 0 12px rgba(0,147,255,.45);
+}
+.proj-meta{min-width:0;flex:1}
 .proj-meta strong{
-  display:block;font-family:var(--font-head);font-size:14px;
+  display:block;font-family:var(--font-head);font-size:13.5px;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
 }
 .proj-meta small{
-  display:block;margin-top:2px;font-size:11px;color:var(--mute);
+  display:block;margin-top:1px;font-size:11px;color:var(--mute);
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
 }
 
 .side-bottom{
   display:flex;flex-direction:column;gap:8px;
-  padding-top:12px;border-top:1px solid var(--line);
+  padding-top:10px;border-top:1px solid var(--line);
 }
 .side-tools{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .tool-btn{
@@ -293,11 +282,7 @@ button,a{font-family:inherit;color:inherit;text-decoration:none;cursor:pointer;b
 .tool-btn.primary:hover{filter:brightness(1.08)}
 
 /* Full-Width Project Viewport */
-#stage{
-  position:relative;
-  width:100%;height:100%;
-  background:#fff;overflow:hidden;
-}
+#stage{position:relative;width:100%;height:100%;background:#fff;overflow:hidden}
 #project-frame{width:100%;height:100%;border:0;display:block}
 #loader{
   position:absolute;inset:0;
@@ -312,6 +297,98 @@ button,a{font-family:inherit;color:inherit;text-decoration:none;cursor:pointer;b
   animation:spin .8s linear infinite;
 }
 @keyframes spin{to{transform:rotate(360deg)}}
+
+/* ================= MOVIE-WEBSITE STYLE "UP NEXT" LOADING OVERLAY ================= */
+#up-next-box{
+  position:absolute;right:24px;bottom:24px;z-index:36;
+  width:min(380px,calc(100vw - 48px));
+  padding:16px 18px;
+  border-radius:20px;
+  background:rgba(10,18,34,.94);
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+  border:1px solid rgba(148,163,184,.26);
+  box-shadow:0 24px 64px rgba(2,6,23,.65),0 0 0 1px rgba(0,147,255,.15);
+  color:#fff;
+  opacity:0;
+  transform:translateY(22px) scale(.96);
+  pointer-events:none;
+  transition:opacity .32s cubic-bezier(.22,1,.36,1),transform .32s cubic-bezier(.22,1,.36,1);
+}
+#up-next-box.show{
+  opacity:1;
+  transform:none;
+  pointer-events:auto;
+}
+.un-head{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  margin-bottom:8px;
+}
+.un-badge{
+  display:inline-flex;align-items:center;gap:7px;
+  font-family:var(--font-mono);font-size:11px;font-weight:700;
+  letter-spacing:.08em;text-transform:uppercase;color:#7DD3FC;
+}
+.un-badge i{
+  width:8px;height:8px;border-radius:50%;
+  background:var(--un-accent,var(--sky));
+  box-shadow:0 0 10px var(--un-accent,var(--sky));
+  animation:pingDot 1.4s infinite;
+}
+.un-close{
+  width:26px;height:26px;border-radius:8px;
+  display:grid;place-items:center;
+  color:var(--mute);background:rgba(255,255,255,.06);
+  font-size:13px;font-weight:700;
+  transition:background .18s ease,color .18s ease;
+}
+.un-close:hover{background:rgba(255,255,255,.14);color:#fff}
+.un-title{
+  font-family:var(--font-head);font-size:19px;font-weight:700;
+  line-height:1.15;color:#fff;
+}
+.un-sub{
+  margin-top:3px;font-size:12.5px;color:#94A3B8;font-weight:500;
+}
+.un-actions{
+  margin-top:14px;display:flex;align-items:center;gap:10px;
+}
+
+/* Netflix / Streaming Loading Progress Button */
+#up-next-btn{
+  position:relative;flex:1;
+  height:44px;padding:0 18px;
+  border-radius:12px;
+  background:#1E293B;
+  border:1px solid rgba(255,255,255,.22);
+  color:#fff;
+  font-family:var(--font-head);font-size:14px;font-weight:700;
+  overflow:hidden;
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  box-shadow:0 10px 26px rgba(0,0,0,.35);
+  transition:transform .18s ease,border-color .18s ease;
+}
+#up-next-btn:hover{transform:translateY(-1px);border-color:rgba(255,255,255,.5)}
+#up-next-fill{
+  position:absolute;left:0;top:0;bottom:0;width:0%;
+  background:linear-gradient(90deg,var(--navy),var(--un-accent,var(--sky)));
+  z-index:0;
+  transition:width .1s linear;
+}
+.un-btn-content{
+  position:relative;z-index:1;
+  display:inline-flex;align-items:center;gap:8px;
+  text-shadow:0 1px 4px rgba(0,0,0,.45);
+  white-space:nowrap;
+}
+#up-next-stay{
+  height:44px;padding:0 14px;border-radius:12px;
+  background:rgba(255,255,255,.08);
+  border:1px solid rgba(148,163,184,.2);
+  color:#CBD5E1;font-size:12.5px;font-weight:700;
+  transition:background .18s ease,color .18s ease;
+}
+#up-next-stay:hover{background:rgba(255,255,255,.16);color:#fff}
 </style>
 </head>
 <body>
@@ -351,7 +428,7 @@ button,a{font-family:inherit;color:inherit;text-decoration:none;cursor:pointer;b
   </div>
 </section>
 
-<!-- 2. PROJECT WORKSPACE WITH LEFT-WALL AUTO-APPEAR SIDEBAR -->
+<!-- 2. PROJECT WORKSPACE WITH LEFT-WALL AUTO-APPEAR SIDEBAR & MOVIE-STYLE UP-NEXT LOADER -->
 <section id="projects-section" aria-label="Project showcase viewer">
   <div id="left-wall" aria-label="Touch left edge for project menu">
     <div id="wall-pill"></div>
@@ -370,7 +447,7 @@ button,a{font-family:inherit;color:inherit;text-decoration:none;cursor:pointer;b
 
       <div class="nav-label">
         <span>Projects</span>
-        <span id="proj-count">9</span>
+        <span id="proj-count">10</span>
       </div>
       <nav class="side-nav" id="side-nav"></nav>
     </div>
@@ -392,31 +469,51 @@ button,a{font-family:inherit;color:inherit;text-decoration:none;cursor:pointer;b
     </div>
     <iframe id="project-frame" title="Project Page" allow="autoplay; fullscreen" allowfullscreen></iframe>
   </div>
+
+  <!-- Movie-Style Auto-Loading "Up Next" Card -->
+  <div id="up-next-box" role="dialog" aria-label="Up Next Project">
+    <div class="un-head">
+      <span class="un-badge"><i></i><span id="un-step">UP NEXT · 02 / 10</span></span>
+      <button class="un-close" id="un-dismiss" type="button" title="Close">&#10005;</button>
+    </div>
+    <div class="un-title" id="un-title">Sewing IoT</div>
+    <div class="un-sub" id="un-sub">Smart Sewing Workstation</div>
+    <div class="un-actions">
+      <button id="up-next-btn" type="button">
+        <span id="up-next-fill"></span>
+        <span class="un-btn-content">
+          <span>&#9654;</span>
+          <span id="up-next-label">Next Project in 6s</span>
+        </span>
+      </button>
+      <button id="up-next-stay" type="button">Stay</button>
+    </div>
+  </div>
 </section>
 
 <script>
 (function(){
   const PROJECTS = [
     {
+      id: "sewing-report",
+      name: "Sewing Report",
+      subtitle: "Live TV Production Dashboard",
+      accent: "#2563EB",
+      file: "IOT-Reports.html"
+    },
+    {
       id: "sewing-iot",
       name: "Sewing IoT",
-      subtitle: "Smart Garment 3D Floor",
+      subtitle: "Smart Sewing Workstation",
       accent: "#0095FF",
-      file: "Sewing IOT.html"
+      file: "Sewing-Iot.html"
     },
     {
       id: "q-pulse",
-      name: "Quality (Q-Pulse)",
+      name: "Q-Pulse",
       subtitle: "Quality Software Overview",
       accent: "#6366F1",
-      file: "quality final.html"
-    },
-    {
-      id: "garmax",
-      name: "GarmaX",
-      subtitle: "5-Page MD Executive Brief",
-      accent: "#10B981",
-      file: "garmax_.html"
+      file: "QUALITY(Q-PULSE).html"
     },
     {
       id: "sample-story",
@@ -426,39 +523,46 @@ button,a{font-family:inherit;color:inherit;text-decoration:none;cursor:pointer;b
       file: "Sample_Story_Video_Presentation (1).html"
     },
     {
-      id: "spintrack",
-      name: "Texplus SpinTrack",
-      subtitle: "Spinning Mill 3D Twin",
-      accent: "#0093FF",
-      file: "Texplus SpinTrack — Launch Showcase.html"
+      id: "garmax",
+      name: "GarmaX",
+      subtitle: "5-Page MD Executive Brief",
+      accent: "#10B981",
+      file: "garmax_.html"
     },
     {
-      id: "asset",
-      name: "Asset (Gear Track)",
-      subtitle: "Maintenance & Asset OS",
-      accent: "#F59E0B",
-      file: "Asset.html"
+      id: "spintrack",
+      name: "SpinTrack",
+      subtitle: "Spinning Mill 3D Twin",
+      accent: "#0093FF",
+      file: "Spinning(Spintrack).html"
     },
     {
       id: "auditshield",
       name: "AuditShield",
       subtitle: "Digital Audit & NC Workflow",
       accent: "#8B5CF6",
-      file: "auditshield.html"
+      file: "compliance(auditshield).html"
+    },
+    {
+      id: "geartrack",
+      name: "GearTrack",
+      subtitle: "Maintenance & Asset OS",
+      accent: "#F59E0B",
+      file: "Asset.html"
     },
     {
       id: "staffflow",
       name: "StaffFlow",
-      subtitle: "Staff Movement & Gate Pass",
+      subtitle: "Workforce Gate Control",
       accent: "#0EA5E9",
-      file: "texplus_staffflow.html"
+      file: "Stafflow.html"
     },
     {
       id: "operator-leave",
       name: "Operator Leave",
-      subtitle: "Real-Time Workflow & MD Value",
+      subtitle: "Shop-Floor Leave & Analytics",
       accent: "#EC4899",
-      file: "operator_leave_.html"
+      file: "Operator-leave.html"
     }
   ];
 
@@ -477,23 +581,38 @@ button,a{font-family:inherit;color:inherit;text-decoration:none;cursor:pointer;b
   const btnNewTab = $("#btn-newtab");
   const btnNextProj = $("#btn-next-proj");
 
+  const upNextBox = $("#up-next-box");
+  const upNextBtn = $("#up-next-btn");
+  const upNextFill = $("#up-next-fill");
+  const upNextLabel = $("#up-next-label");
+  const upNextStay = $("#up-next-stay");
+  const unDismiss = $("#un-dismiss");
+  const unStep = $("#un-step");
+  const unTitle = $("#un-title");
+  const unSub = $("#un-sub");
+
   let activeId = null;
   let closeTimer = null;
+  let upNextTimer = null;
+  let upNextCancelled = false;
+
+  const UP_NEXT_MS = 6000;
 
   function fileUrl(project){
     return "./" + encodeURI(project.file);
   }
 
-  function nextProjectOf(id){
+  function nextInfoOf(id){
     const idx = PROJECTS.findIndex(p => p.id === id);
-    return PROJECTS[(idx < 0 ? 0 : idx + 1) % PROJECTS.length];
+    const nextIdx = (idx < 0 ? 0 : idx + 1) % PROJECTS.length;
+    return { project: PROJECTS[nextIdx], num: nextIdx + 1, isWrap: idx === PROJECTS.length - 1 };
   }
 
   function renderSidebar(){
     $("#proj-count").textContent = PROJECTS.length;
-    sideNav.innerHTML = PROJECTS.map(p => `
+    sideNav.innerHTML = PROJECTS.map((p, idx) => `
       <a href="#/${p.id}" class="proj-link" data-id="${p.id}" style="--accent:${p.accent}">
-        <span class="proj-dot"></span>
+        <span class="proj-num">${String(idx + 1).padStart(2, "0")}</span>
         <span class="proj-meta">
           <strong>${p.name}</strong>
           <small>${p.subtitle}</small>
@@ -527,15 +646,63 @@ button,a{font-family:inherit;color:inherit;text-decoration:none;cursor:pointer;b
     }catch(_){}
   }
 
+  function hideUpNext(){
+    cancelAnimationFrame(upNextTimer);
+    upNextTimer = null;
+    upNextCancelled = false;
+    upNextBox.classList.remove("show");
+    upNextFill.style.width = "0%";
+  }
+
+  function showUpNext(autoStart = true){
+    if(!activeId) return;
+    const { project, num, isWrap } = nextInfoOf(activeId);
+    upNextBox.style.setProperty("--un-accent", project.accent);
+    unStep.textContent = isWrap
+      ? `SUITE COMPLETE · RESTART 01 / ${PROJECTS.length}`
+      : `UP NEXT · ${String(num).padStart(2, "0")} / ${PROJECTS.length}`;
+    unTitle.textContent = project.name;
+    unSub.textContent = project.subtitle;
+    upNextBox.classList.add("show");
+
+    cancelAnimationFrame(upNextTimer);
+    upNextTimer = null;
+
+    if(!autoStart || upNextCancelled){
+      upNextFill.style.width = "100%";
+      upNextLabel.textContent = `Next: ${project.name} →`;
+      upNextStay.style.display = "none";
+      return;
+    }
+
+    upNextStay.style.display = "";
+    const t0 = performance.now();
+    const tick = (now) => {
+      if(!upNextBox.classList.contains("show") || upNextCancelled) return;
+      const elapsed = now - t0;
+      const pct = Math.min(100, (elapsed / UP_NEXT_MS) * 100);
+      const secLeft = Math.max(1, Math.ceil((UP_NEXT_MS - elapsed) / 1000));
+      upNextFill.style.width = pct.toFixed(1) + "%";
+      upNextLabel.textContent = `Next: ${project.name} (${secLeft}s) →`;
+      if(elapsed >= UP_NEXT_MS){
+        upNextTimer = null;
+        goToProject(project.id, Boolean(document.fullscreenElement));
+        return;
+      }
+      upNextTimer = requestAnimationFrame(tick);
+    };
+    upNextTimer = requestAnimationFrame(tick);
+  }
+
   function syncFrameContext(){
     if(!activeId || !frame.contentWindow) return;
-    const next = nextProjectOf(activeId);
+    const { project } = nextInfoOf(activeId);
     try{
       frame.contentWindow.postMessage({
         type: "texplus:meta",
         currentId: activeId,
-        nextId: next.id,
-        nextName: next.name
+        nextId: project.id,
+        nextName: project.name
       }, "*");
       frame.contentWindow.postMessage({
         type: "texplus:fs-state",
@@ -544,17 +711,18 @@ button,a{font-family:inherit;color:inherit;text-decoration:none;cursor:pointer;b
     }catch(_){}
   }
 
-  function enterProjectsFullscreen(){
+  function enterShellFullscreen(){
     try{
-      if(!document.fullscreenElement && projectsSection.requestFullscreen){
-        projectsSection.requestFullscreen().catch(() => {});
+      if(!document.fullscreenElement && document.documentElement.requestFullscreen){
+        document.documentElement.requestFullscreen().catch(() => {});
       }
     }catch(_){}
   }
 
   function loadProject(id){
     const project = byId[id] || PROJECTS[0];
-    const next = nextProjectOf(project.id);
+    const { project: next } = nextInfoOf(project.id);
+    hideUpNext();
 
     sideNav.querySelectorAll(".proj-link").forEach(el => {
       el.classList.toggle("active", el.dataset.id === project.id);
@@ -576,8 +744,9 @@ button,a{font-family:inherit;color:inherit;text-decoration:none;cursor:pointer;b
 
   function goToProject(id, requestFs){
     const project = byId[id] || PROJECTS[0];
-    if(requestFs) enterProjectsFullscreen();
+    if(requestFs) enterShellFullscreen();
     closeSidebarNow();
+    hideUpNext();
     if(location.hash !== `#/${project.id}`){
       location.hash = `#/${project.id}`;
     }else{
@@ -586,6 +755,7 @@ button,a{font-family:inherit;color:inherit;text-decoration:none;cursor:pointer;b
   }
 
   function scrollToProjects(targetId){
+    enterShellFullscreen();
     projectsSection.scrollIntoView({ behavior: "smooth", block: "start" });
     const id = targetId || activeId || PROJECTS[0].id;
     if(location.hash !== `#/${id}`){
@@ -615,7 +785,6 @@ button,a{font-family:inherit;color:inherit;text-decoration:none;cursor:pointer;b
     }
   }, { passive: true });
 
-  /* Clicking a project in sidebar switches to it and opens fullscreen cleanly */
   sideNav.addEventListener("click", e => {
     const link = e.target.closest(".proj-link");
     if(!link) return;
@@ -624,8 +793,28 @@ button,a{font-family:inherit;color:inherit;text-decoration:none;cursor:pointer;b
   });
 
   btnNextProj.addEventListener("click", () => {
-    const next = nextProjectOf(activeId || PROJECTS[0].id);
-    goToProject(next.id, true);
+    const { project } = nextInfoOf(activeId || PROJECTS[0].id);
+    goToProject(project.id, true);
+  });
+
+  upNextBtn.addEventListener("click", () => {
+    const { project } = nextInfoOf(activeId || PROJECTS[0].id);
+    goToProject(project.id, true);
+  });
+
+  upNextStay.addEventListener("click", () => {
+    upNextCancelled = true;
+    cancelAnimationFrame(upNextTimer);
+    upNextTimer = null;
+    const { project } = nextInfoOf(activeId || PROJECTS[0].id);
+    upNextFill.style.width = "100%";
+    upNextLabel.textContent = `Next: ${project.name} →`;
+    upNextStay.style.display = "none";
+  });
+
+  unDismiss.addEventListener("click", () => {
+    upNextCancelled = true;
+    hideUpNext();
   });
 
   /* Listen to messages from inside project presentations */
@@ -635,8 +824,12 @@ button,a{font-family:inherit;color:inherit;text-decoration:none;cursor:pointer;b
     if(data.type === "texplus:open-sidebar"){
       openSidebar();
     }else if(data.type === "texplus:next-project"){
-      const next = nextProjectOf(activeId || PROJECTS[0].id);
-      goToProject(next.id, Boolean(document.fullscreenElement));
+      const { project } = nextInfoOf(activeId || PROJECTS[0].id);
+      goToProject(project.id, Boolean(document.fullscreenElement));
+    }else if(data.type === "texplus:project-end"){
+      showUpNext(data.auto !== false);
+    }else if(data.type === "texplus:project-not-end"){
+      hideUpNext();
     }
   });
 
@@ -648,6 +841,7 @@ button,a{font-family:inherit;color:inherit;text-decoration:none;cursor:pointer;b
 
   $("#back-top").addEventListener("click", () => {
     closeSidebarNow();
+    hideUpNext();
     stopFrameAudio();
     if(document.fullscreenElement){
       try{ document.exitFullscreen().catch(() => {}); }catch(_){}
@@ -660,6 +854,7 @@ button,a{font-family:inherit;color:inherit;text-decoration:none;cursor:pointer;b
   $("#btn-restart").addEventListener("click", () => {
     const project = byId[activeId] || PROJECTS[0];
     closeSidebarNow();
+    hideUpNext();
     stopFrameAudio();
     loader.classList.remove("hidden");
     loaderText.textContent = `Restarting ${project.name}...`;
@@ -671,7 +866,7 @@ button,a{font-family:inherit;color:inherit;text-decoration:none;cursor:pointer;b
     closeSidebarNow();
     try{
       if(document.fullscreenElement) document.exitFullscreen();
-      else enterProjectsFullscreen();
+      else enterShellFullscreen();
     }catch(_){}
   });
 
