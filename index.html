@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Texplus Technologies</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#060D1A;
+  --panel:#0B1528;
+  --panel-2:#101E38;
+  --ink:#F8FAFC;
+  --mute:#94A3B8;
+  --line:rgba(148,163,184,.16);
+  --navy:#002A7A;
+  --sky:#0093FF;
+  --emerald:#10B981;
+  --font-head:'Space Grotesk','Plus Jakarta Sans',system-ui,sans-serif;
+  --font-body:'Plus Jakarta Sans',system-ui,sans-serif;
+  --font-mono:'JetBrains Mono',monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-font-smoothing:antialiased}
+html{scroll-behavior:smooth;height:100%}
+body{
+  min-height:100%;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:var(--font-body);
+  overflow-x:hidden;
+}
+button,a{font-family:inherit;color:inherit;text-decoration:none;cursor:pointer;border:0;background:none}
+
+/* ================= SECTION 1: COMPANY HERO ================= */
+#hero{
+  position:relative;
+  height:100vh;
+  min-height:600px;
+  width:100%;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:space-between;
+  padding:clamp(28px,5vh,54px) 24px clamp(36px,7vh,72px);
+  overflow:hidden;
+  background:radial-gradient(ellipse at 50% 35%,#0D1F42 0%,#060D1A 72%);
+}
+#bg-canvas{
+  position:absolute;inset:0;width:100%;height:100%;
+  pointer-events:none;z-index:0;
+}
+.bg-grid{
+  position:absolute;inset:0;pointer-events:none;z-index:0;
+  background-image:radial-gradient(circle at 1px 1px,rgba(56,189,248,.16) 1.2px,transparent 0);
+  background-size:36px 36px;
+  mask-image:radial-gradient(circle at 50% 45%,black 20%,transparent 78%);
+  -webkit-mask-image:radial-gradient(circle at 50% 45%,black 20%,transparent 78%);
+}
+.bg-orb{
+  position:absolute;border-radius:50%;filter:blur(90px);pointer-events:none;z-index:0;
+  animation:orbFloat 12s ease-in-out infinite alternate;
+}
+.bg-orb.one{width:520px;height:520px;left:-10%;top:-12%;background:rgba(0,147,255,.26)}
+.bg-orb.two{width:480px;height:480px;right:-8%;bottom:-10%;background:rgba(16,185,129,.22);animation-delay:-5s}
+.bg-orb.three{
+  width:340px;height:340px;left:50%;top:42%;transform:translate(-50%,-50%);
+  background:rgba(37,99,235,.22);animation:orbPulse 7s ease-in-out infinite;
+}
+@keyframes orbFloat{from{transform:translate(0,0) scale(1)}to{transform:translate(45px,32px) scale(1.12)}}
+@keyframes orbPulse{0%,100%{opacity:.45;transform:translate(-50%,-50%) scale(.95)}50%{opacity:.85;transform:translate(-50%,-50%) scale(1.15)}}
+
+.hero-threads{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;opacity:.65}
+.hero-threads path{fill:none;stroke-linecap:round;stroke-dasharray:14 18;animation:threadFlow 16s linear infinite}
+.hero-threads path:nth-child(2){animation-duration:22s;animation-direction:reverse}
+.hero-threads path:nth-child(3){animation-duration:26s}
+@keyframes threadFlow{to{stroke-dashoffset:-640}}
+
+.hero-top{
+  position:relative;z-index:2;
+  display:flex;align-items:center;gap:10px;
+  padding:8px 16px;border-radius:99px;
+  background:rgba(15,23,42,.55);
+  border:1px solid rgba(148,163,184,.2);
+  backdrop-filter:blur(12px);
+  font-family:var(--font-mono);font-size:12px;font-weight:700;
+  letter-spacing:.12em;text-transform:uppercase;color:#7DD3FC;
+  animation:fadeDown .8s cubic-bezier(.22,1,.36,1) both;
+}
+.hero-top i{
+  width:8px;height:8px;border-radius:50%;background:var(--emerald);
+  box-shadow:0 0 12px var(--emerald);animation:pingDot 2s infinite;
+}
+@keyframes pingDot{50%{opacity:.35;transform:scale(1.4)}}
+
+.hero-center{
+  position:relative;z-index:2;text-align:center;max-width:920px;
+  animation:fadeUp .95s cubic-bezier(.22,1,.36,1) .12s both;
+}
+.company-name{
+  font-family:var(--font-head);
+  font-size:clamp(42px,7.2vw,102px);
+  font-weight:700;line-height:1.02;letter-spacing:-.035em;
+  color:#FFFFFF;text-shadow:0 16px 48px rgba(0,147,255,.22);
+}
+.company-name span{
+  background:linear-gradient(120deg,#FFFFFF 15%,#60A5FA 55%,#34D399 95%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.company-sub{margin-top:18px;font-size:clamp(15px,1.5vw,21px);font-weight:500;color:#CBD5E1;letter-spacing:.02em}
+
+.hero-bottom{
+  position:relative;z-index:2;
+  display:flex;flex-direction:column;align-items:center;gap:12px;
+  animation:fadeUp 1s cubic-bezier(.22,1,.36,1) .28s both;
+}
+#start-btn{
+  position:relative;display:inline-flex;align-items:center;gap:14px;
+  padding:17px 38px;border-radius:999px;
+  background:linear-gradient(135deg,var(--navy),var(--sky));
+  color:#fff;font-family:var(--font-head);font-size:clamp(16px,1.35vw,20px);
+  font-weight:700;letter-spacing:.03em;
+  border:1px solid rgba(255,255,255,.22);
+  box-shadow:0 16px 42px rgba(0,147,255,.35),inset 0 1px 0 rgba(255,255,255,.3);
+  overflow:hidden;
+  transition:transform .32s cubic-bezier(.22,1,.36,1),box-shadow .32s ease,border-color .32s ease;
+}
+#start-btn::before{
+  content:"";position:absolute;inset:-2px;
+  background:linear-gradient(110deg,transparent 25%,rgba(255,255,255,.38) 50%,transparent 75%);
+  transform:translateX(-120%);transition:transform .65s ease;
+}
+#start-btn:hover{
+  transform:translateY(-5px) scale(1.045);
+  border-color:rgba(255,255,255,.55);
+  box-shadow:0 24px 60px rgba(0,147,255,.58),0 0 0 6px rgba(0,147,255,.16);
+}
+#start-btn:hover::before{transform:translateX(120%)}
+#start-btn:active{transform:translateY(-2px) scale(1.01)}
+.start-arrow{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.18);
+  transition:transform .3s ease,background .3s ease;
+}
+#start-btn:hover .start-arrow{transform:translateY(3px);background:rgba(255,255,255,.28)}
+.start-hint{font-size:12px;font-weight:600;color:var(--mute);letter-spacing:.08em;text-transform:uppercase}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+@keyframes fadeDown{from{opacity:0;transform:translateY(-18px)}to{opacity:1;transform:none}}
+
+/* ================= SECTION 2: FULL-STAGE VIEWER + LEFT-WALL SIDEBAR ================= */
+#projects-section{
+  position:relative;
+  height:100vh;
+  width:100%;
+  background:var(--bg);
+  border-top:1px solid var(--line);
+  overflow:hidden;
+}
+
+/* Invisible Left-Wall Sensor + Subtle Edge Handle */
+#left-wall{
+  position:absolute;left:0;top:0;bottom:0;width:16px;
+  z-index:35;
+}
+#wall-pill{
+  position:absolute;left:0;top:50%;transform:translateY(-50%);
+  width:6px;height:68px;border-radius:0 99px 99px 0;
+  background:linear-gradient(180deg,var(--sky),var(--emerald));
+  box-shadow:0 0 18px rgba(0,147,255,.55);
+  opacity:.72;
+  transition:width .2s ease,opacity .2s ease,height .2s ease;
+  pointer-events:none;
+}
+#left-wall:hover #wall-pill{
+  width:9px;height:88px;opacity:1;
+}
+
+/* Backdrop when drawer is open */
+#wall-backdrop{
+  position:absolute;inset:0;z-index:38;
+  background:rgba(2,6,23,.28);
+  opacity:0;pointer-events:none;
+  transition:opacity .25s ease;
+}
+#projects-section.drawer-open #wall-backdrop{
+  opacity:1;pointer-events:auto;
+}
+
+/* Slide-out Left Sidebar Navbar */
+#sidebar{
+  position:absolute;left:0;top:0;bottom:0;
+  width:280px;max-width:86vw;
+  display:flex;flex-direction:column;justify-content:space-between;gap:12px;
+  padding:18px 14px;
+  background:rgba(11,21,40,.96);
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+  border-right:1px solid rgba(148,163,184,.22);
+  z-index:40;
+  transform:translateX(-104%);
+  transition:transform .28s cubic-bezier(.22,1,.36,1),box-shadow .28s ease;
+}
+#projects-section.drawer-open #sidebar{
+  transform:translateX(0);
+  box-shadow:24px 0 64px rgba(2,6,23,.62);
+}
+
+#sidebar > div:first-child{
+  min-height:0;flex:1;display:flex;flex-direction:column;
+}
+.side-brand{
+  display:flex;align-items:center;gap:11px;
+  padding:10px 12px;border-radius:14px;
+  background:var(--panel-2);border:1px solid var(--line);
+  transition:border-color .2s ease,transform .2s ease;
+  flex-shrink:0;
+}
+.side-brand:hover{border-color:rgba(0,147,255,.5);transform:translateY(-1px)}
+.side-logo{
+  width:36px;height:36px;border-radius:10px;
+  display:grid;place-items:center;flex-shrink:0;
+  background:linear-gradient(135deg,var(--navy),var(--sky));
+  font-family:var(--font-head);font-weight:700;font-size:18px;color:#fff;
+}
+.side-brand-txt{text-align:left;line-height:1.15}
+.side-brand-txt strong{display:block;font-family:var(--font-head);font-size:15px;color:#fff}
+.side-brand-txt span{font-size:11px;color:var(--mute);font-weight:600}
+
+.nav-label{
+  margin:16px 10px 8px;
+  display:flex;align-items:center;justify-content:space-between;
+  font-family:var(--font-mono);font-size:11px;font-weight:700;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--mute);
+  flex-shrink:0;
+}
+.side-nav{
+  display:flex;flex-direction:column;gap:6px;
+  overflow-y:auto;padding-right:2px;flex:1;min-height:0;
+  scrollbar-width:thin;scrollbar-color:rgba(148,163,184,.25) transparent;
+}
+.side-nav::-webkit-scrollbar{width:4px}
+.side-nav::-webkit-scrollbar-thumb{background:rgba(148,163,184,.25);border-radius:99px}
+
+.proj-link{
+  position:relative;display:flex;align-items:center;gap:12px;
+  padding:10px 13px;border-radius:13px;
+  border:1px solid transparent;color:var(--mute);flex-shrink:0;
+  transition:all .2s cubic-bezier(.22,1,.36,1);
+}
+.proj-link:hover{background:rgba(255,255,255,.05);color:#fff;transform:translateX(3px)}
+.proj-link.active{
+  background:var(--panel-2);border-color:rgba(0,147,255,.42);color:#fff;
+  box-shadow:0 8px 22px rgba(0,0,0,.28);
+}
+.proj-link.active::before{
+  content:"";position:absolute;left:0;top:9px;bottom:9px;width:4px;border-radius:0 4px 4px 0;
+  background:var(--accent,var(--sky));
+}
+.proj-dot{
+  width:10px;height:10px;border-radius:50%;flex-shrink:0;
+  background:var(--accent,var(--sky));box-shadow:0 0 10px var(--accent,var(--sky));
+}
+.proj-meta{min-width:0}
+.proj-meta strong{
+  display:block;font-family:var(--font-head);font-size:14px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.proj-meta small{
+  display:block;margin-top:2px;font-size:11px;color:var(--mute);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+
+.side-bottom{
+  display:flex;flex-direction:column;gap:8px;
+  padding-top:12px;border-top:1px solid var(--line);
+}
+.side-tools{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tool-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  padding:9px 10px;border-radius:11px;
+  background:var(--panel-2);border:1px solid var(--line);
+  font-size:12px;font-weight:700;color:#CBD5E1;
+  transition:border-color .18s ease,color .18s ease,background .18s ease;
+}
+.tool-btn:hover{border-color:rgba(0,147,255,.48);color:#fff;background:#162848}
+.tool-btn.primary{
+  grid-column:1 / -1;
+  background:linear-gradient(135deg,var(--navy),var(--sky));
+  border-color:rgba(255,255,255,.18);color:#fff;
+}
+.tool-btn.primary:hover{filter:brightness(1.08)}
+
+/* Full-Width Project Viewport */
+#stage{
+  position:relative;
+  width:100%;height:100%;
+  background:#fff;overflow:hidden;
+}
+#project-frame{width:100%;height:100%;border:0;display:block}
+#loader{
+  position:absolute;inset:0;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;
+  background:var(--bg);color:#CBD5E1;
+  z-index:5;transition:opacity .25s ease;
+}
+#loader.hidden{opacity:0;pointer-events:none}
+.spinner{
+  width:36px;height:36px;border-radius:50%;
+  border:3px solid rgba(148,163,184,.2);border-top-color:var(--sky);
+  animation:spin .8s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+
+<!-- 1. COMPANY HERO SCREEN -->
+<section id="hero" aria-label="Company introduction">
+  <canvas id="bg-canvas"></canvas>
+  <div class="bg-grid"></div>
+  <div class="bg-orb one"></div>
+  <div class="bg-orb two"></div>
+  <div class="bg-orb three"></div>
+
+  <svg class="hero-threads" viewBox="0 0 1600 900" preserveAspectRatio="none">
+    <path d="M-60,260 C380,100 720,460 1660,180" stroke="rgba(0,147,255,.42)" stroke-width="2.2"/>
+    <path d="M-60,620 C440,780 1020,320 1660,600" stroke="rgba(16,185,129,.36)" stroke-width="2.2"/>
+    <path d="M-60,440 C520,250 960,650 1660,410" stroke="rgba(96,165,250,.28)" stroke-width="1.8"/>
+  </svg>
+
+  <div class="hero-top">
+    <i></i>
+    <span>Innovation Without Limits</span>
+  </div>
+
+  <div class="hero-center">
+    <h1 class="company-name"><span>Texplus</span> Technologies</h1>
+    <p class="company-sub">Smart Textile, Spinning Mill &amp; Garment Factory Intelligence</p>
+  </div>
+
+  <div class="hero-bottom">
+    <button id="start-btn" type="button">
+      <span>Start</span>
+      <span class="start-arrow" aria-hidden="true">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>
+      </span>
+    </button>
+    <span class="start-hint">Scroll to projects</span>
+  </div>
+</section>
+
+<!-- 2. PROJECT WORKSPACE WITH LEFT-WALL AUTO-APPEAR SIDEBAR -->
+<section id="projects-section" aria-label="Project showcase viewer">
+  <div id="left-wall" aria-label="Touch left edge for project menu">
+    <div id="wall-pill"></div>
+  </div>
+  <div id="wall-backdrop"></div>
+
+  <aside id="sidebar" aria-label="Project navigation">
+    <div>
+      <button id="back-top" class="side-brand" type="button" title="Back to Texplus Technologies intro">
+        <div class="side-logo">T</div>
+        <div class="side-brand-txt">
+          <strong>Texplus</strong>
+          <span>Back to top &uarr;</span>
+        </div>
+      </button>
+
+      <div class="nav-label">
+        <span>Projects</span>
+        <span id="proj-count">9</span>
+      </div>
+      <nav class="side-nav" id="side-nav"></nav>
+    </div>
+
+    <div class="side-bottom">
+      <div class="side-tools">
+        <button class="tool-btn primary" id="btn-next-proj" type="button" title="Switch to next project">Next Project &rarr;</button>
+        <button class="tool-btn" id="btn-restart" type="button" title="Reload current project">&#8635; Restart</button>
+        <a class="tool-btn" id="btn-newtab" href="#" target="_blank" rel="noopener" title="Open in new tab">&#8599; New Tab</a>
+        <button class="tool-btn" id="btn-fs" type="button" style="grid-column:1 / -1" title="Fullscreen">&#x26F6; Fullscreen</button>
+      </div>
+    </div>
+  </aside>
+
+  <div id="stage">
+    <div id="loader">
+      <div class="spinner"></div>
+      <span id="loader-text">Loading project...</span>
+    </div>
+    <iframe id="project-frame" title="Project Page" allow="autoplay; fullscreen" allowfullscreen></iframe>
+  </div>
+</section>
+
+<script>
+(function(){
+  const PROJECTS = [
+    {
+      id: "sewing-iot",
+      name: "Sewing IoT",
+      subtitle: "Smart Garment 3D Floor",
+      accent: "#0095FF",
+      file: "Sewing IOT.html"
+    },
+    {
+      id: "q-pulse",
+      name: "Quality (Q-Pulse)",
+      subtitle: "Quality Software Overview",
+      accent: "#6366F1",
+      file: "quality final.html"
+    },
+    {
+      id: "garmax",
+      name: "GarmaX",
+      subtitle: "5-Page MD Executive Brief",
+      accent: "#10B981",
+      file: "garmax_.html"
+    },
+    {
+      id: "sample-story",
+      name: "Sample Story",
+      subtitle: "Buyer & Sample Workflow",
+      accent: "#F97316",
+      file: "Sample_Story_Video_Presentation (1).html"
+    },
+    {
+      id: "spintrack",
+      name: "Texplus SpinTrack",
+      subtitle: "Spinning Mill 3D Twin",
+      accent: "#0093FF",
+      file: "Texplus SpinTrack — Launch Showcase.html"
+    },
+    {
+      id: "asset",
+      name: "Asset (Gear Track)",
+      subtitle: "Maintenance & Asset OS",
+      accent: "#F59E0B",
+      file: "Asset.html"
+    },
+    {
+      id: "auditshield",
+      name: "AuditShield",
+      subtitle: "Digital Audit & NC Workflow",
+      accent: "#8B5CF6",
+      file: "auditshield.html"
+    },
+    {
+      id: "staffflow",
+      name: "StaffFlow",
+      subtitle: "Staff Movement & Gate Pass",
+      accent: "#0EA5E9",
+      file: "texplus_staffflow.html"
+    },
+    {
+      id: "operator-leave",
+      name: "Operator Leave",
+      subtitle: "Real-Time Workflow & MD Value",
+      accent: "#EC4899",
+      file: "operator_leave_.html"
+    }
+  ];
+
+  const byId = Object.fromEntries(PROJECTS.map(p => [p.id, p]));
+  const $ = s => document.querySelector(s);
+
+  const heroSection = $("#hero");
+  const projectsSection = $("#projects-section");
+  const sideNav = $("#side-nav");
+  const sidebar = $("#sidebar");
+  const leftWall = $("#left-wall");
+  const wallBackdrop = $("#wall-backdrop");
+  const frame = $("#project-frame");
+  const loader = $("#loader");
+  const loaderText = $("#loader-text");
+  const btnNewTab = $("#btn-newtab");
+  const btnNextProj = $("#btn-next-proj");
+
+  let activeId = null;
+  let closeTimer = null;
+
+  function fileUrl(project){
+    return "./" + encodeURI(project.file);
+  }
+
+  function nextProjectOf(id){
+    const idx = PROJECTS.findIndex(p => p.id === id);
+    return PROJECTS[(idx < 0 ? 0 : idx + 1) % PROJECTS.length];
+  }
+
+  function renderSidebar(){
+    $("#proj-count").textContent = PROJECTS.length;
+    sideNav.innerHTML = PROJECTS.map(p => `
+      <a href="#/${p.id}" class="proj-link" data-id="${p.id}" style="--accent:${p.accent}">
+        <span class="proj-dot"></span>
+        <span class="proj-meta">
+          <strong>${p.name}</strong>
+          <small>${p.subtitle}</small>
+        </span>
+      </a>
+    `).join("");
+  }
+
+  function openSidebar(){
+    clearTimeout(closeTimer);
+    projectsSection.classList.add("drawer-open");
+  }
+
+  function scheduleCloseSidebar(delay = 220){
+    clearTimeout(closeTimer);
+    closeTimer = setTimeout(() => {
+      projectsSection.classList.remove("drawer-open");
+    }, delay);
+  }
+
+  function closeSidebarNow(){
+    clearTimeout(closeTimer);
+    projectsSection.classList.remove("drawer-open");
+  }
+
+  function stopFrameAudio(){
+    try{
+      if(frame.contentWindow && frame.contentWindow.speechSynthesis){
+        frame.contentWindow.speechSynthesis.cancel();
+      }
+    }catch(_){}
+  }
+
+  function syncFrameContext(){
+    if(!activeId || !frame.contentWindow) return;
+    const next = nextProjectOf(activeId);
+    try{
+      frame.contentWindow.postMessage({
+        type: "texplus:meta",
+        currentId: activeId,
+        nextId: next.id,
+        nextName: next.name
+      }, "*");
+      frame.contentWindow.postMessage({
+        type: "texplus:fs-state",
+        active: Boolean(document.fullscreenElement)
+      }, "*");
+    }catch(_){}
+  }
+
+  function enterProjectsFullscreen(){
+    try{
+      if(!document.fullscreenElement && projectsSection.requestFullscreen){
+        projectsSection.requestFullscreen().catch(() => {});
+      }
+    }catch(_){}
+  }
+
+  function loadProject(id){
+    const project = byId[id] || PROJECTS[0];
+    const next = nextProjectOf(project.id);
+
+    sideNav.querySelectorAll(".proj-link").forEach(el => {
+      el.classList.toggle("active", el.dataset.id === project.id);
+    });
+    btnNewTab.href = fileUrl(project);
+    btnNextProj.textContent = `Next: ${next.name} →`;
+    document.title = `${project.name} — Texplus Technologies`;
+
+    if(activeId !== project.id){
+      stopFrameAudio();
+      activeId = project.id;
+      loaderText.textContent = `Loading ${project.name}...`;
+      loader.classList.remove("hidden");
+      frame.src = fileUrl(project);
+    }else{
+      syncFrameContext();
+    }
+  }
+
+  function goToProject(id, requestFs){
+    const project = byId[id] || PROJECTS[0];
+    if(requestFs) enterProjectsFullscreen();
+    closeSidebarNow();
+    if(location.hash !== `#/${project.id}`){
+      location.hash = `#/${project.id}`;
+    }else{
+      loadProject(project.id);
+    }
+  }
+
+  function scrollToProjects(targetId){
+    projectsSection.scrollIntoView({ behavior: "smooth", block: "start" });
+    const id = targetId || activeId || PROJECTS[0].id;
+    if(location.hash !== `#/${id}`){
+      location.hash = `#/${id}`;
+    }else{
+      loadProject(id);
+    }
+  }
+
+  frame.addEventListener("load", () => {
+    if(activeId){
+      loader.classList.add("hidden");
+      syncFrameContext();
+    }
+  });
+
+  /* Left-wall trigger & drawer hover/touch logic */
+  leftWall.addEventListener("mouseenter", openSidebar);
+  leftWall.addEventListener("touchstart", e => { e.preventDefault(); openSidebar(); }, { passive: false });
+  sidebar.addEventListener("mouseenter", () => clearTimeout(closeTimer));
+  sidebar.addEventListener("mouseleave", () => scheduleCloseSidebar(220));
+  wallBackdrop.addEventListener("click", closeSidebarNow);
+
+  document.addEventListener("mousemove", e => {
+    if(e.clientX <= 12 && projectsSection.getBoundingClientRect().top <= 40){
+      openSidebar();
+    }
+  }, { passive: true });
+
+  /* Clicking a project in sidebar switches to it and opens fullscreen cleanly */
+  sideNav.addEventListener("click", e => {
+    const link = e.target.closest(".proj-link");
+    if(!link) return;
+    e.preventDefault();
+    goToProject(link.dataset.id, true);
+  });
+
+  btnNextProj.addEventListener("click", () => {
+    const next = nextProjectOf(activeId || PROJECTS[0].id);
+    goToProject(next.id, true);
+  });
+
+  /* Listen to messages from inside project presentations */
+  window.addEventListener("message", e => {
+    const data = e.data;
+    if(!data || typeof data !== "object") return;
+    if(data.type === "texplus:open-sidebar"){
+      openSidebar();
+    }else if(data.type === "texplus:next-project"){
+      const next = nextProjectOf(activeId || PROJECTS[0].id);
+      goToProject(next.id, Boolean(document.fullscreenElement));
+    }
+  });
+
+  document.addEventListener("fullscreenchange", syncFrameContext);
+
+  $("#start-btn").addEventListener("click", () => {
+    scrollToProjects(activeId || PROJECTS[0].id);
+  });
+
+  $("#back-top").addEventListener("click", () => {
+    closeSidebarNow();
+    stopFrameAudio();
+    if(document.fullscreenElement){
+      try{ document.exitFullscreen().catch(() => {}); }catch(_){}
+    }
+    heroSection.scrollIntoView({ behavior: "smooth", block: "start" });
+    location.hash = "#/";
+    document.title = "Texplus Technologies";
+  });
+
+  $("#btn-restart").addEventListener("click", () => {
+    const project = byId[activeId] || PROJECTS[0];
+    closeSidebarNow();
+    stopFrameAudio();
+    loader.classList.remove("hidden");
+    loaderText.textContent = `Restarting ${project.name}...`;
+    frame.src = "about:blank";
+    setTimeout(() => { frame.src = fileUrl(project); }, 40);
+  });
+
+  $("#btn-fs").addEventListener("click", () => {
+    closeSidebarNow();
+    try{
+      if(document.fullscreenElement) document.exitFullscreen();
+      else enterProjectsFullscreen();
+    }catch(_){}
+  });
+
+  document.addEventListener("keydown", e => {
+    if(e.key === "Escape") closeSidebarNow();
+  });
+
+  const observer = new IntersectionObserver(entries => {
+    if(entries[0].isIntersecting && !activeId){
+      const hashId = (location.hash || "").replace(/^#\/?/, "");
+      loadProject(byId[hashId] ? hashId : PROJECTS[0].id);
+    }
+  }, { threshold: 0.35 });
+  observer.observe(projectsSection);
+
+  function handleHash(){
+    const hashId = (location.hash || "").replace(/^#\/?/, "").trim();
+    if(byId[hashId]){
+      loadProject(hashId);
+      projectsSection.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }
+  window.addEventListener("hashchange", handleHash);
+
+  /* Animated Particle Constellation on Hero Background */
+  (function initCanvas(){
+    const canvas = $("#bg-canvas");
+    const ctx = canvas.getContext("2d");
+    let w = 0, h = 0, pts = [];
+
+    function resize(){
+      w = canvas.width = heroSection.clientWidth;
+      h = canvas.height = heroSection.clientHeight;
+      const count = Math.min(60, Math.max(26, Math.floor((w * h) / 24000)));
+      pts = Array.from({ length: count }, () => ({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        vx: (Math.random() - 0.5) * 0.55,
+        vy: (Math.random() - 0.5) * 0.55,
+        r: Math.random() * 2 + 1.2
+      }));
+    }
+
+    function tick(){
+      ctx.clearRect(0, 0, w, h);
+      for(let i = 0; i < pts.length; i++){
+        const p = pts[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        if(p.x < 0 || p.x > w) p.vx *= -1;
+        if(p.y < 0 || p.y > h) p.vy *= -1;
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(96,165,250,0.55)";
+        ctx.fill();
+
+        for(let j = i + 1; j < pts.length; j++){
+          const q = pts[j];
+          const dx = p.x - q.x, dy = p.y - q.y;
+          const dist = Math.hypot(dx, dy);
+          if(dist < 145){
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(q.x, q.y);
+            ctx.strokeStyle = `rgba(0,147,255,${(1 - dist / 145) * 0.22})`;
+            ctx.lineWidth = 1;
+            ctx.stroke();
+          }
+        }
+      }
+      requestAnimationFrame(tick);
+    }
+
+    window.addEventListener("resize", resize);
+    resize();
+    tick();
+  })();
+
+  renderSidebar();
+  handleHash();
+})();
+</script>
+</body>
+</html>

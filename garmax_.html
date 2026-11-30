@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GarmaX – MD Value &amp; Executive Reports (5 Pages)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700;800&family=Manrope:wght@700;800&family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Poppins:wght@600;700;800&family=Roboto:wght@500;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light;
+  --ink:#0F172A;
+  --ink-2:#1E293B;
+  --mut:#475569;
+  --line:#E2E8F0;
+  --blue:#2563EB;
+  --teal:#0D9488;
+  --emerald:#059669;
+  --amber:#D97706;
+  --red:#DC2626;
+  --font-head:'Outfit','Inter',system-ui,sans-serif;
+  --font-body:'Inter',system-ui,-apple-system,"Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif;
+  --font-mono:'JetBrains Mono',monospace;
+  box-sizing:border-box;
+}
+*{box-sizing:border-box;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:geometricPrecision}
+html,body{
+  height:100%;width:100%;margin:0;padding:0;overflow:hidden;
+  background:#F8FAFC;
+  font-family:var(--font-body);
+  color:var(--ink);
+  transition:background .85s cubic-bezier(.22,1,.36,1);
+}
+.head{font-family:var(--font-head);letter-spacing:-.026em}
+.mono{font-family:var(--font-mono);font-variant-numeric:tabular-nums}
+
+#fit{position:fixed;inset:0;overflow:hidden;z-index:1}
+#frame{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;shape-rendering:geometricPrecision}
+
+#grid-bg{
+  position:absolute;inset:0;pointer-events:none;z-index:0;opacity:.65;
+  background-image:radial-gradient(circle at 1px 1px,rgba(16,185,129,.16) 1.3px,transparent 0);
+  background-size:36px 36px;
+}
+.orb{position:absolute;border-radius:50%;filter:blur(85px);pointer-events:none;z-index:0;opacity:.55;transition:all .9s ease}
+
+.scene{
+  position:absolute;inset:0;opacity:0;visibility:hidden;
+  transform:translateY(12px) scale(.992);
+  transition:opacity .55s cubic-bezier(.22,1,.36,1),transform .6s cubic-bezier(.22,1,.36,1);
+  z-index:1;
+}
+.scene.on{opacity:1;visibility:visible;transform:none}
+.x{position:absolute}
+.a{opacity:0}
+.on .a{animation:var(--an,fu) var(--du,.65s) cubic-bezier(.16,1,.3,1) var(--d,0s) both}
+.paused *{animation-play-state:paused!important}
+
+@keyframes fu{from{opacity:0;transform:translateY(42px)}to{opacity:1;transform:none}}
+@keyframes fl{from{opacity:0;transform:translateX(-90px)}to{opacity:1;transform:none}}
+@keyframes fr{from{opacity:0;transform:translateX(90px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{opacity:0;transform:scale(.35)}72%{opacity:1;transform:scale(1.06)}100%{opacity:1;transform:scale(1)}}
+@keyframes fd{from{opacity:0}to{opacity:1}}
+@keyframes grow{from{opacity:1;transform:scaleY(0)}to{opacity:1;transform:scaleY(1)}}
+@keyframes gx{from{opacity:1;transform:scaleX(0)}to{opacity:1;transform:scaleX(1)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes drawPath{to{stroke-dashoffset:0}}
+@keyframes wavePulse{0%,100%{transform:scaleY(.35)}50%{transform:scaleY(1)}}
+
+.on .loop{animation:bob 2.3s ease-in-out infinite}
+
+.cd{
+  background:rgba(255,255,255,.97);
+  border:1px solid rgba(15,23,42,.10);
+  border-radius:28px;
+  box-shadow:0 24px 60px rgba(15,23,42,.08),0 2px 8px rgba(15,23,42,.03);
+}
+.ch{
+  display:inline-flex;align-items:center;gap:8px;
+  background:linear-gradient(180deg,#F8FAFC,#EFF6FF);
+  border:1px solid rgba(37,99,235,.22);color:#1E40AF;
+  border-radius:14px;padding:10px 20px;font-weight:700;font-size:20px;
+  box-shadow:0 4px 12px rgba(37,99,235,.07);
+}
+.ch.r{background:linear-gradient(180deg,#FFF5F5,#FEE2E2);border-color:#FCA5A5;color:#991B1B}
+.ch.g{background:linear-gradient(180deg,#F0FDF4,#DCFCE7);border-color:#86EFAC;color:#065F46}
+.ch.a{background:linear-gradient(180deg,#FFFBEB,#FEF3C7);border-color:#FCD34D;color:#92400E}
+
+.big{
+  font-family:var(--font-head);font-size:66px;font-weight:800;letter-spacing:-.03em;line-height:1.06;
+  background:linear-gradient(100deg,#0F172A 10%,#059669 55%,#2563EB 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.mid{font-family:var(--font-head);font-size:34px;font-weight:700;letter-spacing:-.02em;color:var(--ink)}
+
+.hud-left{
+  position:absolute;left:36px;top:24px;z-index:7;
+  display:flex;align-items:center;gap:12px;
+  background:rgba(255,255,255,.95);backdrop-filter:blur(12px);
+  border:1px solid rgba(15,23,42,.09);
+  padding:9px 22px 9px 10px;border-radius:99px;
+  box-shadow:0 10px 28px rgba(15,23,42,.07);
+}
+.act-pill{
+  font-family:var(--font-mono);font-size:13px;font-weight:800;letter-spacing:.06em;
+  padding:5px 13px;border-radius:99px;text-transform:uppercase;
+}
+.act-1 .act-pill{background:#ECFDF5;color:#047857;border:1px solid #A7F3D0}
+.act-2 .act-pill{background:#EFF6FF;color:#1D4ED8;border:1px solid #BFDBFE}
+.scene-name{font-weight:700;font-size:20px;color:var(--ink)}
+
+.brand{
+  position:absolute;right:36px;top:22px;display:flex;gap:11px;align-items:center;
+  font-family:var(--font-head);font-weight:800;font-size:24px;z-index:7;
+  background:rgba(255,255,255,.95);backdrop-filter:blur(12px);
+  border:1px solid rgba(15,23,42,.09);
+  padding:7px 22px 7px 9px;border-radius:99px;
+  box-shadow:0 10px 28px rgba(15,23,42,.07);color:var(--ink);
+}
+.brand i{
+  width:38px;height:38px;border-radius:11px;
+  background:linear-gradient(135deg,#10B981,#059669);
+  color:#fff;display:grid;place-items:center;font-style:normal;font-size:21px;font-weight:800;
+}
+
+#cap{
+  position:absolute;left:160px;right:160px;bottom:76px;min-height:104px;
+  display:flex;align-items:center;justify-content:center;text-align:center;gap:18px;
+  font-size:35px;font-weight:600;line-height:1.34;color:var(--ink);
+  background:rgba(255,255,255,.96);backdrop-filter:blur(16px);
+  border:1px solid rgba(15,23,42,.09);
+  border-radius:26px;padding:16px 38px;
+  box-shadow:0 18px 46px rgba(15,23,42,.12);
+  z-index:8;transition:opacity .28s ease,transform .28s ease,bottom .35s cubic-bezier(.16,1,.3,1);
+}
+body.dock-hidden #cap{bottom:28px}
+#cap.h{opacity:0;transform:translateY(6px)}
+.eq-bars{display:inline-flex;align-items:center;gap:3px;height:24px;flex:none}
+.eq-bars i{display:block;width:4px;height:22px;border-radius:4px;background:#10B981;transform:scaleY(.35)}
+.speaking .eq-bars i{animation:wavePulse .65s ease-in-out infinite}
+.speaking .eq-bars i:nth-child(2){animation-delay:.15s;background:#2563EB}
+.speaking .eq-bars i:nth-child(3){animation-delay:.3s}
+.speaking .eq-bars i:nth-child(4){animation-delay:.1s;background:#2563EB}
+.muted-eq .eq-bars i{background:#94A3B8;animation:none!important;transform:scaleY(.3)}
+
+.rt{width:100%;border-collapse:collapse;font-size:18px;background:#fff;border-radius:16px;overflow:hidden;border:1px solid #E2E8F0}
+.rt th{text-align:left;padding:13px 16px;color:#475569;font-size:13.5px;letter-spacing:.05em;background:#F8FAFC;border-bottom:1px solid #E2E8F0;font-weight:800;text-transform:uppercase}
+.rt td{padding:13px 16px;border-bottom:1px solid #EEF2F7;font-weight:600;color:var(--ink-2)}
+.rt tr:nth-child(even) td{background:#FAFBFE}
+.pl{padding:4px 13px;border-radius:99px;font-size:14px;font-weight:800;display:inline-flex;align-items:center;gap:6px}
+.pl.ok{background:#DCFCE7;color:#166534}.pl.lt{background:#FEF3C7;color:#92400E}.pl.sb{background:#FEE2E2;color:#991B1B}.pl.bl{background:#DBEAFE;color:#1E40AF}
+
+/* Bottom Dock — 100% Auto-Hide on Mouse Idle */
+.ctl{
+  position:fixed;left:50%;bottom:calc(10px + env(safe-area-inset-bottom,0px));
+  transform:translate(-50%,0);z-index:25;
+  display:flex;gap:5px;align-items:center;
+  background:rgba(255,255,255,.96);backdrop-filter:blur(18px);
+  border:1px solid rgba(15,23,42,.13);
+  padding:7px 14px;border-radius:99px;
+  box-shadow:0 16px 40px rgba(15,23,42,.15);
+  opacity:1;visibility:visible;pointer-events:auto;
+  transition:opacity .32s ease,transform .35s cubic-bezier(.16,1,.3,1),visibility .32s ease;
+  max-width:98vw;
+}
+.ctl.idle{opacity:0!important;visibility:hidden!important;pointer-events:none!important;transform:translate(-50%,24px)!important}
+.ctl button{
+  background:none;border:0;color:var(--ink);font-size:16px;cursor:pointer;
+  padding:6px 9px;border-radius:99px;display:inline-flex;align-items:center;justify-content:center;
+  transition:background .2s,transform .15s,color .2s;white-space:nowrap;
+}
+.ctl button:hover{background:#F1F5F9}
+.ctl-pill{
+  font-family:var(--font-mono);font-size:12.5px;font-weight:800;
+  padding:6px 12px!important;border:1px solid #E2E8F0!important;
+  background:#F8FAFC!important;color:var(--ink-2)!important;gap:5px;
+}
+.ctl-pill.voice-on{background:#ECFDF5!important;border-color:#6EE7B7!important;color:#065F46!important}
+.ctl-pill.voice-muted{background:#FEF2F2!important;border-color:#FCA5A5!important;color:#991B1B!important}
+.ctl-pill.loop-on{background:#ECFDF5!important;border-color:#6EE7B7!important;color:#065F46!important}
+.ctl-pill.speed-fast{background:#FEF3C7!important;border-color:#FCD34D!important;color:#92400E!important}
+.ctl-pill.speed-slow{background:#EFF6FF!important;border-color:#93C5FD!important;color:#1D4ED8!important}
+#bmenu{font-family:var(--font-head);font-size:13.5px;font-weight:700;padding:6px 13px;background:#ECFDF5;color:#065F46;gap:6px}
+#segs{display:flex;gap:6px;width:min(22vw,300px);padding:5px 0}
+#segs i{flex:1;height:8px;border-radius:99px;background:#E2E8F0;overflow:hidden;cursor:pointer;transition:transform .15s}
+#segs i:hover{transform:scaleY(1.5)}
+#segs b{display:block;height:100%;width:0;background:linear-gradient(90deg,#10B981,#2563EB);border-radius:99px}
+#sn{font-family:var(--font-mono);color:var(--mut);font-size:12.5px;font-weight:700;min-width:46px;text-align:center}
+
+.pop-panel{
+  position:fixed;bottom:calc(66px + env(safe-area-inset-bottom,0px));left:50%;
+  transform:translateX(-50%) translateY(10px);
+  background:rgba(255,255,255,.98);backdrop-filter:blur(22px);
+  border:1px solid rgba(15,23,42,.12);border-radius:22px;
+  padding:15px 18px;z-index:27;
+  box-shadow:0 24px 60px rgba(15,23,42,.20);
+  opacity:0;visibility:hidden;transition:opacity .2s ease,transform .2s ease;
+  display:flex;flex-direction:column;gap:10px;min-width:350px;max-width:94vw;
+}
+.pop-panel.open{opacity:1;visibility:visible;transform:translateX(-50%) translateY(0)}
+.sp-row{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.sp-btn{
+  font-family:var(--font-mono);font-size:13.5px;font-weight:800;
+  padding:7px 13px;border-radius:12px;border:1px solid #E2E8F0;
+  background:#F8FAFC;color:var(--ink-2);cursor:pointer;
+}
+.sp-btn.act{background:#0F172A;color:#fff;border-color:#0F172A}
+.font-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.f-btn{text-align:left;padding:10px 14px;border-radius:14px;border:1px solid #E2E8F0;background:#F8FAFC;cursor:pointer;color:var(--ink)}
+.f-btn.act{background:#0F172A;color:#fff;border-color:#0F172A}
+.f-btn b{display:block;font-size:14.5px}.f-btn small{font-size:12px;opacity:.78}
+
+#osd{
+  position:fixed;top:92px;left:50%;transform:translateX(-50%) scale(.94);
+  background:rgba(15,23,42,.90);backdrop-filter:blur(14px);
+  color:#fff;padding:12px 26px;border-radius:99px;
+  font-family:var(--font-mono);font-size:17px;font-weight:800;
+  box-shadow:0 16px 40px rgba(15,23,42,.26);
+  z-index:29;opacity:0;pointer-events:none;transition:opacity .22s ease,transform .22s ease;
+}
+#osd.show{opacity:1;transform:translateX(-50%) scale(1)}
+
+#end-overlay{
+  position:fixed;inset:0;z-index:24;background:rgba(248,250,252,.82);backdrop-filter:blur(12px);
+  display:none;align-items:center;justify-content:center;padding:24px;
+}
+#end-overlay.open{display:flex}
+.end-card{background:#fff;border:1px solid rgba(15,23,42,.10);border-radius:32px;padding:40px 48px;text-align:center;max-width:600px;width:100%;box-shadow:0 32px 84px rgba(15,23,42,.18)}
+
+#drawer{
+  position:fixed;left:50%;bottom:calc(66px + env(safe-area-inset-bottom,0px));
+  transform:translateX(-50%) translateY(14px);
+  width:min(94vw,860px);background:rgba(255,255,255,.98);backdrop-filter:blur(22px);
+  border:1px solid rgba(15,23,42,.12);border-radius:26px;padding:20px;z-index:26;
+  box-shadow:0 28px 72px rgba(15,23,42,.20);
+  opacity:0;visibility:hidden;transition:opacity .25s ease,transform .25s ease;
+}
+#drawer.open{opacity:1;visibility:visible;transform:translateX(-50%) translateY(0)}
+.act-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;margin-top:10px}
+.ditem{text-align:left;background:#F8FAFC;border:1px solid #E2E8F0;color:var(--ink-2);border-radius:14px;padding:12px 14px;cursor:pointer;font-size:14.5px;font-weight:600;display:flex;gap:10px}
+.ditem.act{background:#ECFDF5;border-color:#10B981;color:#065F46;font-weight:700}
+.ditem span{font-family:var(--font-mono);color:#059669;font-weight:800}
+
+#start{
+  position:fixed;inset:0;z-index:30;
+  background:radial-gradient(1040px 700px at 12% 16%,rgba(16,185,129,.16),transparent 62%),
+             radial-gradient(940px 660px at 88% 84%,rgba(37,99,235,.15),transparent 62%),
+             linear-gradient(135deg,#FFFFFF 0%,#F8FAFC 52%,#ECFDF5 100%);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;
+}
+.hero-badge{display:inline-flex;align-items:center;gap:12px;background:#fff;border:1px solid rgba(16,185,129,.28);padding:10px 24px 10px 12px;border-radius:99px;box-shadow:0 12px 32px rgba(15,23,42,.07);margin-bottom:14px}
+.hero-badge i{width:44px;height:44px;border-radius:13px;background:linear-gradient(135deg,#10B981,#059669);color:#fff;display:grid;place-items:center;font-style:normal;font-family:var(--font-head);font-weight:800;font-size:22px}
+.hero-badge span{font-family:var(--font-mono);font-size:13.5px;font-weight:800;color:#047857;letter-spacing:.05em}
+#start h1{font-family:var(--font-head);font-size:clamp(46px,6.5vw,88px);margin:0;letter-spacing:-.04em;line-height:1.03;background:linear-gradient(105deg,#0F172A 10%,#059669 56%,#2563EB 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+#start p{font-size:clamp(17px,2vw,24px);color:var(--mut);font-weight:600;margin:12px 0 18px;max-width:780px}
+.start-opts{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:18px;max-width:1120px}
+.opt-group{display:inline-flex;flex-wrap:wrap;align-items:center;gap:5px;background:#fff;border:1px solid #E2E8F0;padding:6px 8px;border-radius:99px;box-shadow:0 8px 22px rgba(15,23,42,.05)}
+.opt-group span{font-family:var(--font-mono);font-size:11.5px;font-weight:800;color:var(--mut);padding:0 8px;text-transform:uppercase}
+.opt-chip{border:0;background:transparent;border-radius:99px;padding:6px 13px;font-family:var(--font-mono);font-size:13px;font-weight:800;color:var(--ink-2);cursor:pointer}
+.opt-chip.act{background:#0F172A;color:#fff}.opt-chip.act-loop{background:#059669;color:#fff}.opt-chip.act-mute{background:#DC2626;color:#fff}
+.act-pills{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:20px}
+.act-pills button{background:#fff;border:1px solid #E2E8F0;color:var(--ink-2);border-radius:99px;padding:9px 18px;font-size:14.5px;font-weight:700;cursor:pointer}
+.act-pills button:hover{border-color:#059669;background:#ECFDF5;color:#065F46}
+#go{font:800 clamp(18px,2.1vw,25px) var(--font-head);background:linear-gradient(135deg,#0F172A,#065F46);color:#fff;border:0;border-radius:99px;padding:17px 52px;cursor:pointer;box-shadow:0 18px 44px rgba(15,23,42,.24)}
+#start small{color:var(--mut);margin-top:14px;font-size:13.5px;font-weight:600}
+</style>
+</head>
+<body>
+
+<div id="start">
+  <div class="hero-badge"><i>G</i><span>5-PAGE EXECUTIVE BRIEF &middot; MANAGING DIRECTOR EDITION</span></div>
+  <h1>GarmaX</h1>
+  <p>Why the Managing Director needs GarmaX &amp; how its executive reports protect factory profit margins</p>
+
+  <div class="start-opts">
+    <div class="opt-group" id="start-voice-grp">
+      <span>Audio</span>
+      <button class="opt-chip act-loop" data-v="1">&#128266; Voice ON</button>
+      <button class="opt-chip" data-v="0">&#128263; Muted</button>
+    </div>
+    <div class="opt-group" id="start-vgender-grp">
+      <span>Narrator</span>
+      <button class="opt-chip act" data-vg="auto">Auto</button>
+      <button class="opt-chip" data-vg="female">Female</button>
+      <button class="opt-chip" data-vg="male">Male</button>
+    </div>
+    <div class="opt-group" id="start-speed-grp">
+      <span>Speed</span>
+      <button class="opt-chip" data-spd="0.75">0.75x</button>
+      <button class="opt-chip act" data-spd="1">1x</button>
+      <button class="opt-chip" data-spd="1.5">1.5x</button>
+      <button class="opt-chip" data-spd="2">2x</button>
+    </div>
+    <div class="opt-group" id="start-mode-grp">
+      <span>Playback</span>
+      <button class="opt-chip act" data-loop="0">1x Once</button>
+      <button class="opt-chip" data-loop="1">&#8734; Loop</button>
+    </div>
+    <div class="opt-group" id="start-font-grp">
+      <span>Font</span>
+      <button class="opt-chip act" data-fnt="0">1. Outfit</button>
+      <button class="opt-chip" data-fnt="1">2. Space</button>
+      <button class="opt-chip" data-fnt="2">3. Manrope</button>
+      <button class="opt-chip" data-fnt="3">4. Poppins</button>
+    </div>
+  </div>
+
+  <div class="act-pills">
+    <button data-jump="0">&#128188; Pages 1–2: MD Value &amp; Core Benefits</button>
+    <button data-jump="2">&#128202; Pages 3–5: New Executive Reports &amp; Impact</button>
+  </div>
+  <button id="go">&#9654;&nbsp; Start 5-Page MD Presentation</button>
+  <small>Space = play / pause &nbsp;&middot;&nbsp; M = mute voice &nbsp;&middot;&nbsp; &larr; &rarr; = pages &nbsp;&middot;&nbsp; + / - = speed &nbsp;&middot;&nbsp; T = font &nbsp;&middot;&nbsp; F = full screen</small>
+</div>
+
+<div id="fit">
+  <div id="frame">
+    <div id="grid-bg"></div>
+    <div id="orb1" class="orb" style="width:700px;height:700px;left:-140px;top:-140px;background:rgba(16,185,129,.22)"></div>
+    <div id="orb2" class="orb" style="width:640px;height:640px;right:-120px;bottom:-120px;background:rgba(37,99,235,.18)"></div>
+
+    <div class="hud-left" id="hud">
+      <span class="act-pill" id="actpill">MD VALUE</span>
+      <span class="scene-name" id="tag"></span>
+    </div>
+    <div class="brand"><i>G</i>GarmaX</div>
+    <div id="scenes"></div>
+    <div id="cap">
+      <span class="eq-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span id="cap-txt"></span>
+    </div>
+  </div>
+</div>
+
+<div id="drawer" aria-label="Presentation pages"></div>
+
+<div id="speed-pop" class="pop-panel">
+  <div style="display:flex;justify-content:space-between;align-items:center">
+    <span class="mono" style="font-size:12px;font-weight:800;color:var(--mut)">PLAYBACK SPEED</span>
+    <span id="sp-tag" class="mono" style="font-size:12.5px;font-weight:800;color:#059669">1.0x Normal</span>
+  </div>
+  <div class="sp-row">
+    <button class="sp-btn" data-spd="0.5">0.5x</button>
+    <button class="sp-btn" data-spd="0.75">0.75x</button>
+    <button class="sp-btn act" data-spd="1">1.0x</button>
+    <button class="sp-btn" data-spd="1.25">1.25x</button>
+    <button class="sp-btn" data-spd="1.5">1.5x</button>
+    <button class="sp-btn" data-spd="2.0">2.0x</button>
+  </div>
+</div>
+
+<div id="font-pop" class="pop-panel">
+  <div style="display:flex;justify-content:space-between;align-items:center">
+    <span class="mono" style="font-size:12px;font-weight:800;color:var(--mut)">LIVE TYPOGRAPHY SWITCHER</span>
+    <span id="fn-tag" class="mono" style="font-size:12.5px;font-weight:800;color:#059669">Outfit + Inter</span>
+  </div>
+  <div class="font-grid">
+    <button class="f-btn act" data-fnt="0" style="font-family:'Outfit',sans-serif"><b>1. Outfit + Inter</b><small>Modern Apple-like SaaS</small></button>
+    <button class="f-btn" data-fnt="1" style="font-family:'Space Grotesk',sans-serif"><b>2. Space Grotesk + DM</b><small>Industrial Precision</small></button>
+    <button class="f-btn" data-fnt="2" style="font-family:'Manrope',sans-serif"><b>3. Manrope + Jakarta</b><small>Executive Look</small></button>
+    <button class="f-btn" data-fnt="3" style="font-family:'Poppins',sans-serif"><b>4. Poppins + Roboto</b><small>High-Contrast Display</small></button>
+  </div>
+</div>
+
+<div id="osd"></div>
+
+<div id="end-overlay">
+  <div class="end-card">
+    <div style="width:76px;height:76px;border-radius:22px;background:linear-gradient(135deg,#10B981,#059669);color:#fff;display:grid;place-items:center;font-family:var(--font-head);font-size:38px;font-weight:800;margin:0 auto 16px">G</div>
+    <h2 class="head" style="font-size:36px;margin:0 0 8px">5-Page MD Brief Complete</h2>
+    <p style="color:var(--mut);font-size:18px;font-weight:600;margin:0 0 26px">GarmaX MD Value &amp; Executive Reports finished.</p>
+    <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap">
+      <button id="btn-replay" style="font:800 18px var(--font-head);background:linear-gradient(135deg,#0F172A,#065F46);color:#fff;border:0;border-radius:99px;padding:15px 34px;cursor:pointer">&#8635; Replay 5 Pages</button>
+      <button id="btn-loop-start" style="font:800 18px var(--font-head);background:#ECFDF5;color:#065F46;border:1px solid #A7F3D0;border-radius:99px;padding:15px 28px;cursor:pointer">&#8734; Loop Mode</button>
+      <button class="tp-next-btn" type="button" style="display:none;align-items:center;gap:8px;font:800 18px var(--font-head);background:linear-gradient(135deg,#2563EB,#10B981);color:#fff;border:0;border-radius:99px;padding:15px 30px;cursor:pointer;box-shadow:0 10px 28px rgba(16,185,129,.28)">Next Project &rarr;</button>
+    </div>
+  </div>
+</div>
+
+<div class="ctl" id="ctl">
+  <button id="bp" title="Previous">&#9198;</button>
+  <button id="bt" title="Play / Pause">&#10074;&#10074;</button>
+  <button id="bn" title="Next">&#9197;</button>
+  <div id="segs"></div>
+  <span id="sn"></span>
+  <button id="bvoice" class="ctl-pill voice-on" title="Mute / Unmute (M)">&#128266; Voice</button>
+  <button id="bspeed" class="ctl-pill" title="Speed (+ / -)">&#9889; 1.0x</button>
+  <button id="bloop" class="ctl-pill" title="Loop (L)">1x Once</button>
+  <button id="bfont" class="ctl-pill" title="Font (T)">Aa Font</button>
+  <button id="bmenu" title="Pages">&#9776; 5 Pages</button>
+  <button id="bf" title="Fullscreen (F)">&#9974;</button>
+</div>
+
+<script>
+(function(){
+const $=id=>document.getElementById(id),cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),fmt=n=>n.toLocaleString("en-US");
+const E=(c,s,h="")=>`<div class="${c}" style="${s}">${h}</div>`;
+const A=(an,d,du)=>`--an:${an};--d:${d}s${du?`;--du:${du}s`:""}`;
+const CNT=(to,d,t,pre="",suf="")=>`<b class="cnt" data-to="${to}" data-d="${d}" data-t="${t}" data-p="${pre}" data-s="${suf}">0</b>`;
+const BG=(a,b)=>`radial-gradient(1080px 720px at 10% 8%,${a},transparent 62%),radial-gradient(960px 680px at 92% 92%,${b},transparent 62%),linear-gradient(135deg,#FFFFFF,#F8FAFC)`;
+
+/* 5 FOCUSED PAGES: Pages 1–2 = MD Value & Benefits | Pages 3–5 = New Strategic MD Reports */
+const SC=[
+/* PAGE 1: MD Value & Bottom-Line Impact */
+{act:1,n:"Page 1 · Why GarmaX Matters to the MD",dur:16000,
+ bg:BG("rgba(167,243,208,.48)","rgba(191,219,254,.44)"),orb1:"rgba(16,185,129,.25)",orb2:"rgba(37,99,235,.22)",
+ caps:[
+   [0,"For a garment factory Managing Director, one missed shipment date wipes out an entire order's profit in air-freight."],
+   [8000,"GarmaX gives the MD complete production control in 10 seconds every morning—with zero WhatsApp or Excel chasing."]
+ ],
+ h:()=>
+   E("x a","left:84px;top:118px;width:960px;"+A("fl",.2),
+     `<div class="ch g mono" style="font-size:16px;margin-bottom:18px">&#127981; EXECUTIVE VALUE FOR THE MANAGING DIRECTOR</div>
+      <div class="big" style="font-size:74px">Zero Air-Freight Surprises.<br>Full Margin Protection.</div>
+      <p style="font-size:25px;color:var(--mut);font-weight:600;line-height:1.45;margin:22px 0 30px">
+        Instead of discovering fabric, sample, or sewing delays at the last minute, the MD sees financial risk 21 days early and acts while margins are still safe.
+      </p>
+      <div style="display:flex;gap:16px;flex-wrap:wrap">
+        <span class="ch g" style="font-size:21px">&#10003; Save ₹18L+ in Air-Freight</span>
+        <span class="ch" style="font-size:21px">&#10003; 96.4% On-Time Delivery</span>
+        <span class="ch a" style="font-size:21px">&#10003; 10-Sec Morning View</span>
+      </div>`
+   )
+   +E("x cd a","left:1100px;top:118px;width:736px;height:735px;padding:34px 38px;border-top:10px solid #059669;"+A("fr",.6),
+     `<div class="head" style="font-size:30px;font-weight:800;margin-bottom:6px">MD Morning Command Snapshot</div>
+      <div style="font-size:17px;color:var(--mut);font-weight:600;margin-bottom:24px">Live business health across all active buyer orders</div>`+
+     [
+       ["Air-Freight Saved","₹18.4 Lakhs","Early 21-day delay intervention","#059669","#ECFDF5",1.2],
+       ["Supplier Debit Recovered","₹6.4 Lakhs","Auto-billed defect & trim claims","#2563EB","#EFF6FF",1.8],
+       ["On-Time Shipment Rate","96.4 %","Zero unapproved late penalties","#0D9488","#F0FDFA",2.4],
+       ["Daily MD Review Time","10 Seconds","Replaces 2 hrs of status calls","#D97706","#FFFBEB",3.0]
+     ].map(m=>
+       E("a",`background:${m[4]};border:1px solid ${m[3]}33;border-left:8px solid ${m[3]};border-radius:18px;padding:18px 22px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;${A("pop",m[5])}`,
+         `<div><div class="head" style="font-size:22px;font-weight:800">${m[0]}</div><div style="font-size:16px;color:var(--mut);font-weight:600;margin-top:2px">${m[2]}</div></div>
+          <div class="mono" style="font-size:30px;font-weight:800;color:${m[3]}">${m[1]}</div>`
+       )
+     ).join("")
+   )
+},
+
+/* PAGE 2: Core MD & Company Benefits */
+{act:1,n:"Page 2 · Direct Financial & Leadership Benefits",dur:17000,
+ bg:BG("rgba(191,219,254,.48)","rgba(167,243,208,.44)"),orb1:"rgba(37,99,235,.22)",orb2:"rgba(16,185,129,.22)",
+ caps:[
+   [0,"Buying GarmaX delivers four direct financial and leadership benefits to the company from week one."],
+   [8500,"It converts raw factory events into early cash protection, buyer negotiation leverage, and clear accountability."]
+ ],
+ h:()=>
+   E("x a","left:84px;top:105px;"+A("fl",.2),
+     `<div class="ch mono" style="font-size:15px;margin-bottom:10px">WHY GARMAX PAYS FOR ITSELF</div>
+      <div class="big" style="font-size:56px">4 Direct Benefits for the MD &amp; Company</div>`
+   )
+   +[
+     [84,265,"&#9992;&#65039;","1. Stop Air-Freight &amp; Late Penalties","Predicts vessel cut-off risks 21 days ahead so lines can be balanced before costly air-freight becomes unavoidable.","#059669",.8],
+     [980,265,"&#128176;","2. Recover Vendor Debit Claims","Links fabric and trim defects directly to supplier debit notes so money is recovered before vendor payouts.","#2563EB",1.4],
+     [84,565,"&#128203;","3. Timestamped Buyer Proof","Separates internal delays from buyer sample sign-off delays, protecting the company from unfair late discounts.","#0D9488",2.0],
+     [980,565,"&#128101;","4. Owner-Level Accountability","Replaces WhatsApp excuses with clear merchandiser and manager scorecards across every active order.","#D97706",2.6]
+   ].map(b=>
+     E("x cd a",`left:${b[0]}px;top:${b[1]}px;width:856px;height:270px;padding:30px 34px;border-left:10px solid ${b[5]};display:flex;gap:24px;align-items:center;${A("pop",b[6])}`,
+       `<div class="loop" style="width:86px;height:86px;border-radius:24px;background:#F8FAFC;border:1px solid #E2E8F0;display:grid;place-items:center;font-size:46px;flex:none">${b[2]}</div>
+        <div>
+          <div class="head" style="font-size:28px;font-weight:800;margin-bottom:8px">${b[3]}</div>
+          <div style="font-size:19.5px;color:var(--mut);font-weight:600;line-height:1.42">${b[4]}</div>
+        </div>`
+     )
+   ).join("")
+},
+
+/* PAGE 3: New MD Reports (Part 1) – Air-Freight Cash-Leak Predictor & Buyer Turnaround */
+{act:2,n:"Page 3 · MD Reports: Cash-Leak & Buyer Turnaround",dur:19000,
+ bg:BG("rgba(167,243,208,.48)","rgba(191,219,254,.46)"),orb1:"rgba(16,185,129,.22)",orb2:"rgba(37,99,235,.22)",
+ caps:[
+   [0,"GarmaX turns live production milestones into executive financial reports built specifically for the Managing Director."],
+   [9500,"The Air-Freight Cash-Leak Predictor warns 21 days early, while Buyer Turnaround proves when buyers delay sample approvals."]
+ ],
+ h:()=>
+   E("x a","left:84px;top:102px;"+A("fl",.2),
+     `<div class="ch g mono" style="font-size:15px;margin-bottom:8px">NEW MD EXECUTIVE REPORTS &middot; PART 1</div>
+      <div class="big" style="font-size:52px">Margin Protection &amp; Buyer Delay Proof Reports</div>`
+   )
+   +E("x cd a","left:84px;top:245px;width:856px;height:605px;padding:32px 36px;border-top:10px solid #DC2626;"+A("fl",.8),
+     `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+        <span class="ch r mono" style="font-size:15px">NEW REPORT 01 &middot; 21-DAY WARNING</span>
+        <span class="mono" style="font-size:32px;font-weight:800;color:#DC2626">₹18.4L Saved</span>
+      </div>
+      <div class="head" style="font-size:32px;font-weight:800;margin-bottom:14px">Air-Freight &amp; Late-Discount Predictor</div>
+      <table class="rt" style="margin-bottom:18px">
+        <thead><tr><th>Order / Buyer</th><th>Cutoff Gap</th><th>At-Risk Cost</th><th>MD Action</th></tr></thead>
+        <tbody>
+          <tr><td><b>#165013 &middot; Nordic</b></td><td class="mono" style="color:#DC2626">-5 Days</td><td class="mono" style="color:#DC2626;font-weight:800">₹7.8 Lakhs</td><td><span class="pl sb">Split to Line 3</span></td></tr>
+          <tr><td><b>#255013 &middot; Crest</b></td><td class="mono" style="color:#D97706">-3 Days</td><td class="mono" style="color:#D97706;font-weight:800">₹6.4 Lakhs</td><td><span class="pl lt">Approve Overtime</span></td></tr>
+          <tr><td><b>#165092 &middot; Vero</b></td><td class="mono" style="color:#059669">On Time</td><td class="mono" style="color:#059669;font-weight:800">₹0 Loss</td><td><span class="pl ok">Sea Freight Safe</span></td></tr>
+        </tbody>
+      </table>
+      <div style="background:#FEF2F2;border:1px solid #FECACA;border-radius:16px;padding:16px 20px;font-size:18.5px;color:#991B1B;font-weight:700">
+        <b>MD Benefit:</b> Gives the MD a 21-day financial warning to approve overtime or split lines before air-freight eats order profit.
+      </div>`
+   )
+   +E("x cd a","left:980px;top:245px;width:856px;height:605px;padding:32px 36px;border-top:10px solid #2563EB;"+A("fr",1.6),
+     `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+        <span class="ch mono" style="font-size:15px">NEW REPORT 02 &middot; BUYER PROOF</span>
+        <span class="mono" style="font-size:32px;font-weight:800;color:#2563EB">100% Proof</span>
+      </div>
+      <div class="head" style="font-size:32px;font-weight:800;margin-bottom:14px">Sample Approval &amp; Buyer Turnaround</div>
+      <table class="rt" style="margin-bottom:18px">
+        <thead><tr><th>Sample Stage</th><th>Internal</th><th>Buyer Hold</th><th>Penalty Shield</th></tr></thead>
+        <tbody>
+          <tr><td><b>Fit Sample (Nordic)</b></td><td class="mono" style="color:#059669">2 Days</td><td class="mono" style="color:#DC2626">11 Days</td><td><span class="pl ok">Buyer Delay Logged</span></td></tr>
+          <tr><td><b>PP Sample (Urban)</b></td><td class="mono" style="color:#059669">3 Days</td><td class="mono" style="color:#D97706">8 Days</td><td><span class="pl ok">Penalty Waived</span></td></tr>
+          <tr><td><b>Size Set (Crest)</b></td><td class="mono" style="color:#059669">1 Day</td><td class="mono" style="color:#059669">2 Days</td><td><span class="pl ok">On Schedule</span></td></tr>
+        </tbody>
+      </table>
+      <div style="background:#EFF6FF;border:1px solid #BFDBFE;border-radius:16px;padding:16px 20px;font-size:18.5px;color:#1E40AF;font-weight:700">
+        <b>MD Benefit:</b> Proves with exact timestamps when the buyer held sample approvals—defending the company against late discounts.
+      </div>`
+   )
+},
+
+/* PAGE 4: Single Merchandiser Deep-Dive Profile & Delay Impact */
+{act:2,n:"Page 4 · Merchandiser Deep-Dive: Karthik S.",dur:20000,
+ bg:BG("rgba(254,202,202,.46)","rgba(191,219,254,.46)"),orb1:"rgba(239,68,68,.22)",orb2:"rgba(37,99,235,.22)",
+ caps:[
+   [0,"Page 4 zooms into a single merchandiser profile—Karthik S., Senior Merchandiser—so the MD sees individual performance clearly."],
+   [10000,"It shows the 42 orders he manages, the 5 orders he delayed, the 6 departments he coordinates, and the exact 3 shipments missed."]
+ ],
+ h:()=>
+   /* Left-Top Corner: Single Merchandiser Profile Card (Name, Department & Details) */
+   E("x cd a","left:84px;top:102px;width:680px;height:285px;padding:26px 32px;border-left:10px solid #2563EB;background:linear-gradient(135deg,#FFFFFF,#EFF6FF);"+A("fl",.2),
+     `<div style="display:flex;align-items:center;gap:20px;margin-bottom:14px">
+        <div style="width:76px;height:76px;border-radius:22px;background:linear-gradient(135deg,#1E3A8A,#2563EB);color:#fff;display:grid;place-items:center;font-family:var(--font-head);font-size:32px;font-weight:800;flex:none;box-shadow:0 12px 26px rgba(37,99,235,.28)">KS</div>
+        <div>
+          <span class="ch mono" style="font-size:13.5px;padding:4px 12px">MERCHANDISER PROFILE &middot; ID #GMX-104</span>
+          <div class="head" style="font-size:34px;font-weight:800;margin-top:4px;color:#0F172A">Karthik S.</div>
+          <div style="font-size:18px;font-weight:700;color:#1D4ED8">Senior Merchandiser &middot; Merchandising Dept</div>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;background:#fff;border:1px solid #DBEAFE;border-radius:14px;padding:12px 16px;font-size:15.5px;font-weight:600;color:var(--ink-2)">
+        <div><b>Buyers:</b> Nordic Loom, Urban Weave</div>
+        <div><b>Experience:</b> 8 Yrs &middot; Knitwear</div>
+        <div><b>Active Volume:</b> 1,18,400 pcs</div>
+        <div><b>Delay Loss:</b> <span class="mono" style="color:#DC2626;font-weight:800">₹7.8 Lakhs</span></div>
+      </div>`
+   )
+   /* Right Side of Merch Details: 4 Key KPI Cards (Orders Managed, Delayed, Depts Followed, Shipments Delayed) */
+   +E("x a","left:792px;top:102px;width:1044px;height:285px;display:grid;grid-template-columns:repeat(4,1fr);gap:18px;"+A("fr",.6),
+     [
+       ["ORDERS MANAGED",42,"Active POs handled","#2563EB","#EFF6FF",1.0],
+       ["ORDERS DELAYED",5,"Milestone slippage","#D97706","#FFFBEB",1.4],
+       ["DEPTS FOLLOWED",6,"Cross-floor follow-up","#0D9488","#F0FDFA",1.8],
+       ["SHIPMENTS DELAYED",3,"Missed vessel cutoff","#DC2626","#FEF2F2",2.2]
+     ].map(k=>
+       E("cd a",`padding:22px 20px;border-top:8px solid ${k[3]};background:${k[4]};display:flex;flex-direction:column;justify-content:space-between;${A("pop",k[5])}`,
+         `<div class="mono" style="font-size:13px;font-weight:800;color:${k[3]};letter-spacing:.04em">${k[0]}</div>
+          <div class="mono" style="font-size:54px;font-weight:800;color:#0F172A;line-height:1">${CNT(k[1],k[5]+.2,1.2)}</div>
+          <div style="font-size:15.5px;font-weight:700;color:var(--mut)">${k[2]}</div>`
+       )
+     ).join("")
+   )
+   /* Bottom Full-Width Section: Departments Followed + Delayed Orders & Missed Shipments Breakdown */
+   +E("x cd a","left:84px;top:412px;width:1752px;height:445px;padding:24px 32px;border-top:8px solid #0F172A;"+A("fu",1.2),
+     `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+          <span class="mono" style="font-size:14px;font-weight:800;color:var(--mut)">6 DEPARTMENTS FOLLOWED:</span>
+          ${["Fabric Sourcing","Lab-Dip & Sampling","Cutting","Sewing Line 1–3","Quality & CAPA","Finishing & Packing"].map(d=>`<span class="pl bl">${d}</span>`).join("")}
+        </div>
+        <span class="ch r mono" style="font-size:14.5px">3 OF 5 DELAYED ORDERS MISSED SHIPMENT</span>
+      </div>
+      <table class="rt" style="font-size:18px">
+        <thead>
+          <tr>
+            <th>Order / PO</th>
+            <th>Buyer &amp; Qty</th>
+            <th>Department Followed</th>
+            <th>Delay Stage &amp; Days</th>
+            <th>Shipment Impact</th>
+            <th style="text-align:right">Financial Loss</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="a" style="${A("fu",1.6)}">
+            <td class="mono" style="font-weight:800;color:#2563EB">#165013</td>
+            <td><b>Nordic Loom</b> &middot; 24,000 pcs</td>
+            <td>Lab-Dip &amp; Fabric</td>
+            <td><span class="pl lt">+9 Days (Lab-dip late)</span></td>
+            <td><span class="pl sb">&#9888; Shipment Delayed (+5d)</span></td>
+            <td class="mono" style="text-align:right;font-weight:800;color:#DC2626">₹3.4 Lakhs</td>
+          </tr>
+          <tr class="a" style="${A("fu",2.1)}">
+            <td class="mono" style="font-weight:800;color:#2563EB">#LGW27205</td>
+            <td><b>Urban Weave</b> &middot; 18,500 pcs</td>
+            <td>Sewing &amp; Trims</td>
+            <td><span class="pl lt">+7 Days (Trim approval)</span></td>
+            <td><span class="pl sb">&#9888; Shipment Delayed (+4d)</span></td>
+            <td class="mono" style="text-align:right;font-weight:800;color:#DC2626">₹2.8 Lakhs</td>
+          </tr>
+          <tr class="a" style="${A("fu",2.6)}">
+            <td class="mono" style="font-weight:800;color:#2563EB">#165080</td>
+            <td><b>Nordic Loom</b> &middot; 12,000 pcs</td>
+            <td>Quality &amp; Finishing</td>
+            <td><span class="pl lt">+5 Days (PP rework)</span></td>
+            <td><span class="pl sb">&#9888; Shipment Delayed (+2d)</span></td>
+            <td class="mono" style="text-align:right;font-weight:800;color:#DC2626">₹1.6 Lakhs</td>
+          </tr>
+          <tr class="a" style="${A("fu",3.1)}">
+            <td class="mono" style="font-weight:800;color:#059669">#165094 &amp; #165102</td>
+            <td><b>Urban Weave</b> &middot; 21,200 pcs</td>
+            <td>Cutting &amp; Packing</td>
+            <td><span class="pl bl">+2 Days (Recovered on floor)</span></td>
+            <td><span class="pl ok">&#10003; Shipped On Time (Recovered)</span></td>
+            <td class="mono" style="text-align:right;font-weight:800;color:#059669">₹0 Loss</td>
+          </tr>
+        </tbody>
+      </table>`
+   )
+},
+
+/* PAGE 5: New MD Report 6 – Department Accountability Scorecard & MD Decision Summary */
+{act:2,n:"Page 5 · MD Report: Accountability Scorecard & Impact",dur:18000,
+ bg:BG("rgba(191,219,254,.50)","rgba(167,243,208,.48)"),orb1:"rgba(37,99,235,.24)",orb2:"rgba(16,185,129,.24)",
+ caps:[
+   [0,"Finally, the Accountability Scorecard ranks departments by proactive planning—replacing subjective review meetings with facts."],
+   [9000,"GarmaX turns daily factory coordination into predictable profit and on-time shipments for the Managing Director."]
+ ],
+ h:()=>
+   E("x a","left:84px;top:102px;"+A("fl",.2),
+     `<div class="ch mono" style="font-size:15px;margin-bottom:8px">NEW MD EXECUTIVE REPORT 06 &middot; LEADERSHIP GOVERNANCE</div>
+      <div class="big" style="font-size:52px">Department Accountability Scorecard &amp; Summary</div>`
+   )
+   +E("x cd a","left:84px;top:245px;width:1020px;height:605px;padding:30px 36px;border-top:10px solid #059669;"+A("fl",.8),
+     `<div class="head" style="font-size:28px;font-weight:800;margin-bottom:6px">Monthly Department Planning Score</div>
+      <div style="font-size:17px;color:var(--mut);font-weight:600;margin-bottom:20px">Measures on-time milestone closure &amp; early risk escalation</div>`+
+     [
+       ["Finishing &amp; Packing","98.2% On-Time","0 Last-Minute Surprises","#059669",98],
+       ["Cutting Department","94.5% On-Time","Early fabric alerts logged","#0D9488",94],
+       ["Quality &amp; Compliance","91.0% On-Time","14 CAPAs closed with root cause","#2563EB",91],
+       ["Sourcing &amp; Fabric","84.0% On-Time","3 mill delays flagged 14d early","#D97706",84],
+       ["Merchandising","79.5% On-Time","Focus area: lab-dip follow-up","#DC2626",79]
+     ].map((d,i)=>
+       `<div style="margin-bottom:18px">
+          <div style="display:flex;justify-content:space-between;font-size:19px;font-weight:700;margin-bottom:6px">
+            <span>${d[0]}</span>
+            <span class="mono"><b style="color:${d[3]}">${d[1]}</b> &middot; <span style="color:var(--mut);font-size:16px">${d[2]}</span></span>
+          </div>
+          <div style="height:18px;background:#F1F5F9;border-radius:9px;overflow:hidden">
+            <div class="a" style="height:100%;width:${d[4]}%;background:${d[3]};border-radius:9px;transform-origin:left;${A("gx",1.2+i*.3)}"></div>
+          </div>
+        </div>`
+     ).join("")
+   )
+   +E("x cd a","left:1140px;top:245px;width:696px;height:605px;padding:34px 36px;background:linear-gradient(160deg,#0F172A,#1E3A8A);color:#fff;"+A("fr",1.6),
+     `<div class="mono" style="font-size:14px;color:#6EE7B7;font-weight:800;letter-spacing:.08em">BOTTOM-LINE IMPACT FOR MD</div>
+      <div class="head" style="font-size:36px;font-weight:800;margin:10px 0 22px;line-height:1.15">Complete Control Over Every Order &amp; Rupee</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:24px">
+        <div style="background:rgba(255,255,255,.10);border-radius:18px;padding:18px"><div class="mono" style="font-size:34px;font-weight:800;color:#6EE7B7">${CNT(21,2,1.2,""," Days")}</div><div style="font-size:15px;color:#CBD5E1;margin-top:4px">Earlier Delay Warning</div></div>
+        <div style="background:rgba(255,255,255,.10);border-radius:18px;padding:18px"><div class="mono" style="font-size:34px;font-weight:800;color:#38BDF8">6 New</div><div style="font-size:15px;color:#CBD5E1;margin-top:4px">MD Profit &amp; Risk Reports</div></div>
+      </div>
+      <div style="background:rgba(16,185,129,.18);border:1px solid #34D399;border-radius:16px;padding:18px;font-size:18px;line-height:1.45;color:#ECFDF5">
+        <b>Ready for Pilot:</b> Run GarmaX on one active buyer line with your own factory data and see live margin protection immediately.
+      </div>`
+   )
+}
+];
+
+/* Engine */
+const host=$("scenes");
+SC.forEach(s=>{const d=document.createElement("div");d.className="scene";d.innerHTML=s.h();host.appendChild(d)});
+$("segs").innerHTML=SC.map((_,i)=>`<i data-i="${i}" title="${SC[i].n}"><b></b></i>`).join("");
+$("drawer").innerHTML=`<div class="mono" style="font-size:12px;font-weight:800;color:var(--mut)">GARMAX &middot; 5-PAGE EXECUTIVE DECK</div><div class="act-grid">${SC.map((s,i)=>`<button class="ditem" data-i="${i}"><span>0${i+1}</span><div>${s.n}</div></button>`).join("")}</div>`;
+
+const scenes=[...host.children],segs=[...$("segs").children],ditems=[...$("drawer").querySelectorAll(".ditem")];
+let cur=-1,st=0,playing=false,lastCap=-1,last=0,started=false,playbackRate=1,loopContinuous=false,fontIdx=0,osdTimer=null,voiceEnabled=true,voiceGender="auto",availableVoices=[];
+const SPEEDS=[0.5,0.75,1,1.25,1.5,2];
+const FONTS=[
+  {name:"Outfit + Inter",head:"'Outfit','Inter',sans-serif",body:"'Inter',sans-serif"},
+  {name:"Space Grotesk + DM",head:"'Space Grotesk','Inter',sans-serif",body:"'DM Sans','Inter',sans-serif"},
+  {name:"Manrope + Jakarta",head:"'Manrope','Inter',sans-serif",body:"'Plus Jakarta Sans','Inter',sans-serif"},
+  {name:"Poppins + Roboto",head:"'Poppins','Inter',sans-serif",body:"'Roboto','Inter',sans-serif"}
+];
+
+function loadVoices(){try{if("speechSynthesis" in window)availableVoices=window.speechSynthesis.getVoices()||[]}catch(e){}}
+loadVoices();if("speechSynthesis" in window)window.speechSynthesis.onvoiceschanged=loadVoices;
+function pickVoice(){
+  if(!availableVoices.length)loadVoices();
+  const en=availableVoices.filter(v=>/^en(-|_)/i.test(v.lang)),pool=en.length?en:availableVoices;
+  if(!pool.length)return null;
+  if(voiceGender==="female")return pool.find(v=>/female|zira|samantha|victoria|aria|jenny/i.test(v.name))||pool[0];
+  if(voiceGender==="male")return pool.find(v=>/male|david|daniel|mark|alex|guy/i.test(v.name))||pool[0];
+  return pool.find(v=>/google uk english|samantha|aria|daniel|natural/i.test(v.name))||pool[0];
+}
+function stopSpeech(){try{if("speechSynthesis" in window)window.speechSynthesis.cancel()}catch(e){};$("cap").classList.remove("speaking")}
+function speakText(text){
+  stopSpeech();if(!voiceEnabled||!playing||!started||!text)return;
+  try{
+    const u=new SpeechSynthesisUtterance(text),v=pickVoice();if(v)u.voice=v;
+    u.rate=Math.min(2,Math.max(0.7,playbackRate));
+    u.onstart=()=>$("cap").classList.add("speaking");u.onend=()=>$("cap").classList.remove("speaking");u.onerror=()=>$("cap").classList.remove("speaking");
+    window.speechSynthesis.speak(u);
+  }catch(e){}
+}
+function showOSD(t){const el=$("osd");el.textContent=t;el.classList.add("show");clearTimeout(osdTimer);osdTimer=setTimeout(()=>el.classList.remove("show"),1400)}
+function setVoiceEnabled(on,ann=true){
+  voiceEnabled=!!on;$("bvoice").innerHTML=voiceEnabled?"&#128266; Voice":"&#128263; Muted";
+  $("bvoice").classList.toggle("voice-on",voiceEnabled);$("bvoice").classList.toggle("voice-muted",!voiceEnabled);
+  $("cap").classList.toggle("muted-eq",!voiceEnabled);
+  document.querySelectorAll("#start-voice-grp .opt-chip").forEach(b=>{const isOn=+b.dataset.v===1;b.classList.remove("act-loop","act-mute");if(isOn===voiceEnabled)b.classList.add(voiceEnabled?"act-loop":"act-mute")});
+  if(!voiceEnabled)stopSpeech();else if(started&&playing&&cur>=0&&lastCap>=0)speakText(SC[cur].caps[lastCap][1]);
+  if(ann)showOSD(voiceEnabled?"Voice ON":"Voice Muted");
+}
+function setVoiceGender(g,ann=true){voiceGender=g;document.querySelectorAll("#start-vgender-grp .opt-chip").forEach(b=>b.classList.toggle("act",b.dataset.vg===g));if(ann)showOSD("Narrator: "+g.toUpperCase())}
+function setFont(idx,ann=true){
+  fontIdx=((idx%FONTS.length)+FONTS.length)%FONTS.length;const f=FONTS[fontIdx];
+  document.documentElement.style.setProperty("--font-head",f.head);document.documentElement.style.setProperty("--font-body",f.body);
+  $("fn-tag").textContent=f.name;document.querySelectorAll(".f-btn").forEach(b=>b.classList.toggle("act",+b.dataset.fnt===fontIdx));
+  document.querySelectorAll("#start-font-grp .opt-chip").forEach(b=>b.classList.toggle("act",+b.dataset.fnt===fontIdx));
+  if(ann)showOSD("Font: "+f.name);
+}
+function syncAnimations(){if(cur<0||!scenes[cur])return;try{scenes[cur].getAnimations({subtree:true}).forEach(a=>{try{a.playbackRate=playbackRate;if(playing&&a.playState==="paused")a.play();if(!playing&&a.playState==="running")a.pause()}catch(e){}})}catch(e){}}
+function setSpeed(r,ann=true){
+  playbackRate=r;$("bspeed").innerHTML=`&#9889; ${r===1?"1.0x":r+"x"}`;
+  $("bspeed").classList.toggle("speed-fast",r>1);$("bspeed").classList.toggle("speed-slow",r<1);
+  $("sp-tag").textContent=r+"x";document.querySelectorAll(".sp-btn").forEach(b=>b.classList.toggle("act",+b.dataset.spd===r));
+  document.querySelectorAll("#start-speed-grp .opt-chip").forEach(b=>b.classList.toggle("act",+b.dataset.spd===r));
+  syncAnimations();if(ann)showOSD("Speed: "+r+"x");
+}
+function setLoopMode(on,ann=true){
+  loopContinuous=!!on;$("bloop").innerHTML=loopContinuous?"&#8734; Loop On":"1x Once";$("bloop").classList.toggle("loop-on",loopContinuous);
+  document.querySelectorAll("#start-mode-grp .opt-chip").forEach(b=>{const isL=+b.dataset.loop===1;b.classList.remove("act","act-loop");if(isL===loopContinuous)b.classList.add(loopContinuous?"act-loop":"act")});
+  if(ann)showOSD(loopContinuous?"Continuous Loop":"Play Once");
+}
+function fit(){const vw=innerWidth,vh=innerHeight,k=Math.min(vw/1920,vh/1080);$("frame").style.transform=`translate(${(vw-1920*k)/2}px,${(vh-1080*k)/2}px) scale(${k})`}
+addEventListener("resize",fit);fit();
+
+function go(i){
+  i=cl(i,0,SC.length-1);if(i===cur)return;stopSpeech();$("end-overlay").classList.remove("open");
+  cur=i;st=0;lastCap=-1;
+  document.body.classList.remove("act-1","act-2");document.body.classList.add("act-"+SC[i].act);
+  document.body.style.background=SC[i].bg;$("orb1").style.background=SC[i].orb1;$("orb2").style.background=SC[i].orb2;
+  scenes.forEach(e=>e.classList.remove("on"));void host.offsetWidth;scenes[i].classList.add("on");
+  $("actpill").textContent=SC[i].act===1?"MD VALUE & BENEFITS":"NEW MD REPORTS";
+  $("tag").textContent=`${i+1}/${SC.length} · ${SC[i].n}`;$("sn").textContent=`${i+1}/${SC.length}`;
+  segs.forEach((e,k)=>e.firstChild.style.width=k<i?"100%":"0");
+  ditems.forEach(e=>e.classList.toggle("act",+e.dataset.i===i));
+  const fnext=$("tp-float-next");if(fnext)fnext.style.display=(window.parent!==window&&i===SC.length-1)?"inline-flex":"none";
+  requestAnimationFrame(syncAnimations);
+}
+function setPlay(p){playing=p;$("fit").classList.toggle("paused",!p);$("bt").innerHTML=p?"&#10074;&#10074;":"&#9654;";syncAnimations();if(!p)stopSpeech();else if(voiceEnabled&&cur>=0&&lastCap>=0)speakText(SC[cur].caps[lastCap][1])}
+
+function tick(t){
+  requestAnimationFrame(tick);if(!last)last=t;const dt=Math.min(100,Math.max(0,t-last));last=t;
+  if(!started||cur<0)return;
+  if(playing){
+    st+=dt*playbackRate;
+    if(st>=SC[cur].dur){
+      if(cur<SC.length-1)go(cur+1);
+      else if(loopContinuous){cur=-1;go(0)}
+      else{st=SC[cur].dur;setPlay(false);$("end-overlay").classList.add("open")}
+    }
+  }
+  const s=SC[cur];segs[cur].firstChild.style.width=cl(st/s.dur)*100+"%";
+  let ci=0;s.caps.forEach((c,k)=>{if(st>=c[0])ci=k});
+  if(ci!==lastCap){lastCap=ci;const txt=s.caps[ci][1],c=$("cap"),ct=$("cap-txt");c.classList.add("h");setTimeout(()=>{ct.textContent=txt;c.classList.remove("h");speakText(txt)},180)}
+  scenes[cur].querySelectorAll(".cnt").forEach(e=>{const d=+e.dataset.d*1000,du=+e.dataset.t*1000,k=cl((st-d)/du),v=Math.round(+e.dataset.to*(1-Math.pow(1-k,3)));e.textContent=(e.dataset.p||"")+fmt(v)+(e.dataset.s||"")});
+}
+requestAnimationFrame(tick);
+
+function startAt(idx=0){try{if(!window.__tpParentFs&&!document.fullscreenElement&&document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}loadVoices();$("start").style.display="none";started=true;cur=-1;go(idx);setPlay(true)}
+$("start-voice-grp").onclick=e=>{const b=e.target.closest(".opt-chip");if(b)setVoiceEnabled(+b.dataset.v===1,false)};
+$("start-vgender-grp").onclick=e=>{const b=e.target.closest(".opt-chip");if(b)setVoiceGender(b.dataset.vg,false)};
+$("start-speed-grp").onclick=e=>{const b=e.target.closest(".opt-chip");if(b)setSpeed(+b.dataset.spd,false)};
+$("start-mode-grp").onclick=e=>{const b=e.target.closest(".opt-chip");if(b)setLoopMode(+b.dataset.loop===1,false)};
+$("start-font-grp").onclick=e=>{const b=e.target.closest(".opt-chip");if(b)setFont(+b.dataset.fnt,false)};
+$("go").onclick=()=>startAt(0);
+document.querySelectorAll(".act-pills button").forEach(b=>b.onclick=()=>startAt(+b.dataset.jump));
+$("bt").onclick=()=>{$("end-overlay").classList.remove("open");if(!playing&&st>=SC[cur].dur-50){const c=cur;cur=-1;go(c)}setPlay(!playing)};
+$("bn").onclick=()=>{if(cur===SC.length-1&&loopContinuous){cur=-1;go(0)}else go(cur+1)};
+$("bp").onclick=()=>{st>2000?(()=>{const c=cur;cur=-1;go(c)})():go(cur-1)};
+$("segs").onclick=e=>{const i=e.target.closest("i");if(i){const k=+i.dataset.i;cur=-1;go(k)}};
+$("bvoice").onclick=()=>setVoiceEnabled(!voiceEnabled,true);
+function closePanels(){$("drawer").classList.remove("open");$("speed-pop").classList.remove("open");$("font-pop").classList.remove("open")}
+$("bspeed").onclick=e=>{e.stopPropagation();const o=$("speed-pop").classList.contains("open");closePanels();if(!o)$("speed-pop").classList.add("open")};
+$("speed-pop").onclick=e=>{const b=e.target.closest(".sp-btn");if(b){setSpeed(+b.dataset.spd,true);closePanels()}};
+$("bfont").onclick=e=>{e.stopPropagation();const o=$("font-pop").classList.contains("open");closePanels();if(!o)$("font-pop").classList.add("open")};
+$("font-pop").onclick=e=>{const b=e.target.closest(".f-btn");if(b){setFont(+b.dataset.fnt,true);closePanels()}};
+$("bloop").onclick=()=>setLoopMode(!loopContinuous,true);
+$("btn-replay").onclick=()=>{$("end-overlay").classList.remove("open");cur=-1;go(0);setPlay(true)};
+$("btn-loop-start").onclick=()=>{setLoopMode(true,true);$("end-overlay").classList.remove("open");cur=-1;go(0);setPlay(true)};
+$("bmenu").onclick=e=>{e.stopPropagation();const o=$("drawer").classList.contains("open");closePanels();if(!o)$("drawer").classList.add("open")};
+$("drawer").onclick=e=>{const b=e.target.closest(".ditem");if(b){const k=+b.dataset.i;cur=-1;go(k);closePanels()}};
+document.addEventListener("click",e=>{if(!e.target.closest("#drawer,#bmenu,#speed-pop,#bspeed,#font-pop,#bfont"))closePanels()});
+$("bf").onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(e){}};
+addEventListener("keydown",e=>{
+  if(!started)return;
+  if(e.key===" "){e.preventDefault();$("bt").click()}
+  else if(e.key==="m"||e.key==="M")setVoiceEnabled(!voiceEnabled,true);
+  else if(e.key==="ArrowRight")$("bn").click();
+  else if(e.key==="ArrowLeft")$("bp").click();
+  else if(e.key==="+"||e.key==="=")setSpeed(SPEEDS[Math.min(SPEEDS.length-1,SPEEDS.indexOf(playbackRate)+1)],true);
+  else if(e.key==="-")setSpeed(SPEEDS[Math.max(0,SPEEDS.indexOf(playbackRate)-1)],true);
+  else if(e.key==="t"||e.key==="T")setFont(fontIdx+1,true);
+  else if(e.key==="l"||e.key==="L")setLoopMode(!loopContinuous,true);
+  else if(e.key==="f"||e.key==="F")$("bf").click();
+  else if(e.key==="Escape")closePanels();
+});
+let idle;
+function wake(){$("ctl").classList.remove("idle");document.body.classList.remove("dock-hidden");clearTimeout(idle);idle=setTimeout(()=>{if(!$("drawer").classList.contains("open")&&!$("speed-pop").classList.contains("open")&&!$("font-pop").classList.contains("open")){$("ctl").classList.add("idle");document.body.classList.add("dock-hidden")}},2600)}
+addEventListener("mousemove",wake,{passive:true});addEventListener("touchstart",wake,{passive:true});addEventListener("keydown",wake);wake();
+})();
+</script>
+<button id="tp-float-next" class="tp-next-btn" type="button" style="display:none;position:fixed;right:26px;bottom:86px;z-index:26;align-items:center;gap:8px;font:800 15px var(--font-head);background:linear-gradient(135deg,#2563EB,#10B981);color:#fff;border:0;border-radius:99px;padding:13px 24px;cursor:pointer;box-shadow:0 14px 34px rgba(16,185,129,.35)">Next Project &rarr;</button>
+<script>
+(function(){
+  if(window.parent===window)return;
+  const btns=()=>document.querySelectorAll('.tp-next-btn');
+  btns().forEach(b=>{
+    if(b.id!=='tp-float-next')b.style.display='inline-flex';
+    b.addEventListener('click',()=>window.parent.postMessage({type:'texplus:next-project'},'*'));
+  });
+  window.addEventListener('message',e=>{
+    if(!e.data||typeof e.data!=='object')return;
+    if(e.data.type==='texplus:meta'&&e.data.nextName){btns().forEach(b=>b.textContent='Next: '+e.data.nextName+' →')}
+    if(e.data.type==='texplus:fs-state'){window.__tpParentFs=!!e.data.active}
+  });
+  let wallCooldown=0;
+  function hitWall(){
+    const now=Date.now();if(now-wallCooldown<500)return;wallCooldown=now;
+    if(document.fullscreenElement){try{document.exitFullscreen().catch(()=>{})}catch(_){}}
+    window.parent.postMessage({type:'texplus:open-sidebar'},'*');
+  }
+  window.addEventListener('mousemove',e=>{if(e.clientX<=10)hitWall()},{passive:true});
+  window.addEventListener('touchstart',e=>{if(e.touches&&e.touches[0]&&e.touches[0].clientX<=14)hitWall()},{passive:true});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1364 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Texplus StaffFlow – Executive MD Presentation & Walkthrough</title>
+  <style>
+    :root {
+      --bg: #f4f8ff;
+      --surface: #ffffff;
+      --ink: #0f172a;
+      --mut: #64748b;
+      --pri: #2563eb;
+      --pri-light: #eff6ff;
+      --indigo: #4f46e5;
+      --g: #10b981;
+      --g-light: #ecfdf5;
+      --y: #f59e0b;
+      --y-light: #fffbeb;
+      --r: #ef4444;
+      --r-light: #fef2f2;
+      --p: #8b5cf6;
+      --ln: #e2e8f0;
+      --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
+      --shadow-lg: 0 20px 35px -8px rgba(37, 99, 235, 0.12), 0 10px 15px -5px rgba(15, 23, 42, 0.05);
+      box-sizing: border-box;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      height: 100%;
+      overflow: hidden;
+    }
+
+    /* Clean Light Daylight Theme (Violet Grid Boxes Removed) */
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background:
+        radial-gradient(960px 640px at 10% 8%, rgba(37, 99, 235, 0.10) 0%, transparent 62%),
+        radial-gradient(880px 600px at 90% 88%, rgba(16, 185, 129, 0.09) 0%, transparent 62%),
+        linear-gradient(155deg, #ffffff 0%, #f4f8ff 52%, #f0fdf9 100%);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body:before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(540px 540px at 78% 16%, rgba(59, 130, 246, 0.06) 0%, transparent 70%),
+        radial-gradient(480px 480px at 22% 82%, rgba(16, 185, 129, 0.05) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Top Progress Bar */
+    #pg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 4px;
+      background: linear-gradient(90deg, #2563eb, #0ea5e9, #10b981);
+      z-index: 100;
+      transition: width 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    /* ==========================================================================
+       ANIMATED OPERATOR BOTTOM CORRIDOR (DYNAMIC MOVEMENT ACROSS STAGES)
+       ========================================================================== */
+    #operatorTrack {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 56px;
+      height: 52px;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--ln);
+      z-index: 85;
+      box-shadow: 0 -4px 18px rgba(15, 23, 42, 0.04);
+    }
+
+    .track-rail-container {
+      position: relative;
+      max-width: 1200px;
+      margin: 0 auto;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      padding: 0 40px;
+    }
+
+    .track-rail {
+      position: absolute;
+      left: 70px;
+      right: 70px;
+      top: 50%;
+      height: 4px;
+      margin-top: -2px;
+      background: #e2e8f0;
+      border-radius: 4px;
+    }
+
+    .track-rail-fill {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 0%;
+      background: linear-gradient(90deg, #2563eb, #0ea5e9, #10b981);
+      border-radius: 4px;
+      transition: width 0.75s cubic-bezier(0.34, 1.3, 0.64, 1);
+      box-shadow: 0 0 10px rgba(37, 99, 235, 0.45);
+    }
+
+    .station-node {
+      position: absolute;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      cursor: pointer;
+      z-index: 5;
+      transition: all 0.3s ease;
+    }
+
+    .station-circle {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #fff;
+      border: 2px solid #cbd5e1;
+      color: #64748b;
+      font-size: 11px;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      transition: all 0.4s cubic-bezier(0.34, 1.5, 0.64, 1);
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.06);
+    }
+
+    .station-label {
+      position: absolute;
+      top: 28px;
+      white-space: nowrap;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #64748b;
+      letter-spacing: -0.01em;
+      transition: color 0.3s ease;
+    }
+
+    .station-node.completed .station-circle {
+      background: #10b981;
+      border-color: #10b981;
+      color: #fff;
+      box-shadow: 0 0 8px rgba(16, 185, 129, 0.4);
+    }
+
+    .station-node.completed .station-label {
+      color: #059669;
+    }
+
+    .station-node.active .station-circle {
+      background: #2563eb;
+      border-color: #2563eb;
+      color: #fff;
+      transform: scale(1.22);
+      box-shadow: 0 0 14px rgba(37, 99, 235, 0.5);
+      animation: pulseStation 1.8s infinite;
+    }
+
+    @keyframes pulseStation {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.6); }
+      50% { box-shadow: 0 0 0 8px rgba(37, 99, 235, 0); }
+    }
+
+    .station-node.active .station-label {
+      color: #1e40af;
+      font-weight: 800;
+    }
+
+    /* THE WALKING OPERATOR */
+    #operatorWalker {
+      position: absolute;
+      top: -46px;
+      left: 70px;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      z-index: 10;
+      pointer-events: none;
+      transition: left 0.75s cubic-bezier(0.34, 1.25, 0.64, 1);
+    }
+
+    .walker-bubble {
+      background: #0f172a;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 99px;
+      white-space: nowrap;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.25);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 2px;
+      position: relative;
+      animation: floatBubble 2.4s ease-in-out infinite alternate;
+    }
+
+    .walker-bubble:after {
+      content: "";
+      position: absolute;
+      bottom: -4px;
+      left: 50%;
+      margin-left: -4px;
+      width: 8px;
+      height: 8px;
+      background: #0f172a;
+      transform: rotate(45deg);
+    }
+
+    @keyframes floatBubble {
+      from { transform: translateY(0); }
+      to { transform: translateY(-3px); }
+    }
+
+    .walker-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #10b981;
+      box-shadow: 0 0 6px #10b981;
+    }
+
+    .walker-figure {
+      width: 38px;
+      height: 50px;
+      position: relative;
+      transform-origin: 50% 100%;
+    }
+
+    .is-walking .walker-figure {
+      animation: walkBob 0.32s ease-in-out infinite alternate;
+    }
+
+    @keyframes walkBob {
+      from { transform: translateY(0) rotate(-3deg); }
+      to { transform: translateY(-5px) rotate(4deg); }
+    }
+
+    .leg-l, .leg-r { transform-origin: 20px 32px; }
+    .is-walking .leg-l { animation: legL 0.32s ease-in-out infinite alternate; }
+    .is-walking .leg-r { animation: legR 0.32s ease-in-out infinite alternate; }
+
+    @keyframes legL {
+      from { transform: rotate(-28deg); }
+      to { transform: rotate(28deg); }
+    }
+
+    @keyframes legR {
+      from { transform: rotate(28deg); }
+      to { transform: rotate(-28deg); }
+    }
+
+    .badge-lanyard {
+      transform-origin: 20px 18px;
+      animation: lanyardSway 1.8s ease-in-out infinite alternate;
+    }
+
+    @keyframes lanyardSway {
+      from { transform: rotate(-6deg); }
+      to { transform: rotate(6deg); }
+    }
+
+    /* Bottom Navigation Bar */
+    #nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 32px;
+      background: rgba(255, 255, 255, 0.98);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--ln);
+      z-index: 90;
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 14px;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+    }
+
+    .nav-brand b {
+      color: var(--pri);
+      background: var(--pri-light);
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 11px;
+      border: 1px solid rgba(37, 99, 235, 0.2);
+    }
+
+    .nav-ctrl {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .nav-btn {
+      border: 1px solid var(--ln);
+      background: #fff;
+      border-radius: 50%;
+      width: 38px;
+      height: 38px;
+      font-size: 18px;
+      cursor: pointer;
+      color: var(--pri);
+      display: grid;
+      place-items: center;
+      transition: all 0.2s ease;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
+    }
+
+    .nav-btn:hover {
+      background: var(--pri);
+      color: #fff;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 10px rgba(37, 99, 235, 0.25);
+    }
+
+    #dots { display: flex; gap: 8px; }
+    #dots i {
+      width: 10px;
+      height: 10px;
+      border-radius: 99px;
+      background: #cbd5e1;
+      cursor: pointer;
+      transition: all 0.35s ease;
+    }
+    #dots i.on { width: 32px; background: var(--pri); }
+
+    .page-counter {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--mut);
+      min-width: 50px;
+      text-align: right;
+    }
+
+    /* Slide Container */
+    .slide {
+      position: absolute;
+      inset: 0 0 108px 0;
+      padding: 26px 48px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(32px) scale(0.985);
+      filter: blur(8px);
+      transition: opacity 0.65s cubic-bezier(0.2, 0.8, 0.2, 1), transform 0.65s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.65s, visibility 0.65s;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .slide.on {
+      opacity: 1;
+      visibility: visible;
+      transform: none;
+      filter: none;
+    }
+
+    .slide.past { transform: translateY(-32px) scale(1.01); }
+
+    /* Typography & Titles */
+    h1 {
+      font-size: clamp(30px, 3.8vw, 50px);
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    h2 {
+      font-size: clamp(22px, 2.5vw, 34px);
+      letter-spacing: -0.02em;
+      font-weight: 800;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    h2:after {
+      content: "";
+      display: block;
+      height: 4px;
+      width: 0;
+      margin-top: 6px;
+      border-radius: 4px;
+      background: linear-gradient(90deg, var(--pri), var(--g));
+    }
+
+    .on h2:after { animation: underLine 0.9s 0.25s forwards; }
+
+    @keyframes underLine { to { width: 90px; } }
+
+    .sub {
+      color: var(--mut);
+      font-size: clamp(13px, 1.15vw, 16px);
+      line-height: 1.45;
+      max-width: 860px;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 99px;
+      background: #eef2ff;
+      color: var(--pri);
+      font-size: 12px;
+      font-weight: 700;
+      border: 1px solid #e0e7ff;
+    }
+
+    .chip-green { background: #ecfdf5; color: #059669; border-color: #a7f3d0; }
+    .chip-amber { background: #fffbeb; color: #d97706; border-color: #fde68a; }
+    .chip-purple { background: #eff6ff; color: #1d4ed8; border-color: #bfdbfe; }
+
+    .rise { opacity: 0; }
+    .on .rise {
+      animation: riseUp 0.75s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+      animation-delay: calc(var(--i, 0) * 0.12s + 0.18s);
+    }
+
+    @keyframes riseUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: none; }
+    }
+
+    /* PAGE 1 */
+    .hero-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 30px; align-items: center; flex: 1; }
+    .badge-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .hero-visual {
+      background: #fff; border: 1px solid var(--ln); border-radius: 22px; padding: 22px;
+      box-shadow: var(--shadow-lg); position: relative; overflow: hidden;
+    }
+    .hero-visual:before {
+      content: ""; position: absolute; top: 0; left: 0; right: 0; height: 6px;
+      background: linear-gradient(90deg, #2563eb, #10b981, #f59e0b);
+    }
+    .executive-suite-card { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px; }
+    .stat-pill {
+      background: #f8fafc; border: 1px solid var(--ln); border-radius: 16px; padding: 14px 16px;
+      position: relative; overflow: hidden; transition: transform 0.3s ease, border-color 0.3s ease;
+    }
+    .stat-pill:hover { transform: translateY(-2px); border-color: #cbd5e1; }
+    .stat-pill b { display: block; font-size: 26px; font-weight: 800; color: var(--ink); letter-spacing: -0.02em; }
+    .stat-pill span { font-size: 11.5px; font-weight: 700; color: var(--mut); text-transform: uppercase; letter-spacing: 0.05em; }
+    .stat-pill i { position: absolute; right: 14px; top: 14px; font-size: 20px; font-style: normal; opacity: 0.6; }
+
+    .qr-gate-preview {
+      margin-top: 14px; background: linear-gradient(135deg, #1e293b, #0f172a); border-radius: 16px;
+      padding: 14px 16px; color: #fff; display: flex; align-items: center; gap: 16px; position: relative; overflow: hidden;
+    }
+    .qr-gate-preview:after {
+      content: ""; position: absolute; left: -100%; top: 0; width: 50%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(59, 130, 246, 0.3), transparent);
+      animation: scanShimmer 3s ease-in-out infinite;
+    }
+    @keyframes scanShimmer {
+      0% { left: -60%; } 50% { left: 120%; } 100% { left: 120%; }
+    }
+    .gate-qr-box {
+      width: 52px; height: 52px; background: #fff; border-radius: 12px;
+      display: grid; place-items: center; font-size: 28px; flex-shrink: 0;
+    }
+    .gate-live-text h4 {
+      font-size: 13.5px; color: #60a5fa; font-weight: 700; display: flex; align-items: center; gap: 6px;
+    }
+    .gate-live-text h4:before {
+      content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%;
+      background: #10b981; animation: pulseGreen 1.5s infinite;
+    }
+    @keyframes pulseGreen {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+      50% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+    }
+
+    /* PAGE 2 */
+    .flow-diagram { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; position: relative; margin: 16px 0 10px; }
+    .flow-diagram:before {
+      content: ""; position: absolute; top: 36px; left: 6%; right: 6%; height: 4px;
+      background: #e2e8f0; border-radius: 4px; z-index: 0;
+    }
+    .flow-diagram:after {
+      content: ""; position: absolute; top: 36px; left: 6%; width: 0; height: 4px;
+      background: linear-gradient(90deg, #2563eb, #10b981); border-radius: 4px; z-index: 0;
+    }
+    .on .flow-diagram:after { animation: flowLine 2.8s 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) forwards; }
+    @keyframes flowLine { to { width: 88%; } }
+
+    .trav-operator {
+      position: absolute; top: -26px; left: 6%; transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; z-index: 10;
+      animation: traverseFlow 8s ease-in-out infinite alternate; pointer-events: none;
+    }
+    @keyframes traverseFlow { 0% { left: 8%; } 100% { left: 92%; } }
+    .trav-badge {
+      background: #2563eb; color: #fff; font-size: 9.5px; font-weight: 800;
+      padding: 2px 7px; border-radius: 99px; white-space: nowrap;
+      box-shadow: 0 4px 10px rgba(37, 99, 235, 0.35); margin-bottom: 2px;
+    }
+    .flow-node {
+      position: relative; z-index: 1; text-align: center; background: #fff;
+      border: 1px solid var(--ln); border-radius: 16px; padding: 12px 10px 14px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04); transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    .flow-node:hover {
+      transform: translateY(-4px); border-color: #93c5fd; box-shadow: 0 10px 20px rgba(37, 99, 235, 0.12);
+    }
+    .node-circle {
+      width: 48px; height: 48px; border-radius: 50%; background: #eff6ff;
+      border: 2px solid #2563eb; color: #2563eb; display: grid; place-items: center;
+      font-size: 20px; margin: 0 auto 8px; box-shadow: 0 4px 10px rgba(37, 99, 235, 0.15);
+    }
+    .flow-node b { display: block; font-size: 13px; color: var(--ink); font-weight: 700; margin-bottom: 3px; }
+    .flow-node p { font-size: 10.5px; color: var(--mut); line-height: 1.35; }
+
+    .sim-grid { display: grid; grid-template-columns: 1fr 1.6fr; gap: 16px; flex: 1; min-height: 0; }
+    .sim-controls { background: #fff; border: 1px solid var(--ln); border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 8px; }
+    .sim-btn {
+      display: flex; align-items: center; justify-content: space-between; padding: 10px 12px;
+      border-radius: 12px; border: 1.5px solid var(--ln); background: #f8fafc; cursor: pointer; text-align: left; transition: all 0.2s ease;
+    }
+    .sim-btn:hover, .sim-btn.active { background: #eff6ff; border-color: var(--pri); box-shadow: 0 4px 12px rgba(37, 99, 235, 0.1); }
+    .sim-btn b { display: block; font-size: 12.5px; color: var(--ink); }
+    .sim-btn span { font-size: 10.5px; color: var(--mut); }
+    .sim-btn .sim-tag { font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 99px; background: #e2e8f0; color: #334155; }
+    .sim-btn.active .sim-tag { background: #2563eb; color: #fff; }
+    .sim-output { background: #fff; border: 1px solid var(--ln); border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 10px; position: relative; overflow: hidden; }
+    .sim-timeline { display: flex; flex-direction: column; gap: 8px; margin-top: 4px; }
+    .sim-step { display: flex; align-items: flex-start; gap: 10px; font-size: 11.5px; padding: 7px 10px; border-radius: 9px; background: #f8fafc; border-left: 4px solid #cbd5e1; }
+    .sim-step.done { border-color: #10b981; background: #f0fdf4; }
+    .sim-step.active { border-color: #2563eb; background: #eff6ff; }
+    .sim-step-icon { width: 20px; height: 20px; border-radius: 50%; background: #fff; display: grid; place-items: center; font-size: 11px; font-weight: bold; flex-shrink: 0; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1); }
+
+    /* PAGE 3 */
+    .md-vip-grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 18px; flex: 1; min-height: 0; }
+    .vip-card { background: #fff; border: 1px solid var(--ln); border-radius: 18px; padding: 16px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 10px; min-height: 0; overflow: hidden; }
+    .vip-header { display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--ln); padding-bottom: 8px; }
+    .vip-header h3 { font-size: 14.5px; font-weight: 800; color: var(--ink); display: flex; align-items: center; gap: 8px; }
+    .table-wrap { overflow-y: auto; flex: 1; }
+    table.vip-table { width: 100%; border-collapse: collapse; font-size: 11.5px; text-align: left; }
+    table.vip-table th {
+      padding: 7px 10px; font-weight: 700; color: var(--mut); background: #f8fafc;
+      border-bottom: 1px solid var(--ln); font-size: 10.5px; text-transform: uppercase;
+      letter-spacing: 0.04em; position: sticky; top: 0; z-index: 2;
+    }
+    table.vip-table td { padding: 8px 10px; border-bottom: 1px solid #f1f5f9; vertical-align: middle; }
+    table.vip-table tr:hover td { background: #f8fafc; }
+    .vip-name { font-weight: 700; color: var(--ink); display: flex; align-items: center; gap: 6px; }
+    .vip-tag-md { font-size: 9.5px; font-weight: 800; background: #eff6ff; color: #2563eb; padding: 2px 6px; border-radius: 4px; border: 1px solid #bfdbfe; }
+    .duration-bar-wrap { display: flex; align-items: center; gap: 8px; }
+    .duration-bar { flex: 1; height: 8px; background: #e2e8f0; border-radius: 99px; overflow: hidden; }
+    .duration-fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, #3b82f6, #0ea5e9); width: 0; transition: width 1s ease-out; }
+    .on .duration-fill { width: var(--w); }
+
+    .spender-highlight {
+      background: linear-gradient(135deg, #f0fdf4, #dcfce7); border: 1px solid #86efac;
+      border-radius: 14px; padding: 12px 14px; display: flex; align-items: center; gap: 12px;
+    }
+    .spender-trophy {
+      width: 40px; height: 40px; background: #10b981; color: #fff; border-radius: 50%;
+      display: grid; place-items: center; font-size: 20px; flex-shrink: 0; box-shadow: 0 4px 10px rgba(16, 185, 129, 0.3);
+    }
+    .spender-info h4 { font-size: 12.5px; font-weight: 800; color: #065f46; }
+    .spender-info p { font-size: 11px; color: #047857; line-height: 1.35; }
+
+    /* PAGE 4 */
+    .reports-grid { display: grid; grid-template-columns: 1fr 1fr 1.1fr; gap: 16px; flex: 1; min-height: 0; }
+    .report-card { background: #fff; border: 1px solid var(--ln); border-radius: 16px; padding: 16px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 10px; }
+    .report-card h3 { font-size: 13.5px; font-weight: 800; color: var(--ink); display: flex; align-items: center; justify-content: space-between; }
+    .report-card small { font-size: 10.5px; color: var(--mut); font-weight: 600; }
+
+    @property --p1 { syntax: "<number>"; inherits: false; initial-value: 0; }
+    .donut-chart {
+      width: 130px; height: 130px; border-radius: 50%; margin: 6px auto; position: relative;
+      display: grid; place-items: center; --p1: 0;
+      background: conic-gradient(#2563eb 0 calc(var(--p1) * 64%),
+          #10b981 0 calc(var(--p1) * 88%),
+          #f59e0b 0 calc(var(--p1) * 97%),
+          #ef4444 0 calc(var(--p1) * 100%),
+          #e2e8f0 0);
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.12);
+    }
+    .on .donut-chart { animation: fillDonut 2.2s 0.3s cubic-bezier(0.2, 0.8, 0.2, 1) forwards; }
+    @keyframes fillDonut { to { --p1: 1; } }
+    .donut-chart:after { content: ""; position: absolute; width: 86px; height: 86px; border-radius: 50%; background: #fff; }
+    .donut-chart span { position: relative; z-index: 1; font-size: 18px; font-weight: 800; color: var(--ink); letter-spacing: -0.02em; }
+    .legend-list { display: flex; flex-direction: column; gap: 5px; font-size: 10.5px; }
+    .legend-item { display: flex; align-items: center; justify-content: space-between; }
+    .legend-item b { display: inline-flex; align-items: center; gap: 6px; }
+    .legend-dot { width: 8px; height: 8px; border-radius: 50%; }
+
+    .curve-svg { width: 100%; height: 110px; margin-top: 4px; }
+    .curve-svg path.line { fill: none; stroke: #2563eb; stroke-width: 3; stroke-dasharray: 600; stroke-dashoffset: 600; }
+    .curve-svg path.area { fill: rgba(37, 99, 235, 0.1); opacity: 0; }
+    .curve-svg circle { fill: #fff; stroke: #2563eb; stroke-width: 2.5; opacity: 0; }
+    .on .curve-svg path.line { animation: drawLine 1.8s 0.6s forwards; }
+    .on .curve-svg path.area { animation: fadeIn 0.8s 1.8s forwards; }
+    .on .curve-svg circle { animation: fadeIn 0.4s calc(var(--k) * 0.12s + 0.8s) forwards; }
+    @keyframes drawLine { to { stroke-dashoffset: 0; } }
+    @keyframes fadeIn { to { opacity: 1; } }
+
+    .live-ticker {
+      overflow: hidden; white-space: nowrap; border-radius: 99px; background: #fff;
+      border: 1px solid var(--ln); padding: 7px 0; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03); margin-top: auto;
+    }
+    .live-ticker div { display: inline-block; animation: tickerSlide 45s linear infinite; }
+    .live-ticker span { margin: 0 18px; font-size: 11px; font-weight: 700; color: var(--pri); }
+    @keyframes tickerSlide { to { transform: translateX(-50%); } }
+
+    /* PAGE 5 */
+    .impact-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 8px 0 14px; }
+    .impact-card {
+      background: #fff; border: 1px solid var(--ln); border-radius: 16px; padding: 18px 14px;
+      text-align: center; box-shadow: var(--shadow); position: relative; overflow: hidden; transition: transform 0.3s ease;
+    }
+    .impact-card:hover { transform: translateY(-3px); }
+    .impact-card:before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: var(--c, #2563eb); }
+    .impact-card .impact-icon {
+      width: 46px; height: 46px; border-radius: 50%; background: var(--bg-c, #eff6ff);
+      color: var(--c, #2563eb); display: grid; place-items: center; font-size: 22px; margin: 0 auto 10px;
+    }
+    .impact-card b { display: block; font-size: 24px; font-weight: 800; color: var(--ink); letter-spacing: -0.02em; margin-bottom: 3px; }
+    .impact-card h4 { font-size: 12.5px; font-weight: 700; color: var(--ink); margin-bottom: 3px; }
+    .impact-card p { font-size: 10.5px; color: var(--mut); line-height: 1.35; }
+
+    @media(max-width: 900px) {
+      .slide { padding: 16px 16px 115px; overflow-y: auto; }
+      .hero-grid, .sim-grid, .md-vip-grid, .reports-grid { grid-template-columns: 1fr; }
+      .flow-diagram { grid-template-columns: repeat(2, 1fr); row-gap: 14px; }
+      .flow-diagram:before, .flow-diagram:after { display: none; }
+      .impact-grid { grid-template-columns: repeat(2, 1fr); }
+      .station-label { display: none; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div id="pg"></div>
+
+  <!-- PAGE 1: HERO & EXECUTIVE PLATFORM OVERVIEW -->
+  <section class="slide">
+    <div class="hero-grid">
+      <div>
+        <div class="rise" style="--i:0">
+          <span class="chip chip-purple">✨ Texplus StaffFlow v2.4</span>
+          <span class="chip chip-green">Active Plant Intelligence</span>
+        </div>
+        <h1 class="rise" style="--i:1; margin-top: 8px;">
+          Workforce Mobility &amp;<br>Executive Visitor Hub
+        </h1>
+        <p class="sub rise" style="--i:2; margin-top: 8px;">
+          A single unified digital platform that controls plant gate movements, employee pass authorizations,
+          multi-level hierarchy signoffs, and high-security MD executive visitor management.
+        </p>
+        <div class="badge-list rise" style="--i:3">
+          <span class="chip">🏢 Multi-Unit Plant Ready</span>
+          <span class="chip">📱 Mobile Pass in 10s</span>
+          <span class="chip">⚡ Real-time QR Verification</span>
+          <span class="chip">👔 Top Management Priority Gate</span>
+          <span class="chip">🛡️ Zero Slip Tampering</span>
+        </div>
+        <div class="rise" style="--i:4; margin-top: 16px;">
+          <p style="font-size: 12.5px; color: var(--mut); line-height: 1.45;">
+            <b>Designed for Managing Directors:</b> Real-time visibility on who enters the plant, who is meeting
+            executive leaders, and automated workforce accountability across shifts.
+          </p>
+        </div>
+      </div>
+
+      <div class="hero-visual rise" style="--i:2">
+        <div style="display: flex; align-items: center; justify-content: space-between;">
+          <div>
+            <h3 style="font-size: 15px; font-weight: 800; color: var(--ink);">Plant Command Snapshot</h3>
+            <p style="font-size: 11.5px; color: var(--mut);">Shift A &amp; General • Live Data</p>
+          </div>
+          <span class="chip chip-green">● Live System Online</span>
+        </div>
+
+        <div class="executive-suite-card">
+          <div class="stat-pill">
+            <i>👥</i>
+            <b>1,248</b>
+            <span>Total Staff Active</span>
+          </div>
+          <div class="stat-pill">
+            <i>🎫</i>
+            <b>42</b>
+            <span>Passes Active Today</span>
+          </div>
+          <div class="stat-pill">
+            <i>🚪</i>
+            <b>99.8%</b>
+            <span>Gate Scan Accuracy</span>
+          </div>
+          <div class="stat-pill">
+            <i>👔</i>
+            <b>14</b>
+            <span>MD Executive Visits</span>
+          </div>
+        </div>
+
+        <div class="qr-gate-preview">
+          <div class="gate-qr-box">📲</div>
+          <div class="gate-live-text">
+            <h4>QR GATE SCAN CHECKPOINT</h4>
+            <p style="font-size: 11px; color: #cbd5e1; margin-top: 2px;">
+              Instant face photo + digital token match in under 1.2 seconds. Replaces paper slips completely.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE 2: COMPLETE MOVEMENT WORKFLOW -->
+  <section class="slide">
+    <div>
+      <h2 class="rise" style="--i:0">Staff Movement &amp; Approval Architecture</h2>
+      <p class="sub rise" style="--i:1">From mobile request to biometric gate checkout in 6 automated steps.</p>
+    </div>
+
+    <div class="flow-diagram" id="flowDiagram">
+      <div class="trav-operator" id="flowTrav">
+        <div class="trav-badge">🏃 Live Request Route</div>
+        <svg width="28" height="34" viewBox="0 0 40 48" fill="none">
+          <circle cx="20" cy="10" r="7" fill="#2563eb" />
+          <path d="M12 20C12 18 16 17 20 17C24 17 28 18 28 20V32H12V20Z" fill="#3b82f6" />
+          <line x1="16" y1="32" x2="14" y2="44" stroke="#1e293b" stroke-width="3" stroke-linecap="round" />
+          <line x1="24" y1="32" x2="26" y2="44" stroke="#1e293b" stroke-width="3" stroke-linecap="round" />
+          <rect x="23" y="22" width="8" height="12" rx="2" fill="#10b981" />
+        </svg>
+      </div>
+
+      <div class="flow-node rise" style="--i:2">
+        <div class="node-circle">📱</div>
+        <b>1. Mobile Request</b>
+        <p>Staff applies for OD, Permission, or Gate Pass in &lt;10 secs.</p>
+      </div>
+      <div class="flow-node rise" style="--i:3">
+        <div class="node-circle">👔</div>
+        <b>2. HOD Verification</b>
+        <p>Dept Head instant push approval with shift load check.</p>
+      </div>
+      <div class="flow-node rise" style="--i:4">
+        <div class="node-circle">⚖️</div>
+        <b>3. HR &amp; Admin Audit</b>
+        <p>Policy validation, leave balance &amp; auto compliance check.</p>
+      </div>
+      <div class="flow-node rise" style="--i:5">
+        <div class="node-circle">🔐</div>
+        <b>4. Encrypted QR Pass</b>
+        <p>Time-bound, tamper-proof dynamic QR issued to phone.</p>
+      </div>
+      <div class="flow-node rise" style="--i:6">
+        <div class="node-circle">🚪</div>
+        <b>5. Gate Scan Out/In</b>
+        <p>Security tablet verifies QR with live employee photo.</p>
+      </div>
+      <div class="flow-node rise" style="--i:7">
+        <div class="node-circle">📊</div>
+        <b>6. Auto Attendance Sync</b>
+        <p>Exact out/in durations automatically synced with payroll.</p>
+      </div>
+    </div>
+
+    <div class="sim-grid rise" style="--i:8">
+      <div class="sim-controls">
+        <h4 style="font-size: 12.5px; font-weight: 800; color: var(--ink);">Test Pass Scenarios (Click to Demo):</h4>
+        <button class="sim-btn active" onclick="switchSim(0)">
+          <div>
+            <b>👔 On-Duty (Client / Buyer Meeting)</b>
+            <span>Official plant business outside premises</span>
+          </div>
+          <span class="sim-tag">HOD + HR</span>
+        </button>
+        <button class="sim-btn" onclick="switchSim(1)">
+          <div>
+            <b>⏰ 2-Hour Permission Pass</b>
+            <span>Personal emergency / bank visit with grace window</span>
+          </div>
+          <span class="sim-tag">HOD Direct</span>
+        </button>
+        <button class="sim-btn" onclick="switchSim(2)">
+          <div>
+            <b>🚚 Inter-Unit Garment Transit</b>
+            <span>Merchandiser sample delivery to Unit 2</span>
+          </div>
+          <span class="sim-tag">Gate Auto-Track</span>
+        </button>
+      </div>
+
+      <div class="sim-output">
+        <div style="display: flex; align-items: center; justify-content: space-between;">
+          <h4 id="simTitle" style="font-size: 13px; font-weight: 800; color: var(--pri);">Scenario: On-Duty Client / Buyer Meeting</h4>
+          <span id="simBadge" class="chip chip-green">Status: Approved &amp; Active</span>
+        </div>
+        <p id="simDesc" style="font-size: 11.5px; color: var(--mut);">
+          Staff Member: <b>Rameshkumar R (Manager HR &amp; ESG)</b> applied at 10:15 AM to visit Buyer Liaison Office.
+        </p>
+        <div class="sim-timeline" id="simTimeline"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE 3: MD VISITOR INTELLIGENCE & HIGH-SPENDER AUDIT -->
+  <section class="slide">
+    <div>
+      <div class="rise" style="--i:0">
+        <span class="chip chip-amber">⭐ High Priority Feature for Managing Directors</span>
+      </div>
+      <h2 class="rise" style="--i:1; margin-top: 6px;">Executive MD Visitor Intelligence</h2>
+      <p class="sub rise" style="--i:2">
+        Complete visibility into who visits the MD suite, meeting frequencies, purpose breakdown, and cumulative executive time spent.
+      </p>
+    </div>
+
+    <div class="md-vip-grid rise" style="--i:3">
+      <div class="vip-card">
+        <div class="vip-header">
+          <h3>📋 MD Suite Visitor Registry (Recent Top Delegations)</h3>
+          <span class="chip chip-green">100% Identity Verified</span>
+        </div>
+
+        <div class="table-wrap">
+          <table class="vip-table">
+            <thead>
+              <tr>
+                <th>Visitor &amp; Org</th>
+                <th>Host (Meeting)</th>
+                <th>Purpose</th>
+                <th>Time In - Out</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <div class="vip-name">Rajesh Kumar <span class="vip-tag-md">VIP</span></div>
+                  <small style="color: var(--mut);">Zara Global Sourcing</small>
+                </td>
+                <td><b>Managing Director</b></td>
+                <td>SS27 Capacity Booking</td>
+                <td>10:30 AM - 01:15 PM</td>
+                <td><span class="chip chip-green" style="padding:2px 7px;font-size:10px">Completed (2h 45m)</span></td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="vip-name">Sundar Rajan</div>
+                  <small style="color: var(--mut);">Juki Machinery India</small>
+                </td>
+                <td><b>Managing Director</b></td>
+                <td>Automation Upgrade Demo</td>
+                <td>11:45 AM - 02:00 PM</td>
+                <td><span class="chip chip-green" style="padding:2px 7px;font-size:10px">Completed (2h 15m)</span></td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="vip-name">Priya Sharma <span class="vip-tag-md">AUDIT</span></div>
+                  <small style="color: var(--mut);">Sedex / ESG Auditor</small>
+                </td>
+                <td><b>Executive Director / MD</b></td>
+                <td>Social Compliance Audit</td>
+                <td>02:15 PM - In Meeting</td>
+                <td><span class="chip chip-amber" style="padding:2px 7px;font-size:10px">In Progress (1h 50m)</span></td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="vip-name">Vikram Malhotra</div>
+                  <small style="color: var(--mut);">Vardhman Textiles</small>
+                </td>
+                <td><b>Managing Director</b></td>
+                <td>Yarn Price Negotiation</td>
+                <td>03:30 PM - In Meeting</td>
+                <td><span class="chip chip-amber" style="padding:2px 7px;font-size:10px">In Progress (45m)</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="spender-highlight">
+          <div class="spender-trophy">🏆</div>
+          <div class="spender-info">
+            <h4>Top Cumulative Visitor with MD This Month</h4>
+            <p>
+              <b>Rajesh Kumar (Zara Global Sourcing)</b> has held <b>8 distinct sessions</b> totaling <b>28.5 hours</b>
+              in the MD boardroom with 100% on-time badge checkout.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="vip-card">
+        <div class="vip-header">
+          <h3>⏱️ Top MD Meeting Duration Rankings</h3>
+          <small style="color: var(--mut); font-weight: bold;">Cumulative Hours</small>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 12px; margin-top: 4px;">
+          <div>
+            <div style="display: flex; justify-content: space-between; font-size: 11.5px; margin-bottom: 3px;">
+              <b>1. Rajesh Kumar (Zara Sourcing)</b>
+              <span style="color: var(--pri); font-weight: 800;">28.5 hrs (8 Visits)</span>
+            </div>
+            <div class="duration-bar-wrap">
+              <div class="duration-bar"><div class="duration-fill" style="--w: 95%;"></div></div>
+            </div>
+          </div>
+
+          <div>
+            <div style="display: flex; justify-content: space-between; font-size: 11.5px; margin-bottom: 3px;">
+              <b>2. Sundar Rajan (Juki Machinery)</b>
+              <span style="color: var(--pri); font-weight: 800;">22.0 hrs (6 Visits)</span>
+            </div>
+            <div class="duration-bar-wrap">
+              <div class="duration-bar"><div class="duration-fill" style="--w: 75%;"></div></div>
+            </div>
+          </div>
+
+          <div>
+            <div style="display: flex; justify-content: space-between; font-size: 11.5px; margin-bottom: 3px;">
+              <b>3. Priya Sharma (Sedex Compliance)</b>
+              <span style="color: var(--pri); font-weight: 800;">16.5 hrs (5 Visits)</span>
+            </div>
+            <div class="duration-bar-wrap">
+              <div class="duration-bar"><div class="duration-fill" style="--w: 56%;"></div></div>
+            </div>
+          </div>
+
+          <div>
+            <div style="display: flex; justify-content: space-between; font-size: 11.5px; margin-bottom: 3px;">
+              <b>4. Vikram Malhotra (Vardhman)</b>
+              <span style="color: var(--pri); font-weight: 800;">12.0 hrs (4 Visits)</span>
+            </div>
+            <div class="duration-bar-wrap">
+              <div class="duration-bar"><div class="duration-fill" style="--w: 42%;"></div></div>
+            </div>
+          </div>
+
+          <div>
+            <div style="display: flex; justify-content: space-between; font-size: 11.5px; margin-bottom: 3px;">
+              <b>5. Dr. A. Ramanathan (Legal Counsel)</b>
+              <span style="color: var(--pri); font-weight: 800;">9.5 hrs (3 Visits)</span>
+            </div>
+            <div class="duration-bar-wrap">
+              <div class="duration-bar"><div class="duration-fill" style="--w: 32%;"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top: auto; padding: 8px 10px; background: #f8fafc; border-radius: 12px; border: 1px solid var(--ln); font-size: 10.5px; color: var(--mut); line-height: 1.4;">
+          💡 <b>Executive Insight for MD:</b> Sourcing &amp; machinery negotiations represent 74% of all executive meeting hours this quarter.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE 4: WOW-FACTOR EXECUTIVE ANALYTICS -->
+  <section class="slide">
+    <div>
+      <h2 class="rise" style="--i:0">Plant Analytics &amp; Control Reports</h2>
+      <p class="sub rise" style="--i:1">Comprehensive bird’s-eye intelligence on plant movement patterns and fast approvals.</p>
+    </div>
+
+    <div class="reports-grid rise" style="--i:2">
+      <div class="report-card">
+        <h3>Movement Classification <small>Today's Split</small></h3>
+        <div class="donut-chart"><span id="donutVal">100%</span></div>
+        <div class="legend-list">
+          <div class="legend-item"><b><span class="legend-dot" style="background:#2563eb"></span> On-Duty (Client/Vendor)</b><span>64.0%</span></div>
+          <div class="legend-item"><b><span class="legend-dot" style="background:#10b981"></span> Permission (Personal)</b><span>24.0%</span></div>
+          <div class="legend-item"><b><span class="legend-dot" style="background:#f59e0b"></span> Medical / Emergency</b><span>9.0%</span></div>
+          <div class="legend-item"><b><span class="legend-dot" style="background:#ef4444"></span> Inter-Unit Transfer</b><span>3.0%</span></div>
+        </div>
+      </div>
+
+      <div class="report-card">
+        <h3>Hourly Gate Scan Velocity <small>H1 to H10</small></h3>
+        <p style="font-size: 10.5px; color: var(--mut);">Movement peak analysis at main security gate</p>
+        <svg class="curve-svg" viewBox="0 0 300 120">
+          <path class="area" d="M10,95 L40,80 L70,45 L100,55 L130,25 L160,35 L190,20 L220,60 L250,75 L280,30 L280,110 L10,110 Z" />
+          <path class="line" d="M10,95 L40,80 L70,45 L100,55 L130,25 L160,35 L190,20 L220,60 L250,75 L280,30" />
+          <circle cx="10" cy="95" r="3.5" style="--k:0" />
+          <circle cx="40" cy="80" r="3.5" style="--k:1" />
+          <circle cx="70" cy="45" r="3.5" style="--k:2" />
+          <circle cx="100" cy="55" r="3.5" style="--k:3" />
+          <circle cx="130" cy="25" r="3.5" style="--k:4" />
+          <circle cx="160" cy="35" r="3.5" style="--k:5" />
+          <circle cx="190" cy="20" r="3.5" style="--k:6" />
+          <circle cx="220" cy="60" r="3.5" style="--k:7" />
+          <circle cx="250" cy="75" r="3.5" style="--k:8" />
+          <circle cx="280" cy="30" r="3.5" style="--k:9" />
+          <line x1="10" y1="110" x2="280" y2="110" stroke="#e2e8f0" stroke-width="1" />
+        </svg>
+        <div style="display:flex; justify-content:space-between; font-size:9.5px; color:var(--mut);">
+          <span>08:30 AM</span><span>12:30 PM (Peak)</span><span>06:30 PM</span>
+        </div>
+        <div style="font-size: 10.5px; color: #047857; background: #ecfdf5; padding: 5px 8px; border-radius: 8px; margin-top: auto;">
+          ✓ Zero gate bottleneck: Average scan throughput <b>1.8 seconds per staff</b>.
+        </div>
+      </div>
+
+      <div class="report-card">
+        <h3>Department Approval Speed <small>Avg Turnaround</small></h3>
+        <div style="display: flex; flex-direction: column; gap: 7px; font-size: 11.5px; margin-top: 2px;">
+          <div>
+            <div style="display:flex; justify-content:space-between; margin-bottom:2px;"><b>Merchandising / Sampling</b><span style="color:#059669; font-weight:bold;">2.4 mins</span></div>
+            <div class="duration-bar"><div class="duration-fill" style="--w: 92%; background:#10b981;"></div></div>
+          </div>
+          <div>
+            <div style="display:flex; justify-content:space-between; margin-bottom:2px;"><b>Production &amp; Sewing</b><span style="color:#059669; font-weight:bold;">3.8 mins</span></div>
+            <div class="duration-bar"><div class="duration-fill" style="--w: 80%; background:#10b981;"></div></div>
+          </div>
+          <div>
+            <div style="display:flex; justify-content:space-between; margin-bottom:2px;"><b>Quality &amp; Finishing</b><span style="color:#059669; font-weight:bold;">4.1 mins</span></div>
+            <div class="duration-bar"><div class="duration-fill" style="--w: 75%; background:#10b981;"></div></div>
+          </div>
+          <div>
+            <div style="display:flex; justify-content:space-between; margin-bottom:2px;"><b>Management &amp; Admin</b><span style="color:#2563eb; font-weight:bold;">1.5 mins</span></div>
+            <div class="duration-bar"><div class="duration-fill" style="--w: 96%; background:#2563eb;"></div></div>
+          </div>
+          <div>
+            <div style="display:flex; justify-content:space-between; margin-bottom:2px;"><b>HR Team Signoff</b><span style="color:#2563eb; font-weight:bold;">2.1 mins</span></div>
+            <div class="duration-bar"><div class="duration-fill" style="--w: 90%; background:#2563eb;"></div></div>
+          </div>
+        </div>
+        <div style="font-size: 10.5px; color: var(--mut); margin-top: auto;">
+          ⚡ <b>Policy:</b> Overdue requests auto-escalate directly to Plant GM after 15 mins.
+        </div>
+      </div>
+    </div>
+
+    <div class="live-ticker rise" style="--i:3">
+      <div>
+        <span>🟢 [10:32 AM] Rajesh Kumar (Zara) check-in completed to meet MD</span>
+        <span>🟢 [11:04 AM] Rameshkumar R (HR Manager) Gate Exit verified via QR Token</span>
+        <span>🟡 [11:45 AM] Sundar Rajan (Juki Machinery) meeting started in Boardroom 1</span>
+        <span>🟢 [12:30 PM] 24 On-Duty passes approved across Production &amp; Quality</span>
+        <span>🟢 [01:15 PM] Zero security policy violations recorded today</span>
+        <span>🟢 [10:32 AM] Rajesh Kumar (Zara) check-in completed to meet MD</span>
+        <span>🟢 [11:04 AM] Rameshkumar R (HR Manager) Gate Exit verified via QR Token</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE 5: EXECUTIVE IMPACT & SUMMARY -->
+  <section class="slide">
+    <div>
+      <h2 class="rise" style="--i:0">Enterprise Value &amp; Plant Transformation</h2>
+      <p class="sub rise" style="--i:1">Measurable return on investment and risk elimination for Texplus management.</p>
+    </div>
+
+    <div class="impact-grid rise" style="--i:2">
+      <div class="impact-card" style="--c:#2563eb; --bg-c:#eff6ff;">
+        <div class="impact-icon">📋</div>
+        <b>100%</b>
+        <h4>Paperless Automation</h4>
+        <p>Zero paper slips, lost registers, or illegible manual gate logs.</p>
+      </div>
+      <div class="impact-card" style="--c:#10b981; --bg-c:#ecfdf5;">
+        <div class="impact-icon">⏱️</div>
+        <b>45+ Hrs</b>
+        <h4>Saved Per Dept / Month</h4>
+        <p>Eliminates physical chasing of supervisors and HODs for signatures.</p>
+      </div>
+      <div class="impact-card" style="--c:#f59e0b; --bg-c:#fffbeb;">
+        <div class="impact-icon">🛡️</div>
+        <b>Zero</b>
+        <h4>Unauthorized Exits</h4>
+        <p>Gate security tablets cannot open without a valid cryptographic token.</p>
+      </div>
+      <div class="impact-card" style="--c:#0284c7; --bg-c:#f0f9ff;">
+        <div class="impact-icon">👔</div>
+        <b>VIP Suite</b>
+        <h4>Executive Hospitality</h4>
+        <p>Pre-registration, instant host notification, and visitor audit trails.</p>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:12px">
+      <button class="tp-next-btn" type="button" style="display:none;align-items:center;gap:10px;padding:12px 28px;border-radius:99px;border:0;background:linear-gradient(135deg,#2563EB,#0EA5E9);color:#fff;font-weight:800;font-size:14px;cursor:pointer;box-shadow:0 10px 24px rgba(37,99,235,.28)">Next Project &rarr;</button>
+    </div>
+  </section>
+
+  <!-- ANIMATED OPERATOR MOVEMENT TRACK -->
+  <div id="operatorTrack">
+    <div class="track-rail-container">
+      <div class="track-rail">
+        <div class="track-rail-fill" id="trackFill"></div>
+      </div>
+
+      <div class="station-node" id="st0" style="left: 70px;" onclick="go(0)">
+        <div class="station-circle">1</div>
+        <span class="station-label">1. Staff Apply</span>
+      </div>
+      <div class="station-node" id="st1" style="left: calc(70px + (100% - 140px) * 0.25);" onclick="go(1)">
+        <div class="station-circle">2</div>
+        <span class="station-label">2. HOD &amp; HR Sign</span>
+      </div>
+      <div class="station-node" id="st2" style="left: calc(70px + (100% - 140px) * 0.5);" onclick="go(2)">
+        <div class="station-circle">3</div>
+        <span class="station-label">3. MD Suite Meet</span>
+      </div>
+      <div class="station-node" id="st3" style="left: calc(70px + (100% - 140px) * 0.75);" onclick="go(3)">
+        <div class="station-circle">4</div>
+        <span class="station-label">4. Gate QR Scan</span>
+      </div>
+      <div class="station-node" id="st4" style="left: calc(100% - 70px);" onclick="go(4)">
+        <div class="station-circle">5</div>
+        <span class="station-label">5. Verified Out</span>
+      </div>
+
+      <div id="operatorWalker">
+        <div class="walker-bubble" id="walkerBubble">
+          <span class="walker-dot"></span>
+          <span id="walkerText">Staff Applying Pass...</span>
+        </div>
+        <div class="walker-figure">
+          <svg viewBox="0 0 40 52" width="38" height="50">
+            <circle cx="20" cy="10" r="7" fill="#0f172a" />
+            <circle cx="20" cy="11" r="6" fill="#fbcfe8" />
+            <path d="M14 9C14 6 17 4 20 4C23 4 26 6 26 9C26 7 24 5 20 5C16 5 14 7 14 9Z" fill="#0f172a" />
+            <path d="M12 18C12 16 16 15 20 15C24 15 28 16 28 18L27 32H13L12 18Z" fill="#2563eb" />
+            <path d="M19 15H21V23H19V15Z" fill="#fff" opacity="0.8" />
+            <g class="badge-lanyard">
+              <path d="M18 16L20 22L22 16" stroke="#93c5fd" stroke-width="1.2" fill="none" />
+              <rect x="18" y="22" width="4" height="6" rx="1" fill="#fff" stroke="#2563eb" stroke-width="0.8" />
+              <rect x="19" y="23.5" width="2" height="2" fill="#10b981" />
+            </g>
+            <g transform="translate(25, 20)">
+              <rect x="0" y="0" width="6" height="11" rx="1.5" fill="#0f172a" />
+              <rect x="0.8" y="1" width="4.4" height="8" rx="0.8" fill="#10b981" />
+            </g>
+            <g class="leg-l">
+              <line x1="16" y1="32" x2="14" y2="46" stroke="#0f172a" stroke-width="3" stroke-linecap="round" />
+              <ellipse cx="13" cy="46" rx="3.5" ry="2" fill="#1e293b" />
+            </g>
+            <g class="leg-r">
+              <line x1="24" y1="32" x2="26" y2="46" stroke="#0f172a" stroke-width="3" stroke-linecap="round" />
+              <ellipse cx="27" cy="46" rx="3.5" ry="2" fill="#1e293b" />
+            </g>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOTTOM NAVIGATION -->
+  <nav id="nav">
+    <div class="nav-brand">
+      <span>Texplus <b>StaffFlow</b></span>
+      <span style="color: var(--mut); font-weight: normal; font-size: 12px;">Executive MD Demo</span>
+    </div>
+
+    <div class="nav-ctrl">
+      <button class="nav-btn" id="pv" aria-label="Previous Slide">‹</button>
+      <div id="dots"></div>
+      <button class="nav-btn" id="nx" aria-label="Next Slide">›</button>
+    </div>
+
+    <div class="page-counter">
+      <span id="curNum">1</span> / <span id="totNum">5</span>
+    </div>
+  </nav>
+
+  <script>
+    const $ = (s, r = document) => r.querySelector(s);
+    const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+    const slides = $$('.slide');
+    const totalSlides = slides.length;
+    let curSlide = -1;
+
+    $('#totNum').textContent = totalSlides;
+    $('#dots').innerHTML = slides.map((_, i) => `<i data-i="${i}" title="Slide ${i + 1}"></i>`).join('');
+
+    const operatorSteps = [
+      { text: "📱 Step 1: Staff Applying Pass on Mobile", pos: 0 },
+      { text: "👔 Step 2: HOD & HR Authorizing Movement", pos: 0.25 },
+      { text: "🏢 Step 3: Executive Meeting in MD Boardroom", pos: 0.5 },
+      { text: "🚪 Step 4: Security Tablet Scanning QR Pass", pos: 0.75 },
+      { text: "✅ Step 5: Verified Exit & Attendance Logged!", pos: 1 }
+    ];
+
+    function updateOperatorPosition(index) {
+      const walker = $('#operatorWalker');
+      const walkerText = $('#walkerText');
+      const trackFill = $('#trackFill');
+      const step = operatorSteps[index];
+
+      walker.classList.add('is-walking');
+      setTimeout(() => walker.classList.remove('is-walking'), 850);
+
+      walker.style.left = `calc(70px + (100% - 140px) * ${step.pos})`;
+      trackFill.style.width = (step.pos * 100) + '%';
+      walkerText.textContent = step.text;
+
+      for (let i = 0; i < totalSlides; i++) {
+        const st = $(`#st${i}`);
+        if (!st) continue;
+        st.classList.toggle('completed', i < index);
+        st.classList.toggle('active', i === index);
+      }
+    }
+
+    function go(index) {
+      index = Math.max(0, Math.min(totalSlides - 1, index));
+      if (index === curSlide) return;
+
+      slides.forEach((s, i) => {
+        s.classList.toggle('on', i === index);
+        s.classList.toggle('past', i < index);
+      });
+
+      $$('#dots i').forEach((d, i) => d.classList.toggle('on', i === index));
+      $('#pg').style.width = ((index + 1) / totalSlides * 100) + '%';
+      $('#curNum').textContent = index + 1;
+      curSlide = index;
+
+      updateOperatorPosition(index);
+    }
+
+    $('#pv').onclick = () => go(curSlide - 1);
+    $('#nx').onclick = () => go(curSlide + 1);
+    $('#dots').onclick = e => {
+      if (e.target.dataset.i !== undefined) go(+e.target.dataset.i);
+    };
+
+    window.addEventListener('keydown', e => {
+      if (['ArrowRight', 'PageDown', ' '].includes(e.key)) go(curSlide + 1);
+      if (['ArrowLeft', 'PageUp'].includes(e.key)) go(curSlide - 1);
+    });
+
+    let touchStartX = 0;
+    window.addEventListener('touchstart', e => touchStartX = e.touches[0].clientX);
+    window.addEventListener('touchend', e => {
+      const diff = e.changedTouches[0].clientX - touchStartX;
+      if (Math.abs(diff) > 50) go(curSlide + (diff < 0 ? 1 : -1));
+    });
+
+    const simData = [
+      {
+        title: "Scenario 1: On-Duty Client / Buyer Meeting",
+        badge: "Status: Approved & Active",
+        badgeClass: "chip-green",
+        desc: "Staff Member: <b>Rameshkumar R (Manager HR & ESG)</b> applied at 10:15 AM to visit Buyer Liaison Office.",
+        steps: [
+          { text: "10:15 AM: Applied via Mobile App (Destination: Buyer Liaison Office)", done: true, icon: "📱" },
+          { text: "10:18 AM: Head of Department (HOD) reviewed & approved", done: true, icon: "👔" },
+          { text: "10:20 AM: HR & General Admin validated policy quota", done: true, icon: "⚖️" },
+          { text: "10:21 AM: Dynamic QR Pass generated with 4-hour return validity", done: true, icon: "🔐" },
+          { text: "10:35 AM: Main Security Gate scanned QR code & captured vehicle exit", active: true, icon: "🚪" }
+        ]
+      },
+      {
+        title: "Scenario 2: 2-Hour Permission Pass",
+        badge: "Status: In Progress",
+        badgeClass: "chip-amber",
+        desc: "Staff Member: <b>KAVIYARASAN A (Compliance Assistant)</b> applied for personal emergency at 02:00 PM.",
+        steps: [
+          { text: "02:00 PM: Applied for 2-hour permission via Mobile", done: true, icon: "📱" },
+          { text: "02:03 PM: Direct HOD one-tap approval issued", done: true, icon: "👔" },
+          { text: "02:05 PM: Security Checkpoint QR scanned on exit", done: true, icon: "🚪" },
+          { text: "03:45 PM: Return scan expected at Gate 1 before grace window ends", active: true, icon: "⏳" }
+        ]
+      },
+      {
+        title: "Scenario 3: Inter-Unit Sample Transfer",
+        badge: "Status: Gate Auto-Logged",
+        badgeClass: "chip-purple",
+        desc: "Staff Member: <b>Murugan G. (Gate Security)</b> monitoring transit between Unit 1 & Unit 2.",
+        steps: [
+          { text: "11:00 AM: Dispatch manifest raised for 120 garment samples", done: true, icon: "📦" },
+          { text: "11:08 AM: Unit Head authorization complete", done: true, icon: "👔" },
+          { text: "11:15 AM: Security Gate 1 Outward Scan with driver signature", done: true, icon: "🚚" },
+          { text: "11:38 AM: Unit 2 Inward Gate Scan verified arrival in 23 mins", done: true, icon: "✅" }
+        ]
+      }
+    ];
+
+    window.switchSim = function(idx) {
+      const item = simData[idx];
+      const btns = $$('.sim-btn');
+      btns.forEach((b, i) => b.classList.toggle('active', i === idx));
+
+      $('#simTitle').textContent = item.title;
+      $('#simBadge').textContent = item.badge;
+      $('#simBadge').className = 'chip ' + item.badgeClass;
+      $('#simDesc').innerHTML = item.desc;
+
+      const tl = $('#simTimeline');
+      tl.innerHTML = item.steps.map(s => `
+        <div class="sim-step ${s.done ? 'done' : ''} ${s.active ? 'active' : ''}">
+          <div class="sim-step-icon">${s.icon}</div>
+          <div style="flex:1"><b>${s.text}</b></div>
+          ${s.done ? '<span style="color:#059669;font-weight:800;font-size:11px">✓ VERIFIED</span>' : ''}
+          ${s.active ? '<span style="color:#2563eb;font-weight:800;font-size:11px">● LIVE</span>' : ''}
+        </div>
+      `).join('');
+    };
+
+    switchSim(0);
+    go(0);
+  </script>
+<script>
+(function(){
+  if(window.parent===window)return;
+  const btns=()=>document.querySelectorAll('.tp-next-btn');
+  btns().forEach(b=>{b.style.display='inline-flex';b.addEventListener('click',()=>window.parent.postMessage({type:'texplus:next-project'},'*'))});
+  window.addEventListener('message',e=>{
+    if(!e.data||typeof e.data!=='object')return;
+    if(e.data.type==='texplus:meta'&&e.data.nextName){btns().forEach(b=>b.textContent='Next: '+e.data.nextName+' →')}
+    if(e.data.type==='texplus:fs-state'){window.__tpParentFs=!!e.data.active}
+  });
+  let wallCooldown=0;
+  function hitWall(){
+    const now=Date.now();if(now-wallCooldown<500)return;wallCooldown=now;
+    if(document.fullscreenElement){try{document.exitFullscreen().catch(()=>{})}catch(_){}}
+    window.parent.postMessage({type:'texplus:open-sidebar'},'*');
+  }
+  window.addEventListener('mousemove',e=>{if(e.clientX<=10)hitWall()},{passive:true});
+  window.addEventListener('touchstart',e=>{if(e.touches&&e.touches[0]&&e.touches[0].clientX<=14)hitWall()},{passive:true});
+})();
+</script>
+</body>
+
+</html>
