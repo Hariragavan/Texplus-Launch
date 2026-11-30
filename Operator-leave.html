@@ -300,9 +300,9 @@ body.dock-hidden #cap-wrap{bottom:30px}
         </div>
 
         <div style="background:#DBEAFE;padding:14px 16px;border-radius:16px;border:1.5px solid #93C5FD">
-          <div style="font-size:13px;font-weight:800;color:#1D4ED8;letter-spacing:.05em">VOICE NARRATION &amp; LOOP</div>
+          <div style="font-size:13px;font-weight:800;color:#1D4ED8;letter-spacing:.05em">PLAYBACK MODE</div>
           <div class="st-opt-grp">
-            <button class="st-chip sel" id="st-voice-btn">&#128266; Voice ON</button>
+            <button class="st-chip" id="st-voice-btn" style="display:none">&#128263; Muted</button>
             <button class="st-chip sel" id="st-loop-btn">1x Play Once</button>
           </div>
         </div>
@@ -418,8 +418,8 @@ body.dock-hidden #cap-wrap{bottom:30px}
   <button id="bdw" title="All 7 Pages">&#9776; Pages</button>
   <button id="bsp" title="Playback Speed (+/-)">&#9889; 1.0x</button>
   <button id="blp" title="Loop Mode (L)">1x Run</button>
-  <button id="bvo" class="voice-on" title="Voice Narration On/Off (M)">&#128266; Voice</button>
-  <select id="bvs" title="Narrator Voice">
+  <button id="bvo" class="voice-off" style="display:none" title="Muted">&#128263; Muted</button>
+  <select id="bvs" style="display:none" title="Narrator Voice">
     <option value="auto">Auto Voice</option>
     <option value="female">Female</option>
     <option value="male">Male</option>
@@ -1030,7 +1030,8 @@ $("dw-grid").innerHTML=SC.map((s,i)=>`<button class="dw-item" data-i="${i}"><div
 
 const scenes=[...host.children],segs=[...$("segs").children];
 let cur=-1,st=0,playing=false,lastCap=-1,last=0,started=false;
-let speed=1,loopMode=false,voiceOn=true,voiceGender="auto",fontIdx=1,osdTimer=null;
+let speed=1,loopMode=false,voiceOn=false,voiceGender="auto",fontIdx=1,osdTimer=null;
+if($("eq"))$("eq").style.display="none";
 
 function showOSD(txt){
   const o=$("osd");o.textContent=txt;o.classList.add("show");
@@ -1057,16 +1058,9 @@ function setSpeed(sp){
   showOSD(`Speed: ${sp}x`);
 }
 
-function setVoice(on){
-  voiceOn=on;
-  $("bvo").className=on?"voice-on":"voice-off";
-  $("bvo").innerHTML=on?"&#128266; Voice":"&#128263; Muted";
-  $("eq").classList.toggle("muted",!on);
-  $("st-voice-btn").innerHTML=on?"&#128266; Voice ON":"&#128263; Muted";
-  $("st-voice-btn").classList.toggle("sel",on);
-  if(!on){try{window.speechSynthesis&&window.speechSynthesis.cancel()}catch(e){}}
-  else if(started&&cur>=0&&lastCap>=0){speak(SC[cur].caps[lastCap][1])}
-  showOSD(on?"Voice Narration: ON":"Voice Narration: MUTED");
+function setVoice(){
+  voiceOn=false;
+  if($("eq"))$("eq").style.display="none";
 }
 
 function setLoop(lp){
@@ -1078,28 +1072,7 @@ function setLoop(lp){
   showOSD(lp?"Mode: Continuous Loop":"Mode: Play Once");
 }
 
-function speak(text){
-  if(!voiceOn||!started||!playing)return;
-  try{
-    if(!window.speechSynthesis)return;
-    window.speechSynthesis.cancel();
-    const u=new SpeechSynthesisUtterance(text);
-    const voices=window.speechSynthesis.getVoices();
-    if(voices.length){
-      const en=voices.filter(v=>/en/i.test(v.lang));
-      if(voiceGender==="female"){
-        u.voice=en.find(v=>/female|samantha|victoria|zira|aria|jenny|google uk english female/i.test(v.name))||en[0];
-      }else if(voiceGender==="male"){
-        u.voice=en.find(v=>/male|daniel|david|alex|guy|google uk english male/i.test(v.name))||en[0];
-      }else{
-        u.voice=en.find(v=>/natural|aria|jenny|samantha|google/i.test(v.name))||en[0];
-      }
-    }
-    u.rate=Math.min(2.2,Math.max(0.75,speed*1.02));
-    u.pitch=1.0;
-    window.speechSynthesis.speak(u);
-  }catch(e){}
-}
+function speak(){}
 
 function fit(){
   const vw=innerWidth,vh=innerHeight,k=Math.min(vw/1920,vh/1080);

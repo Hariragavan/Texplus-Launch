@@ -274,12 +274,12 @@ body.dock-hidden #cap{bottom:28px}
   <p>Why the Managing Director needs GarmaX &amp; how its executive reports protect factory profit margins</p>
 
   <div class="start-opts">
-    <div class="opt-group" id="start-voice-grp">
+    <div class="opt-group" id="start-voice-grp" style="display:none">
       <span>Audio</span>
-      <button class="opt-chip act-loop" data-v="1">&#128266; Voice ON</button>
-      <button class="opt-chip" data-v="0">&#128263; Muted</button>
+      <button class="opt-chip" data-v="1">&#128266; Voice ON</button>
+      <button class="opt-chip act-mute" data-v="0">&#128263; Muted</button>
     </div>
-    <div class="opt-group" id="start-vgender-grp">
+    <div class="opt-group" id="start-vgender-grp" style="display:none">
       <span>Narrator</span>
       <button class="opt-chip act" data-vg="auto">Auto</button>
       <button class="opt-chip" data-vg="female">Female</button>
@@ -311,7 +311,7 @@ body.dock-hidden #cap{bottom:28px}
     <button data-jump="2">&#128202; Pages 3–5: New Executive Reports &amp; Impact</button>
   </div>
   <button id="go">&#9654;&nbsp; Start 5-Page MD Presentation</button>
-  <small>Space = play / pause &nbsp;&middot;&nbsp; M = mute voice &nbsp;&middot;&nbsp; &larr; &rarr; = pages &nbsp;&middot;&nbsp; + / - = speed &nbsp;&middot;&nbsp; T = font &nbsp;&middot;&nbsp; F = full screen</small>
+  <small>Space = play / pause &nbsp;&middot;&nbsp; &larr; &rarr; = pages &nbsp;&middot;&nbsp; + / - = speed &nbsp;&middot;&nbsp; T = font &nbsp;&middot;&nbsp; F = full screen</small>
 </div>
 
 <div id="fit">
@@ -384,7 +384,7 @@ body.dock-hidden #cap{bottom:28px}
   <button id="bn" title="Next">&#9197;</button>
   <div id="segs"></div>
   <span id="sn"></span>
-  <button id="bvoice" class="ctl-pill voice-on" title="Mute / Unmute (M)">&#128266; Voice</button>
+  <button id="bvoice" class="ctl-pill voice-muted" style="display:none" title="Muted">&#128263; Muted</button>
   <button id="bspeed" class="ctl-pill" title="Speed (+ / -)">&#9889; 1.0x</button>
   <button id="bloop" class="ctl-pill" title="Loop (L)">1x Once</button>
   <button id="bfont" class="ctl-pill" title="Font (T)">Aa Font</button>
@@ -669,7 +669,7 @@ $("segs").innerHTML=SC.map((_,i)=>`<i data-i="${i}" title="${SC[i].n}"><b></b></
 $("drawer").innerHTML=`<div class="mono" style="font-size:12px;font-weight:800;color:var(--mut)">GARMAX &middot; 5-PAGE EXECUTIVE DECK</div><div class="act-grid">${SC.map((s,i)=>`<button class="ditem" data-i="${i}"><span>0${i+1}</span><div>${s.n}</div></button>`).join("")}</div>`;
 
 const scenes=[...host.children],segs=[...$("segs").children],ditems=[...$("drawer").querySelectorAll(".ditem")];
-let cur=-1,st=0,playing=false,lastCap=-1,last=0,started=false,playbackRate=1,loopContinuous=false,fontIdx=0,osdTimer=null,voiceEnabled=true,voiceGender="auto",availableVoices=[];
+let cur=-1,st=0,playing=false,lastCap=-1,last=0,started=false,playbackRate=1,loopContinuous=false,fontIdx=0,osdTimer=null,voiceEnabled=false,voiceGender="auto",availableVoices=[];
 const SPEEDS=[0.5,0.75,1,1.25,1.5,2];
 const FONTS=[
   {name:"Outfit + Inter",head:"'Outfit','Inter',sans-serif",body:"'Inter',sans-serif"},
@@ -678,36 +678,16 @@ const FONTS=[
   {name:"Poppins + Roboto",head:"'Poppins','Inter',sans-serif",body:"'Roboto','Inter',sans-serif"}
 ];
 
-function loadVoices(){try{if("speechSynthesis" in window)availableVoices=window.speechSynthesis.getVoices()||[]}catch(e){}}
-loadVoices();if("speechSynthesis" in window)window.speechSynthesis.onvoiceschanged=loadVoices;
-function pickVoice(){
-  if(!availableVoices.length)loadVoices();
-  const en=availableVoices.filter(v=>/^en(-|_)/i.test(v.lang)),pool=en.length?en:availableVoices;
-  if(!pool.length)return null;
-  if(voiceGender==="female")return pool.find(v=>/female|zira|samantha|victoria|aria|jenny/i.test(v.name))||pool[0];
-  if(voiceGender==="male")return pool.find(v=>/male|david|daniel|mark|alex|guy/i.test(v.name))||pool[0];
-  return pool.find(v=>/google uk english|samantha|aria|daniel|natural/i.test(v.name))||pool[0];
-}
-function stopSpeech(){try{if("speechSynthesis" in window)window.speechSynthesis.cancel()}catch(e){};$("cap").classList.remove("speaking")}
-function speakText(text){
-  stopSpeech();if(!voiceEnabled||!playing||!started||!text)return;
-  try{
-    const u=new SpeechSynthesisUtterance(text),v=pickVoice();if(v)u.voice=v;
-    u.rate=Math.min(2,Math.max(0.7,playbackRate));
-    u.onstart=()=>$("cap").classList.add("speaking");u.onend=()=>$("cap").classList.remove("speaking");u.onerror=()=>$("cap").classList.remove("speaking");
-    window.speechSynthesis.speak(u);
-  }catch(e){}
-}
+function loadVoices(){}
+function pickVoice(){return null}
+function stopSpeech(){$("cap").classList.remove("speaking");$("cap").classList.add("muted-eq")}
+function speakText(){}
 function showOSD(t){const el=$("osd");el.textContent=t;el.classList.add("show");clearTimeout(osdTimer);osdTimer=setTimeout(()=>el.classList.remove("show"),1400)}
-function setVoiceEnabled(on,ann=true){
-  voiceEnabled=!!on;$("bvoice").innerHTML=voiceEnabled?"&#128266; Voice":"&#128263; Muted";
-  $("bvoice").classList.toggle("voice-on",voiceEnabled);$("bvoice").classList.toggle("voice-muted",!voiceEnabled);
-  $("cap").classList.toggle("muted-eq",!voiceEnabled);
-  document.querySelectorAll("#start-voice-grp .opt-chip").forEach(b=>{const isOn=+b.dataset.v===1;b.classList.remove("act-loop","act-mute");if(isOn===voiceEnabled)b.classList.add(voiceEnabled?"act-loop":"act-mute")});
-  if(!voiceEnabled)stopSpeech();else if(started&&playing&&cur>=0&&lastCap>=0)speakText(SC[cur].caps[lastCap][1]);
-  if(ann)showOSD(voiceEnabled?"Voice ON":"Voice Muted");
+function setVoiceEnabled(){
+  voiceEnabled=false;
+  $("cap").classList.remove("speaking");$("cap").classList.add("muted-eq");
 }
-function setVoiceGender(g,ann=true){voiceGender=g;document.querySelectorAll("#start-vgender-grp .opt-chip").forEach(b=>b.classList.toggle("act",b.dataset.vg===g));if(ann)showOSD("Narrator: "+g.toUpperCase())}
+function setVoiceGender(){}
 function setFont(idx,ann=true){
   fontIdx=((idx%FONTS.length)+FONTS.length)%FONTS.length;const f=FONTS[fontIdx];
   document.documentElement.style.setProperty("--font-head",f.head);document.documentElement.style.setProperty("--font-body",f.body);

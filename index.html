@@ -23,13 +23,13 @@
   --font-mono:'JetBrains Mono',monospace;
 }
 *{box-sizing:border-box;margin:0;padding:0;-webkit-font-smoothing:antialiased}
-html{scroll-behavior:smooth;height:100%}
+html{scroll-behavior:smooth}
 body{
-  min-height:100%;
+  min-height:100vh;
   background:var(--bg);
   color:var(--ink);
   font-family:var(--font-body);
-  overflow-x:hidden;
+  overflow-x:clip;
 }
 button,a{font-family:inherit;color:inherit;text-decoration:none;cursor:pointer;border:0;background:none}
 
@@ -499,7 +499,7 @@ button,a{font-family:inherit;color:inherit;text-decoration:none;cursor:pointer;b
       name: "Sewing Report",
       subtitle: "Live TV Production Dashboard",
       accent: "#2563EB",
-      file: "IOT-Reports.html"
+      file: "Iot-Reports .html"
     },
     {
       id: "sewing-iot",
@@ -563,6 +563,13 @@ button,a{font-family:inherit;color:inherit;text-decoration:none;cursor:pointer;b
       subtitle: "Shop-Floor Leave & Analytics",
       accent: "#EC4899",
       file: "Operator-leave.html"
+    },
+    {
+      id: "suvayum",
+      name: "Suvayam",
+      subtitle: "Smart Canteen Management",
+      accent: "#EA580C",
+      file: "Suvayam – Smart Canteen.html"
     }
   ];
 
@@ -595,6 +602,7 @@ button,a{font-family:inherit;color:inherit;text-decoration:none;cursor:pointer;b
   let closeTimer = null;
   let upNextTimer = null;
   let upNextCancelled = false;
+  let scrollingToProjects = false;
 
   const UP_NEXT_MS = 6000;
 
@@ -714,9 +722,10 @@ button,a{font-family:inherit;color:inherit;text-decoration:none;cursor:pointer;b
   function enterShellFullscreen(){
     try{
       if(!document.fullscreenElement && document.documentElement.requestFullscreen){
-        document.documentElement.requestFullscreen().catch(() => {});
+        return document.documentElement.requestFullscreen().catch(() => {});
       }
     }catch(_){}
+    return Promise.resolve();
   }
 
   function loadProject(id){
@@ -754,15 +763,30 @@ button,a{font-family:inherit;color:inherit;text-decoration:none;cursor:pointer;b
     }
   }
 
+  function alignProjectsView(smooth = true){
+    const top = projectsSection.offsetTop || window.innerHeight;
+    window.scrollTo({ top, behavior: smooth ? "smooth" : "auto" });
+  }
+
   function scrollToProjects(targetId){
-    enterShellFullscreen();
-    projectsSection.scrollIntoView({ behavior: "smooth", block: "start" });
     const id = targetId || activeId || PROJECTS[0].id;
+    scrollingToProjects = true;
     if(location.hash !== `#/${id}`){
       location.hash = `#/${id}`;
     }else{
       loadProject(id);
     }
+    enterShellFullscreen().then(() => {
+      setTimeout(() => {
+        alignProjectsView(true);
+        setTimeout(() => {
+          if(Math.abs(window.scrollY - projectsSection.offsetTop) > 4){
+            alignProjectsView(false);
+          }
+          scrollingToProjects = false;
+        }, 480);
+      }, 80);
+    });
   }
 
   frame.addEventListener("load", () => {
@@ -886,7 +910,9 @@ button,a{font-family:inherit;color:inherit;text-decoration:none;cursor:pointer;b
     const hashId = (location.hash || "").replace(/^#\/?/, "").trim();
     if(byId[hashId]){
       loadProject(hashId);
-      projectsSection.scrollIntoView({ behavior: "smooth", block: "start" });
+      if(!scrollingToProjects){
+        alignProjectsView(true);
+      }
     }
   }
   window.addEventListener("hashchange", handleHash);

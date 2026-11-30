@@ -214,12 +214,12 @@ html,body{height:100%;width:100%;margin:0;overflow:hidden;background:#F8FAFC;fon
   <div class="opts">
     <button class="opt act" data-loop="0">Play once</button>
     <button class="opt" data-loop="1">&#8734; Continuous loop</button>
-    <button class="opt act" data-tog="voice">&#128266; Voice-over</button>
-    <button class="opt act" data-tog="music">&#127925; Music</button>
+    <button class="opt" data-tog="voice" style="display:none">&#128266; Voice-over</button>
+    <button class="opt" data-tog="music" style="display:none">&#127925; Music</button>
     <button class="opt act" data-tog="cc">CC Captions</button>
   </div>
   <button id="go">&#9654;&nbsp; Start presentation</button>
-  <small>Space play/pause &nbsp;&middot;&nbsp; &larr; &rarr; scenes &nbsp;&middot;&nbsp; + / - speed &nbsp;&middot;&nbsp; L loop &nbsp;&middot;&nbsp; V voice &nbsp;&middot;&nbsp; M music &nbsp;&middot;&nbsp; C captions &nbsp;&middot;&nbsp; F fullscreen</small>
+  <small>Space play/pause &nbsp;&middot;&nbsp; &larr; &rarr; scenes &nbsp;&middot;&nbsp; + / - speed &nbsp;&middot;&nbsp; L loop &nbsp;&middot;&nbsp; C captions &nbsp;&middot;&nbsp; F fullscreen</small>
 </div>
 
 <!-- Stage -->
@@ -242,8 +242,8 @@ html,body{height:100%;width:100%;margin:0;overflow:hidden;background:#F8FAFC;fon
   <span id="sn">1/15</span>
   <button class="pill" id="b-speed" title="Speed (+ / -)">1x</button>
   <button class="pill" id="b-loop" title="Loop (L)">&#8635; Once</button>
-  <button id="b-voice" title="Voice-over (V)">&#128266;</button>
-  <button id="b-music" title="Background music (M)">&#127925;</button>
+  <button id="b-voice" style="display:none" title="Muted">&#128263;</button>
+  <button id="b-music" style="display:none" title="Muted">&#127925;</button>
   <button id="b-cc" title="Captions (C)">CC</button>
   <button id="b-notes" title="Speaker notes (N)">&#128221;</button>
   <button id="b-full" title="Full screen (F)">&#9974;</button>
@@ -494,7 +494,7 @@ addEventListener('resize',fit); fit();
 
 /* state */
 let idx=0, el=0, ci=0, playing=false, started=false, ended=false;
-let speed=1, loop=false, voiceOn=true, musicOn=true, capsOn=true;
+let speed=1, loop=false, voiceOn=false, musicOn=false, capsOn=true;
 const SPEEDS=[0.5,0.75,1,1.25,1.5,2];
 
 /* ---------- voice-over (soft, clear) ---------- */
@@ -601,52 +601,23 @@ function drawGlobe(cv,t){
   if(c) drawGlobe(c, ts/1000);
 })(0);
 
-const synth=window.speechSynthesis||null;
+const synth=null;
 let softVoice=null;
 function pickVoice(){
   if(!synth) return;
-  const vs=synth.getVoices();
-  const prefs=['Samantha','Google UK English Female','Microsoft Aria','Microsoft Zira','Google US English','Karen','Moira'];
-  for(const p of prefs){const v=vs.find(x=>x.name.includes(p)); if(v){softVoice=v;return;}}
-  softVoice=vs.find(v=>/^en/i.test(v.lang))||vs[0]||null;
-}
-if(synth){pickVoice(); synth.onvoiceschanged=pickVoice;}
-function speak(text){
-  if(!synth||!voiceOn||!started) return;
-  synth.cancel();
-  const u=new SpeechSynthesisUtterance(text);
-  if(softVoice) u.voice=softVoice;
-  u.rate=0.9*Math.min(speed,1.5); u.pitch=1.0; u.volume=1.0;
-  synth.speak(u);
+
+
+
+
 }
 
-/* ---------- soft background music (generated, no files) ---------- */
+function speak(){}
+
+/* ---------- audio disabled ---------- */
 let ac=null, master=null, musicNodes=[];
-function startMusic(){
-  if(!ac) ac=new (window.AudioContext||window.webkitAudioContext)();
-  if(ac.state==='suspended') ac.resume();
-  if(master) return;
-  master=ac.createGain(); master.gain.value=0; master.connect(ac.destination);
-  master.gain.linearRampToValueAtTime(playing?0.05:0.01, ac.currentTime+2);
-  [130.81,164.81,196.00,261.63,329.63].forEach((f,i)=>{
-    const o=ac.createOscillator(); o.type='sine'; o.frequency.value=f;
-    const g=ac.createGain(); g.gain.value=0.18/(i+1);
-    const lfo=ac.createOscillator(); lfo.frequency.value=0.08+i*0.03;
-    const lg=ac.createGain(); lg.gain.value=1.5;
-    lfo.connect(lg); lg.connect(o.frequency);
-    o.connect(g); g.connect(master); o.start(); lfo.start();
-    musicNodes.push(o,lfo);
-  });
-}
-function stopMusic(){
-  if(!master) return;
-  master.gain.linearRampToValueAtTime(0, ac.currentTime+1.2);
-  const n=musicNodes; musicNodes=[]; const m=master; master=null;
-  setTimeout(()=>n.forEach(x=>{try{x.stop();}catch(e){}}),1400);
-}
-function musicFollow(){
-  if(master) master.gain.linearRampToValueAtTime(playing?0.05:0.01, ac.currentTime+0.8);
-}
+function startMusic(){}
+function stopMusic(){}
+function musicFollow(){}
 
 /* ---------- count-up numbers ---------- */
 function countUp(i){
@@ -757,12 +728,8 @@ setInterval(()=>{
 },50);
 
 /* ---------- toggles ---------- */
-function toggleVoice(){ voiceOn=!voiceOn; if(!voiceOn&&synth) synth.cancel(); osd(voiceOn?'VOICE ON':'VOICE OFF'); syncUI(); }
-function toggleMusic(){
-  musicOn=!musicOn;
-  if(musicOn && started){ startMusic(); } else if(!musicOn) stopMusic();
-  osd(musicOn?'MUSIC ON':'MUSIC OFF'); syncUI();
-}
+function toggleVoice(){ voiceOn=false; syncUI(); }
+function toggleMusic(){ musicOn=false; syncUI(); }
 function toggleCC(){ capsOn=!capsOn; $('cap').classList.toggle('h',!capsOn); osd(capsOn?'CAPTIONS ON':'CAPTIONS OFF'); syncUI(); }
 function toggleLoop(){ loop=!loop; osd(loop?'CONTINUOUS LOOP':'PLAY ONCE'); syncUI(); }
 function cycleSpeed(d){
@@ -790,7 +757,7 @@ $('go').onclick=startShow;
 document.querySelectorAll('#opt-speed .opt').forEach(b=>b.onclick=()=>{speed=+b.dataset.spd;syncUI();});
 document.querySelectorAll('[data-loop]').forEach(b=>b.onclick=()=>{loop=b.dataset.loop==='1';syncUI();});
 document.querySelectorAll('[data-tog]').forEach(b=>b.onclick=()=>{
-  const t=b.dataset.tog; if(t==='voice') voiceOn=!voiceOn; else if(t==='music') musicOn=!musicOn; else capsOn=!capsOn;
+  const t=b.dataset.tog; if(t==='cc') capsOn=!capsOn;
   $('cap').classList.toggle('h',!capsOn); syncUI();
 });
 

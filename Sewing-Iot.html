@@ -91,6 +91,9 @@
     #pg.pin {
       animation: pgin 0.9s cubic-bezier(0.22, 1, 0.36, 1);
     }
+    #pg.slowmo.pin {
+      animation: pgin 1.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
     @keyframes pgin {
       from {
         opacity: 0;
@@ -101,6 +104,41 @@
       opacity: 0;
       transform: translateY(18px);
       transition: opacity 0.7s, transform 0.7s;
+    }
+    #pg.slowmo .sv {
+      transform: translateY(30px);
+      transition: opacity 2.0s cubic-bezier(0.22, 1, 0.36, 1), transform 2.0s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #pg.slowmo .ln {
+      transition: stroke-dashoffset 2.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #pg.slowmo .seg {
+      transition: height 2.0s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #pg.slowmo .arc {
+      transition: stroke-dasharray 2.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #pg.slowmo .aft {
+      transition: opacity 1.8s ease;
+    }
+    #pg.slowmo .pbar {
+      transition: height 1.8s cubic-bezier(0.22, 1, 0.36, 1), background 1.2s;
+    }
+    #pg.slowmo .ll {
+      transition: bottom 1.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 1.0s;
+    }
+    #pg.slowmo .rb,
+    #pg.slowmo .inc i,
+    #pg.slowmo .hb i,
+    #pg.slowmo .cmt i,
+    #pg.slowmo .tr8 i:after {
+      transition: width 2.2s cubic-bezier(0.22, 1, 0.36, 1), background 0.8s;
+    }
+    #pg.slowmo .rrow {
+      transition: transform 1.8s cubic-bezier(0.22, 1, 0.36, 1), background 0.6s;
+    }
+    #pg.slowmo .chip8 {
+      transition: transform 1.6s cubic-bezier(0.22, 1, 0.36, 1), background 0.8s;
     }
     .sv.on {
       opacity: 1;
@@ -1304,7 +1342,6 @@
     body.scr-paused .weak,
     body.scr-paused .tr8.need,
     body.scr-paused .pw:before,
-    body.scr-paused .fl,
     body.scr-paused #ptr svg {
       animation-play-state: paused !important;
     }
@@ -1516,22 +1553,6 @@
       inset: 0;
       pointer-events: none;
       z-index: 30;
-    }
-    .fl {
-      position: fixed;
-      bottom: -30px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 30% 30%, #fff, rgba(0, 147, 255, 0.2));
-      border: 1px solid rgba(0, 147, 255, 0.16);
-      z-index: 0;
-      animation: rise linear infinite;
-      pointer-events: none;
-    }
-    @keyframes rise {
-      to {
-        transform: translateY(-115vh) translateX(40px);
-        opacity: 0;
-      }
     }
 
     /* =====================================================================
@@ -5183,13 +5204,17 @@
       function sched() {
         clearTimeout(autoT);
         if (!auto || paused || !started || preActive) return;
+        if (page === 0) {
+          autoT = setTimeout(next, 3000);
+          return;
+        }
         if (page === 1) {
           autoT = setTimeout(next, 5000);
           return;
         }
         const p = PG[page];
-        const c = (typeof p.caps === 'function' ? p.caps(step) : p.caps[step]) || '';
-        autoT = setTimeout(next, Math.max(4600, Math.min(9000, c.length * 46)));
+        const delayMs = step === 0 ? 60 : step < p.steps ? 1100 : 3600;
+        autoT = setTimeout(next, delayMs);
       }
 
       function enterPresentation() {
@@ -5234,6 +5259,7 @@
         const pg = $('#pg');
         pg.innerHTML = p.html ? p.html() : '';
         pg.style.display = p.three ? 'none' : 'block';
+        pg.classList.toggle('slowmo', i >= 2);
         pg.classList.remove('pin');
         void pg.offsetWidth;
         pg.classList.add('pin');
@@ -5282,7 +5308,7 @@
 
         setCap(typeof p.caps === 'function' ? p.caps(step) : p.caps[step]);
         if (p.onStep) p.onStep(step, init);
-        if (p.tips && p.tips[step]) {
+        if (p.tips && p.tips[step] && page < 2) {
           const s = step;
           later(() => {
             if (step === s && !paused) point(document.querySelector(`#pg [data-s="${s}"]`), p.tips[s]);
@@ -5439,14 +5465,6 @@
           if (n < 260) requestAnimationFrame(f);
           else x.clearRect(0, 0, c.width, c.height);
         })();
-      }
-
-      for (let n = 0; n < 14; n++) {
-        const f = document.createElement('div');
-        f.className = 'fl';
-        const s = 8 + Math.random() * 26;
-        f.style.cssText = `width:${s}px;height:${s}px;left:${Math.random() * 100}%;animation-duration:${14 + Math.random() * 16}s;animation-delay:${-Math.random() * 20}s`;
-        document.body.appendChild(f);
       }
 
       setInterval(() => {

@@ -1,0 +1,4163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sewing IOT — Live TV Production Dashboard</title>
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS & PURE WHITE GLASSMORPHIC THEME
+       ========================================================================== */
+    :root {
+      --bg-pure: #ffffff;
+      --surface-glass: rgba(255, 255, 255, 0.94);
+      --surface-solid: #ffffff;
+      --header-navy: #163269;
+      --header-navy-light: #1e40af;
+      --tbl-head-bg: #cfe2ff;
+      --tbl-head-text: #0f295c;
+      --tbl-border: #dce6f5;
+      --tbl-row-hover: rgba(207, 226, 255, 0.28);
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+
+      /* Conditional Performance Tokens (Slide 1 only) */
+      --mint-bg: #dcfce7;
+      --mint-text: #15803d;
+      --coral-bg: #fff1ee;
+      --coral-text: #c2410c;
+
+      --shadow-card: 0 12px 32px -6px rgba(15, 23, 42, 0.07), 0 4px 12px -2px rgba(22, 50, 105, 0.05);
+      --shadow-dock: 0 14px 36px -6px rgba(15, 23, 42, 0.16), 0 4px 14px -2px rgba(22, 50, 105, 0.10);
+      --radius-lg: 16px;
+      --radius-md: 11px;
+      --radius-sm: 6px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100vh;
+      background-color: var(--bg-pure);
+      color: var(--text-primary);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* Tabular alignment for all MES numbers */
+    .num {
+      font-variant-numeric: tabular-nums;
+      font-feature-settings: "tnum" 1;
+    }
+
+    /* ==========================================================================
+       2. IMPRESSIVE GARMENT-TECH BOOT LOADER + 60FPS CANVAS BACKGROUND
+       ========================================================================== */
+    #garmentBootLoader {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background:
+        radial-gradient(circle at 50% 38%, rgba(239, 246, 255, 0.97) 0%, rgba(248, 250, 252, 0.98) 55%, #e2e8f0 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      cursor: pointer;
+      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.55s;
+    }
+
+    #garmentBootLoader.loader-hidden {
+      opacity: 0;
+      transform: scale(1.03);
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .boot-hud-card {
+      position: relative;
+      width: 100%;
+      max-width: 440px;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(191, 219, 254, 0.95);
+      border-radius: 22px;
+      padding: 20px 24px 18px;
+      box-shadow:
+        0 28px 70px -14px rgba(15, 23, 42, 0.16),
+        0 10px 28px -6px rgba(37, 99, 235, 0.14),
+        inset 0 1px 0 #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .boot-vector-wrap {
+      width: 340px;
+      max-width: 100%;
+      height: 176px;
+      margin-bottom: 10px;
+      border-radius: 16px;
+      background:
+        radial-gradient(circle at 50% 45%, #ffffff 0%, #f8fafc 68%, #eff6ff 100%);
+      border: 1px solid rgba(147, 197, 253, 0.75);
+      box-shadow:
+        inset 0 2px 14px rgba(37, 99, 235, 0.08),
+        0 8px 22px -6px rgba(22, 50, 105, 0.12);
+      overflow: hidden;
+      position: relative;
+    }
+
+    #bootVectorCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .boot-vector-badge {
+      position: absolute;
+      bottom: 8px;
+      right: 10px;
+      font-size: 10px;
+      font-weight: 700;
+      color: #1e40af;
+      background: rgba(239, 246, 255, 0.9);
+      border: 1px solid rgba(147, 197, 253, 0.75);
+      padding: 2px 9px;
+      border-radius: 999px;
+      pointer-events: none;
+    }
+
+    .boot-brand-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 4px 13px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #eff6ff, #ecfdf5);
+      border: 1px solid #93c5fd;
+      color: #1e40af;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .boot-title {
+      font-size: 26px;
+      font-weight: 900;
+      color: var(--header-navy);
+      letter-spacing: -0.025em;
+      margin-bottom: 4px;
+    }
+
+    .boot-status-text {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      min-height: 19px;
+      margin-bottom: 12px;
+    }
+
+    .boot-steps-row {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .boot-step-chip {
+      padding: 5px 6px;
+      border-radius: 8px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      font-size: 10px;
+      font-weight: 700;
+      color: #94a3b8;
+      transition: all 0.25s ease;
+    }
+
+    .boot-step-chip.done {
+      background: #ecfdf5;
+      border-color: #6ee7b7;
+      color: #047857;
+      box-shadow: 0 2px 6px rgba(16, 185, 129, 0.14);
+    }
+
+    .boot-bar-wrap {
+      width: 100%;
+      height: 11px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      position: relative;
+      box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.08);
+      margin-bottom: 10px;
+    }
+
+    .boot-bar-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #163269 0%, #2563eb 52%, #10b981 100%);
+      box-shadow: 0 0 14px rgba(37, 99, 235, 0.5);
+      transition: width 0.06s linear;
+    }
+
+    .boot-meta-row {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .boot-pct {
+      font-size: 16px;
+      font-weight: 900;
+      color: var(--header-navy);
+    }
+
+    #garmentBgCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 0;
+      pointer-events: none;
+      background: #ffffff;
+    }
+
+    /* ==========================================================================
+       3. APP SHELL & TOP SEWING IOT + SAM HEADER BAR
+       ========================================================================== */
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      padding: 12px 20px 116px;
+      gap: 10px;
+    }
+
+    .top-brand-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 18px;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(203, 213, 225, 0.9);
+      border-radius: 14px;
+      box-shadow: 0 6px 20px -4px rgba(15, 23, 42, 0.06);
+    }
+
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-emblem {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #163269 0%, #2563eb 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 10px rgba(22, 50, 105, 0.25);
+      flex-shrink: 0;
+    }
+
+    @keyframes needleBob {
+      0%, 100% { transform: translateY(-2.5px); }
+      50% { transform: translateY(2.5px); }
+    }
+    @keyframes bobbinSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .svg-needle-shaft {
+      animation: needleBob 0.42s ease-in-out infinite;
+    }
+    .svg-bobbin-wheel {
+      transform-origin: 18px 18px;
+      animation: bobbinSpin 3s linear infinite;
+    }
+
+    .brand-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-name {
+      font-size: 20px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      color: var(--header-navy);
+    }
+
+    .brand-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .top-sam-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 14px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #163269 0%, #1e40af 100%);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      box-shadow: 0 4px 12px rgba(22, 50, 105, 0.22);
+    }
+
+    .top-sam-badge .sam-val {
+      background: #ffffff;
+      color: #163269;
+      padding: 1px 8px;
+      border-radius: 5px;
+      font-weight: 900;
+      font-size: 14px;
+    }
+
+    .top-info-chip {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      padding: 5px 11px;
+      border-radius: 8px;
+    }
+
+    .top-info-chip strong {
+      color: var(--text-primary);
+      font-weight: 800;
+    }
+
+    /* ==========================================================================
+       4. SLIDESHOW VIEWPORT & DISTINCT SLIDE TRANSITIONS
+       ========================================================================== */
+    .slideshow-viewport {
+      flex: 1;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      perspective: 1600px;
+    }
+
+    .slide-card {
+      display: none;
+      width: 100%;
+      flex: 1;
+      max-height: calc(100vh - 194px);
+      overflow-y: auto;
+      background: var(--surface-glass);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(203, 213, 225, 0.9);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      padding: 14px 18px 18px;
+      transform-origin: center top;
+      will-change: transform, opacity;
+      scroll-behavior: auto;
+    }
+
+    .slide-card.active {
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* 4 Distinct Slide Entrance Animations */
+    @keyframes slideGlideIn {
+      0% { opacity: 0; transform: translateX(48px) scale(0.985); }
+      100% { opacity: 1; transform: translateX(0) scale(1); }
+    }
+    @keyframes flipRevealIn {
+      0% { opacity: 0; transform: rotateX(-16deg) translateY(24px) scale(0.97); }
+      100% { opacity: 1; transform: rotateX(0deg) translateY(0) scale(1); }
+    }
+    @keyframes curtainUnfoldIn {
+      0% { opacity: 0; clip-path: inset(0 50% 0 50%); transform: scale(0.99); }
+      100% { opacity: 1; clip-path: inset(0 0% 0 0%); transform: scale(1); }
+    }
+    @keyframes zoomCascadeIn {
+      0% { opacity: 0; transform: scale(0.93) translateY(16px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .trans-slide-glide { animation: slideGlideIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .trans-flip-reveal { animation: flipRevealIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .trans-curtain-unfold { animation: curtainUnfoldIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .trans-zoom-cascade { animation: zoomCascadeIn 0.52s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+    /* Report Section Header Strip */
+    .report-header-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .report-title-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .brand-inline-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--header-navy);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 7px;
+      letter-spacing: 0.02em;
+    }
+
+    .report-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--text-primary);
+      letter-spacing: -0.015em;
+    }
+
+    .anim-style-badge {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #1d4ed8;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .meta-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .meta-chip {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      padding: 4px 10px;
+      border-radius: 7px;
+    }
+
+    .meta-chip strong {
+      color: var(--text-primary);
+      font-weight: 700;
+    }
+
+    .meta-chip.highlight {
+      background: #eff6ff;
+      border-color: #bfdbfe;
+      color: #1e40af;
+    }
+
+    /* ==========================================================================
+       5. KPI SUMMARY CARDS (USED ON FACTORY WISE & FACTORY DOWNTIME)
+       ========================================================================== */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .kpi-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: var(--radius-md);
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+      animation: kpiPopIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @keyframes kpiPopIn {
+      from { opacity: 0; transform: translateY(12px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .kpi-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .kpi-value {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--header-navy);
+      margin-top: 2px;
+    }
+
+    .kpi-sub {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: #475569;
+      margin-top: 1px;
+    }
+
+    .kpi-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      background: #eff6ff;
+      color: #1d4ed8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* ==========================================================================
+       6. ENTERPRISE MES TABLES & ROW-LEVEL ANIMATIONS
+       ========================================================================== */
+    .table-responsive {
+      width: 100%;
+      overflow-x: auto;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--tbl-border);
+      background: #ffffff;
+    }
+
+    .mes-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11.5px;
+      text-align: center;
+    }
+
+    .mes-table thead th {
+      background-color: var(--tbl-head-bg);
+      color: var(--tbl-head-text);
+      font-weight: 800;
+      padding: 8px 6px;
+      border: 1px solid #b8d1fa;
+      white-space: nowrap;
+      letter-spacing: 0.01em;
+    }
+
+    .mes-table tbody td {
+      padding: 7px 6px;
+      border: 1px solid #e6edf7;
+      color: var(--text-primary);
+      font-weight: 500;
+      white-space: nowrap;
+      transition: background-color 0.2s ease;
+    }
+
+    .mes-table tbody tr:hover td {
+      background-color: var(--tbl-row-hover);
+    }
+
+    .mes-table tbody td.text-left,
+    .mes-table thead th.text-left {
+      text-align: left;
+      padding-left: 10px;
+    }
+
+    .mes-table tfoot td {
+      background-color: #f8fafc;
+      font-weight: 800;
+      color: var(--text-primary);
+      padding: 8px 6px;
+      border: 1px solid #cbd5e1;
+      border-top: 2px solid #94a3b8;
+    }
+
+    .font-bold { font-weight: 700 !important; }
+    .font-extrabold { font-weight: 800 !important; }
+
+    /* Conditional Performance Cell Styling (Slide 1 only) */
+    .cell-mint {
+      background-color: var(--mint-bg) !important;
+      color: var(--mint-text) !important;
+      font-weight: 700 !important;
+    }
+    .cell-coral {
+      background-color: var(--coral-bg) !important;
+      color: var(--coral-text) !important;
+      font-weight: 700 !important;
+    }
+
+    .merged-cell {
+      background-color: #f8fafc !important;
+      font-weight: 800 !important;
+      color: var(--header-navy) !important;
+      vertical-align: middle;
+    }
+
+    /* Row Animation 1: Waterfall Cascade (Slide 1) */
+    @keyframes rowWaterfall {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .anim-waterfall {
+      opacity: 0;
+      animation: rowWaterfall 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Row Animation 2: Alternating Elastic Slide (Slides 2 & 7) */
+    @keyframes rowElasticLeft {
+      from { opacity: 0; transform: translateX(-24px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes rowElasticRight {
+      from { opacity: 0; transform: translateX(24px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    .anim-elastic-left {
+      opacity: 0;
+      animation: rowElasticLeft 0.48s cubic-bezier(0.34, 1.45, 0.64, 1) forwards;
+    }
+    .anim-elastic-right {
+      opacity: 0;
+      animation: rowElasticRight 0.48s cubic-bezier(0.34, 1.45, 0.64, 1) forwards;
+    }
+
+    /* Row Animation 3: 3D Perspective Flip-Unfold (Slides 3 & 8) */
+    @keyframes rowFlipUnfold {
+      from { opacity: 0; transform: perspective(700px) rotateX(-40deg); }
+      to { opacity: 1; transform: perspective(700px) rotateX(0deg); }
+    }
+    .anim-flip-row {
+      opacity: 0;
+      transform-origin: top center;
+      animation: rowFlipUnfold 0.52s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* ==========================================================================
+       7. SLIDE 4: MOTION ANALYSIS (DONUT SVG + ELEMENTAL BREAKDOWN)
+       ========================================================================== */
+    .motion-layout {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 20px;
+      align-items: stretch;
+      flex: 1;
+      padding: 6px 4px;
+    }
+
+    .donut-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: var(--radius-md);
+      padding: 16px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.03);
+    }
+
+    .donut-svg {
+      width: 100%;
+      max-width: 280px;
+      height: auto;
+      overflow: visible;
+    }
+
+    .donut-slice-group {
+      transform-box: view-box;
+      transform-origin: 150px 150px;
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), filter 0.24s ease;
+      cursor: pointer;
+    }
+    .donut-slice-group:hover {
+      transform: scale(1.038);
+      filter: brightness(1.05);
+    }
+    .donut-label-pill {
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      pointer-events: none;
+    }
+    .donut-label-pill.visible {
+      opacity: 1;
+    }
+
+    .motion-legend {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+      margin-top: 12px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .legend-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+
+    .motion-details-card {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .cycle-simulator-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+    }
+
+    .sim-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+
+    .sim-track {
+      width: 100%;
+      height: 12px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      display: flex;
+    }
+
+    .sim-phase-bar {
+      height: 100%;
+      transition: width 0.1s linear;
+    }
+
+    /* ==========================================================================
+       8. SLIDE 5: CAPACITY STUDY (TOP TABLE + BOTTOM PITCH DIAGRAM)
+       ========================================================================== */
+    .capacity-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .chart-section-card {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+    }
+
+    .chart-section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .chart-section-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--header-navy);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .chart-section-sub {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .grade-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 20px;
+      border-radius: 5px;
+      font-weight: 800;
+      font-size: 11px;
+    }
+    .grade-A { background: #dcfce7; color: #15803d; border: 1px solid #86efac; }
+    .grade-B { background: #dbeafe; color: #1d4ed8; border: 1px solid #93c5fd; }
+
+    .cap-bar-cell {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 110px;
+    }
+
+    .cap-bar-track {
+      flex: 1;
+      height: 7px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .cap-bar-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #2563eb, #38bdf8);
+      transition: width 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .cap-bar-fill.paired-fill {
+      background: linear-gradient(90deg, #0d9488, #2dd4bf);
+    }
+
+    .chart-canvas-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    .chart-svg {
+      width: 100%;
+      min-width: 780px;
+      height: auto;
+      display: block;
+    }
+
+    @keyframes barSpringRise {
+      0% { transform: scaleY(0); opacity: 0; }
+      75% { transform: scaleY(1.03); opacity: 1; }
+      100% { transform: scaleY(1); opacity: 1; }
+    }
+
+    .pitch-bar {
+      transform-box: fill-box;
+      transform-origin: center bottom;
+      animation: barSpringRise 0.72s cubic-bezier(0.22, 1, 0.36, 1) both;
+      transition: filter 0.2s ease;
+    }
+    .pitch-bar-group:hover .pitch-bar {
+      filter: brightness(1.08);
+    }
+
+    @keyframes lineStrokeDraw {
+      to { stroke-dashoffset: 0; }
+    }
+
+    .pitch-line-draw {
+      animation: lineStrokeDraw 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.28s forwards;
+    }
+
+    .chart-tooltip {
+      position: fixed;
+      z-index: 80;
+      pointer-events: none;
+      background: rgba(15, 23, 42, 0.94);
+      color: #ffffff;
+      padding: 6px 11px;
+      border-radius: 8px;
+      font-size: 11.5px;
+      font-weight: 600;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.24);
+      opacity: 0;
+      transition: opacity 0.15s ease;
+      white-space: nowrap;
+    }
+
+    /* ==========================================================================
+       9. SLIDE 6: SINGLE OPERATOR SKILL MATRIX (ANIMATED ID DROPDOWN)
+       ========================================================================== */
+    .skill-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .skill-dropdown-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 4px 10px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+
+    .skill-select {
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--header-navy);
+      background: #ffffff;
+      border: 1.5px solid #93c5fd;
+      border-radius: 7px;
+      padding: 4px 12px;
+      cursor: pointer;
+      outline: none;
+      transition: all 0.25s ease;
+    }
+
+    @keyframes dropdownPulse {
+      0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.45); }
+      50% { transform: scale(1.06); box-shadow: 0 0 0 6px rgba(37, 99, 235, 0); }
+      100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(37, 99, 235, 0); }
+    }
+
+    .skill-select.switching {
+      animation: dropdownPulse 0.45s ease;
+      border-color: #2563eb;
+      background: #eff6ff;
+    }
+
+    .skill-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .skill-info-card {
+      background: #ffffff;
+      border: 1px solid #dce6f5;
+      border-radius: 12px;
+      padding: 12px 16px;
+      min-height: 78px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.03);
+      animation: kpiPopIn 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .skill-card-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .skill-card-val {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--text-primary);
+      text-align: center;
+      margin: 4px 0;
+    }
+
+    .skill-primary-row td {
+      background-color: #f1f5f9 !important;
+      font-weight: 800 !important;
+    }
+
+    /* ==========================================================================
+       10. SLIDES 7 & 8: DOWNTIME REPORT HIGHLIGHTS
+       ========================================================================== */
+    .dt-peak-cell {
+      background-color: #fff7ed !important;
+      color: #c2410c !important;
+      font-weight: 700 !important;
+    }
+
+    /* ==========================================================================
+       11. BOTTOM-DOCKED NAVIGATION & 8-THEME GARMENTING PROGRESS ANIMATIONS
+       ========================================================================== */
+    .bottom-dock {
+      position: fixed;
+      bottom: 12px;
+      left: 20px;
+      right: 20px;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(191, 219, 254, 0.95);
+      border-radius: 16px;
+      box-shadow: var(--shadow-dock);
+      padding: 0 0 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      overflow: hidden;
+    }
+
+    /* 8-Theme 2D Vector Line Garmenting Progress Track along Top of Bottom Dock */
+    .dock-progress-stage {
+      position: relative;
+      width: 100%;
+      height: 40px;
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      border-bottom: 1px solid #dbeafe;
+      overflow: hidden;
+      box-shadow: inset 0 1px 4px rgba(15, 23, 42, 0.04);
+    }
+
+    #dockVectorCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      pointer-events: none;
+    }
+
+    .dock-progress-badge {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(15, 23, 42, 0.88);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(147, 197, 253, 0.45);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 11px;
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: 0.02em;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.18);
+      pointer-events: none;
+      z-index: 4;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dock-main-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 0 14px;
+    }
+
+    .dock-tabs {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .dock-tabs::-webkit-scrollbar { display: none; }
+
+    .dock-tab {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 9px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .dock-tab:hover {
+      background: #f1f5f9;
+      color: var(--header-navy);
+    }
+
+    .dock-tab.active {
+      background: var(--header-navy);
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(22, 50, 105, 0.24);
+    }
+
+    .tab-index {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      font-size: 10px;
+      font-weight: 800;
+      background: rgba(15, 23, 42, 0.08);
+      color: inherit;
+    }
+    .dock-tab.active .tab-index {
+      background: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+    }
+
+    .dock-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .transition-tag {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #0f766e;
+      background: #f0fdfa;
+      border: 1px solid #99f6e4;
+      padding: 4px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .ctrl-pill {
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.18s ease;
+    }
+    .ctrl-pill:hover {
+      background: #f1f5f9;
+      border-color: #94a3b8;
+    }
+    .ctrl-pill.active {
+      background: var(--header-navy);
+      color: #ffffff;
+      border-color: var(--header-navy);
+    }
+
+    .timer-group {
+      display: inline-flex;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 2px;
+    }
+
+    .timer-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 3px 7px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .timer-btn.active {
+      background: #ffffff;
+      color: var(--header-navy);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.12);
+    }
+
+    .sync-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #10b981;
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.25);
+    }
+
+    /* ==========================================================================
+       12. RESPONSIVE BREAKPOINTS
+       ========================================================================== */
+    @media (max-width: 1024px) {
+      .kpi-grid, .skill-cards-grid { grid-template-columns: repeat(2, 1fr); }
+      .motion-layout { grid-template-columns: 1fr; }
+      .app-shell { padding: 10px 12px 144px; }
+      .bottom-dock { left: 12px; right: 12px; }
+      .slide-card { max-height: calc(100vh - 218px); }
+    }
+
+    @media (max-width: 640px) {
+      .kpi-grid, .skill-cards-grid { grid-template-columns: 1fr; }
+      .transition-tag, .dock-progress-badge { display: none; }
+      .slide-card { padding: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Impressive 2D Vector Line-Art Garment-Tech Boot Loader Overlay -->
+  <div id="garmentBootLoader" role="status" aria-live="polite" title="Click anywhere to skip">
+    <div class="boot-hud-card">
+      <div class="boot-vector-wrap" id="bootVectorWrap">
+        <canvas id="bootVectorCanvas"></canvas>
+        <span class="boot-vector-badge">CAD VECTOR LINE ENGINE</span>
+      </div>
+
+      <div class="boot-brand-pill">
+        <span class="sync-dot"></span>
+        <span>SEWING IOT ENGINE</span>
+      </div>
+      <div class="boot-title">Sewing IOT</div>
+      <div class="boot-status-text" id="bootStatusText">Initializing Smart Needle Sensors (LINE NO 1)...</div>
+
+      <div class="boot-steps-row num">
+        <div class="boot-step-chip" id="bootStep1">1. IoT Needles</div>
+        <div class="boot-step-chip" id="bootStep2">2. SAM 3.30</div>
+        <div class="boot-step-chip" id="bootStep3">3. Pitch Chart</div>
+        <div class="boot-step-chip" id="bootStep4">4. Skill Matrix</div>
+      </div>
+
+      <div class="boot-bar-wrap">
+        <div class="boot-bar-fill" id="bootBarFill"></div>
+      </div>
+
+      <div class="boot-meta-row num">
+        <span>SAM 3.30 • 8 OPERATORS • 8 REPORTS</span>
+        <span class="boot-pct" id="bootPctText">0%</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pure White (#FFFFFF) 60fps Garmenting-Themed Animated Canvas Background -->
+  <canvas id="garmentBgCanvas"></canvas>
+
+  <!-- Floating Tooltip for Capacity Study & Pitch Diagram -->
+  <div id="chartTooltip" class="chart-tooltip num"></div>
+
+  <div class="app-shell">
+    <!-- Top Branding & SAM Header Bar (SMART LINE TELEMETRY removed) -->
+    <header class="top-brand-bar">
+      <div class="brand-left">
+        <div class="brand-emblem" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <g class="svg-needle-shaft">
+              <line x1="8" y1="2" x2="8" y2="15" stroke="#ffffff" stroke-width="2.3" stroke-linecap="round"/>
+            </g>
+            <path d="M3 16.5C6.5 14 10.5 19 14 16.5" stroke="#93c5fd" stroke-width="1.8" stroke-linecap="round"/>
+            <g class="svg-bobbin-wheel">
+              <circle cx="18" cy="18" r="4" stroke="#6ee7b7" stroke-width="1.6"/>
+              <line x1="18" y1="14" x2="18" y2="22" stroke="#6ee7b7" stroke-width="1.1"/>
+              <line x1="14" y1="18" x2="22" y2="18" stroke="#6ee7b7" stroke-width="1.1"/>
+            </g>
+          </svg>
+        </div>
+        <div class="brand-title-wrap">
+          <span class="brand-name">Sewing IOT</span>
+        </div>
+      </div>
+
+      <div class="brand-right num">
+        <div class="top-sam-badge" title="Total Garment Standard Allowed Minutes">
+          <span>GARMENT SAM:</span>
+          <span class="sam-val">3.30</span>
+        </div>
+        <span class="top-info-chip">Line: <strong>LINE NO 1</strong></span>
+        <span class="top-info-chip">Operators: <strong>8</strong></span>
+        <span class="top-info-chip">Line Target: <strong>100 Pcs/Hr</strong></span>
+      </div>
+    </header>
+
+    <!-- Main TV Slideshow Viewport -->
+    <main class="slideshow-viewport" id="slideshowViewport">
+      <section class="slide-card active" id="slide-0" aria-label="Hourly Production Report"></section>
+      <section class="slide-card" id="slide-1" aria-label="Floor Wise Report"></section>
+      <section class="slide-card" id="slide-2" aria-label="Factory Wise Report"></section>
+      <section class="slide-card" id="slide-3" aria-label="Motion Analysis"></section>
+      <section class="slide-card" id="slide-4" aria-label="Capacity Study"></section>
+      <section class="slide-card" id="slide-5" aria-label="Operator Skill Matrix"></section>
+      <section class="slide-card" id="slide-6" aria-label="Floor Wise Downtime"></section>
+      <section class="slide-card" id="slide-7" aria-label="Factory Wise Downtime"></section>
+    </main>
+
+    <!-- Bottom-Docked Navigation & Slideshow Controls (LIVE badge removed) -->
+    <nav class="bottom-dock" aria-label="Slideshow Navigation and Controls">
+      <!-- Top of Dock: 8-Theme 2D Vector Line Garmenting Progress Animation Stage -->
+      <div class="dock-progress-stage" id="dockProgressStage">
+        <canvas id="dockVectorCanvas"></canvas>
+        <span class="dock-progress-badge" id="dockProgressBadge">1/8 • Fabric Rolling</span>
+      </div>
+
+      <div class="dock-main-row">
+        <!-- Left Side: 8 Clickable Numbered Slide Tabs -->
+        <div class="dock-tabs" id="reportTabs">
+          <button class="dock-tab active" data-slide="0">
+            <span class="tab-index">1</span> Hourly Production
+          </button>
+          <button class="dock-tab" data-slide="1">
+            <span class="tab-index">2</span> Floor Wise
+          </button>
+          <button class="dock-tab" data-slide="2">
+            <span class="tab-index">3</span> Factory Wise
+          </button>
+          <button class="dock-tab" data-slide="3">
+            <span class="tab-index">4</span> Motion Analysis
+          </button>
+          <button class="dock-tab" data-slide="4">
+            <span class="tab-index">5</span> Capacity Study
+          </button>
+          <button class="dock-tab" data-slide="5">
+            <span class="tab-index">6</span> Skill Matrix
+          </button>
+          <button class="dock-tab" data-slide="6">
+            <span class="tab-index">7</span> Floor Downtime
+          </button>
+          <button class="dock-tab" data-slide="7">
+            <span class="tab-index">8</span> Factory Downtime
+          </button>
+        </div>
+
+        <!-- Right Side: Compact Slideshow Controls -->
+        <div class="dock-controls">
+          <span class="transition-tag" id="transitionBadge" title="Active Slide Transition Style">
+            ✦ Slide-Glide
+          </span>
+
+          <button class="ctrl-pill" id="btnBootLoader" title="Play Full-Screen Garmenting Boot Animation">
+            ✨ Loader
+          </button>
+
+          <button class="ctrl-pill" id="btnReplay" title="Replay Current Slide Animations (R)">
+            ↻ Replay
+          </button>
+
+          <button class="ctrl-pill" id="btnPrev" title="Previous Slide (Left Arrow)">
+            ◀ Prev
+          </button>
+
+          <button class="ctrl-pill active" id="btnPlayPause" title="Pause / Resume Auto-Slideshow (Space)">
+            ❚❚ Pause
+          </button>
+
+          <button class="ctrl-pill" id="btnNext" title="Next Slide (Right Arrow)">
+            Next ▶
+          </button>
+
+          <div class="timer-group" role="group" aria-label="Slide Duration Selector">
+            <button class="timer-btn" data-sec="8">8s</button>
+            <button class="timer-btn active" data-sec="12">12s</button>
+            <button class="timer-btn" data-sec="20">20s</button>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </div>
+
+  <script>
+    /**
+     * ============================================================================
+     * MODULE 1: 60FPS PURE WHITE (#FFFFFF) GARMENTING-THEMED ANIMATED CANVAS
+     * ============================================================================
+     */
+    (function initGarmentBackground() {
+      const canvas = document.getElementById('garmentBgCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let width = window.innerWidth;
+      let height = window.innerHeight;
+      let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      function resizeCanvas() {
+        width = window.innerWidth;
+        height = window.innerHeight;
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = width * dpr;
+        canvas.height = height * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      window.addEventListener('resize', resizeCanvas);
+      resizeCanvas();
+
+      const pointer = { x: width * 0.5, y: height * 0.5, tx: width * 0.5, ty: height * 0.5 };
+      window.addEventListener('mousemove', (e) => {
+        pointer.tx = e.clientX;
+        pointer.ty = e.clientY;
+      }, { passive: true });
+
+      const ripples = [];
+      window.addEventListener('click', (e) => {
+        ripples.push({ x: e.clientX, y: e.clientY, r: 8, alpha: 0.28 });
+      }, { passive: true });
+
+      const motifTypes = ['spool', 'button', 'bobbin', 'shears'];
+      const motifColors = [
+        'rgba(59, 130, 246, 0.14)',
+        'rgba(99, 102, 241, 0.13)',
+        'rgba(20, 184, 166, 0.14)',
+        'rgba(100, 116, 139, 0.12)'
+      ];
+      const motifs = Array.from({ length: 18 }, (_, i) => ({
+        type: motifTypes[i % motifTypes.length],
+        color: motifColors[i % motifColors.length],
+        x: (i * 193) % Math.max(width, 800),
+        y: (i * 137) % Math.max(height, 600),
+        vx: ((i % 2 === 0 ? 1 : -1) * (0.14 + (i % 4) * 0.05)),
+        vy: -(0.12 + (i % 3) * 0.05),
+        size: 22 + (i % 4) * 5,
+        angle: (i * 0.6) % (Math.PI * 2),
+        vAngle: ((i % 2 === 0 ? 1 : -1) * 0.004),
+        depth: 0.6 + (i % 3) * 0.4
+      }));
+
+      function drawSpool(ctx, s, color) {
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 1.4;
+        const w = s * 0.72;
+        const h = s * 0.92;
+        ctx.beginPath();
+        if (typeof ctx.roundRect === 'function') {
+          ctx.roundRect(-w / 2, -h / 2 + 3, w, h - 6, 3);
+        } else {
+          ctx.rect(-w / 2, -h / 2 + 3, w, h - 6);
+        }
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.moveTo(-w * 0.68, -h / 2);
+        ctx.lineTo(w * 0.68, -h / 2);
+        ctx.moveTo(-w * 0.68, h / 2);
+        ctx.lineTo(w * 0.68, h / 2);
+        ctx.stroke();
+
+        ctx.lineWidth = 1;
+        for (let y = -h / 2 + 7; y <= h / 2 - 7; y += 4.5) {
+          ctx.beginPath();
+          ctx.moveTo(-w / 2 + 2, y);
+          ctx.lineTo(w / 2 - 2, y + 2);
+          ctx.stroke();
+        }
+      }
+
+      function drawButton(ctx, s, color) {
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 1.4;
+        const r = s * 0.5;
+        ctx.beginPath();
+        ctx.arc(0, 0, r, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(0, 0, r * 0.74, 0, Math.PI * 2);
+        ctx.stroke();
+        const hr = r * 0.12;
+        const off = r * 0.28;
+        [[-off, -off], [off, -off], [-off, off], [off, off]].forEach(([hx, hy]) => {
+          ctx.beginPath();
+          ctx.arc(hx, hy, hr, 0, Math.PI * 2);
+          ctx.stroke();
+        });
+      }
+
+      function drawBobbin(ctx, s, color) {
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 1.35;
+        const r = s * 0.48;
+        ctx.beginPath();
+        ctx.arc(0, 0, r, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(0, 0, r * 0.3, 0, Math.PI * 2);
+        ctx.stroke();
+        for (let a = 0; a < Math.PI * 2; a += Math.PI / 3) {
+          ctx.beginPath();
+          ctx.arc(Math.cos(a) * r * 0.64, Math.sin(a) * r * 0.64, r * 0.08, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+      }
+
+      function drawShears(ctx, s, color) {
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.arc(-s * 0.35, -s * 0.22, s * 0.16, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(-s * 0.35, s * 0.22, s * 0.16, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(-s * 0.2, -s * 0.14);
+        ctx.lineTo(s * 0.55, s * 0.12);
+        ctx.moveTo(-s * 0.2, s * 0.14);
+        ctx.lineTo(s * 0.55, -s * 0.12);
+        ctx.stroke();
+      }
+
+      let t = 0;
+      function renderCanvas() {
+        t += 0.012;
+        pointer.x += (pointer.tx - pointer.x) * 0.05;
+        pointer.y += (pointer.ty - pointer.y) * 0.05;
+
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, width, height);
+
+        // Subtle woven textile grid
+        ctx.strokeStyle = 'rgba(203, 213, 225, 0.22)';
+        ctx.lineWidth = 0.7;
+        const gridStep = 44;
+        const offsetX = (t * 6) % gridStep;
+        const offsetY = (t * 4) % gridStep;
+        ctx.beginPath();
+        for (let gx = -gridStep + offsetX; gx < width + gridStep; gx += gridStep) {
+          ctx.moveTo(gx, 0);
+          ctx.lineTo(gx, height);
+        }
+        for (let gy = -gridStep + offsetY; gy < height + gridStep; gy += gridStep) {
+          ctx.moveTo(0, gy);
+          ctx.lineTo(width, gy);
+        }
+        ctx.stroke();
+
+        // Flowing Bezier Lockstitch & Overlock Waves
+        const waveConfigs = [
+          { yRatio: 0.18, amp: 24, freq: 0.0032, speed: 1.0, dash: [10, 7], color: 'rgba(59, 130, 246, 0.16)', width: 1.6 },
+          { yRatio: 0.48, amp: 30, freq: 0.0026, speed: -0.8, dash: [14, 9], color: 'rgba(99, 102, 241, 0.13)', width: 1.5 },
+          { yRatio: 0.80, amp: 22, freq: 0.0036, speed: 1.2, dash: [8, 6], color: 'rgba(20, 184, 166, 0.15)', width: 1.6 }
+        ];
+
+        waveConfigs.forEach((w) => {
+          ctx.save();
+          ctx.strokeStyle = w.color;
+          ctx.lineWidth = w.width;
+          ctx.setLineDash(w.dash);
+          ctx.lineDashOffset = -t * 36 * w.speed;
+          ctx.beginPath();
+          const baseY = height * w.yRatio;
+          for (let x = -20; x <= width + 20; x += 18) {
+            const y = baseY
+              + Math.sin(x * w.freq + t * w.speed) * w.amp
+              + Math.cos(x * w.freq * 0.5 - t * 0.6) * (w.amp * 0.45);
+            if (x === -20) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          }
+          ctx.stroke();
+          ctx.restore();
+        });
+
+        // Floating Garment Motifs
+        const pxOffset = (pointer.x - width * 0.5) * 0.02;
+        const pyOffset = (pointer.y - height * 0.5) * 0.02;
+
+        motifs.forEach((m) => {
+          m.x += m.vx;
+          m.y += m.vy;
+          m.angle += m.vAngle;
+
+          if (m.x < -50) m.x = width + 50;
+          if (m.x > width + 50) m.x = -50;
+          if (m.y < -50) m.y = height + 50;
+          if (m.y > height + 50) m.y = -50;
+
+          ctx.save();
+          ctx.translate(m.x + pxOffset * m.depth, m.y + pyOffset * m.depth);
+          ctx.rotate(m.angle);
+          if (m.type === 'spool') drawSpool(ctx, m.size, m.color);
+          else if (m.type === 'button') drawButton(ctx, m.size, m.color);
+          else if (m.type === 'bobbin') drawBobbin(ctx, m.size, m.color);
+          else drawShears(ctx, m.size, m.color);
+          ctx.restore();
+        });
+
+        // Interactive Click Ripples
+        for (let i = ripples.length - 1; i >= 0; i--) {
+          const rp = ripples[i];
+          rp.r += 2.6;
+          rp.alpha *= 0.96;
+          ctx.save();
+          ctx.strokeStyle = `rgba(37, 99, 235, ${rp.alpha.toFixed(3)})`;
+          ctx.lineWidth = 1.4;
+          ctx.setLineDash([6, 4]);
+          ctx.beginPath();
+          ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.restore();
+          if (rp.alpha < 0.01) ripples.splice(i, 1);
+        }
+
+        requestAnimationFrame(renderCanvas);
+      }
+      requestAnimationFrame(renderCanvas);
+    })();
+
+    /**
+     * ============================================================================
+     * MODULE 2: STRUCTURED SEWING IOT DATASET (ALL 8 REPORTS)
+     * ============================================================================
+     */
+    const MES_DATA = {
+      // SLIDE 1: Hourly Production Report (Operator Name + Operation Name, Hours 1..10, SAM 3.30)
+      hourlyReport: {
+        meta: {
+          unit: 'Unit-1',
+          line: 'LINE NO 1',
+          style: '1W849210',
+          garmentSam: '3.30',
+          operatorsCount: 8,
+          lineTargetHr: 100
+        },
+        rows: [
+          {
+            operatorName: 'KAVITHA DEVI',
+            operation: 'SHOULDER',
+            sam: 0.30,
+            hourlyTarget: 100,
+            hrs: [80, 82, 85, 95, 100, 102, 100, 102, 105, 98],
+            total: 949,
+            overallTotal: 949,
+            rowSpan: 1,
+            eff: 47.45
+          },
+          {
+            operatorName: 'PRIYA SHARMA',
+            operation: 'NECK RIB ATTACH',
+            sam: 0.50,
+            hourlyTarget: 100,
+            hrs: [75, 85, 90, 90, 100, 100, 100, 100, 100, 95],
+            total: 935,
+            overallTotal: 935,
+            rowSpan: 1,
+            eff: 77.92
+          },
+          {
+            operatorName: 'ANJALI PATEL',
+            operation: 'SLEEVE ATTACH',
+            sam: 0.80,
+            hourlyTarget: 50,
+            hrs: [38, 40, 42, 45, 48, 50, 50, 50, 50, 48],
+            total: 461,
+            overallTotal: 922,
+            rowSpan: 2,
+            eff: 61.47
+          },
+          {
+            operatorName: 'DEEPA NAIR',
+            operation: 'SLEEVE ATTACH',
+            sam: 0.80,
+            hourlyTarget: 50,
+            hrs: [38, 40, 42, 45, 48, 50, 50, 50, 50, 48],
+            total: 461,
+            overallTotal: null,
+            rowSpan: 0,
+            eff: 61.47
+          },
+          {
+            operatorName: 'SUNITA VERMA',
+            operation: 'SIDE SEAM',
+            sam: 0.85,
+            hourlyTarget: 50,
+            hrs: [37, 40, 42, 45, 48, 50, 50, 50, 50, 48],
+            total: 460,
+            overallTotal: 921,
+            rowSpan: 2,
+            eff: 65.17
+          },
+          {
+            operatorName: 'MEENA KUMARI',
+            operation: 'SIDE SEAM',
+            sam: 0.85,
+            hourlyTarget: 50,
+            hrs: [38, 40, 42, 45, 48, 50, 50, 50, 50, 48],
+            total: 461,
+            overallTotal: null,
+            rowSpan: 0,
+            eff: 65.31
+          },
+          {
+            operatorName: 'REKHA DAS',
+            operation: 'SLEEVE HEMMING',
+            sam: 0.50,
+            hourlyTarget: 100,
+            hrs: [75, 80, 80, 90, 100, 100, 100, 100, 98, 102],
+            total: 925,
+            overallTotal: 925,
+            rowSpan: 1,
+            eff: 77.08
+          },
+          {
+            operatorName: 'PREETHI K',
+            operation: 'BOTTOM HEMMING',
+            sam: 0.35,
+            hourlyTarget: 100,
+            hrs: [75, 80, 80, 90, 100, 100, 100, 100, 98, 102],
+            total: 925,
+            overallTotal: 925,
+            rowSpan: 1,
+            eff: 53.96
+          }
+        ],
+        footer: {
+          totalHrs: [75, 80, 80, 90, 100, 100, 100, 100, 98, 102],
+          grandTotal: 925,
+          overallTotal: 925,
+          effHrs: [51.56, 55.00, 55.00, 61.88, 68.75, 68.75, 68.75, 68.75, 67.38, 70.13],
+          avgEff: 63.59,
+          overallEff: 63.59
+        }
+      },
+
+      // SLIDE 2: Floor Wise Report (Hour-by-Hour H1-H10 across Lines 01-08)
+      floorReport: {
+        meta: {
+          unit: 'Unit-1',
+          floor: 'Floor A',
+          garmentSam: '3.30'
+        },
+        rows: [
+          { line: 'Line 01', style: '1W849210', h: [[75, 51.56], [80, 55.00], [80, 55.00], [90, 61.88], [100, 68.75], [100, 68.75], [100, 68.75], [100, 68.75], [98, 67.38], [102, 70.13]], totalPcs: 925, avgEff: 63.59 },
+          { line: 'Line 02', style: '1W849210', h: [[84, 57.75], [88, 60.50], [92, 63.25], [98, 67.38], [104, 71.50], [108, 74.25], [106, 72.88], [110, 75.63], [108, 74.25], [105, 72.19]], totalPcs: 1003, avgEff: 68.96 },
+          { line: 'Line 03', style: '1W849210', h: [[92, 63.25], [96, 66.00], [100, 68.75], [106, 72.88], [112, 77.00], [115, 79.06], [114, 78.38], [118, 81.13], [115, 79.06], [112, 77.00]], totalPcs: 1080, avgEff: 74.25 },
+          { line: 'Line 04', style: '1W849210', h: [[80, 55.00], [85, 58.44], [88, 60.50], [94, 64.63], [98, 67.38], [102, 70.13], [100, 68.75], [104, 71.50], [102, 70.13], [99, 68.06]], totalPcs: 952, avgEff: 65.45 },
+          { line: 'Line 05', style: '1W849210', h: [[96, 66.00], [102, 70.13], [105, 72.19], [112, 77.00], [116, 79.75], [120, 82.50], [118, 81.13], [122, 83.88], [120, 82.50], [116, 79.75]], totalPcs: 1127, avgEff: 77.48 },
+          { line: 'Line 06', style: '1W849210', h: [[88, 60.50], [92, 63.25], [95, 65.31], [100, 68.75], [105, 72.19], [108, 74.25], [106, 72.88], [110, 75.63], [108, 74.25], [104, 71.50]], totalPcs: 1016, avgEff: 69.85 },
+          { line: 'Line 07', style: '1W849210', h: [[100, 68.75], [105, 72.19], [108, 74.25], [114, 78.38], [120, 82.50], [124, 85.25], [122, 83.88], [126, 86.63], [124, 85.25], [120, 82.50]], totalPcs: 1163, avgEff: 79.96 },
+          { line: 'Line 08', style: '1W849210', h: [[86, 59.13], [90, 61.88], [94, 64.63], [98, 67.38], [102, 70.13], [106, 72.88], [104, 71.50], [108, 74.25], [106, 72.88], [102, 70.13]], totalPcs: 996, avgEff: 68.48 }
+        ],
+        footer: {
+          h: [[701, 60.24], [738, 63.42], [762, 65.48], [812, 69.78], [857, 73.65], [883, 75.88], [870, 74.77], [908, 78.03], [891, 76.57], [860, 73.91]],
+          totalPcs: 8262,
+          avgEff: 70.97
+        }
+      },
+
+      // SLIDE 3: Factory Wise Report (Floor A - Floor E, H1-H10, No Green Table Values)
+      factoryReport: {
+        meta: {
+          unit: 'Unit-1',
+          scope: 'All Floors (Floor A – Floor E)',
+          garmentSam: '3.30'
+        },
+        kpis: [
+          { label: 'Factory Output (10 Hrs)', value: 41680, suffix: ' Pcs', sub: '5 Active Sewing Floors' },
+          { label: 'Average Efficiency', value: 71.48, decimals: 2, suffix: '%', sub: 'Line Target: 100 Pcs/Hr' },
+          { label: 'Peak Output Floor', value: 8940, suffix: ' Pcs', sub: 'Floor D (76.83% Eff)' },
+          { label: 'Garment SAM', value: 3.30, decimals: 2, suffix: ' Min', sub: '8 Operations / Line' }
+        ],
+        rows: [
+          { floor: 'Floor A', h: [[701, 60.24], [738, 63.42], [762, 65.48], [812, 69.78], [857, 73.65], [883, 75.88], [870, 74.77], [908, 78.03], [891, 76.57], [860, 73.91]], totalPcs: 8262, avgEff: 70.97 },
+          { floor: 'Floor B', h: [[720, 61.88], [755, 64.88], [780, 67.03], [830, 71.33], [872, 74.94], [896, 77.00], [884, 75.97], [920, 79.06], [905, 77.77], [878, 75.45]], totalPcs: 8440, avgEff: 72.53 },
+          { floor: 'Floor C', h: [[680, 58.44], [712, 61.19], [735, 63.16], [785, 67.46], [824, 70.81], [848, 72.88], [836, 71.84], [870, 74.77], [852, 73.22], [826, 70.98]], totalPcs: 7968, avgEff: 68.48 },
+          { floor: 'Floor D', h: [[765, 65.74], [802, 68.92], [828, 71.16], [878, 75.45], [922, 79.23], [948, 81.47], [935, 80.35], [972, 83.53], [958, 82.33], [932, 80.09]], totalPcs: 8940, avgEff: 76.83 },
+          { floor: 'Floor E', h: [[690, 59.30], [724, 62.22], [748, 64.28], [796, 68.41], [836, 71.84], [860, 73.91], [848, 72.88], [882, 75.80], [865, 74.34], [821, 70.55]], totalPcs: 8070, avgEff: 69.35 }
+        ],
+        footer: {
+          h: [[3556, 61.12], [3731, 64.13], [3853, 66.22], [4101, 70.49], [4311, 74.09], [4435, 76.23], [4373, 75.16], [4552, 78.24], [4471, 76.85], [4317, 74.19]],
+          totalPcs: 41680,
+          avgEff: 71.48
+        }
+      },
+
+      // SLIDE 4: Motion Analysis (Calibrated to SAM 3.30)
+      motionReport: {
+        meta: {
+          unit: 'Unit-1',
+          line: 'LINE NO 1',
+          operation: 'FULL GARMENT CYCLE (8 OPS)',
+          garmentSam: '3.30',
+          totalCycleSec: 39.60
+        },
+        segments: [
+          { name: 'NEEDLE RUN TIME', pct: 37, sec: 14.65, color: '#4ade80', stroke: '#16a34a', desc: 'Active sewing needle stitch formation across 8 stations' },
+          { name: 'HANDLING TIME', pct: 30, sec: 11.88, color: '#3b82f6', stroke: '#1d4ed8', desc: 'Panel alignment, seam guidance & tension adjustment' },
+          { name: 'PICKUP & DISPOSE TIME', pct: 33, sec: 13.07, color: '#facc15', stroke: '#ca8a04', desc: 'Bundle pick-up, under-foot positioning & stack dispose' }
+        ]
+      },
+
+      // SLIDE 5: Capacity Study (Top Table of Capacity + Bottom Pitch Diagram)
+      capacityAndPitch: {
+        lineName: 'LINE NO 1',
+        garmentSam: '3.30',
+        lineCapacityHr: 100,
+        targetShift: 1000,
+        balanceEff: '97.1%',
+        operators: [
+          { opNo: 1, idNo: '1801', operatorName: 'KAVITHA DEVI', label: 'SHOULDER', grade: 'A', sam: 0.30, tgtHr: 100, sct: [18, 17, 18, 19, 18], avgCtMin: 0.30, cycleSec: 18.0, capHr: 200, paired: false },
+          { opNo: 2, idNo: '1802', operatorName: 'PRIYA SHARMA', label: 'NECK RIB ATTACH', grade: 'B', sam: 0.50, tgtHr: 100, sct: [30, 29, 31, 30, 30], avgCtMin: 0.50, cycleSec: 30.0, capHr: 120, paired: false },
+          { opNo: 3, idNo: '1803', operatorName: 'ANJALI PATEL', label: 'SLEEVE ATTACH', grade: 'B', sam: 0.80, tgtHr: 50, sct: [47, 48, 49, 48, 48], avgCtMin: 0.80, cycleSec: 48.0, capHr: 75, paired: true },
+          { opNo: 4, idNo: '1804', operatorName: 'DEEPA NAIR', label: 'SLEEVE ATTACH', grade: 'B', sam: 0.80, tgtHr: 50, sct: [48, 48, 47, 49, 48], avgCtMin: 0.80, cycleSec: 48.0, capHr: 75, paired: true },
+          { opNo: 5, idNo: '1805', operatorName: 'SUNITA VERMA', label: 'SIDE SEAM', grade: 'A', sam: 0.85, tgtHr: 50, sct: [50, 51, 52, 51, 51], avgCtMin: 0.85, cycleSec: 51.0, capHr: 71, paired: true },
+          { opNo: 6, idNo: '1806', operatorName: 'MEENA KUMARI', label: 'SIDE SEAM', grade: 'B', sam: 0.85, tgtHr: 50, sct: [51, 52, 51, 50, 51], avgCtMin: 0.85, cycleSec: 51.0, capHr: 71, paired: true },
+          { opNo: 7, idNo: '1807', operatorName: 'REKHA DAS', label: 'SLEEVE HEMMING', grade: 'A', sam: 0.50, tgtHr: 100, sct: [29, 30, 30, 31, 30], avgCtMin: 0.50, cycleSec: 30.0, capHr: 120, paired: false },
+          { opNo: 8, idNo: '1808', operatorName: 'PREETHI K', label: 'BOTTOM HEMMING', grade: 'A', sam: 0.35, tgtHr: 100, sct: [21, 20, 21, 22, 21], avgCtMin: 0.35, cycleSec: 21.0, capHr: 171, paired: false }
+        ]
+      },
+
+      // SLIDE 6: Single Operator Skill Matrix (8 Operator IDs 1801-1808)
+      skillMatrix: [
+        {
+          idNo: '1801',
+          name: 'KAVITHA DEVI',
+          doj: '2025-04-14',
+          grade: 'A',
+          skills: [
+            { op: 'SHOULDER', smv: 0.30, trg: 200, prd: 949, eff: 79.08, primary: true },
+            { op: 'NECK RIB ATTACH', smv: 0.50, trg: 120, prd: 612, eff: 72.50 },
+            { op: 'SLEEVE HEMMING', smv: 0.50, trg: 120, prd: 580, eff: 68.40 },
+            { op: 'BOTTOM HEMMING', smv: 0.35, trg: 171, prd: 810, eff: 74.15 },
+            { op: 'LABEL ATTACH', smv: 0.25, trg: 240, prd: 1120, eff: 81.20 }
+          ]
+        },
+        {
+          idNo: '1802',
+          name: 'PRIYA SHARMA',
+          doj: '2025-06-19',
+          grade: 'B',
+          skills: [
+            { op: 'NECK RIB ATTACH', smv: 0.50, trg: 120, prd: 935, eff: 77.92, primary: true },
+            { op: 'NECK RIB READY AND TURNOUT', smv: 0.20, trg: 300, prd: 1420, eff: 71.00 },
+            { op: 'SHOULDER', smv: 0.30, trg: 200, prd: 790, eff: 65.83 },
+            { op: 'NECK TOP STITCH', smv: 0.32, trg: 188, prd: 720, eff: 63.83 }
+          ]
+        },
+        {
+          idNo: '1803',
+          name: 'ANJALI PATEL',
+          doj: '2025-08-03',
+          grade: 'B',
+          skills: [
+            { op: 'SLEEVE ATTACH', smv: 0.80, trg: 75, prd: 461, eff: 61.47, primary: true },
+            { op: 'SLEEVE HEMMING', smv: 0.50, trg: 120, prd: 640, eff: 66.67 },
+            { op: 'SHOULDER', smv: 0.30, trg: 200, prd: 860, eff: 71.67 },
+            { op: 'ARMHOLE TOPSTITCH', smv: 0.45, trg: 133, prd: 510, eff: 59.80 }
+          ]
+        },
+        {
+          idNo: '1804',
+          name: 'DEEPA NAIR',
+          doj: '2025-09-11',
+          grade: 'B',
+          skills: [
+            { op: 'SLEEVE ATTACH', smv: 0.80, trg: 75, prd: 461, eff: 61.47, primary: true },
+            { op: 'SIDE SEAM', smv: 0.85, trg: 71, prd: 410, eff: 58.10 },
+            { op: 'BOTTOM HEMMING', smv: 0.35, trg: 171, prd: 745, eff: 67.25 },
+            { op: 'SLEEVE PEAK', smv: 0.32, trg: 188, prd: 690, eff: 61.17 }
+          ]
+        },
+        {
+          idNo: '1805',
+          name: 'SUNITA VERMA',
+          doj: '2025-02-28',
+          grade: 'A',
+          skills: [
+            { op: 'SIDE SEAM', smv: 0.85, trg: 71, prd: 460, eff: 65.17, primary: true },
+            { op: 'SLEEVE ATTACH', smv: 0.80, trg: 75, prd: 485, eff: 64.67 },
+            { op: 'SHOULDER', smv: 0.30, trg: 200, prd: 910, eff: 75.83 },
+            { op: 'CARE LABEL ATTACH', smv: 0.28, trg: 214, prd: 980, eff: 76.22 }
+          ]
+        },
+        {
+          idNo: '1806',
+          name: 'MEENA KUMARI',
+          doj: '2025-10-05',
+          grade: 'B',
+          skills: [
+            { op: 'SIDE SEAM', smv: 0.85, trg: 71, prd: 461, eff: 65.31, primary: true },
+            { op: 'SLEEVE HEMMING', smv: 0.50, trg: 120, prd: 615, eff: 64.06 },
+            { op: 'BOTTOM HEMMING', smv: 0.35, trg: 171, prd: 760, eff: 68.60 },
+            { op: 'SIDE SLIT TACK', smv: 0.35, trg: 171, prd: 680, eff: 61.38 }
+          ]
+        },
+        {
+          idNo: '1807',
+          name: 'REKHA DAS',
+          doj: '2025-03-17',
+          grade: 'A',
+          skills: [
+            { op: 'SLEEVE HEMMING', smv: 0.50, trg: 120, prd: 925, eff: 77.08, primary: true },
+            { op: 'BOTTOM HEMMING', smv: 0.35, trg: 171, prd: 1140, eff: 80.15 },
+            { op: 'NECK RIB ATTACH', smv: 0.50, trg: 120, prd: 690, eff: 71.88 },
+            { op: 'SHOULDER', smv: 0.30, trg: 200, prd: 980, eff: 81.67 }
+          ]
+        },
+        {
+          idNo: '1808',
+          name: 'PREETHI K',
+          doj: '2025-07-22',
+          grade: 'A',
+          skills: [
+            { op: 'BOTTOM HEMMING', smv: 0.35, trg: 171, prd: 925, eff: 53.96, primary: true },
+            { op: 'SLEEVE HEMMING', smv: 0.50, trg: 120, prd: 720, eff: 75.00 },
+            { op: 'SHOULDER', smv: 0.30, trg: 200, prd: 895, eff: 74.58 },
+            { op: 'BOTTOM RIB ATTACH', smv: 0.52, trg: 115, prd: 540, eff: 58.50 }
+          ]
+        }
+      ],
+
+      // SLIDE 7: Floor Wise Downtime Report (H1-H10, Mins & Per%)
+      floorDowntime: {
+        meta: {
+          unit: 'Unit-1',
+          floor: 'Floor A',
+          garmentSam: '3.30'
+        },
+        rows: [
+          { line: 'Line 01', planId: 'PLN/26/0901', h: [[12, 1.54], [38, 4.87], [28, 3.59], [34, 4.36], [6, 0.77], [26, 3.33], [45, 5.77], [20, 2.56], [24, 3.08], [18, 2.31]], totalMins: 251, avgPct: 3.22 },
+          { line: 'Line 02', planId: 'PLN/26/0902', h: [[4, 0.74], [8, 1.48], [14, 2.59], [9, 1.67], [16, 2.96], [11, 2.04], [8, 1.48], [10, 1.85], [15, 2.78], [12, 2.22]], totalMins: 107, avgPct: 1.98 },
+          { line: 'Line 03', planId: 'PLN/26/0903', h: [[18, 1.36], [52, 3.94], [44, 3.33], [68, 5.15], [41, 3.11], [32, 2.42], [29, 2.20], [36, 2.73], [30, 2.27], [25, 1.89]], totalMins: 375, avgPct: 2.84 },
+          { line: 'Line 04', planId: 'PLN/26/0904', h: [[10, 1.04], [24, 2.50], [18, 1.88], [48, 5.00], [16, 1.67], [22, 2.29], [42, 4.38], [30, 3.13], [35, 3.65], [20, 2.08]], totalMins: 265, avgPct: 2.76 },
+          { line: 'Line 05', planId: 'PLN/26/0905', h: [[0, 0.00], [10, 2.38], [6, 1.43], [18, 4.29], [4, 0.95], [8, 1.90], [7, 1.67], [9, 2.14], [5, 1.19], [6, 1.43]], totalMins: 73, avgPct: 1.74 },
+          { line: 'Line 06', planId: 'PLN/26/0906', h: [[3, 0.36], [14, 1.67], [15, 1.79], [36, 4.29], [14, 1.67], [11, 1.31], [26, 3.10], [13, 1.55], [16, 1.90], [12, 1.43]], totalMins: 160, avgPct: 1.91 },
+          { line: 'Line 07', planId: 'PLN/26/0907', h: [[0, 0.00], [21, 4.38], [32, 6.67], [14, 2.92], [12, 2.50], [4, 0.83], [6, 1.25], [8, 1.67], [9, 1.88], [7, 1.46]], totalMins: 113, avgPct: 2.36 },
+          { line: 'Line 08', planId: 'PLN/26/0908', h: [[4, 0.56], [28, 3.89], [11, 1.53], [34, 4.72], [22, 3.06], [46, 6.39], [25, 3.47], [20, 2.78], [26, 3.61], [18, 2.50]], totalMins: 234, avgPct: 3.25 }
+        ],
+        footer: {
+          h: [[51, 0.70], [195, 3.14], [168, 2.85], [261, 4.05], [131, 2.09], [160, 2.44], [188, 2.92], [146, 2.18], [160, 2.55], [118, 1.92]],
+          totalMins: 1578,
+          avgPct: 2.48
+        }
+      },
+
+      // SLIDE 8: Factory Wise Downtime Report (Floor A - Floor E, H1-H10)
+      factoryDowntime: {
+        meta: {
+          unit: 'Unit-1',
+          scope: 'All Floors (Floor A – Floor E)',
+          garmentSam: '3.30'
+        },
+        kpis: [
+          { label: 'Total Factory Downtime', value: 6950, suffix: ' Mins', sub: 'Across 5 Production Floors' },
+          { label: 'Average Downtime %', value: 2.41, decimals: 2, suffix: '%', sub: 'Target Threshold: < 3.00%' },
+          { label: 'Lowest Downtime Floor', value: 984, suffix: ' Mins', sub: 'Floor E (1.84% Avg)' },
+          { label: 'Peak Downtime Hour', value: 1039, suffix: ' Mins', sub: 'Hour 4 (3.62% Factory Avg)' }
+        ],
+        rows: [
+          { floor: 'Floor A', h: [[51, 0.70], [195, 3.14], [168, 2.85], [261, 4.05], [131, 2.09], [160, 2.44], [188, 2.92], [146, 2.18], [160, 2.55], [118, 1.92]], totalMins: 1578, avgPct: 2.48 },
+          { floor: 'Floor B', h: [[68, 1.15], [172, 2.75], [210, 3.25], [195, 3.05], [128, 2.02], [184, 2.88], [215, 3.32], [198, 3.08], [205, 3.18], [165, 2.58]], totalMins: 1740, avgPct: 2.73 },
+          { floor: 'Floor C', h: [[58, 1.25], [164, 2.68], [192, 3.10], [218, 3.45], [136, 2.15], [174, 2.78], [188, 2.95], [242, 3.72], [198, 3.12], [154, 2.45]], totalMins: 1724, avgPct: 2.77 },
+          { floor: 'Floor D', h: [[42, 0.85], [96, 1.85], [112, 2.15], [135, 2.55], [88, 1.68], [94, 1.78], [108, 2.05], [92, 1.75], [102, 1.92], [85, 1.62]], totalMins: 954, avgPct: 1.82 },
+          { floor: 'Floor E', h: [[34, 0.72], [82, 1.65], [124, 2.38], [230, 4.12], [95, 1.82], [104, 1.98], [118, 2.22], [96, 1.84], [112, 2.12], [89, 1.70]], totalMins: 984, avgPct: 2.06 }
+        ],
+        footer: {
+          h: [[253, 0.93], [709, 2.41], [806, 2.75], [1039, 3.44], [578, 1.95], [716, 2.37], [817, 2.69], [774, 2.51], [777, 2.58], [611, 2.05]],
+          totalMins: 6950,
+          avgPct: 2.41
+        }
+      }
+    };
+
+    /**
+     * ============================================================================
+     * MODULE 3: SMOOTH TABULAR NUMBER COUNT-UP ENGINE
+     * ============================================================================
+     */
+    function animateCountUp(el, target, options = {}) {
+      const {
+        duration = 820,
+        decimals = 0,
+        suffix = '',
+        formatComma = false,
+        delay = 0
+      } = options;
+
+      if (target === 0) {
+        el.textContent = (0).toFixed(decimals) + suffix;
+        return;
+      }
+
+      const startRender = () => {
+        const startTime = performance.now();
+        function step(now) {
+          const elapsed = now - startTime;
+          const progress = Math.min(elapsed / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          const current = target * eased;
+          let formatted = current.toFixed(decimals);
+          if (formatComma) {
+            const parts = formatted.split('.');
+            parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+            formatted = parts.join('.');
+          }
+          el.textContent = formatted + suffix;
+          if (progress < 1) {
+            requestAnimationFrame(step);
+          }
+        }
+        requestAnimationFrame(step);
+      };
+
+      if (delay > 0) {
+        setTimeout(startRender, delay);
+      } else {
+        startRender();
+      }
+    }
+
+    /**
+     * ============================================================================
+     * MODULE 4: SLIDE RENDERERS (ALL 8 REPORTS)
+     * ============================================================================
+     */
+    let slideshowIsPlaying = true;
+
+    // SLIDE 1: Hourly Production Report (Operator Name + Operation Name, Hours 1..10, SAM 3.30)
+    function renderSlide1(container) {
+      const { meta, rows, footer } = MES_DATA.hourlyReport;
+      const hours = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10'];
+
+      let rowsHtml = '';
+      rows.forEach((r, idx) => {
+        const delayMs = idx * 45;
+        const hrCells = r.hrs.map((val, hIdx) => {
+          const isHigh = val >= r.hourlyTarget;
+          const cls = isHigh ? 'cell-mint' : 'cell-coral';
+          return `<td class="${cls} count-num" data-val="${val}" data-delay="${delayMs + 110 + hIdx * 20}">0</td>`;
+        }).join('');
+
+        let overallCell = '';
+        if (r.rowSpan > 0) {
+          overallCell = `<td rowspan="${r.rowSpan}" class="merged-cell count-num" data-val="${r.overallTotal}" data-delay="${delayMs + 340}">0</td>`;
+        }
+
+        rowsHtml += `
+          <tr class="anim-waterfall" style="animation-delay: ${delayMs}ms">
+            <td class="text-left font-bold">${r.operatorName}</td>
+            <td class="text-left font-bold">${r.operation}</td>
+            <td>${r.sam.toFixed(2)}</td>
+            <td class="font-bold">${r.hourlyTarget}</td>
+            ${hrCells}
+            <td class="font-extrabold count-num" data-val="${r.total}" data-delay="${delayMs + 320}">0</td>
+            ${overallCell}
+            <td class="font-bold count-num" data-val="${r.eff}" data-dec="2" data-delay="${delayMs + 360}">0.00</td>
+          </tr>
+        `;
+      });
+
+      container.innerHTML = `
+        <div class="report-header-bar">
+          <div class="report-title-group">
+            <span class="brand-inline-tag">Sewing IOT</span>
+            <h1 class="report-title">Hourly Production Report</h1>
+            <span class="anim-style-badge">Waterfall + Conditional Mint/Coral Bloom</span>
+          </div>
+          <div class="meta-badges">
+            <span class="meta-chip">Unit: <strong>${meta.unit}</strong></span>
+            <span class="meta-chip">Line: <strong>${meta.line}</strong></span>
+            <span class="meta-chip">Style: <strong>${meta.style}</strong></span>
+            <span class="meta-chip highlight">Garment SAM: <strong>${meta.garmentSam}</strong></span>
+            <span class="meta-chip highlight">Line Target: <strong>${meta.lineTargetHr} Pcs/Hr</strong></span>
+          </div>
+        </div>
+        <div class="table-responsive">
+          <table class="mes-table num">
+            <thead>
+              <tr>
+                <th class="text-left">OPERATOR NAME</th>
+                <th class="text-left">OPERATION NAME</th>
+                <th>SAM</th>
+                <th>HOURLY TARGET</th>
+                ${hours.map(h => `<th>${h}</th>`).join('')}
+                <th>TOTAL</th>
+                <th>OVERALL TOTAL</th>
+                <th>EFF %</th>
+              </tr>
+            </thead>
+            <tbody>${rowsHtml}</tbody>
+            <tfoot>
+              <tr>
+                <td colspan="4" class="font-extrabold">TOTAL</td>
+                ${footer.totalHrs.map((v, i) => `<td class="count-num" data-val="${v}" data-delay="${440 + i * 22}">0</td>`).join('')}
+                <td class="font-extrabold count-num" data-val="${footer.grandTotal}" data-delay="680">0</td>
+                <td class="font-extrabold count-num" data-val="${footer.overallTotal}" data-delay="700">0</td>
+                <td class="font-extrabold">—</td>
+              </tr>
+              <tr>
+                <td colspan="4" class="font-extrabold">EFFICIENCY %</td>
+                ${footer.effHrs.map((v, i) => `<td class="count-num" data-val="${v}" data-dec="2" data-delay="${500 + i * 22}">0.00</td>`).join('')}
+                <td class="font-extrabold count-num" data-val="${footer.avgEff}" data-dec="2" data-delay="730">0.00</td>
+                <td class="font-extrabold count-num" data-val="${footer.overallEff}" data-dec="2" data-delay="750">0.00</td>
+                <td class="font-extrabold count-num" data-val="${footer.overallEff}" data-dec="2" data-delay="770">0.00</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      `;
+
+      container.querySelectorAll('.count-num').forEach((el) => {
+        animateCountUp(el, parseFloat(el.dataset.val), {
+          duration: 720,
+          decimals: parseInt(el.dataset.dec || '0', 10),
+          delay: parseInt(el.dataset.delay || '0', 10)
+        });
+      });
+    }
+
+    // SLIDE 2: Floor Wise Report (Hour-by-Hour H1-H10 across Lines 01-08)
+    function renderSlide2(container) {
+      const { meta, rows, footer } = MES_DATA.floorReport;
+      const hours = ['H1', 'H2', 'H3', 'H4', 'H5', 'H6', 'H7', 'H8', 'H9', 'H10'];
+
+      container.innerHTML = `
+        <div class="report-header-bar">
+          <div class="report-title-group">
+            <span class="brand-inline-tag">Sewing IOT</span>
+            <h1 class="report-title">Floor Wise Report</h1>
+            <span class="anim-style-badge">Alternating Elastic Slide + Hour-by-Hour Matrix</span>
+          </div>
+          <div class="meta-badges">
+            <span class="meta-chip"><strong>${meta.unit}</strong></span>
+            <span class="meta-chip highlight"><strong>${meta.floor}</strong></span>
+            <span class="meta-chip highlight">Garment SAM: <strong>${meta.garmentSam}</strong></span>
+          </div>
+        </div>
+        <div class="table-responsive">
+          <table class="mes-table num">
+            <thead>
+              <tr>
+                <th rowspan="2">Line</th>
+                <th rowspan="2">Style No</th>
+                ${hours.map(h => `<th colspan="2">${h}</th>`).join('')}
+                <th rowspan="2">Total Pcs</th>
+                <th rowspan="2">Average Efficiency %</th>
+              </tr>
+              <tr>
+                ${hours.map(() => `<th>Pcs</th><th>Eff%</th>`).join('')}
+              </tr>
+            </thead>
+            <tbody>
+              ${rows.map((r, rIdx) => {
+                const dirClass = rIdx % 2 === 0 ? 'anim-elastic-left' : 'anim-elastic-right';
+                return `
+                  <tr class="${dirClass}" style="animation-delay: ${rIdx * 45}ms">
+                    <td class="font-extrabold">${r.line}</td>
+                    <td class="font-bold" style="color:var(--text-secondary);">${r.style}</td>
+                    ${r.h.map(([pcs, eff], hIdx) => `
+                      <td class="floor-num" data-val="${pcs}" data-delay="${130 + rIdx * 32 + hIdx * 15}">0</td>
+                      <td class="floor-num" data-val="${eff}" data-dec="2" data-delay="${145 + rIdx * 32 + hIdx * 15}">0.00</td>
+                    `).join('')}
+                    <td class="font-extrabold floor-num" data-val="${r.totalPcs}" data-delay="${380 + rIdx * 32}">0</td>
+                    <td class="font-extrabold floor-num" data-val="${r.avgEff}" data-dec="2" data-delay="${410 + rIdx * 32}">0.00</td>
+                  </tr>
+                `;
+              }).join('')}
+            </tbody>
+            <tfoot>
+              <tr>
+                <td colspan="2" class="font-extrabold">Hourly Total</td>
+                ${footer.h.map(([pcs, eff], i) => `
+                  <td class="floor-num" data-val="${pcs}" data-delay="${460 + i * 20}">0</td>
+                  <td class="floor-num" data-val="${eff}" data-dec="2" data-delay="${480 + i * 20}">0.00</td>
+                `).join('')}
+                <td class="font-extrabold floor-num" data-val="${footer.totalPcs}" data-delay="680">0</td>
+                <td class="font-extrabold floor-num" data-val="${footer.avgEff}" data-dec="2" data-delay="710">0.00</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      `;
+
+      container.querySelectorAll('.floor-num').forEach((el) => {
+        animateCountUp(el, parseFloat(el.dataset.val), {
+          duration: 720,
+          decimals: parseInt(el.dataset.dec || '0', 10),
+          delay: parseInt(el.dataset.delay || '0', 10)
+        });
+      });
+    }
+
+    // SLIDE 3: Factory Wise Report (Floor A - Floor E, H1-H10, NO Green Table Highlights)
+    function renderSlide3(container) {
+      const { meta, kpis, rows, footer } = MES_DATA.factoryReport;
+      const hours = ['H1', 'H2', 'H3', 'H4', 'H5', 'H6', 'H7', 'H8', 'H9', 'H10'];
+
+      container.innerHTML = `
+        <div class="report-header-bar">
+          <div class="report-title-group">
+            <span class="brand-inline-tag">Sewing IOT</span>
+            <h1 class="report-title">Factory Wise Report</h1>
+            <span class="anim-style-badge">3D Flip-Unfold + KPI Roll-Up</span>
+          </div>
+          <div class="meta-badges">
+            <span class="meta-chip highlight"><strong>${meta.unit}</strong></span>
+            <span class="meta-chip"><strong>${meta.scope}</strong></span>
+            <span class="meta-chip highlight">Garment SAM: <strong>${meta.garmentSam}</strong></span>
+          </div>
+        </div>
+
+        <div class="kpi-grid num">
+          ${kpis.map((k, idx) => `
+            <div class="kpi-card" style="animation-delay: ${idx * 75}ms">
+              <div>
+                <div class="kpi-label">${k.label}</div>
+                <div class="kpi-value kpi-counter" data-val="${k.value}" data-dec="${k.decimals || 0}" data-suffix="${k.suffix}" data-delay="${90 + idx * 75}">0</div>
+                <div class="kpi-sub">${k.sub}</div>
+              </div>
+              <div class="kpi-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline>
+                  <polyline points="16 7 22 7 22 13"></polyline>
+                </svg>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+
+        <div class="table-responsive">
+          <table class="mes-table num">
+            <thead>
+              <tr>
+                <th rowspan="2">Floor Name</th>
+                ${hours.map(h => `<th colspan="2">${h}</th>`).join('')}
+                <th rowspan="2">Total Pcs</th>
+                <th rowspan="2">Average Efficiency %</th>
+              </tr>
+              <tr>
+                ${hours.map(() => `<th>Pcs</th><th>Eff%</th>`).join('')}
+              </tr>
+            </thead>
+            <tbody>
+              ${rows.map((r, rIdx) => `
+                <tr class="anim-flip-row" style="animation-delay: ${200 + rIdx * 80}ms">
+                  <td class="font-extrabold">${r.floor}</td>
+                  ${r.h.map(([pcs, eff], hIdx) => `
+                    <td class="fact-num" data-val="${pcs}" data-delay="${250 + rIdx * 60 + hIdx * 16}">0</td>
+                    <td class="fact-num" data-val="${eff}" data-dec="2" data-delay="${265 + rIdx * 60 + hIdx * 16}">0.00</td>
+                  `).join('')}
+                  <td class="font-extrabold fact-num" data-val="${r.totalPcs}" data-delay="${500 + rIdx * 60}">0</td>
+                  <td class="font-extrabold fact-num" data-val="${r.avgEff}" data-dec="2" data-delay="${530 + rIdx * 60}">0.00</td>
+                </tr>
+              `).join('')}
+            </tbody>
+            <tfoot>
+              <tr>
+                <td class="font-extrabold">Total</td>
+                ${footer.h.map(([pcs, eff], i) => `
+                  <td class="fact-num" data-val="${pcs}" data-delay="${600 + i * 20}">0</td>
+                  <td class="fact-num" data-val="${eff}" data-dec="2" data-delay="${620 + i * 20}">0.00</td>
+                `).join('')}
+                <td class="font-extrabold fact-num" data-val="${footer.totalPcs}" data-delay="840">0</td>
+                <td class="font-extrabold fact-num" data-val="${footer.avgEff}" data-dec="2" data-delay="870">0.00</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      `;
+
+      container.querySelectorAll('.kpi-counter').forEach((el) => {
+        animateCountUp(el, parseFloat(el.dataset.val), {
+          duration: 850,
+          decimals: parseInt(el.dataset.dec || '0', 10),
+          suffix: el.dataset.suffix || '',
+          formatComma: true,
+          delay: parseInt(el.dataset.delay || '0', 10)
+        });
+      });
+
+      container.querySelectorAll('.fact-num').forEach((el) => {
+        animateCountUp(el, parseFloat(el.dataset.val), {
+          duration: 780,
+          decimals: parseInt(el.dataset.dec || '0', 10),
+          delay: parseInt(el.dataset.delay || '0', 10)
+        });
+      });
+    }
+
+    // SLIDE 4: Motion Analysis (Calibrated to SAM 3.30)
+    let motionCycleAnimFrame = null;
+    let donutSweepAnimFrame = null;
+
+    // Builds an exact geometric annular sector path (0° = 12 o'clock top, clockwise)
+    function buildDonutWedgePath(cx, cy, outerR, innerR, startDeg, endDeg) {
+      const sweep = endDeg - startDeg;
+      if (sweep <= 0.05) return '';
+      const clampedEnd = sweep >= 359.98 ? startDeg + 359.98 : endDeg;
+      const actualSweep = clampedEnd - startDeg;
+      const largeArc = actualSweep > 180 ? 1 : 0;
+
+      const sRad = ((startDeg - 90) * Math.PI) / 180;
+      const eRad = ((clampedEnd - 90) * Math.PI) / 180;
+
+      const ox1 = cx + outerR * Math.cos(sRad);
+      const oy1 = cy + outerR * Math.sin(sRad);
+      const ox2 = cx + outerR * Math.cos(eRad);
+      const oy2 = cy + outerR * Math.sin(eRad);
+
+      const ix2 = cx + innerR * Math.cos(eRad);
+      const iy2 = cy + innerR * Math.sin(eRad);
+      const ix1 = cx + innerR * Math.cos(sRad);
+      const iy1 = cy + innerR * Math.sin(sRad);
+
+      return [
+        `M ${ox1.toFixed(2)} ${oy1.toFixed(2)}`,
+        `A ${outerR} ${outerR} 0 ${largeArc} 1 ${ox2.toFixed(2)} ${oy2.toFixed(2)}`,
+        `L ${ix2.toFixed(2)} ${iy2.toFixed(2)}`,
+        `A ${innerR} ${innerR} 0 ${largeArc} 0 ${ix1.toFixed(2)} ${iy1.toFixed(2)}`,
+        'Z'
+      ].join(' ');
+    }
+
+    function renderSlide4(container) {
+      if (motionCycleAnimFrame) {
+        cancelAnimationFrame(motionCycleAnimFrame);
+        motionCycleAnimFrame = null;
+      }
+      if (donutSweepAnimFrame) {
+        cancelAnimationFrame(donutSweepAnimFrame);
+        donutSweepAnimFrame = null;
+      }
+
+      const { meta, segments } = MES_DATA.motionReport;
+      const cx = 150;
+      const cy = 150;
+      const outerR = 132;
+      const innerR = 74;
+      const midR = (outerR + innerR) / 2;
+
+      let accDeg = 0;
+      const sliceSpecs = segments.map((seg, idx) => {
+        const startDeg = accDeg;
+        const sweepDeg = (seg.pct / 100) * 360;
+        const endDeg = startDeg + sweepDeg;
+        const midDeg = startDeg + sweepDeg / 2;
+        const midRad = ((midDeg - 90) * Math.PI) / 180;
+        accDeg = endDeg;
+
+        return {
+          idx,
+          seg,
+          startDeg,
+          endDeg,
+          midDeg,
+          lx: cx + midR * Math.cos(midRad),
+          ly: cy + midR * Math.sin(midRad),
+          textColor: idx === 1 ? '#ffffff' : '#0f172a'
+        };
+      });
+
+      const wedgesHtml = sliceSpecs.map((sp) => `
+        <g class="donut-slice-group">
+          <path
+            id="donutWedge${sp.idx}"
+            d=""
+            fill="url(#donutGrad${sp.idx})"
+            stroke="#ffffff"
+            stroke-width="2"
+            stroke-linejoin="round"
+          />
+        </g>
+      `).join('');
+
+      const labelsHtml = sliceSpecs.map((sp) => `
+        <g id="donutLabel${sp.idx}" class="donut-label-pill">
+          <text
+            x="${sp.lx.toFixed(1)}"
+            y="${(sp.ly - 4).toFixed(1)}"
+            text-anchor="middle"
+            font-size="13"
+            font-weight="900"
+            fill="${sp.textColor}"
+          >${sp.seg.pct}%</text>
+          <text
+            x="${sp.lx.toFixed(1)}"
+            y="${(sp.ly + 11).toFixed(1)}"
+            text-anchor="middle"
+            font-size="10.5"
+            font-weight="700"
+            fill="${sp.textColor}"
+          >(${sp.seg.sec.toFixed(2)}s)</text>
+        </g>
+      `).join('');
+
+      container.innerHTML = `
+        <div class="report-header-bar">
+          <div class="report-title-group">
+            <span class="brand-inline-tag">Sewing IOT</span>
+            <h1 class="report-title">Motion Analysis</h1>
+            <span class="anim-style-badge">Clockwise Radial Sweep + Cycle Simulator</span>
+          </div>
+          <div class="meta-badges">
+            <span class="meta-chip"><strong>${meta.unit}</strong></span>
+            <span class="meta-chip">Line: <strong>${meta.line}</strong></span>
+            <span class="meta-chip highlight">Garment SAM: <strong>${meta.garmentSam}</strong></span>
+            <span class="meta-chip">Scope: <strong>${meta.operation}</strong></span>
+          </div>
+        </div>
+
+        <div class="motion-layout">
+          <div class="donut-stage">
+            <svg class="donut-svg num" viewBox="0 0 300 300" aria-label="Motion Analysis Donut Chart">
+              <defs>
+                <linearGradient id="donutGrad0" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#86efac" />
+                  <stop offset="100%" stop-color="#22c55e" />
+                </linearGradient>
+                <linearGradient id="donutGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#93c5fd" />
+                  <stop offset="100%" stop-color="#2563eb" />
+                </linearGradient>
+                <linearGradient id="donutGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#fde047" />
+                  <stop offset="100%" stop-color="#eab308" />
+                </linearGradient>
+              </defs>
+
+              <circle cx="150" cy="150" r="${midR}" fill="none" stroke="#f1f5f9" stroke-width="${outerR - innerR}" />
+              ${wedgesHtml}
+
+              <circle cx="150" cy="150" r="${innerR - 2}" fill="#ffffff" stroke="#e2e8f0" stroke-width="2" />
+              <text x="150" y="139" text-anchor="middle" font-size="13" font-weight="700" fill="#64748b">Total (S)</text>
+              <text x="150" y="168" text-anchor="middle" font-size="25" font-weight="800" fill="#0f172a" id="donutCenterSec">0.00</text>
+
+              ${labelsHtml}
+            </svg>
+
+            <div class="motion-legend">
+              ${segments.map(s => `
+                <span class="legend-item">
+                  <span class="legend-dot" style="background:${s.color}; border:1px solid ${s.stroke};"></span>
+                  <span>${s.name}</span>
+                </span>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="motion-details-card" style="justify-content: space-between;">
+            <div class="table-responsive">
+              <table class="mes-table num">
+                <thead>
+                  <tr>
+                    <th class="text-left">Motion Element</th>
+                    <th>Share %</th>
+                    <th>Time (Sec)</th>
+                    <th class="text-left">Industrial Engineering Breakdown</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${segments.map((s, i) => `
+                    <tr class="anim-waterfall" style="animation-delay: ${140 + i * 90}ms">
+                      <td class="text-left font-bold">
+                        <span class="legend-dot" style="display:inline-block; margin-right:6px; background:${s.color};"></span>
+                        ${s.name}
+                      </td>
+                      <td class="font-extrabold">${s.pct}%</td>
+                      <td class="font-bold">${s.sec.toFixed(2)}s</td>
+                      <td class="text-left" style="white-space:normal; font-size:11px; color:var(--text-secondary);">${s.desc}</td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+                <tfoot>
+                  <tr>
+                    <td class="text-left font-extrabold">Total Observed Cycle (SAM 3.30)</td>
+                    <td class="font-extrabold">100%</td>
+                    <td class="font-extrabold">39.60s</td>
+                    <td class="text-left">Target Output @ 100%: 100 Pcs / Hr</td>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+
+            <div class="cycle-simulator-box num">
+              <div class="sim-header">
+                <span>Real-Time Sewing Cycle Simulation (39.60s Loop)</span>
+                <span id="simPhaseLabel" style="color:var(--header-navy);">Phase: Pickup (16.5%)</span>
+              </div>
+              <div class="sim-track">
+                <div class="sim-phase-bar" id="simBar0" style="width:0%; background:#facc15;"></div>
+                <div class="sim-phase-bar" id="simBar1" style="width:0%; background:#4ade80;"></div>
+                <div class="sim-phase-bar" id="simBar2" style="width:0%; background:#3b82f6;"></div>
+                <div class="sim-phase-bar" id="simBar3" style="width:0%; background:#f59e0b;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      const centerSecEl = container.querySelector('#donutCenterSec');
+      if (centerSecEl) {
+        animateCountUp(centerSecEl, meta.totalCycleSec, { duration: 1050, decimals: 2, delay: 80 });
+      }
+
+      // Synchronized 0° -> 360° clockwise radial sweep across all 3 annular wedges
+      const wedgeEls = sliceSpecs.map(sp => container.querySelector(`#donutWedge${sp.idx}`));
+      const labelEls = sliceSpecs.map(sp => container.querySelector(`#donutLabel${sp.idx}`));
+      const sweepStart = performance.now() + 80;
+      const sweepDuration = 1050;
+
+      function animateDonutSweep(now) {
+        if (!container.classList.contains('active')) {
+          donutSweepAnimFrame = null;
+          return;
+        }
+        const raw = Math.max(0, Math.min((now - sweepStart) / sweepDuration, 1));
+        const eased = 1 - Math.pow(1 - raw, 3);
+        const currentHeadDeg = eased * 360;
+
+        sliceSpecs.forEach((sp, i) => {
+          const wEl = wedgeEls[i];
+          const lEl = labelEls[i];
+          if (wEl) {
+            if (currentHeadDeg <= sp.startDeg) {
+              wEl.setAttribute('d', '');
+            } else {
+              const activeEnd = Math.min(currentHeadDeg, sp.endDeg);
+              wEl.setAttribute('d', buildDonutWedgePath(cx, cy, outerR, innerR, sp.startDeg, activeEnd));
+            }
+          }
+          if (lEl && currentHeadDeg >= sp.midDeg) {
+            lEl.classList.add('visible');
+          }
+        });
+
+        if (raw < 1) {
+          donutSweepAnimFrame = requestAnimationFrame(animateDonutSweep);
+        } else {
+          donutSweepAnimFrame = null;
+        }
+      }
+      donutSweepAnimFrame = requestAnimationFrame(animateDonutSweep);
+
+      const bar0 = container.querySelector('#simBar0');
+      const bar1 = container.querySelector('#simBar1');
+      const bar2 = container.querySelector('#simBar2');
+      const bar3 = container.querySelector('#simBar3');
+      const phaseLabel = container.querySelector('#simPhaseLabel');
+      const loopStart = performance.now();
+
+      function animateCycle(now) {
+        if (!container.classList.contains('active')) {
+          motionCycleAnimFrame = null;
+          return;
+        }
+        const cyclePct = (((now - loopStart) / 4800) % 1) * 100;
+        const p0 = Math.min(cyclePct, 16.5);
+        const p1 = Math.max(0, Math.min(cyclePct - 16.5, 37));
+        const p2 = Math.max(0, Math.min(cyclePct - 53.5, 30));
+        const p3 = Math.max(0, Math.min(cyclePct - 83.5, 16.5));
+
+        if (bar0) bar0.style.width = p0 + '%';
+        if (bar1) bar1.style.width = p1 + '%';
+        if (bar2) bar2.style.width = p2 + '%';
+        if (bar3) bar3.style.width = p3 + '%';
+
+        if (phaseLabel) {
+          if (cyclePct < 16.5) phaseLabel.textContent = 'Phase 1: Bundle Pickup (16.5%)';
+          else if (cyclePct < 53.5) phaseLabel.textContent = 'Phase 2: Needle Run Stitch (37%)';
+          else if (cyclePct < 83.5) phaseLabel.textContent = 'Phase 3: Seam Handling (30%)';
+          else phaseLabel.textContent = 'Phase 4: Stack Dispose (16.5%)';
+        }
+        motionCycleAnimFrame = requestAnimationFrame(animateCycle);
+      }
+      motionCycleAnimFrame = requestAnimationFrame(animateCycle);
+    }
+
+    // SLIDE 5: Capacity Study (Top: Table of Capacity | Bottom: Pitch Diagram)
+    function renderSlide5(container) {
+      const { lineName, garmentSam, lineCapacityHr, targetShift, balanceEff, operators } = MES_DATA.capacityAndPitch;
+      const maxCapHr = Math.max(...operators.map(o => o.capHr));
+
+      const capW = 920;
+      const capH = 295;
+      const cPadL = 56;
+      const cPadR = 36;
+      const cPadT = 44;
+      const cPadB = 108;
+      const cPlotW = capW - cPadL - cPadR;
+      const cPlotH = capH - cPadT - cPadB;
+      const cMaxY = 250;
+      const cStepX = cPlotW / (operators.length + 0.65);
+      const cBarW = Math.min(34, cStepX * 0.44);
+      const cLineY = cPadT + cPlotH * (1 - lineCapacityHr / cMaxY);
+      const cZeroY = cPadT + cPlotH;
+      const cFirstX = cPadL + cStepX * 0.5;
+      const cLastBarX = cPadL + cStepX * (operators.length - 0.5);
+      const cEndZeroX = cPadL + cStepX * (operators.length + 0.32);
+      const legendCaps = operators.map(o => o.capHr).join(' ');
+
+      container.innerHTML = `
+        <div class="report-header-bar">
+          <div class="report-title-group">
+            <span class="brand-inline-tag">Sewing IOT</span>
+            <h1 class="report-title">Capacity Study &amp; Pitch Diagram</h1>
+            <span class="anim-style-badge">Table of Capacity + Pitch Diagram</span>
+          </div>
+          <div class="meta-badges">
+            <span class="meta-chip highlight" id="slide5ScrollStatus">1/2 • Viewing Capacity Table</span>
+            <span class="meta-chip">Line: <strong>${lineName}</strong></span>
+            <span class="meta-chip highlight">SAM: <strong>${garmentSam}</strong></span>
+            <span class="meta-chip">Line Cap/Hr: <strong>${lineCapacityHr}</strong></span>
+          </div>
+        </div>
+
+        <div class="capacity-stack">
+          <!-- TOP SECTION: TABLE OF CAPACITY -->
+          <div class="chart-section-card">
+            <div class="chart-section-head">
+              <div class="chart-section-title">
+                <span>1. Table of Capacity</span>
+                <span style="font-size:12px; font-weight:700; color:#475569;">( ${lineName} | SAM: ${garmentSam} | Target/Hr: ${lineCapacityHr} | Target/Shift: ${targetShift} )</span>
+              </div>
+              <div class="chart-section-sub num">
+                8 Operators • Time Study (5 SCT Cycles) &amp; Hourly Capacity
+              </div>
+            </div>
+            <div class="table-responsive">
+              <table class="mes-table num">
+                <thead>
+                  <tr>
+                    <th rowspan="2">Op No.</th>
+                    <th rowspan="2">Id No.</th>
+                    <th rowspan="2" class="text-left">Operator Name</th>
+                    <th rowspan="2" class="text-left">Operation Name</th>
+                    <th rowspan="2">Grade</th>
+                    <th rowspan="2">SAM</th>
+                    <th rowspan="2">TGT / Hr</th>
+                    <th colspan="5">SCT Readings (Sec)</th>
+                    <th rowspan="2">Avg CT (Min)</th>
+                    <th rowspan="2">Capacity / Hr</th>
+                  </tr>
+                  <tr>
+                    <th>1</th><th>2</th><th>3</th><th>4</th><th>5</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${operators.map((op, idx) => {
+                    const barPct = Math.min(100, Math.round((op.capHr / maxCapHr) * 100));
+                    return `
+                      <tr class="anim-waterfall" style="animation-delay: ${idx * 45}ms">
+                        <td class="font-bold">${op.opNo}</td>
+                        <td class="font-bold" style="color:var(--text-secondary);">${op.idNo}</td>
+                        <td class="text-left font-bold">${op.operatorName}</td>
+                        <td class="text-left font-bold" style="color:var(--header-navy);">${op.label}</td>
+                        <td><span class="grade-badge grade-${op.grade}">${op.grade}</span></td>
+                        <td>${op.sam.toFixed(2)}</td>
+                        <td class="font-bold">${op.tgtHr}</td>
+                        ${op.sct.map(sec => `<td>${sec}</td>`).join('')}
+                        <td class="font-bold cap-ct-num" data-val="${op.avgCtMin}" data-delay="${140 + idx * 35}">0.00</td>
+                        <td>
+                          <div class="cap-bar-cell">
+                            <span class="font-extrabold cap-hr-num" data-val="${op.capHr}" data-delay="${160 + idx * 35}">0</span>
+                            <div class="cap-bar-track">
+                              <div class="cap-bar-fill ${op.paired ? 'paired-fill' : ''}" data-target-width="${barPct}%" data-delay="${200 + idx * 35}"></div>
+                            </div>
+                          </div>
+                        </td>
+                      </tr>
+                    `;
+                  }).join('')}
+                </tbody>
+                <tfoot>
+                  <tr>
+                    <td colspan="5" class="text-left font-extrabold">Line Summary (${operators.length} Operators)</td>
+                    <td class="font-extrabold">${garmentSam}</td>
+                    <td class="font-extrabold">${lineCapacityHr}</td>
+                    <td class="font-bold" style="color:var(--text-secondary);">Paired Stations: Sleeve Attach (×2), Side Seam (×2)</td>
+                    <td class="font-extrabold">0.41</td>
+                    <td class="font-extrabold" style="color:var(--header-navy);">Line Cap: ${lineCapacityHr} / Hr</td>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+          </div>
+
+          <!-- BOTTOM SECTION: PITCH DIAGRAM -->
+          <div class="chart-section-card" id="slide5PitchSection">
+            <div class="chart-section-head">
+              <div class="chart-section-title">
+                <span>2. Pitch Diagram — Capacity Study</span>
+                <span style="font-size:12px; font-weight:700; color:#475569;">( Operation Capacity vs Line Capacity per Hour )</span>
+              </div>
+              <div class="chart-section-sub num">
+                Balance Efficiency: <strong style="color:#15803d;">${balanceEff}</strong>
+              </div>
+            </div>
+            <div class="chart-canvas-wrap">
+              <svg class="chart-svg num" viewBox="0 0 ${capW} ${capH}" aria-label="Pitch Diagram - Capacity Study (LINE NO 1, SAM 3.30)">
+                <text x="${capW / 2}" y="17" text-anchor="middle" font-size="14.5" font-weight="800" fill="#334155">
+                  Capacity Study — Pitch Diagram
+                </text>
+                <text x="${capW / 2}" y="34" text-anchor="middle" font-size="13.5" font-weight="800" fill="#334155">
+                  ( ${lineName}, SAM ${garmentSam} )
+                </text>
+
+                <g transform="translate(${capW - 355}, 8)">
+                  <rect x="0" y="2" width="12" height="8" fill="#5B9BD5"/>
+                  <text x="16" y="10" font-size="10.5" font-weight="600" fill="#334155">
+                    Operation Capacity per Hour ${legendCaps}
+                  </text>
+                  <line x1="0" y1="22" x2="14" y2="22" stroke="#00B050" stroke-width="2.4"/>
+                  <text x="18" y="25" font-size="10.5" font-weight="600" fill="#334155">
+                    Line Capacity per Hour (${lineCapacityHr})
+                  </text>
+                </g>
+
+                <text x="16" y="${cPadT + cPlotH / 2}" transform="rotate(-90 16 ${cPadT + cPlotH / 2})" text-anchor="middle" font-size="11.5" font-weight="700" fill="#475569">
+                  Pieces per Hour
+                </text>
+
+                ${[0, 50, 100, 150, 200, 250].map(val => {
+                  const y = cPadT + cPlotH * (1 - val / cMaxY);
+                  return `
+                    <line x1="${cPadL}" y1="${y}" x2="${capW - cPadR}" y2="${y}" stroke="${val === 0 ? '#FF0000' : '#f1f5f9'}" stroke-width="${val === 0 ? '1.6' : '1'}"/>
+                    <text x="${cPadL - 10}" y="${y + 4}" text-anchor="end" font-size="11" font-weight="600" fill="#475569">${val}</text>
+                  `;
+                }).join('')}
+
+                ${operators.map((op, i) => {
+                  const cx = cPadL + cStepX * (i + 0.5);
+                  const bh = (op.capHr / cMaxY) * cPlotH;
+                  const by = cZeroY - bh;
+                  const tipText = `Op ${op.opNo} (${op.operatorName}) • ${op.label} | Capacity: ${op.capHr} pcs/hr | Cycle: ${op.cycleSec.toFixed(1)}s | SAM: ${op.sam.toFixed(2)}`;
+                  return `
+                    <g class="pitch-bar-group" data-tip="${tipText}" style="cursor:pointer;">
+                      <rect class="pitch-bar" style="animation-delay: ${80 + i * 65}ms" x="${cx - cBarW / 2}" y="${by}" width="${cBarW}" height="${bh}" fill="#5B9BD5"/>
+                      <text x="${cx}" y="${by - 7}" text-anchor="middle" font-size="13" font-weight="800" fill="#1e293b">${op.capHr}</text>
+                    </g>
+                  `;
+                }).join('')}
+
+                <polyline
+                  class="pitch-line-draw"
+                  fill="none"
+                  stroke="#00B050"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-dasharray="1400"
+                  stroke-dashoffset="1400"
+                  points="${cFirstX},${cLineY} ${cLastBarX},${cLineY} ${cEndZeroX},${cZeroY}"
+                />
+
+                <text x="${cEndZeroX + 12}" y="${cZeroY + 5}" text-anchor="middle" font-size="15" font-weight="800" fill="#FF0000">0</text>
+
+                ${operators.map((op, i) => {
+                  const cx = cPadL + cStepX * (i + 0.5);
+                  const labelY = cZeroY + 10;
+                  return `
+                    <text
+                      x="${cx}" y="${labelY}"
+                      transform="rotate(-90 ${cx} ${labelY})"
+                      text-anchor="end"
+                      dominant-baseline="middle"
+                      font-size="10.5"
+                      font-weight="700"
+                      fill="#1e293b"
+                    >${op.label}</text>
+                  `;
+                }).join('')}
+              </svg>
+            </div>
+          </div>
+        </div>
+      `;
+
+      container.querySelectorAll('.cap-ct-num').forEach((el) => {
+        animateCountUp(el, parseFloat(el.dataset.val), {
+          duration: 700,
+          decimals: 2,
+          delay: parseInt(el.dataset.delay || '0', 10)
+        });
+      });
+
+      container.querySelectorAll('.cap-hr-num').forEach((el) => {
+        animateCountUp(el, parseFloat(el.dataset.val), {
+          duration: 760,
+          decimals: 0,
+          delay: parseInt(el.dataset.delay || '0', 10)
+        });
+      });
+
+      requestAnimationFrame(() => {
+        container.querySelectorAll('.cap-bar-fill').forEach((bar) => {
+          const delay = parseInt(bar.dataset.delay || '0', 10);
+          setTimeout(() => {
+            bar.style.width = bar.dataset.targetWidth;
+          }, delay);
+        });
+      });
+
+      const tooltip = document.getElementById('chartTooltip');
+      container.querySelectorAll('.pitch-bar-group').forEach((bar) => {
+        bar.addEventListener('mousemove', (e) => {
+          tooltip.textContent = bar.dataset.tip;
+          tooltip.style.opacity = '1';
+          const maxLeft = Math.max(8, window.innerWidth - Math.min(360, window.innerWidth - 16));
+          tooltip.style.left = Math.max(8, Math.min(e.clientX + 12, maxLeft)) + 'px';
+          tooltip.style.top = Math.max(8, e.clientY - 36) + 'px';
+        });
+        bar.addEventListener('mouseleave', () => {
+          tooltip.style.opacity = '0';
+        });
+      });
+    }
+
+    // SLIDE 6: Operator Skill Matrix (Single Operator View + Animated Dropdown Cycling All 8 IDs)
+    let skillCycleInterval = null;
+    let currentSkillOpIdx = 0;
+
+    function renderSlide6(container) {
+      if (skillCycleInterval) {
+        clearInterval(skillCycleInterval);
+        skillCycleInterval = null;
+      }
+
+      const operators = MES_DATA.skillMatrix;
+
+      function renderSelectedOperator(opIdx, animateSelect = false) {
+        currentSkillOpIdx = (opIdx + operators.length) % operators.length;
+        const op = operators[currentSkillOpIdx];
+
+        container.innerHTML = `
+          <div class="report-header-bar">
+            <div class="report-title-group">
+              <span class="brand-inline-tag">Sewing IOT</span>
+              <h1 class="report-title">Operator Skill Matrix</h1>
+              <span class="anim-style-badge">Auto-Cycling ID Selector + Skill Matrix</span>
+            </div>
+
+            <div class="skill-toolbar" style="margin-bottom:0;">
+              <div class="skill-dropdown-wrap num">
+                <span style="font-size:11.5px; font-weight:700; color:var(--text-secondary);">Operator ID:</span>
+                <button type="button" class="ctrl-pill" id="btnPrevOp" title="Previous Operator ID" style="padding:4px 8px;">◀</button>
+                <select id="operatorIdSelect" class="skill-select ${animateSelect ? 'switching' : ''}" aria-label="Select Operator ID">
+                  ${operators.map((o, idx) => `
+                    <option value="${idx}" ${idx === currentSkillOpIdx ? 'selected' : ''}>${o.idNo}</option>
+                  `).join('')}
+                </select>
+                <button type="button" class="ctrl-pill" id="btnNextOp" title="Next Operator ID" style="padding:4px 8px;">▶</button>
+              </div>
+              <span class="meta-chip highlight num">Showing <strong>${currentSkillOpIdx + 1} / ${operators.length}</strong> Operators</span>
+            </div>
+          </div>
+
+          <div class="skill-cards-grid num">
+            <div class="skill-info-card" style="animation-delay: 20ms;">
+              <span class="skill-card-label">ID NO</span>
+              <div class="skill-card-val" style="color:var(--header-navy);">${op.idNo}</div>
+              <span style="height:6px;"></span>
+            </div>
+            <div class="skill-info-card" style="animation-delay: 75ms;">
+              <span class="skill-card-label">OPERATOR NAME</span>
+              <div class="skill-card-val">${op.name}</div>
+              <span style="height:6px;"></span>
+            </div>
+            <div class="skill-info-card" style="animation-delay: 130ms;">
+              <span class="skill-card-label">DOJ</span>
+              <div class="skill-card-val">${op.doj}</div>
+              <span style="height:6px;"></span>
+            </div>
+            <div class="skill-info-card" style="animation-delay: 185ms;">
+              <span class="skill-card-label">OPERATOR GRADE</span>
+              <div class="skill-card-val">
+                <span class="grade-badge grade-${op.grade}" style="width:34px; height:28px; font-size:16px;">${op.grade}</span>
+              </div>
+              <span style="height:6px;"></span>
+            </div>
+          </div>
+
+          <div class="table-responsive">
+            <table class="mes-table num">
+              <thead>
+                <tr>
+                  <th style="width:80px;">S.NO.</th>
+                  <th class="text-left">OPERATION NAME</th>
+                  <th>SMV</th>
+                  <th>TRG/Hr @ 100%</th>
+                  <th>ACT PRD</th>
+                  <th>ACT EFF%</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${op.skills.map((sk, sIdx) => `
+                  <tr class="anim-waterfall ${sk.primary ? 'skill-primary-row' : ''}" style="animation-delay: ${140 + sIdx * 65}ms">
+                    <td class="font-bold">${sIdx + 1}</td>
+                    <td class="text-left font-bold">${sk.op} ${sk.primary ? '<span style="font-size:10px; background:#dbeafe; color:#1e40af; padding:2px 7px; border-radius:999px; margin-left:6px;">ASSIGNED LINE OP</span>' : ''}</td>
+                    <td>${sk.smv.toFixed(2)}</td>
+                    <td class="skill-num" data-val="${sk.trg}" data-delay="${180 + sIdx * 55}">0</td>
+                    <td class="skill-num" data-val="${sk.prd}" data-delay="${210 + sIdx * 55}">0</td>
+                    <td class="font-extrabold skill-num" data-val="${sk.eff}" data-dec="2" data-delay="${240 + sIdx * 55}">0.00</td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        `;
+
+        container.querySelectorAll('.skill-num').forEach((el) => {
+          animateCountUp(el, parseFloat(el.dataset.val), {
+            duration: 650,
+            decimals: parseInt(el.dataset.dec || '0', 10),
+            delay: parseInt(el.dataset.delay || '0', 10)
+          });
+        });
+
+        const selectEl = container.querySelector('#operatorIdSelect');
+        if (selectEl) {
+          if (animateSelect) {
+            setTimeout(() => selectEl.classList.remove('switching'), 380);
+          }
+          selectEl.addEventListener('change', (e) => {
+            renderSelectedOperator(parseInt(e.target.value, 10), true);
+            restartSkillAutoCycle();
+          });
+        }
+
+        const btnPrevOp = container.querySelector('#btnPrevOp');
+        const btnNextOp = container.querySelector('#btnNextOp');
+        if (btnPrevOp) {
+          btnPrevOp.addEventListener('click', () => {
+            renderSelectedOperator(currentSkillOpIdx - 1, true);
+            restartSkillAutoCycle();
+          });
+        }
+        if (btnNextOp) {
+          btnNextOp.addEventListener('click', () => {
+            renderSelectedOperator(currentSkillOpIdx + 1, true);
+            restartSkillAutoCycle();
+          });
+        }
+      }
+
+      function restartSkillAutoCycle() {
+        if (skillCycleInterval) clearInterval(skillCycleInterval);
+        skillCycleInterval = setInterval(() => {
+          if (!container.classList.contains('active')) {
+            clearInterval(skillCycleInterval);
+            skillCycleInterval = null;
+            return;
+          }
+          if (!slideshowIsPlaying) return;
+          renderSelectedOperator(currentSkillOpIdx + 1, true);
+        }, 2800);
+      }
+
+      renderSelectedOperator(currentSkillOpIdx, false);
+      restartSkillAutoCycle();
+    }
+
+    // SLIDE 7: Floor Wise Downtime Report (H1-H10, Mins & Per%)
+    function renderSlide7(container) {
+      const { meta, rows, footer } = MES_DATA.floorDowntime;
+      const hours = ['H1', 'H2', 'H3', 'H4', 'H5', 'H6', 'H7', 'H8', 'H9', 'H10'];
+
+      container.innerHTML = `
+        <div class="report-header-bar">
+          <div class="report-title-group">
+            <span class="brand-inline-tag">Sewing IOT</span>
+            <h1 class="report-title">Floor Wise Downtime Report</h1>
+            <span class="anim-style-badge">Elastic Matrix + Peak Downtime Highlight</span>
+          </div>
+          <div class="meta-badges">
+            <span class="meta-chip"><strong>${meta.unit}</strong></span>
+            <span class="meta-chip highlight"><strong>${meta.floor}</strong></span>
+            <span class="meta-chip highlight">Garment SAM: <strong>${meta.garmentSam}</strong></span>
+          </div>
+        </div>
+        <div class="table-responsive">
+          <table class="mes-table num">
+            <thead>
+              <tr>
+                <th rowspan="2">Line</th>
+                <th rowspan="2">Plan Id</th>
+                ${hours.map(h => `<th colspan="2">${h}</th>`).join('')}
+                <th rowspan="2">Total Mins</th>
+                <th rowspan="2">Average Percentage %</th>
+              </tr>
+              <tr>
+                ${hours.map(() => `<th>Mins</th><th>Per%</th>`).join('')}
+              </tr>
+            </thead>
+            <tbody>
+              ${rows.map((r, rIdx) => {
+                const dirClass = rIdx % 2 === 0 ? 'anim-elastic-left' : 'anim-elastic-right';
+                return `
+                  <tr class="${dirClass}" style="animation-delay: ${rIdx * 45}ms">
+                    <td class="font-extrabold">${r.line}</td>
+                    <td class="font-bold" style="color:var(--text-secondary);">${r.planId}</td>
+                    ${r.h.map(([mins, pct], hIdx) => {
+                      const isHigh = mins >= 30;
+                      return `
+                        <td class="${isHigh ? 'dt-peak-cell' : ''} dt-num" data-val="${mins}" data-delay="${130 + rIdx * 32 + hIdx * 15}">0</td>
+                        <td class="${isHigh ? 'dt-peak-cell' : ''} dt-num" data-val="${pct}" data-dec="2" data-delay="${145 + rIdx * 32 + hIdx * 15}">0.00</td>
+                      `;
+                    }).join('')}
+                    <td class="font-extrabold dt-num" data-val="${r.totalMins}" data-delay="${380 + rIdx * 32}">0</td>
+                    <td class="font-extrabold dt-num" data-val="${r.avgPct}" data-dec="2" data-delay="${410 + rIdx * 32}">0.00</td>
+                  </tr>
+                `;
+              }).join('')}
+            </tbody>
+            <tfoot>
+              <tr>
+                <td colspan="2" class="font-extrabold">Total</td>
+                ${footer.h.map(([mins, pct], i) => `
+                  <td class="dt-num" data-val="${mins}" data-delay="${460 + i * 20}">0</td>
+                  <td class="dt-num" data-val="${pct}" data-dec="2" data-delay="${480 + i * 20}">0.00</td>
+                `).join('')}
+                <td class="font-extrabold dt-num" data-val="${footer.totalMins}" data-delay="680">0</td>
+                <td class="font-extrabold dt-num" data-val="${footer.avgPct}" data-dec="2" data-delay="710">0.00</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      `;
+
+      container.querySelectorAll('.dt-num').forEach((el) => {
+        animateCountUp(el, parseFloat(el.dataset.val), {
+          duration: 720,
+          decimals: parseInt(el.dataset.dec || '0', 10),
+          delay: parseInt(el.dataset.delay || '0', 10)
+        });
+      });
+    }
+
+    // SLIDE 8: Factory Wise Downtime Report (Floor A - Floor E, H1-H10)
+    function renderSlide8(container) {
+      const { meta, kpis, rows, footer } = MES_DATA.factoryDowntime;
+      const hours = ['H1', 'H2', 'H3', 'H4', 'H5', 'H6', 'H7', 'H8', 'H9', 'H10'];
+
+      container.innerHTML = `
+        <div class="report-header-bar">
+          <div class="report-title-group">
+            <span class="brand-inline-tag">Sewing IOT</span>
+            <h1 class="report-title">Factory Wise Downtime Report</h1>
+            <span class="anim-style-badge">3D Flip-Unfold + Factory Downtime Matrix</span>
+          </div>
+          <div class="meta-badges">
+            <span class="meta-chip highlight"><strong>${meta.unit}</strong></span>
+            <span class="meta-chip"><strong>${meta.scope}</strong></span>
+            <span class="meta-chip highlight">Garment SAM: <strong>${meta.garmentSam}</strong></span>
+          </div>
+        </div>
+
+        <div class="kpi-grid num">
+          ${kpis.map((k, idx) => `
+            <div class="kpi-card" style="animation-delay: ${idx * 75}ms">
+              <div>
+                <div class="kpi-label">${k.label}</div>
+                <div class="kpi-value kpi-counter" data-val="${k.value}" data-dec="${k.decimals || 0}" data-suffix="${k.suffix}" data-delay="${90 + idx * 75}">0</div>
+                <div class="kpi-sub">${k.sub}</div>
+              </div>
+              <div class="kpi-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+
+        <div class="table-responsive">
+          <table class="mes-table num">
+            <thead>
+              <tr>
+                <th rowspan="2">Floor Name</th>
+                ${hours.map(h => `<th colspan="2">${h}</th>`).join('')}
+                <th rowspan="2">Total Mins</th>
+                <th rowspan="2">Average Percentage %</th>
+              </tr>
+              <tr>
+                ${hours.map(() => `<th>Mins</th><th>Per%</th>`).join('')}
+              </tr>
+            </thead>
+            <tbody>
+              ${rows.map((r, rIdx) => `
+                <tr class="anim-flip-row" style="animation-delay: ${200 + rIdx * 80}ms">
+                  <td class="font-extrabold">${r.floor}</td>
+                  ${r.h.map(([mins, pct], hIdx) => `
+                    <td class="fact-dt-num" data-val="${mins}" data-delay="${250 + rIdx * 60 + hIdx * 16}">0</td>
+                    <td class="fact-dt-num" data-val="${pct}" data-dec="2" data-delay="${265 + rIdx * 60 + hIdx * 16}">0.00</td>
+                  `).join('')}
+                  <td class="font-extrabold fact-dt-num" data-val="${r.totalMins}" data-delay="${500 + rIdx * 60}">0</td>
+                  <td class="font-extrabold fact-dt-num" data-val="${r.avgPct}" data-dec="2" data-delay="${530 + rIdx * 60}">0.00</td>
+                </tr>
+              `).join('')}
+            </tbody>
+            <tfoot>
+              <tr>
+                <td class="font-extrabold">Total</td>
+                ${footer.h.map(([mins, pct], i) => `
+                  <td class="fact-dt-num" data-val="${mins}" data-delay="${600 + i * 20}">0</td>
+                  <td class="fact-dt-num" data-val="${pct}" data-dec="2" data-delay="${620 + i * 20}">0.00</td>
+                `).join('')}
+                <td class="font-extrabold fact-dt-num" data-val="${footer.totalMins}" data-delay="840">0</td>
+                <td class="font-extrabold fact-dt-num" data-val="${footer.avgPct}" data-dec="2" data-delay="870">0.00</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      `;
+
+      container.querySelectorAll('.kpi-counter').forEach((el) => {
+        animateCountUp(el, parseFloat(el.dataset.val), {
+          duration: 850,
+          decimals: parseInt(el.dataset.dec || '0', 10),
+          suffix: el.dataset.suffix || '',
+          formatComma: true,
+          delay: parseInt(el.dataset.delay || '0', 10)
+        });
+      });
+
+      container.querySelectorAll('.fact-dt-num').forEach((el) => {
+        animateCountUp(el, parseFloat(el.dataset.val), {
+          duration: 780,
+          decimals: parseInt(el.dataset.dec || '0', 10),
+          delay: parseInt(el.dataset.delay || '0', 10)
+        });
+      });
+    }
+
+    /**
+     * ============================================================================
+     * MODULE 5: 2D VECTOR LINE-ART BOOT LOADER + 8-THEME VECTOR PROGRESS ENGINE
+     * ============================================================================
+     */
+    const PROGRESS_VECTOR_THEMES = [
+      { key: 'fabric_roll', label: '1/8 • Fabric Rolling' },
+      { key: 'scissor', label: '2/8 • Scissor' },
+      { key: 'measuring_tape', label: '3/8 • Measuring Tape' },
+      { key: 'cutter', label: '4/8 • Rotary Cutter' },
+      { key: 'weaving', label: '5/8 • Weaving Shuttle' },
+      { key: 'bobbin', label: '6/8 • Bobbin Unwinding' },
+      { key: 'tailoring', label: '7/8 • Needle Stitching' },
+      { key: 'packing_tray', label: '8/8 • Packing Box in Tray' }
+    ];
+
+    /**
+     * High-Detail 2D Vector Line-Art Boot Loader (Bezier Curves, French Curves,
+     * Rotating Compass Splines, Flowing Thread Loops & Progressive Lockstitches)
+     */
+    function createBootVectorController() {
+      const canvas = document.getElementById('bootVectorCanvas');
+      const wrap = document.getElementById('bootVectorWrap');
+      if (!canvas || !wrap) {
+        return { setActive: () => {}, setProgress: () => {} };
+      }
+
+      const ctx = canvas.getContext('2d');
+      let w = 340;
+      let h = 176;
+      let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      function resizeBootCanvas() {
+        w = wrap.clientWidth || 340;
+        h = wrap.clientHeight || 176;
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = w * dpr;
+        canvas.height = h * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      window.addEventListener('resize', resizeBootCanvas);
+      resizeBootCanvas();
+
+      // Evaluates a point on a cubic Bezier curve for traveling vector light nodes
+      function cubicBezierPoint(t, p0, p1, p2, p3) {
+        const u = 1 - t;
+        const tt = t * t;
+        const uu = u * u;
+        const uuu = uu * u;
+        const ttt = tt * t;
+        return {
+          x: uuu * p0.x + 3 * uu * t * p1.x + 3 * u * tt * p2.x + ttt * p3.x,
+          y: uuu * p0.y + 3 * uu * t * p1.y + 3 * u * tt * p2.y + ttt * p3.y
+        };
+      }
+
+      let isActive = true;
+      let loadRatio = 0;
+      let timeSec = 0;
+
+      function renderBootVector() {
+        requestAnimationFrame(renderBootVector);
+        if (!isActive) return;
+
+        timeSec += 0.024;
+        ctx.clearRect(0, 0, w, h);
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+
+        const cx = w * 0.5;
+        const cy = h * 0.54;
+
+        // 1. Subtle Blueprint Engineering Grid & Corner Registration Crosshairs
+        ctx.strokeStyle = 'rgba(147, 197, 253, 0.25)';
+        ctx.lineWidth = 0.8;
+        const step = 24;
+        ctx.beginPath();
+        for (let gx = (cx % step); gx < w; gx += step) {
+          ctx.moveTo(gx, 0);
+          ctx.lineTo(gx, h);
+        }
+        for (let gy = (cy % step); gy < h; gy += step) {
+          ctx.moveTo(0, gy);
+          ctx.lineTo(w, gy);
+        }
+        ctx.stroke();
+
+        // Corner CAD crosshairs
+        ctx.strokeStyle = 'rgba(37, 99, 235, 0.35)';
+        ctx.lineWidth = 1.2;
+        [[18, 18], [w - 18, 18], [18, h - 18], [w - 18, h - 18]].forEach(([px, py]) => {
+          ctx.beginPath();
+          ctx.moveTo(px - 6, py);
+          ctx.lineTo(px + 6, py);
+          ctx.moveTo(px, py - 6);
+          ctx.lineTo(px, py + 6);
+          ctx.stroke();
+        });
+
+        // 2. Rotating Concentric Drafting Compass Arcs & French Curve Splines
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(timeSec * 0.35);
+        ctx.strokeStyle = 'rgba(59, 130, 246, 0.24)';
+        ctx.lineWidth = 1.25;
+        ctx.setLineDash([14, 8, 3, 8]);
+        ctx.beginPath();
+        ctx.arc(0, 0, 86, 0, Math.PI * 2);
+        ctx.stroke();
+
+        ctx.rotate(-timeSec * 0.72);
+        ctx.strokeStyle = 'rgba(16, 185, 129, 0.28)';
+        ctx.setLineDash([22, 10]);
+        ctx.beginPath();
+        ctx.arc(0, 0, 72, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+
+        // 3. Flowing Bezier Thread Ribbons with Graceful Loops & Turns
+        const ribbons = [
+          {
+            p0: { x: 14, y: cy - 38 },
+            p1: { x: cx - 95, y: cy - 105 + Math.sin(timeSec * 2) * 14 },
+            p2: { x: cx + 95, y: cy + 95 + Math.cos(timeSec * 2) * 14 },
+            p3: { x: w - 14, y: cy + 28 },
+            color: 'rgba(37, 99, 235, 0.32)',
+            dotColor: '#2563eb',
+            speed: 0.42
+          },
+          {
+            p0: { x: 14, y: cy + 42 },
+            p1: { x: cx - 75, y: cy + 100 + Math.cos(timeSec * 1.8) * 12 },
+            p2: { x: cx + 75, y: cy - 92 + Math.sin(timeSec * 1.8) * 12 },
+            p3: { x: w - 14, y: cy - 34 },
+            color: 'rgba(14, 165, 233, 0.34)',
+            dotColor: '#0284c7',
+            speed: 0.56
+          }
+        ];
+
+        ribbons.forEach((rb, idx) => {
+          ctx.save();
+          ctx.strokeStyle = rb.color;
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.moveTo(rb.p0.x, rb.p0.y);
+          ctx.bezierCurveTo(rb.p1.x, rb.p1.y, rb.p2.x, rb.p2.y, rb.p3.x, rb.p3.y);
+          ctx.stroke();
+
+          // Traveling vector node tracing along the Bezier curve
+          const u = ((timeSec * rb.speed + idx * 0.45) % 1);
+          const pt = cubicBezierPoint(u, rb.p0, rb.p1, rb.p2, rb.p3);
+          ctx.fillStyle = rb.dotColor;
+          ctx.beginPath();
+          ctx.arc(pt.x, pt.y, 3.6, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.strokeStyle = rb.dotColor;
+          ctx.lineWidth = 1.1;
+          ctx.beginPath();
+          ctx.arc(pt.x, pt.y, 7 + Math.sin(timeSec * 6) * 1.5, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.restore();
+        });
+
+        // 4. Self-Drawing Garment Pattern Block (French Curve Armholes & Collar Splines)
+        ctx.save();
+        ctx.translate(cx, cy + 4);
+        ctx.scale(0.84, 0.84);
+        const garmentPath = new Path2D();
+        // Collar front scoop curve
+        garmentPath.moveTo(-24, -56);
+        garmentPath.quadraticCurveTo(0, -38, 24, -56);
+        // Right shoulder & sleeve turn
+        garmentPath.lineTo(62, -42);
+        garmentPath.quadraticCurveTo(74, -22, 82, -4);
+        garmentPath.lineTo(58, 8);
+        // Right French-curve armhole turn
+        garmentPath.bezierCurveTo(48, -10, 44, 6, 44, 20);
+        // Right side seam & curved hem
+        garmentPath.lineTo(44, 62);
+        garmentPath.quadraticCurveTo(0, 68, -44, 62);
+        // Left side seam & French-curve armhole turn
+        garmentPath.lineTo(-44, 20);
+        garmentPath.bezierCurveTo(-44, 6, -48, -10, -58, 8);
+        garmentPath.lineTo(-82, -4);
+        garmentPath.quadraticCurveTo(-74, -22, -62, -42);
+        garmentPath.closePath();
+
+        // Faint blueprint under-trace
+        ctx.strokeStyle = 'rgba(22, 50, 105, 0.15)';
+        ctx.lineWidth = 1.5;
+        ctx.stroke(garmentPath);
+
+        // Progressive crisp navy vector line draw (0% -> 100%)
+        const totalPerimeter = 520;
+        const drawLen = Math.max(24, loadRatio * totalPerimeter);
+        ctx.strokeStyle = '#163269';
+        ctx.lineWidth = 2.4;
+        ctx.setLineDash([drawLen, totalPerimeter]);
+        ctx.stroke(garmentPath);
+        ctx.setLineDash([]);
+
+        // Center grainline vector arrow & chest dart curves
+        ctx.strokeStyle = 'rgba(37, 99, 235, 0.55)';
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.moveTo(0, -28);
+        ctx.lineTo(0, 48);
+        ctx.moveTo(-4, -22);
+        ctx.lineTo(0, -28);
+        ctx.lineTo(4, -22);
+        ctx.moveTo(-4, 42);
+        ctx.lineTo(0, 48);
+        ctx.lineTo(4, 42);
+        ctx.stroke();
+
+        // 5. Oscillating Vector Sewing Needle Stitching Collar Seam
+        const needleTipY = -54 + Math.sin(timeSec * 12) * 10;
+        ctx.strokeStyle = '#f59e0b';
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.moveTo(-36, -84);
+        ctx.bezierCurveTo(-18, -94, -14, needleTipY - 8, 0, needleTipY - 4);
+        ctx.lineTo(0, -47);
+        ctx.stroke();
+
+        ctx.strokeStyle = '#1e293b';
+        ctx.lineWidth = 2.6;
+        ctx.beginPath();
+        ctx.moveTo(0, needleTipY - 26);
+        ctx.lineTo(0, needleTipY - 10);
+        ctx.stroke();
+
+        ctx.strokeStyle = '#2563eb';
+        ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        ctx.moveTo(0, needleTipY - 10);
+        ctx.lineTo(0, needleTipY);
+        ctx.stroke();
+
+        ctx.fillStyle = '#ffffff';
+        ctx.strokeStyle = '#1d4ed8';
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.arc(0, needleTipY - 4, 1.6, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        if (needleTipY > -48) {
+          ctx.strokeStyle = 'rgba(16, 185, 129, 0.85)';
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.arc(0, -47, 4.5, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+
+        ctx.restore();
+      }
+      requestAnimationFrame(renderBootVector);
+
+      return {
+        setActive(flag) { isActive = flag; },
+        setProgress(ratio) { loadRatio = ratio; }
+      };
+    }
+
+    /**
+     * High-Detail 8-Theme 2D Vector Line-Art Progress Engine along Top of Bottom Dock
+     * Renders expressive curves, turns, spirals, sine waves & vector garment tools at 60fps
+     */
+    function createDockVectorController() {
+      const canvas = document.getElementById('dockVectorCanvas');
+      const stage = document.getElementById('dockProgressStage');
+      if (!canvas || !stage) {
+        return { setTheme: () => {}, update: () => {} };
+      }
+
+      const ctx = canvas.getContext('2d');
+      let w = stage.clientWidth || window.innerWidth || 800;
+      let h = stage.clientHeight || 40;
+      let dpr = Math.min(window.devicePixelRatio || 1, 2);
+      let activeKey = 'fabric_roll';
+
+      function resizeDockCanvas() {
+        w = Math.max(stage.clientWidth || window.innerWidth || 600, 240);
+        h = Math.max(stage.clientHeight || 40, 36);
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = w * dpr;
+        canvas.height = h * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      window.addEventListener('resize', resizeDockCanvas);
+      resizeDockCanvas();
+
+      // Helper: draws a smooth undulating vector wave between xStart and xEnd
+      function drawWaveCurve(xStart, xEnd, yBase, amp, freq, phase, color, lineWidth, dash = []) {
+        if (xEnd <= xStart) return;
+        ctx.save();
+        ctx.strokeStyle = color;
+        ctx.lineWidth = lineWidth;
+        ctx.setLineDash(dash);
+        ctx.beginPath();
+        for (let x = xStart; x <= xEnd; x += 4) {
+          const y = yBase + Math.sin(x * freq + phase) * amp;
+          if (x === xStart) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.lineTo(xEnd, yBase + Math.sin(xEnd * freq + phase) * amp);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      return {
+        setTheme(key) {
+          activeKey = key || 'fabric_roll';
+        },
+        update(ratio, timeSec) {
+          ctx.clearRect(0, 0, w, h);
+          ctx.lineCap = 'round';
+          ctx.lineJoin = 'round';
+
+          const padL = 26;
+          const padR = 195; // keeps clear of the right-side countdown pill
+          const usableW = Math.max(120, w - padL - padR);
+          const actorX = padL + Math.max(0, Math.min(1, ratio)) * usableW;
+          const midY = h * 0.52;
+
+          // Subtle baseline engineering guide across full dock
+          ctx.strokeStyle = 'rgba(203, 213, 225, 0.55)';
+          ctx.lineWidth = 1;
+          ctx.setLineDash([4, 6]);
+          ctx.beginPath();
+          ctx.moveTo(12, h - 10);
+          ctx.lineTo(w - 12, h - 10);
+          ctx.stroke();
+          ctx.setLineDash([]);
+
+          // ------------------------------------------------------------------
+          // 1. FABRIC ROLLING: Archimedean Spiral Bolt + Multi-Curve Drape Waves
+          // ------------------------------------------------------------------
+          if (activeKey === 'fabric_roll') {
+            drawWaveCurve(12, actorX - 8, midY + 9, 3.0, 0.045, -timeSec * 4, '#1d4ed8', 2.0);
+            drawWaveCurve(12, actorX - 8, midY + 5, 3.0, 0.045, -timeSec * 4 + 0.6, '#3b82f6', 1.4);
+            drawWaveCurve(12, actorX - 8, midY + 1, 3.0, 0.045, -timeSec * 4 + 1.2, '#93c5fd', 1.1, [6, 4]);
+
+            ctx.save();
+            ctx.translate(actorX, midY - 1);
+            ctx.strokeStyle = '#163269';
+            ctx.lineWidth = 2.0;
+            ctx.beginPath();
+            ctx.arc(0, 0, 12, 0, Math.PI * 2);
+            ctx.stroke();
+
+            ctx.save();
+            ctx.rotate(timeSec * 5);
+            ctx.strokeStyle = '#2563eb';
+            ctx.lineWidth = 1.4;
+            ctx.beginPath();
+            for (let a = 0; a <= Math.PI * 4.2; a += 0.25) {
+              const r = 2 + (a / (Math.PI * 4.2)) * 9;
+              const sx = Math.cos(a) * r;
+              const sy = Math.sin(a) * r;
+              if (a === 0) ctx.moveTo(sx, sy);
+              else ctx.lineTo(sx, sy);
+            }
+            ctx.stroke();
+            ctx.restore();
+
+            ctx.strokeStyle = '#1d4ed8';
+            ctx.lineWidth = 1.8;
+            ctx.beginPath();
+            ctx.moveTo(-9, 8);
+            ctx.bezierCurveTo(-4, 13, 3, 12, 11, 10);
+            ctx.stroke();
+            ctx.restore();
+          }
+
+          // ------------------------------------------------------------------
+          // 2. SCISSOR: Snipping Vector Shears + Parting Diverging Bezier Ribbons
+          // ------------------------------------------------------------------
+          else if (activeKey === 'scissor') {
+            drawWaveCurve(actorX + 15, w - padR + 24, midY, 2.0, 0.05, timeSec * 3, '#94a3b8', 1.2, [5, 5]);
+            drawWaveCurve(12, actorX - 3, midY - 6, 2.8, 0.05, -timeSec * 3.5, '#0d9488', 1.8);
+            drawWaveCurve(12, actorX - 3, midY + 6, 2.8, 0.05, -timeSec * 3.5 + Math.PI, '#14b8a6', 1.8);
+
+            const snip = 0.20 + Math.abs(Math.sin(timeSec * 7.5)) * 0.25;
+            ctx.save();
+            ctx.translate(actorX, midY);
+
+            ctx.save();
+            ctx.rotate(-snip);
+            ctx.strokeStyle = '#163269';
+            ctx.lineWidth = 1.9;
+            ctx.beginPath();
+            ctx.moveTo(-8, 0);
+            ctx.quadraticCurveTo(5, -2.5, 17, -1);
+            ctx.stroke();
+            ctx.strokeStyle = '#0f766e';
+            ctx.beginPath();
+            ctx.ellipse(-12, -4.5, 5, 3.2, -0.3, 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.restore();
+
+            ctx.save();
+            ctx.rotate(snip);
+            ctx.strokeStyle = '#163269';
+            ctx.lineWidth = 1.9;
+            ctx.beginPath();
+            ctx.moveTo(-8, 0);
+            ctx.quadraticCurveTo(5, 2.5, 17, 1);
+            ctx.stroke();
+            ctx.strokeStyle = '#0f766e';
+            ctx.beginPath();
+            ctx.ellipse(-12, 4.5, 5, 3.2, 0.3, 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.restore();
+
+            ctx.fillStyle = '#f59e0b';
+            ctx.beginPath();
+            ctx.arc(0, 0, 2.2, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+          }
+
+          // ------------------------------------------------------------------
+          // 3. MEASURING TAPE: Coiled Vector Reel + Graduated S-Curve Ribbon
+          // ------------------------------------------------------------------
+          else if (activeKey === 'measuring_tape') {
+            drawWaveCurve(12, actorX - 8, midY + 7, 2.8, 0.04, -timeSec * 3, '#d97706', 2.0);
+            ctx.strokeStyle = '#b45309';
+            ctx.lineWidth = 1.1;
+            for (let tx = 18; tx < actorX - 10; tx += 12) {
+              const ty = midY + 7 + Math.sin(tx * 0.04 - timeSec * 3) * 2.8;
+              ctx.beginPath();
+              ctx.moveTo(tx, ty - 3.5);
+              ctx.lineTo(tx, ty + 1);
+              ctx.stroke();
+            }
+
+            ctx.save();
+            ctx.translate(actorX, midY - 1);
+            ctx.strokeStyle = '#ca8a04';
+            ctx.lineWidth = 2.0;
+            ctx.beginPath();
+            ctx.arc(0, 0, 11.5, 0, Math.PI * 2);
+            ctx.stroke();
+
+            ctx.save();
+            ctx.rotate(timeSec * 5.2);
+            ctx.strokeStyle = '#eab308';
+            ctx.lineWidth = 1.3;
+            ctx.beginPath();
+            for (let a = 0; a <= Math.PI * 3.5; a += 0.25) {
+              const r = 2.5 + (a / (Math.PI * 3.5)) * 7.5;
+              const sx = Math.cos(a) * r;
+              const sy = Math.sin(a) * r;
+              if (a === 0) ctx.moveTo(sx, sy);
+              else ctx.lineTo(sx, sy);
+            }
+            ctx.stroke();
+            ctx.restore();
+
+            ctx.strokeStyle = 'rgba(239, 68, 68, 0.75)';
+            ctx.lineWidth = 1.3;
+            ctx.beginPath();
+            ctx.moveTo(14, -13);
+            ctx.lineTo(14, 13);
+            ctx.moveTo(10, 0);
+            ctx.lineTo(18, 0);
+            ctx.stroke();
+            ctx.restore();
+          }
+
+          // ------------------------------------------------------------------
+          // 4. ROTARY CUTTER: Multi-Ply Waves + Spoked Circular Blade
+          // ------------------------------------------------------------------
+          else if (activeKey === 'cutter') {
+            drawWaveCurve(12, actorX - 5, midY + 8, 2.4, 0.05, -timeSec * 4, '#4f46e5', 1.8);
+            drawWaveCurve(12, actorX - 5, midY + 4.5, 2.4, 0.05, -timeSec * 4 + 0.5, '#6366f1', 1.4);
+            drawWaveCurve(12, actorX - 5, midY + 1, 2.4, 0.05, -timeSec * 4 + 1.0, '#a5b4fc', 1.2);
+
+            ctx.save();
+            ctx.translate(actorX, midY);
+            ctx.strokeStyle = '#163269';
+            ctx.lineWidth = 2.1;
+            ctx.beginPath();
+            ctx.moveTo(-18, -9);
+            ctx.bezierCurveTo(-10, -12, -2, -7, 3, -1);
+            ctx.stroke();
+
+            ctx.save();
+            ctx.translate(6, 2);
+            ctx.rotate(timeSec * 12);
+            ctx.strokeStyle = '#2563eb';
+            ctx.lineWidth = 1.8;
+            ctx.beginPath();
+            ctx.arc(0, 0, 8.5, 0, Math.PI * 2);
+            ctx.stroke();
+
+            ctx.strokeStyle = '#64748b';
+            ctx.lineWidth = 1.0;
+            for (let s = 0; s < 4; s++) {
+              const ang = (s * Math.PI) / 4;
+              ctx.beginPath();
+              ctx.moveTo(Math.cos(ang) * -7.5, Math.sin(ang) * -7.5);
+              ctx.lineTo(Math.cos(ang) * 7.5, Math.sin(ang) * 7.5);
+              ctx.stroke();
+            }
+            ctx.restore();
+
+            ctx.strokeStyle = '#f59e0b';
+            ctx.lineWidth = 1.8;
+            ctx.beginPath();
+            ctx.arc(6, 2, 10.5, Math.PI * 0.9, Math.PI * 1.85);
+            ctx.stroke();
+            ctx.restore();
+          }
+
+          // ------------------------------------------------------------------
+          // 5. WEAVING: Interlacing Sine/Cosine Weft Curves + Darting Shuttle
+          // ------------------------------------------------------------------
+          else if (activeKey === 'weaving') {
+            drawWaveCurve(12, actorX - 7, midY, 6.0, 0.08, timeSec * 5, '#4f46e5', 1.6);
+            drawWaveCurve(12, actorX - 7, midY, 6.0, 0.08, timeSec * 5 + Math.PI, '#06b6d4', 1.6);
+
+            const shuttleY = midY + Math.sin(timeSec * 7.5) * 6.0;
+            ctx.save();
+            ctx.translate(actorX, shuttleY);
+            ctx.rotate(Math.cos(timeSec * 7.5) * 0.2);
+
+            ctx.strokeStyle = '#163269';
+            ctx.lineWidth = 1.9;
+            ctx.beginPath();
+            ctx.moveTo(-16, 0);
+            ctx.quadraticCurveTo(0, -8, 16, 0);
+            ctx.quadraticCurveTo(0, 8, -16, 0);
+            ctx.stroke();
+
+            ctx.strokeStyle = '#0284c7';
+            ctx.lineWidth = 1.5;
+            ctx.beginPath();
+            ctx.ellipse(0, 0, 7, 2.5, 0, 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.restore();
+          }
+
+          // ------------------------------------------------------------------
+          // 6. BOBBIN UNWINDING: Spoked Vector Bobbin + Cursive Loop-de-Loop Thread
+          // ------------------------------------------------------------------
+          else if (activeKey === 'bobbin') {
+            ctx.save();
+            ctx.strokeStyle = '#0284c7';
+            ctx.lineWidth = 1.6;
+            ctx.beginPath();
+            for (let x = 12; x <= actorX - 8; x += 3) {
+              const phase = x * 0.07 - timeSec * 4.5;
+              const loopX = x + Math.cos(phase) * 4;
+              const loopY = midY + 3 + Math.sin(phase) * 5;
+              if (x === 12) ctx.moveTo(loopX, loopY);
+              else ctx.lineTo(loopX, loopY);
+            }
+            ctx.stroke();
+            ctx.restore();
+
+            ctx.save();
+            ctx.translate(actorX, midY - 1);
+            ctx.rotate(-timeSec * 6.5);
+            ctx.strokeStyle = '#163269';
+            ctx.lineWidth = 1.9;
+            ctx.beginPath();
+            ctx.arc(0, 0, 11.5, 0, Math.PI * 2);
+            ctx.stroke();
+
+            ctx.strokeStyle = '#38bdf8';
+            ctx.lineWidth = 1.6;
+            ctx.beginPath();
+            ctx.arc(0, 0, 7.2, 0, Math.PI * 2);
+            ctx.stroke();
+
+            ctx.strokeStyle = '#64748b';
+            ctx.lineWidth = 1.2;
+            for (let a = 0; a < Math.PI * 2; a += Math.PI / 3) {
+              ctx.beginPath();
+              ctx.moveTo(Math.cos(a) * 3, Math.sin(a) * 3);
+              ctx.lineTo(Math.cos(a) * 10.5, Math.sin(a) * 10.5);
+              ctx.stroke();
+            }
+            ctx.restore();
+          }
+
+          // ------------------------------------------------------------------
+          // 7. TAILORING (7th Page): Reciprocating Needle with Dotted Stitch Lines
+          // ------------------------------------------------------------------
+          else if (activeKey === 'tailoring') {
+            const seamY = midY + 9;
+
+            // Upcoming dotted seam guide ahead of the needle
+            ctx.save();
+            ctx.strokeStyle = '#cbd5e1';
+            ctx.lineWidth = 1.4;
+            ctx.setLineDash([3, 5]);
+            ctx.beginPath();
+            ctx.moveTo(actorX + 6, seamY);
+            ctx.lineTo(w - padR + 24, seamY);
+            ctx.stroke();
+            ctx.restore();
+
+            // Completed dotted lockstitch trail behind the needle
+            ctx.save();
+            ctx.strokeStyle = '#163269';
+            ctx.lineWidth = 2.1;
+            ctx.setLineDash([6, 4]);
+            ctx.lineDashOffset = -timeSec * 14;
+            ctx.beginPath();
+            ctx.moveTo(12, seamY);
+            ctx.lineTo(actorX - 2, seamY);
+            ctx.stroke();
+
+            // Secondary emerald dotted under-stitch line
+            ctx.strokeStyle = '#10b981';
+            ctx.lineWidth = 1.6;
+            ctx.setLineDash([4, 4]);
+            ctx.lineDashOffset = -timeSec * 14 + 3;
+            ctx.beginPath();
+            ctx.moveTo(12, seamY + 3.5);
+            ctx.lineTo(actorX - 2, seamY + 3.5);
+            ctx.stroke();
+            ctx.restore();
+
+            // Clean Reciprocating Sewing Needle & Flowing Thread (no machine body)
+            const strokeWave = Math.sin(timeSec * 20);
+            const tipY = seamY - 3.5 + strokeWave * 6.5;
+
+            ctx.save();
+            // Graceful S-curve thread feeding from upper-left through needle eye into dotted line
+            ctx.strokeStyle = '#f59e0b';
+            ctx.lineWidth = 1.55;
+            ctx.beginPath();
+            ctx.moveTo(actorX - 20, midY - 12);
+            ctx.bezierCurveTo(actorX - 12, midY - 16, actorX - 9, tipY - 3, actorX, tipY - 3.2);
+            ctx.quadraticCurveTo(actorX + 3, seamY - 1, actorX - 2, seamY);
+            ctx.stroke();
+
+            // Needle upper butt / shank
+            ctx.strokeStyle = '#0f172a';
+            ctx.lineWidth = 2.8;
+            ctx.beginPath();
+            ctx.moveTo(actorX, tipY - 22);
+            ctx.lineTo(actorX, tipY - 12);
+            ctx.stroke();
+
+            // Tapered steel needle shaft & sharp point
+            ctx.strokeStyle = '#2563eb';
+            ctx.lineWidth = 1.8;
+            ctx.beginPath();
+            ctx.moveTo(actorX, tipY - 12);
+            ctx.lineTo(actorX, tipY);
+            ctx.stroke();
+
+            // Needle eye near tip
+            ctx.fillStyle = '#ffffff';
+            ctx.strokeStyle = '#1e40af';
+            ctx.lineWidth = 1.2;
+            ctx.beginPath();
+            ctx.ellipse(actorX, tipY - 3.4, 1.3, 2.1, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+
+            // Stitch-lock ripple pulse when needle pierces the dotted line
+            if (tipY >= seamY - 1.5) {
+              ctx.strokeStyle = 'rgba(16, 185, 129, 0.85)';
+              ctx.lineWidth = 1.4;
+              ctx.beginPath();
+              ctx.arc(actorX, seamY, 4.2, 0, Math.PI * 2);
+              ctx.stroke();
+            }
+            ctx.restore();
+          }
+
+          // ------------------------------------------------------------------
+          // 8. PACKING BOX IN TRAY: Isometric Vector Carton + Curved Conveyor Belt
+          // ------------------------------------------------------------------
+          else if (activeKey === 'packing_tray') {
+            drawWaveCurve(12, actorX - 14, midY + 9, 2.0, 0.05, -timeSec * 4, '#10b981', 1.8);
+            ctx.strokeStyle = '#cbd5e1';
+            ctx.lineWidth = 1.3;
+            for (let rx = 18; rx < actorX - 16; rx += 16) {
+              ctx.beginPath();
+              ctx.arc(rx, midY + 12, 2.0, 0, Math.PI * 2);
+              ctx.stroke();
+            }
+
+            const bounceY = -Math.abs(Math.sin(timeSec * 5.5)) * 2.0;
+            ctx.save();
+            ctx.translate(actorX, midY + bounceY);
+
+            ctx.strokeStyle = '#0f766e';
+            ctx.lineWidth = 1.9;
+            ctx.beginPath();
+            ctx.moveTo(-16, 3);
+            ctx.quadraticCurveTo(-14, 9, -9, 9);
+            ctx.lineTo(9, 9);
+            ctx.quadraticCurveTo(14, 9, 16, 3);
+            ctx.stroke();
+
+            ctx.strokeStyle = '#163269';
+            ctx.lineWidth = 1.8;
+            ctx.strokeRect(-10, -8, 20, 13);
+            ctx.beginPath();
+            ctx.moveTo(-10, -8);
+            ctx.quadraticCurveTo(0, -13, 10, -8);
+            ctx.stroke();
+
+            ctx.strokeStyle = '#10b981';
+            ctx.lineWidth = 1.9;
+            ctx.beginPath();
+            ctx.moveTo(-3.5, -1.5);
+            ctx.lineTo(-0.8, 1.5);
+            ctx.lineTo(4.5, -4);
+            ctx.stroke();
+            ctx.restore();
+          }
+        }
+      };
+    }
+
+    (function initSlideshow() {
+      const renderers = [renderSlide1, renderSlide2, renderSlide3, renderSlide4, renderSlide5, renderSlide6, renderSlide7, renderSlide8];
+      const transitions = [
+        { className: 'trans-slide-glide', label: '✦ Slide-Glide' },
+        { className: 'trans-flip-reveal', label: '✦ 3D Flip-Reveal' },
+        { className: 'trans-curtain-unfold', label: '✦ Curtain Unfold' },
+        { className: 'trans-zoom-cascade', label: '✦ Zoom-Cascade' }
+      ];
+
+      let currentIndex = 0;
+      let transitionStep = 0;
+      let isPlaying = true;
+      slideshowIsPlaying = true;
+      let slideDurationSec = 12;
+      let elapsedMs = 0;
+      let lastTick = performance.now();
+
+      const bootVector = createBootVectorController();
+      const dockVector = createDockVectorController();
+
+      const slides = Array.from(document.querySelectorAll('.slide-card'));
+      const tabs = Array.from(document.querySelectorAll('.dock-tab'));
+      const transBadgeEl = document.getElementById('transitionBadge');
+      const progressBadgeEl = document.getElementById('dockProgressBadge');
+      const btnPlayPause = document.getElementById('btnPlayPause');
+      const btnPrev = document.getElementById('btnPrev');
+      const btnNext = document.getElementById('btnNext');
+      const btnReplay = document.getElementById('btnReplay');
+      const btnBootLoader = document.getElementById('btnBootLoader');
+      const timerBtns = Array.from(document.querySelectorAll('.timer-btn'));
+
+      // 2D Vector Line-Art Garment-Tech Boot Loader Controller
+      function runGarmentBootLoader(onComplete) {
+        const loaderEl = document.getElementById('garmentBootLoader');
+        const barFillEl = document.getElementById('bootBarFill');
+        const pctTextEl = document.getElementById('bootPctText');
+        const statusTextEl = document.getElementById('bootStatusText');
+        const step1 = document.getElementById('bootStep1');
+        const step2 = document.getElementById('bootStep2');
+        const step3 = document.getElementById('bootStep3');
+        const step4 = document.getElementById('bootStep4');
+
+        if (!loaderEl) {
+          if (onComplete) onComplete();
+          return;
+        }
+
+        let dismissed = false;
+        function finishBoot() {
+          if (dismissed) return;
+          dismissed = true;
+          bootVector.setActive(false);
+          loaderEl.classList.add('loader-hidden');
+          if (onComplete) onComplete();
+        }
+
+        loaderEl.onclick = finishBoot;
+        loaderEl.classList.remove('loader-hidden');
+        bootVector.setActive(true);
+        bootVector.setProgress(0);
+        barFillEl.style.width = '0%';
+        pctTextEl.textContent = '0%';
+        [step1, step2, step3, step4].forEach(el => el && el.classList.remove('done'));
+
+        const bootDuration = 2200;
+        const startTime = performance.now();
+
+        setTimeout(finishBoot, bootDuration + 650);
+
+        function stepBoot(now) {
+          if (dismissed) return;
+          const rawRatio = Math.min((now - startTime) / bootDuration, 1);
+          const eased = rawRatio < 0.5
+            ? 2 * rawRatio * rawRatio
+            : 1 - Math.pow(-2 * rawRatio + 2, 2) / 2;
+          const pct = Math.round(eased * 100);
+
+          barFillEl.style.width = pct + '%';
+          pctTextEl.textContent = pct + '%';
+          bootVector.setProgress(eased);
+
+          if (pct >= 20 && step1) step1.classList.add('done');
+          if (pct >= 45 && step2) step2.classList.add('done');
+          if (pct >= 72 && step3) step3.classList.add('done');
+          if (pct >= 94 && step4) step4.classList.add('done');
+
+          if (pct < 28) {
+            statusTextEl.textContent = 'Drafting Garment Pattern Curves & Needle Sensors...';
+          } else if (pct < 58) {
+            statusTextEl.textContent = 'Syncing 8-Operator SAM 3.30 Production Matrix...';
+          } else if (pct < 88) {
+            statusTextEl.textContent = 'Calibrating Pitch Diagram & Skill Telemetry...';
+          } else {
+            statusTextEl.textContent = 'Sewing IOT Floor Dashboard Ready!';
+          }
+
+          if (rawRatio < 1) {
+            requestAnimationFrame(stepBoot);
+          } else {
+            setTimeout(finishBoot, 200);
+          }
+        }
+        requestAnimationFrame(stepBoot);
+      }
+
+      function applyProgressTheme(index) {
+        const theme = PROGRESS_VECTOR_THEMES[index % PROGRESS_VECTOR_THEMES.length];
+        dockVector.setTheme(theme.key);
+        dockVector.update(0, performance.now() * 0.001);
+        progressBadgeEl.dataset.baseLabel = theme.label;
+        progressBadgeEl.textContent = `${theme.label} • ${slideDurationSec.toFixed(1)}s`;
+      }
+
+      function showSlide(index, forceTransitionIdx = null) {
+        currentIndex = (index + slides.length) % slides.length;
+        elapsedMs = 0;
+        applyProgressTheme(currentIndex);
+
+        const trans = forceTransitionIdx !== null
+          ? transitions[forceTransitionIdx % transitions.length]
+          : transitions[transitionStep % transitions.length];
+        transitionStep++;
+
+        transBadgeEl.textContent = trans.label;
+
+        tabs.forEach((tab, i) => {
+          tab.classList.toggle('active', i === currentIndex);
+        });
+
+        slides.forEach((s, i) => {
+          s.classList.remove('active', 'trans-slide-glide', 'trans-flip-reveal', 'trans-curtain-unfold', 'trans-zoom-cascade');
+          s.scrollTop = 0;
+          if (i === currentIndex) {
+            s.classList.add('active');
+            void s.offsetWidth;
+            s.classList.add(trans.className);
+            renderers[currentIndex](s);
+          }
+        });
+        if (window.parent !== window && currentIndex < slides.length - 1) {
+          window.parent.postMessage({ type: 'texplus:project-not-end' }, '*');
+        }
+      }
+
+      function progressLoop(now) {
+        const dt = now - lastTick;
+        lastTick = now;
+
+        const loaderEl = document.getElementById('garmentBootLoader');
+        const loaderActive = loaderEl && !loaderEl.classList.contains('loader-hidden');
+
+        if (isPlaying && !loaderActive) {
+          elapsedMs += dt;
+          const totalMs = slideDurationSec * 1000;
+          const ratio = Math.min(elapsedMs / totalMs, 1);
+          const remainingSec = Math.max(0, (totalMs - elapsedMs) / 1000).toFixed(1);
+
+          progressBadgeEl.textContent = `${progressBadgeEl.dataset.baseLabel} • ${remainingSec}s`;
+          dockVector.update(ratio, now * 0.001);
+
+          // Smooth auto-scroll down ONLY on 5th page (index 4: Capacity Study -> Pitch Diagram)
+          if (currentIndex === 4) {
+            const slide5El = slides[4];
+            const maxScroll = slide5El.scrollHeight - slide5El.clientHeight;
+            if (maxScroll > 4) {
+              let scrollNorm = 0;
+              if (ratio > 0.20) {
+                scrollNorm = Math.min((ratio - 0.20) / 0.68, 1);
+              }
+              const easedScroll = scrollNorm < 0.5
+                ? 4 * scrollNorm * scrollNorm * scrollNorm
+                : 1 - Math.pow(-2 * scrollNorm + 2, 3) / 2;
+              slide5El.scrollTop = maxScroll * easedScroll;
+
+              const statusPill = slide5El.querySelector('#slide5ScrollStatus');
+              if (statusPill) {
+                if (scrollNorm <= 0) statusPill.textContent = '1/2 • Viewing Capacity Table';
+                else if (scrollNorm < 1) statusPill.textContent = '⬇ Scrolling to Pitch Diagram...';
+                else statusPill.textContent = '2/2 • Viewing Pitch Diagram';
+              }
+            }
+          }
+
+          if (elapsedMs >= totalMs) {
+            if (window.parent !== window && currentIndex >= slides.length - 1) {
+              isPlaying = false;
+              slideshowIsPlaying = false;
+              btnPlayPause.textContent = '▶ Play';
+              btnPlayPause.classList.remove('active');
+              elapsedMs = totalMs;
+              if (document.fullscreenElement) {
+                try { document.exitFullscreen().catch(() => {}); } catch (_) {}
+              }
+              window.parent.postMessage({ type: 'texplus:project-end', auto: true }, '*');
+            } else {
+              showSlide(currentIndex + 1);
+            }
+          }
+        }
+        requestAnimationFrame(progressLoop);
+      }
+
+      btnPlayPause.addEventListener('click', () => {
+        isPlaying = !isPlaying;
+        slideshowIsPlaying = isPlaying;
+        btnPlayPause.textContent = isPlaying ? '❚❚ Pause' : '▶ Play';
+        btnPlayPause.classList.toggle('active', isPlaying);
+      });
+
+      btnNext.addEventListener('click', () => showSlide(currentIndex + 1));
+      btnPrev.addEventListener('click', () => showSlide(currentIndex - 1));
+      btnReplay.addEventListener('click', () => showSlide(currentIndex));
+      if (btnBootLoader) {
+        btnBootLoader.addEventListener('click', () => {
+          runGarmentBootLoader(() => {
+            lastTick = performance.now();
+            showSlide(currentIndex);
+          });
+        });
+      }
+
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const targetIdx = parseInt(tab.dataset.slide, 10);
+          showSlide(targetIdx);
+        });
+      });
+
+      timerBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          timerBtns.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          slideDurationSec = parseInt(btn.dataset.sec, 10);
+          elapsedMs = 0;
+        });
+      });
+
+      window.addEventListener('keydown', (e) => {
+        const activeTag = document.activeElement ? document.activeElement.tagName : '';
+        if (['INPUT', 'TEXTAREA', 'SELECT'].includes(activeTag)) return;
+
+        if (e.key === 'ArrowRight') showSlide(currentIndex + 1);
+        else if (e.key === 'ArrowLeft') showSlide(currentIndex - 1);
+        else if (e.key === ' ') {
+          e.preventDefault();
+          btnPlayPause.click();
+        } else if (e.key.toLowerCase() === 'r') {
+          showSlide(currentIndex);
+        }
+      });
+
+      let touchStartX = 0;
+      const viewport = document.getElementById('slideshowViewport');
+      viewport.addEventListener('touchstart', (e) => {
+        touchStartX = e.changedTouches[0].screenX;
+      }, { passive: true });
+      viewport.addEventListener('touchend', (e) => {
+        const diff = e.changedTouches[0].screenX - touchStartX;
+        if (Math.abs(diff) > 55) {
+          if (diff < 0) showSlide(currentIndex + 1);
+          else showSlide(currentIndex - 1);
+        }
+      }, { passive: true });
+
+      showSlide(0, 0);
+      runGarmentBootLoader(() => {
+        lastTick = performance.now();
+        showSlide(0, 0);
+      });
+      requestAnimationFrame(progressLoop);
+    })();
+  </script>
+  <script>
+  (function(){
+    if(window.parent===window)return;
+    window.addEventListener('message',e=>{
+      if(!e.data||typeof e.data!=='object')return;
+      if(e.data.type==='texplus:fs-state'){window.__tpParentFs=!!e.data.active}
+    });
+    let wallCooldown=0;
+    function hitWall(){
+      const now=Date.now();if(now-wallCooldown<500)return;wallCooldown=now;
+      if(document.fullscreenElement){try{document.exitFullscreen().catch(()=>{})}catch(_){}}
+      window.parent.postMessage({type:'texplus:open-sidebar'},'*');
+    }
+    window.addEventListener('mousemove',e=>{if(e.clientX<=10)hitWall()},{passive:true});
+    window.addEventListener('touchstart',e=>{if(e.touches&&e.touches[0]&&e.touches[0].clientX<=14)hitWall()},{passive:true});
+  })();
+  </script>
+</body>
+</html>
