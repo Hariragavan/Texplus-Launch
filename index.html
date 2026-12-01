@@ -1947,9 +1947,9 @@
           id: "garmax",
           iconKey: "garmax",
           name: "Garmax",
-          subtitle: "5-Page MD Executive Brief",
+          subtitle: "15-Page Executive Brief & T&A",
           accent: "#10B981",
-          file: "garmax_.html"
+          file: "Garmax (2).html"
         },
         {
           id: "geartrack",
@@ -1957,7 +1957,7 @@
           name: "GearTrack",
           subtitle: "Maintenance & Asset OS",
           accent: "#F59E0B",
-          file: "Asset(Geartrack).html"
+          file: "Gear-track.html"
         },
         {
           id: "auditshield",
@@ -1986,25 +1986,18 @@
         {
           id: "dutydesk",
           iconKey: "dutydesk",
-          name: "DutyDesk · StaffFlow",
-          subtitle: "Workforce Gate Control",
+          name: "DutyDesk",
+          subtitle: "Workforce Gate Control, Leave & HR Analytics",
           accent: "#0EA5E9",
-          file: "Stafflow.html"
-        },
-        {
-          id: "operator-leave",
-          iconKey: "dutydesk",
-          name: "DutyDesk · Leave",
-          subtitle: "Shop-Floor Leave & Analytics",
-          accent: "#EC4899",
-          file: "Operator-leave.html"
+          file: "Dutydesk.html"
         },
       ];
 
       /* Backwards-compatible aliases for legacy hash links */
       const ALIASES = {
         "q-pulse": "quality",
-        "staffflow": "dutydesk"
+        "staffflow": "dutydesk",
+        "operator-leave": "dutydesk"
       };
 
       const byId = Object.fromEntries(PROJECTS.map(p => [p.id, p]));

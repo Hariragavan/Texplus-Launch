@@ -1080,6 +1080,10 @@ function tick(t){
         st=SC[cur].dur;
         setPlay(false);
         $("end-overlay").classList.add("open");
+        if(window.parent!==window){
+          if(document.fullscreenElement){try{document.exitFullscreen().catch(()=>{})}catch(_){}}
+          window.parent.postMessage({type:"texplus:project-end",auto:true},"*");
+        }
       }
     }
   }
@@ -1105,7 +1109,7 @@ function tick(t){
 requestAnimationFrame(tick);
 
 function startAt(idx=0){
-  try{document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}
+  try{if(!window.__tpParentFs&&!document.fullscreenElement&&document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}
   $("start").style.display="none";
   started=true;
   cur=-1;
@@ -1142,11 +1146,13 @@ $("bloop").onclick=()=>setLoopMode(!loopContinuous,true);
 
 $("btn-replay").onclick=()=>{
   $("end-overlay").classList.remove("open");
+  if(window.parent!==window)window.parent.postMessage({type:"texplus:project-not-end"},"*");
   cur=-1;go(0);setPlay(true);
 };
 $("btn-loop-start").onclick=()=>{
   setLoopMode(true,true);
   $("end-overlay").classList.remove("open");
+  if(window.parent!==window)window.parent.postMessage({type:"texplus:project-not-end"},"*");
   cur=-1;go(0);setPlay(true);
 };
 
@@ -1214,6 +1220,23 @@ addEventListener("mousemove",wake);
 addEventListener("touchstart",wake);
 addEventListener("keydown",wake);
 wake();
+})();
+</script>
+<script>
+(function(){
+  if(window.parent===window)return;
+  window.addEventListener("message",e=>{
+    if(!e.data||typeof e.data!=="object")return;
+    if(e.data.type==="texplus:fs-state"){window.__tpParentFs=!!e.data.active}
+  });
+  let wallCooldown=0;
+  function hitWall(){
+    const now=Date.now();if(now-wallCooldown<500)return;wallCooldown=now;
+    if(document.fullscreenElement){try{document.exitFullscreen().catch(()=>{})}catch(_){}}
+    window.parent.postMessage({type:"texplus:open-sidebar"},"*");
+  }
+  window.addEventListener("mousemove",e=>{if(e.clientX<=10)hitWall()},{passive:true});
+  window.addEventListener("touchstart",e=>{if(e.touches&&e.touches[0]&&e.touches[0].clientX<=14)hitWall()},{passive:true});
 })();
 </script>
 </body>
