@@ -1248,8 +1248,9 @@
       }
     }
 
-    /* Simplified Bottom Navigation Bar */
+    /* Simplified Bottom Navigation Bar (replaced by common hub bar) */
     #bar {
+      display: none !important;
       position: fixed;
       left: 50%;
       transform: translateX(-50%);
@@ -4669,7 +4670,19 @@
         break: ['☕', 'Break', 'Tea or lunch break', 'Break minutes', 'Planned breaks never hurt efficiency']
       };
 
-      let tm = [], autoT = null;
+      let tm = [], autoT = null, playbackSpeed = 1;
+      function reportState() {
+        if (window.parent === window) return;
+        const p = PG[page] || { steps: 1 };
+        window.parent.postMessage({
+          type: 'texplus:state',
+          total: PG.length,
+          current: Math.max(0, page),
+          progress: Math.min(1, step / Math.max(1, p.steps)),
+          playing: !paused && !preActive && started,
+          speed: playbackSpeed
+        }, '*');
+      }
       const later = (f, ms) => tm.push(setTimeout(f, ms));
       const sv = (s, c, h, st = '') => `<div class="sv ${c}" data-s="${s}" style="${st}">${h}</div>`;
 
@@ -5205,15 +5218,15 @@
         clearTimeout(autoT);
         if (!auto || paused || !started || preActive) return;
         if (page === 0) {
-          autoT = setTimeout(next, 3000);
+          autoT = setTimeout(next, Math.round(3000 / playbackSpeed));
           return;
         }
         if (page === 1) {
-          autoT = setTimeout(next, 5000);
+          autoT = setTimeout(next, Math.round(5000 / playbackSpeed));
           return;
         }
         const p = PG[page];
-        const delayMs = step === 0 ? 60 : step < p.steps ? 1100 : 3600;
+        const delayMs = step === 0 ? 60 : Math.round((step < p.steps ? 1100 : 3600) / playbackSpeed);
         autoT = setTimeout(next, delayMs);
       }
 
@@ -5322,6 +5335,7 @@
         } else {
           sched();
         }
+        reportState();
       }
 
       function next() {
@@ -5379,6 +5393,7 @@
           last = performance.now();
           sched();
         }
+        reportState();
       };
 
       $('#fs').onclick = () => {
@@ -5477,6 +5492,32 @@
       R0.setSize(380, 640, false);
       R2.setSize(460, 795, false);
       showPage(0);
+      window.addEventListener('message', (e) => {
+        if (!e.data || typeof e.data !== 'object') return;
+        if (e.data.type === 'texplus:ping') {
+          reportState();
+        } else if (e.data.type === 'texplus:cmd') {
+          const a = e.data.action;
+          if (a === 'prev') {
+            if (preActive) enterPresentation();
+            prev();
+          } else if (a === 'next') {
+            if (preActive) enterPresentation();
+            next();
+          } else if (a === 'togglePlay') {
+            if (preActive) enterPresentation();
+            else $('#ps').click();
+          } else if (a === 'goto') {
+            if (preActive) enterPresentation();
+            showPage(Math.max(0, Math.min(PG.length - 1, Number(e.data.index) || 0)));
+          } else if (a === 'speed') {
+            playbackSpeed = Number(e.data.value) || 1;
+            if (!paused && started && !preActive) sched();
+            reportState();
+          }
+        }
+      });
+      reportState();
       requestAnimationFrame(loop);
     })();
   </script>

@@ -1182,11 +1182,217 @@
       }
     }
 
+    /* ================= COMMON UNIFIED BOTTOM NAVIGATION BAR (WHITE GLASS UI) ================= */
+    #common-nav {
+      position: absolute;
+      left: 50%;
+      bottom: 10px;
+      transform: translateX(-50%);
+      z-index: 34;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      width: min(640px, calc(100vw - 28px));
+      height: 38px;
+      padding: 0 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .78);
+      backdrop-filter: blur(18px) saturate(160%);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
+      border: 1px solid rgba(15, 23, 42, .12);
+      box-shadow: 0 10px 28px rgba(15, 23, 42, .12), inset 0 1px 0 rgba(255, 255, 255, .75);
+      color: #0F172A;
+      user-select: none;
+    }
+
+    .cn-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      background: rgba(15, 23, 42, .06);
+      border: 1px solid rgba(15, 23, 42, .10);
+      color: #0F172A;
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1;
+      transition: background .16s ease, border-color .16s ease, color .16s ease, transform .15s ease;
+    }
+
+    .cn-btn:hover {
+      background: rgba(2, 132, 199, .14);
+      border-color: rgba(2, 132, 199, .35);
+      color: #0369A1;
+      transform: translateY(-1px);
+    }
+
+    .cn-btn:active {
+      transform: scale(.94);
+    }
+
+    #cn-play {
+      background: linear-gradient(135deg, #0284C7, #2563EB);
+      border-color: transparent;
+      color: #fff;
+      box-shadow: 0 3px 10px rgba(37, 99, 235, .30);
+      font-size: 11px;
+    }
+
+    #cn-play:hover {
+      color: #fff;
+      filter: brightness(1.06);
+    }
+
+    #cn-play.paused {
+      background: linear-gradient(135deg, #10B981, #059669);
+      box-shadow: 0 3px 10px rgba(16, 185, 129, .28);
+    }
+
+    .cn-status {
+      flex: 1;
+      min-width: 80px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 0 3px;
+    }
+
+    #cn-segs {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      height: 16px;
+    }
+
+    .cn-seg {
+      flex: 1;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, .14);
+      overflow: hidden;
+      position: relative;
+      padding: 0;
+      transition: height .16s ease, background .16s ease;
+    }
+
+    .cn-seg:hover {
+      height: 6px;
+      background: rgba(15, 23, 42, .24);
+    }
+
+    .cn-seg i {
+      display: block;
+      height: 100%;
+      width: 0%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #0284C7, #10B981);
+      transition: width .16s linear;
+    }
+
+    .cn-seg.cur {
+      height: 6px;
+      background: rgba(2, 132, 199, .18);
+    }
+
+    #cn-count {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #334155;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .cn-more-wrap {
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    #cn-speed-pop {
+      position: absolute;
+      bottom: calc(100% + 8px);
+      right: 0;
+      display: none;
+      align-items: center;
+      gap: 4px;
+      padding: 5px;
+      border-radius: 11px;
+      background: rgba(255, 255, 255, .90);
+      backdrop-filter: blur(18px) saturate(160%);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
+      border: 1px solid rgba(15, 23, 42, .12);
+      box-shadow: 0 12px 28px rgba(15, 23, 42, .14);
+      white-space: nowrap;
+    }
+
+    #cn-speed-pop.open {
+      display: flex;
+    }
+
+    .cn-pop-lbl {
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      color: #64748B;
+      padding: 0 4px;
+    }
+
+    .cn-spd {
+      height: 23px;
+      padding: 0 8px;
+      border-radius: 7px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: #334155;
+      background: rgba(15, 23, 42, .06);
+      border: 1px solid rgba(15, 23, 42, .10);
+      transition: all .15s ease;
+    }
+
+    .cn-spd:hover {
+      background: rgba(2, 132, 199, .14);
+      color: #0369A1;
+    }
+
+    .cn-spd.act {
+      background: linear-gradient(135deg, #0284C7, #2563EB);
+      border-color: transparent;
+      color: #fff;
+    }
+
+    #cn-next-proj {
+      height: 24px;
+      padding: 0 9px;
+      border-radius: 999px;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #fff;
+      background: linear-gradient(135deg, #2563EB, #10B981);
+      box-shadow: 0 3px 10px rgba(16, 185, 129, .26);
+      white-space: nowrap;
+      transition: transform .15s ease, filter .15s ease;
+    }
+
+    #cn-next-proj:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.08);
+    }
+
     /* ================= MOVIE-WEBSITE STYLE "UP NEXT" LOADING OVERLAY ================= */
     #up-next-box {
       position: absolute;
       right: 24px;
-      bottom: 24px;
+      bottom: 60px;
       z-index: 36;
       width: min(380px, calc(100vw - 48px));
       padding: 16px 18px;
@@ -1506,6 +1712,27 @@
       </div>
       <iframe id="project-frame" title="Project Page" allow="autoplay; fullscreen" allowfullscreen></iframe>
     </div>
+
+    <!-- One Common Unified Navigation Bar -->
+    <nav id="common-nav" aria-label="Common presentation controls">
+      <button id="cn-prev" class="cn-btn" type="button" title="Previous slide">&#8249;</button>
+      <div class="cn-status">
+        <div id="cn-segs" role="tablist" aria-label="Project slides"></div>
+        <span id="cn-count">01 / 01</span>
+      </div>
+      <button id="cn-play" class="cn-btn" type="button" title="Play / Pause">&#10074;&#10074;</button>
+      <button id="cn-next" class="cn-btn" type="button" title="Next slide">&#8250;</button>
+      <button id="cn-fs" class="cn-btn" type="button" title="Fullscreen">&#x26F6;</button>
+      <div class="cn-more-wrap" id="cn-more-wrap">
+        <button id="cn-more" class="cn-btn" type="button" title="Playback speed" aria-expanded="false">&#8942;</button>
+        <div id="cn-speed-pop" role="menu" aria-label="Playback speed">
+          <span class="cn-pop-lbl">Speed</span>
+          <button class="cn-spd act" type="button" data-spd="1">1x</button>
+          <button class="cn-spd" type="button" data-spd="1.5">1.5x</button>
+        </div>
+      </div>
+      <button id="cn-next-proj" type="button" title="Next project">Next &#8250;</button>
+    </nav>
 
     <!-- Movie-Style Auto-Loading "Up Next" Card -->
     <div id="up-next-box" role="dialog" aria-label="Up Next Project">
@@ -1940,7 +2167,7 @@
           name: "Sample Story",
           subtitle: "Buyer & Sample Workflow",
           accent: "#F97316",
-          file: "Buyer(Samplestory).html"
+          file: "SampleStory.html"
         },
 
         {
@@ -1957,7 +2184,7 @@
           name: "GearTrack",
           subtitle: "Maintenance & Asset OS",
           accent: "#F59E0B",
-          file: "Gear-track.html"
+          file: "Geartrack.html"
         },
         {
           id: "auditshield",
@@ -2032,6 +2259,55 @@
       let upNextTimer = null;
       let upNextCancelled = false;
       let scrollingToProjects = false;
+      let commonSpeed = 1;
+      let navState = { total: 1, current: 0, progress: 0, playing: true, speed: 1 };
+
+      const cnSegs = $("#cn-segs");
+      const cnCount = $("#cn-count");
+      const cnPlay = $("#cn-play");
+      const cnMore = $("#cn-more");
+      const cnSpeedPop = $("#cn-speed-pop");
+      const cnNextProj = $("#cn-next-proj");
+
+      function sendFrameCmd(action, extra = {}) {
+        if (!frame.contentWindow) return;
+        try {
+          frame.contentWindow.postMessage({ type: "texplus:cmd", action, ...extra }, "*");
+        } catch (_) { }
+      }
+
+      function renderCommonBar(state) {
+        if (state && typeof state === "object") {
+          navState = {
+            total: Math.max(1, Number(state.total) || navState.total || 1),
+            current: Math.max(0, Number(state.current) || 0),
+            progress: Math.max(0, Math.min(1, Number(state.progress) || 0)),
+            playing: state.playing !== false,
+            speed: Number(state.speed) || commonSpeed
+          };
+        }
+        const total = navState.total;
+        const cur = Math.min(total - 1, navState.current);
+        if (cnSegs.children.length !== total) {
+          cnSegs.innerHTML = Array.from({ length: total }, (_, i) =>
+            `<button type="button" class="cn-seg" data-idx="${i}" aria-label="Slide ${i + 1}"><i></i></button>`
+          ).join("");
+        }
+        Array.from(cnSegs.children).forEach((seg, i) => {
+          const fill = seg.firstElementChild;
+          seg.classList.toggle("cur", i === cur);
+          if (i < cur) fill.style.width = "100%";
+          else if (i === cur) fill.style.width = (navState.progress * 100).toFixed(1) + "%";
+          else fill.style.width = "0%";
+        });
+        cnCount.textContent = `${String(cur + 1).padStart(2, "0")} / ${String(total).padStart(2, "0")}`;
+        cnPlay.innerHTML = navState.playing ? "&#10074;&#10074;" : "&#9654;";
+        cnPlay.classList.toggle("paused", !navState.playing);
+        cnPlay.title = navState.playing ? "Pause" : "Play";
+        document.querySelectorAll(".cn-spd").forEach(b => {
+          b.classList.toggle("act", Number(b.dataset.spd) === Number(commonSpeed));
+        });
+      }
 
       const UP_NEXT_MS = 6000;
 
@@ -2189,6 +2465,12 @@
             type: "texplus:fs-state",
             active: Boolean(document.fullscreenElement)
           }, "*");
+          frame.contentWindow.postMessage({
+            type: "texplus:cmd",
+            action: "speed",
+            value: commonSpeed
+          }, "*");
+          frame.contentWindow.postMessage({ type: "texplus:ping" }, "*");
         } catch (_) { }
       }
 
@@ -2212,11 +2494,13 @@
         });
         btnNewTab.href = fileUrl(project);
         btnNextProj.textContent = `Next: ${next.name} →`;
+        cnNextProj.title = `Next: ${next.name}`;
         document.title = `${project.name} — Texplus Technologies`;
 
         if (activeId !== project.id) {
           stopFrameAudio();
           activeId = project.id;
+          renderCommonBar({ total: 1, current: 0, progress: 0, playing: true, speed: commonSpeed });
           loaderText.textContent = `Loading ${project.name}...`;
           loader.classList.remove("hidden");
           frame.src = fileUrl(project);
@@ -2365,7 +2649,48 @@
           showUpNext(data.auto !== false);
         } else if (data.type === "texplus:project-not-end") {
           hideUpNext();
+        } else if (data.type === "texplus:state") {
+          renderCommonBar(data);
         }
+      });
+
+      /* Common Bottom Navigation Bar Events */
+      $("#cn-prev").addEventListener("click", () => sendFrameCmd("prev"));
+      $("#cn-next").addEventListener("click", () => sendFrameCmd("next"));
+      cnPlay.addEventListener("click", () => sendFrameCmd("togglePlay"));
+      cnSegs.addEventListener("click", e => {
+        const seg = e.target.closest(".cn-seg");
+        if (seg) sendFrameCmd("goto", { index: Number(seg.dataset.idx) });
+      });
+      $("#cn-fs").addEventListener("click", () => {
+        try {
+          if (document.fullscreenElement) document.exitFullscreen();
+          else enterShellFullscreen();
+        } catch (_) { }
+      });
+      cnMore.addEventListener("click", e => {
+        e.stopPropagation();
+        const open = cnSpeedPop.classList.toggle("open");
+        cnMore.setAttribute("aria-expanded", open ? "true" : "false");
+      });
+      cnSpeedPop.addEventListener("click", e => {
+        const btn = e.target.closest(".cn-spd");
+        if (!btn) return;
+        commonSpeed = Number(btn.dataset.spd) || 1;
+        sendFrameCmd("speed", { value: commonSpeed });
+        renderCommonBar({ ...navState, speed: commonSpeed });
+        cnSpeedPop.classList.remove("open");
+        cnMore.setAttribute("aria-expanded", "false");
+      });
+      document.addEventListener("click", e => {
+        if (!e.target.closest("#cn-more-wrap")) {
+          cnSpeedPop.classList.remove("open");
+          cnMore.setAttribute("aria-expanded", "false");
+        }
+      });
+      cnNextProj.addEventListener("click", () => {
+        const { project } = nextInfoOf(activeId || PROJECTS[0].id);
+        goToProject(project.id, Boolean(document.fullscreenElement));
       });
 
       document.addEventListener("fullscreenchange", syncFrameContext);

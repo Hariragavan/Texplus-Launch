@@ -1,0 +1,2513 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="description" content="Gear Track — maintenance and asset operations for manufacturing teams">
+<title>Gear Track | Light Theme 3D &amp; Data Presentation (18 Slides)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Outfit:wght@700;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<style>
+:root{
+  --bg:#f4f7fc;
+  --surface:#ffffff;
+  --ink:#0f172a;
+  --ink2:#334155;
+  --muted:#64748b;
+  --teal:#0d9488;
+  --teal-bg:#f0fdfa;
+  --blue:#2563eb;
+  --blue-bg:#eff6ff;
+  --lime:#10b981;
+  --amber:#d97706;
+  --red:#dc2626;
+  --line:#e2e8f0;
+  --shadow:0 16px 40px rgba(15,23,42,.06),0 2px 6px rgba(15,23,42,.03);
+}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;font-family:"Inter","Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+button{font:inherit}
+.mono{font-family:"JetBrains Mono",monospace;font-variant-numeric:tabular-nums}
+
+/* Bright Daylight Presentation Deck */
+.deck{
+  height:100%;position:relative;
+  background:
+    radial-gradient(circle at 88% 8%,rgba(13,148,136,.09) 0,transparent 42%),
+    radial-gradient(circle at 10% 92%,rgba(37,99,235,.08) 0,transparent 44%),
+    radial-gradient(circle at 1px 1px,rgba(15,23,42,.05) 1px,transparent 0),
+    var(--bg);
+  background-size:100% 100%,100% 100%,28px 28px,100% 100%;
+}
+
+/* Fixed Top Bar (52px) */
+.top{
+  position:absolute;z-index:20;top:0;left:0;right:0;height:52px;
+  display:flex;align-items:center;justify-content:space-between;padding:0 3.5vw;
+  border-bottom:1px solid var(--line);
+  background:rgba(255,255,255,.94);backdrop-filter:blur(14px);
+}
+.brand{display:flex;align-items:center;gap:9px;font-family:"Outfit",sans-serif;font-size:15px;font-weight:800;letter-spacing:.08em;color:var(--ink)}
+.brand-mark{width:26px;height:26px;border-radius:7px;background:linear-gradient(135deg,#0d9488,#2563eb);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:800}
+.brand i{font-style:normal;color:var(--teal)}
+.top-meta{display:flex;align-items:center;gap:10px}
+.top small{color:var(--muted);letter-spacing:.08em;text-transform:uppercase;font-size:10px;font-weight:700}
+.demo-pill{background:#fef3c7;color:#92400e;border:1px solid #fcd34d;padding:2px 8px;border-radius:99px;font-size:9.5px;font-weight:800;letter-spacing:.05em}
+.toolbar-actions{display:flex;gap:8px;align-items:center}
+
+/* Zero-Scroll Slides Container */
+.slides{height:100%;position:relative}
+.slide{
+  position:absolute;inset:52px 0 58px;padding:1.6vh 3.6vw 1.4vh;
+  display:flex;flex-direction:column;
+  opacity:0;visibility:hidden;transform:translateX(30px) scale(.994);
+  transition:opacity .4s ease,transform .46s cubic-bezier(.2,.8,.2,1),visibility .4s;
+  overflow:auto;
+}
+.slide.active{opacity:1;visibility:visible;transform:none}
+
+.slide-hdr{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:8px;border-bottom:1px solid #e2e8f0;padding-bottom:6px;flex:none}
+.slide-hdr-left{display:flex;flex-direction:column;gap:2px}
+.kicker{
+  display:flex;gap:8px;align-items:center;color:var(--teal);
+  font-family:"JetBrains Mono",monospace;font-size:10px;font-weight:700;
+  letter-spacing:.15em;text-transform:uppercase;margin:0;
+}
+.kicker:before{content:"";width:18px;height:2px;background:var(--teal);border-radius:2px}
+h1,h2,h3,p{margin-top:0}
+h1{font-family:"Outfit",sans-serif;font-size:clamp(34px,4.4vw,60px);line-height:1.03;letter-spacing:-.04em;margin-bottom:12px;max-width:820px;color:var(--ink)}
+h2{font-family:"Outfit",sans-serif;font-size:clamp(20px,2.2vw,30px);line-height:1.12;letter-spacing:-.03em;margin:0;color:var(--ink)}
+h3{font-size:16px;margin:0 0 6px;color:var(--ink)}
+.subtitle{font-size:clamp(12.5px,1.15vw,14.5px);line-height:1.35;color:var(--muted);max-width:760px;margin:0}
+.content{flex:1;display:flex;flex-direction:column;justify-content:center;gap:12px;min-height:0}
+
+/* Slide 1: Cover + Live 3D Plant Module */
+.cover{display:grid;grid-template-columns:1fr 1.25fr;align-items:center;gap:2.5vw}
+.cover-copy .subtitle{max-width:560px;font-size:15.5px;line-height:1.5;margin-bottom:14px}
+.cover-badges{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.cover-badge{font-size:11px;font-weight:700;padding:5px 10px;border-radius:8px;background:#fff;border:1px solid #cbd5e1;color:var(--ink2);display:inline-flex;align-items:center;gap:6px}
+.cover-badge i{width:8px;height:8px;border-radius:50%;display:inline-block}
+.tagline{margin-top:14px;color:var(--teal);font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+
+.hero-3d-card{
+  height:100%;min-height:420px;max-height:76vh;background:#ffffff;border:1px solid #cbd5e1;
+  border-radius:18px;box-shadow:0 22px 55px rgba(15,23,42,.11);
+  display:flex;flex-direction:column;overflow:hidden;position:relative;
+}
+.hero-3d-bar{
+  padding:8px 14px;background:#f8fafc;border-bottom:1px solid #e2e8f0;
+  display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11px;font-weight:700;color:var(--ink2);
+}
+.hero-3d-viewport{flex:1;position:relative;min-height:340px;background:linear-gradient(180deg,#e0f2fe 0%,#f8fafc 100%);cursor:grab}
+.hero-3d-viewport:active{cursor:grabbing}
+.hero-3d-viewport canvas{display:block;width:100%!important;height:100%!important}
+.hero-3d-hud{
+  position:absolute;left:12px;bottom:12px;right:12px;
+  background:rgba(255,255,255,.94);backdrop-filter:blur(10px);
+  border:1px solid #cbd5e1;border-radius:12px;padding:8px 12px;
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;
+  font-size:11px;box-shadow:0 8px 24px rgba(15,23,42,.08);
+}
+.hero-3d-legend{display:flex;flex-wrap:wrap;gap:8px;font-weight:700;font-size:10.5px}
+
+/* Slide 3: Interactive 5-Stage Workflow Workspace (Matches Slide 4 Aesthetic) */
+.wf-tabs{
+  display:grid;grid-template-columns:repeat(5,1fr);gap:8px;flex:none;
+}
+.wf-tab{
+  border:1.5px solid #cbd5e1;background:#fff;border-radius:12px;padding:9px 11px;
+  text-align:left;cursor:pointer;transition:all .18s;display:flex;flex-direction:column;gap:2px;
+  box-shadow:0 4px 12px rgba(15,23,42,.03);
+}
+.wf-tab:hover{border-color:#0d9488;background:#f0fdfa}
+.wf-tab.active{
+  border-color:#0d9488;background:linear-gradient(135deg,#f0fdfa,#eff6ff);
+  box-shadow:0 6px 16px rgba(13,148,136,.16);transform:translateY(-1px);
+}
+.wf-tab-num{font-family:"JetBrains Mono",monospace;font-size:10px;font-weight:800;color:var(--teal)}
+.wf-tab b{font-size:13px;color:var(--ink)}
+.wf-tab small{font-size:10.5px;color:var(--muted);line-height:1.25}
+.wf-kv-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.wf-kv{background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:8px 10px}
+.wf-kv small{display:block;font-size:9.5px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-bottom:2px}
+.wf-kv b{font-size:12px;color:var(--ink)}
+.wf-progress-track{height:9px;background:#e2e8f0;border-radius:99px;overflow:hidden}
+.wf-progress-fill{height:100%;background:linear-gradient(90deg,#0d9488,#2563eb);border-radius:99px;transition:width .3s ease}
+.wf-checklist{display:flex;flex-direction:column;gap:6px;flex:1}
+.wf-check-item{
+  display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:9px;
+  border:1px solid #e2e8f0;background:#f8fafc;font-size:11.5px;font-weight:600;color:var(--muted);
+  transition:all .2s;
+}
+.wf-check-item.done{background:#ecfdf5;border-color:#86efac;color:#166534}
+.wf-check-item.current{background:#f0fdfa;border-color:#0d9488;color:#0f172a;font-weight:700}
+.wf-check-dot{
+  width:18px;height:18px;border-radius:50%;display:grid;place-items:center;font-size:10px;font-weight:800;flex:none;
+  background:#e2e8f0;color:#64748b;
+}
+.wf-check-item.done .wf-check-dot{background:#10b981;color:#fff}
+.wf-check-item.current .wf-check-dot{background:#0d9488;color:#fff}
+.wf-timeline{display:flex;flex-direction:column;gap:8px}
+.wf-tl-row{
+  display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:center;
+  padding:9px 12px;border-radius:10px;border:1px solid #e2e8f0;background:#f8fafc;
+}
+.wf-tl-row.done{background:#ecfdf5;border-color:#86efac}
+.wf-tl-row.current{background:#f0fdfa;border-color:#0d9488}
+
+/* Uniform Traffic Light System (TLS) Pills */
+.tls{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:99px;font-size:10px;font-weight:800;letter-spacing:.02em;white-space:nowrap}
+.tls:before{content:"";width:7px;height:7px;border-radius:50%;flex:none}
+.tls-g{background:#dcfce7;color:#166534;border:1px solid #86efac}.tls-g:before{background:#16a34a}
+.tls-a{background:#fef3c7;color:#92400e;border:1px solid #fcd34d}.tls-a:before{background:#d97706}
+.tls-r{background:#fee2e2;color:#991b1b;border:1px solid #fca5a5}.tls-r:before{background:#dc2626}
+
+/* Full-Table & Full-Row Traffic Light System (TLS) Coloring */
+.screen-table{width:100%;border-collapse:collapse;background:#fff;font-size:11px;border-radius:8px;overflow:hidden}
+.screen-table thead th{
+  position:sticky;top:0;z-index:2;
+  background:linear-gradient(90deg,#0f766e,#1d4ed8);
+  color:#ffffff;text-align:left;padding:7px 9px;
+  border:1px solid rgba(255,255,255,.18);font-size:9.2px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;
+}
+.screen-table td{padding:5.5px 8px;border:1px solid #e2e8f0;vertical-align:middle;color:#1e293b;font-weight:500}
+.screen-table tbody tr.row-tls-g td{background:#ecfdf5;border-color:#bbf7d0}
+.screen-table tbody tr.row-tls-g td:first-child{border-left:4px solid #16a34a}
+.screen-table tbody tr.row-tls-a td{background:#fffbeb;border-color:#fde68a}
+.screen-table tbody tr.row-tls-a td:first-child{border-left:4px solid #d97706}
+.screen-table tbody tr.row-tls-r td{background:#fef2f2;border-color:#fecaca}
+.screen-table tbody tr.row-tls-r td:first-child{border-left:4px solid #dc2626}
+.screen-table tbody tr:hover td{filter:brightness(.98)}
+
+td.cell-tls-g{background:#dcfce7!important;color:#166534!important;font-weight:800!important;text-align:center}
+td.cell-tls-a{background:#fef3c7!important;color:#92400e!important;font-weight:800!important;text-align:center}
+td.cell-tls-r{background:#fee2e2!important;color:#991b1b!important;font-weight:800!important;text-align:center}
+td.ppm-n{background:#f1f5f9!important;color:#64748b!important;font-weight:700;text-align:center}
+
+/* Enlarged 6-Card Analytical Grid (Slides 6, 8, 17) */
+.analytics-grid{
+  flex:1;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr;
+  gap:18px;width:100%;height:100%;min-height:0;
+}
+.analytics-card{
+  background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 22px;
+  box-shadow:var(--shadow);display:flex;flex-direction:column;justify-content:space-between;gap:12px;height:100%;
+}
+.analytics-hdr{display:flex;justify-content:space-between;align-items:center;font-size:15.5px;font-weight:800;color:var(--ink)}
+.analytics-card .tls{font-size:11px;padding:3.5px 11px}
+.mini-bar-row{display:grid;grid-template-columns:136px 1fr 54px;align-items:center;gap:10px;font-size:13px;font-weight:600;color:var(--ink2)}
+.mini-bar-row b{font-size:13.5px;text-align:right;color:var(--ink)}
+.mini-track{height:12px;background:#e2e8f0;border-radius:99px;overflow:hidden}
+.mini-fill{height:100%;border-radius:99px}
+.spark-bars{display:flex;align-items:flex-end;gap:10px;flex:1;min-height:120px;padding-top:8px}
+.spark-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end}
+.spark-bar{width:100%;border-radius:7px 7px 0 0;min-height:8px}
+.spark-lbl{font-size:11.5px;font-weight:700;color:var(--muted)}
+.donut-wrap{display:flex;align-items:center;justify-content:center;gap:18px;flex:1;padding:4px 0}
+.donut-wrap svg{width:116px;height:116px;flex:none}
+.donut-legend{display:grid;gap:8px;font-size:13px;font-weight:700;color:var(--ink2)}
+.donut-legend div{display:flex;align-items:center;gap:8px}
+.donut-legend i{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none}
+
+/* Cards & Grids */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{border:1px solid var(--line);background:#ffffff;border-radius:16px;padding:20px 22px;min-height:130px;box-shadow:var(--shadow)}
+.card p,.card li{color:var(--ink2);line-height:1.5;font-size:15px;margin:0}
+.number{font-family:"JetBrains Mono",monospace;font-size:11.5px;color:var(--teal);letter-spacing:.12em;font-weight:700;margin-bottom:8px}
+
+/* Slide 2: Principle Split */
+.principle{display:grid;grid-template-columns:.86fr 1.14fr;gap:4vw;align-items:center}
+.photo{position:relative;overflow:hidden;border-radius:20px;min-height:360px;border:1px solid var(--line);box-shadow:var(--shadow);background:linear-gradient(135deg,#0f172a,#1e293b)}
+.photo img{position:absolute;width:100%;height:100%;inset:0;object-fit:cover}
+.photo:after{content:"";position:absolute;inset:38% 0 0;background:linear-gradient(transparent,rgba(15,23,42,.88))}
+.photo-caption{position:absolute;z-index:2;bottom:18px;left:20px;right:20px;font-size:12.5px;color:#f1f5f9}
+.photo-caption b{display:block;font-size:17px;margin-bottom:4px;color:#ffffff}
+.steps{display:grid;gap:10px}
+.step{display:grid;grid-template-columns:42px 1fr;gap:14px;align-items:start;padding:12px 14px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow)}
+.step b:first-child{width:34px;height:34px;background:var(--teal-bg);border:1px solid #99f6e4;border-radius:50%;display:grid;place-items:center;color:var(--teal);font-size:13px}
+.step h3{font-size:16.5px;margin:0 0 3px;color:var(--ink)}
+.step p{font-size:14px;line-height:1.45;color:var(--ink2);margin:0}
+
+.callout{padding:13px 18px;border-left:4px solid var(--teal);background:#ffffff;border-top:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line);color:var(--ink2);line-height:1.5;border-radius:0 12px 12px 0;font-size:14.5px;box-shadow:0 4px 12px rgba(15,23,42,.03)}
+
+.adv{display:flex;gap:12px;align-items:flex-start;background:#ffffff;border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:var(--shadow)}
+.adv i{font-style:normal;color:var(--teal);font-size:21px;font-weight:800}
+.adv p{margin:0;color:var(--ink2);font-size:14px;line-height:1.45}
+.adv b{color:var(--ink);display:block;margin-bottom:3px;font-size:15.5px}
+
+/* Bottom Light Frosted Control Bar (58px) */
+.footer{
+  position:absolute;z-index:20;bottom:0;left:0;right:0;height:58px;padding:0 3.6vw;
+  display:flex;align-items:center;gap:14px;color:var(--muted);font-size:12px;
+  background:rgba(255,255,255,.95);backdrop-filter:blur(14px);
+  border-top:1px solid var(--line);
+}
+#slideTitle{font-weight:700;color:var(--ink);min-width:195px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.progress{height:6px;background:#e2e8f0;flex:1;border-radius:99px;cursor:pointer;position:relative;overflow:hidden}
+.progress i{height:100%;display:block;background:linear-gradient(90deg,#0d9488,#2563eb);border-radius:99px;transition:width .25s linear}
+.controls{display:flex;gap:8px;align-items:center}
+.controls button,.toolbtn{
+  border:1px solid #cbd5e1;border-radius:9px;background:#ffffff;color:var(--ink);
+  padding:7px 13px;cursor:pointer;font-weight:700;font-size:12px;
+  display:inline-flex;align-items:center;gap:5px;transition:all .15s;
+}
+.controls button:hover,.toolbtn:hover{background:#f1f5f9;border-color:#94a3b8}
+.controls button.auto-on{background:var(--teal-bg);border-color:#5eead4;color:#0f766e}
+.controls button.auto-off{background:#fffbeb;border-color:#fde68a;color:#92400e}
+.controls button.primary-next{
+  border:0;background:linear-gradient(135deg,#0d9488,#2563eb);color:#ffffff;
+  padding:7px 16px;font-size:12.5px;box-shadow:0 4px 14px rgba(13,148,136,.26);
+}
+.controls button.primary-next:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(37,99,235,.32)}
+.slide-count{min-width:52px;text-align:center;color:var(--ink);font-family:"JetBrains Mono",monospace;font-weight:700;font-size:12px}
+
+/* App Workspace Mockup Frames */
+.screen-frame{width:100%;flex:1;display:flex;flex-direction:column;border:1px solid #cbd5e1;border-radius:12px;overflow:hidden;background:#f8fafc;color:#132a3c;box-shadow:0 14px 36px rgba(15,23,42,.08);font:11.5px/1.35 "Inter","Segoe UI",Arial,sans-serif}
+.screen-browser{height:24px;background:#e2e8f0;color:#334155;padding:4px 12px;font-family:"JetBrains Mono",monospace;font-size:9.5px;font-weight:600;border-bottom:1px solid #cbd5e1;flex:none}
+.screen-appbar{height:34px;background:#fff;border-bottom:1px solid #e2e8f0;display:flex;align-items:center;gap:9px;padding:0 12px;color:#1e293b;font-size:10px;flex:none}
+.screen-logo{font-weight:800;color:#0d9488;font-size:12px}
+.screen-chip{border:1px solid #cbd5e1;border-radius:6px;padding:3px 8px;background:#f8fafc;font-weight:600}
+.screen-user{margin-left:auto;font-weight:700;color:#0f172a}
+.screen-body{display:grid;grid-template-columns:128px 1fr;flex:1;min-height:0}
+.screen-nav{background:#f1f5f9;border-right:1px solid #e2e8f0;color:#475569;padding:8px 7px;font-size:10px}
+.screen-nav b{display:block;color:#0f172a;margin:3px 0 6px 5px;font-size:8.5px;letter-spacing:.08em}
+.screen-nav span{display:block;padding:4.5px 7px;border-radius:5px;margin-bottom:2px;font-weight:600}
+.screen-nav .sel{background:#0d9488;color:#fff;font-weight:700}
+.screen-content{padding:9px 12px;background:#f8fafc;overflow-y:auto}
+.screen-toolbar{display:flex;align-items:center;gap:7px;margin:0 0 6px 0;padding:5px 8px;background:#fff;border:1px solid #e2e8f0;border-radius:7px;font-size:10px;flex-wrap:wrap}
+.screen-toolbar .grow{flex:1}
+.screen-action{background:#0d9488;color:#fff;padding:4.5px 10px;border-radius:6px;font-weight:700}
+.screen-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0 0 6px 0}
+.screen-kpi{background:white;border:1px solid #e2e8f0;border-radius:8px;padding:7px 10px}
+.screen-kpi small{display:block;color:#64748b;font-size:8px;text-transform:uppercase;letter-spacing:.05em;font-weight:700}
+.screen-kpi strong{display:block;font-size:19px;margin:1px 0;color:#0f172a}
+.screen-kpi em{font-size:8.5px;color:#0d9488;font-style:normal;font-weight:600}
+.screen-kpi.red{background:#fff8f9;border-color:#fecdd3}.screen-kpi.red strong{color:#be123c}
+.screen-kpi.amber{background:#fffdf5;border-color:#fde68a}.screen-kpi.amber strong{color:#b45309}
+.screen-kpi.green{background:#f0fdf9;border-color:#99f6e4}.screen-kpi.green strong{color:#0f766e}
+.screen-panel{background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:8px 10px;margin-top:6px}
+.screen-panel-title{font-weight:800;font-size:11px;margin-bottom:6px;color:#0f172a}
+
+.status-ok{color:#059669;font-weight:800}.status-due{color:#d97706;font-weight:800}.status-late{color:#dc2626;font-weight:800}
+.screen-legend{display:flex;gap:12px;align-items:center;padding:3px 0;color:#334155;font-size:10px;font-weight:700}
+.screen-breakdown{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+
+.ui-slide{padding-top:1.4vh;padding-bottom:1.2vh}
+.ui-slide .content{justify-content:flex-start;gap:6px;padding-top:2px}
+.ui-slide .screen-frame{flex:1}
+.ui-slide .screen-body{min-height:0;grid-template-columns:128px 1fr}
+
+.mech-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:5px 0}
+.mech-card{background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;padding:6px 8px;font-size:9.5px}
+.mech-card.sel{border:1.5px solid #0d9488;background:#f0fdfa}
+.mech-av{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#0d9488;color:#fff;font-weight:800;font-size:9px;margin-right:4px}
+.call-box{background:#f8fafc;padding:10px 14px;color:#0f172a;overflow-y:auto;flex:1}
+.call-pills{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;background:#fff;padding:6px;border-radius:10px;border:1px solid #e2e8f0;margin:6px 0}
+.call-btn-red{background:#e11d48;color:#fff;font-weight:800;text-align:center;padding:7px 12px;border-radius:8px;font-size:11px}
+.call-btn-muted{background:#f1f5f9;border:1px solid #cbd5e1;color:#334155;font-weight:700;text-align:center;padding:7px 12px;border-radius:8px;font-size:11px}
+
+/* Slide 4: Interactive QR Tag Generator & Scanner */
+.qr-grid{display:grid;grid-template-columns:1.1fr 1fr 1.1fr;gap:16px;flex:1;min-height:0;align-items:stretch}
+.qr-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:10px;min-height:0}
+.qr-card-hdr{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14px;font-weight:800;color:var(--ink)}
+.qr-step-tag{font-family:"JetBrains Mono",monospace;font-size:10px;font-weight:700;color:var(--teal);background:var(--teal-bg);border:1px solid #99f6e4;padding:2px 8px;border-radius:99px}
+.qr-sticker{flex:1;display:flex;align-items:center;gap:14px;background:#f8fafc;border:1.5px dashed #94a3b8;border-radius:12px;padding:14px;min-height:130px}
+.qr-svg-box{width:112px;height:112px;flex:none;background:#fff;border:1px solid #cbd5e1;border-radius:8px;padding:6px;display:grid;place-items:center;box-shadow:0 4px 10px rgba(15,23,42,.05)}
+.qr-svg-box svg{width:100%;height:100%;display:block}
+.qr-sticker-meta{display:flex;flex-direction:column;gap:5px;min-width:0;flex:1}
+.qr-sticker-meta b{font-family:"JetBrains Mono",monospace;font-size:15px;color:var(--ink)}
+.qr-sticker-meta span{font-size:12px;color:var(--ink2);font-weight:600}
+.qr-sticker-meta small{font-size:11px;color:var(--muted)}
+.qr-btn-primary{border:0;border-radius:10px;background:linear-gradient(135deg,#0d9488,#2563eb);color:#fff;font-weight:800;font-size:12.5px;padding:10px 14px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;box-shadow:0 6px 16px rgba(13,148,136,.24);transition:transform .15s,box-shadow .15s}
+.qr-btn-primary:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(37,99,235,.3)}
+.qr-btn-secondary{border:1px solid #cbd5e1;border-radius:10px;background:#fff;color:var(--ink);font-weight:700;font-size:12px;padding:9px 12px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:all .15s}
+.qr-btn-secondary:hover{background:#f1f5f9;border-color:#94a3b8}
+.qr-scanner-frame{flex:1;position:relative;border-radius:14px;background:linear-gradient(180deg,#0f172a,#1e293b);border:1px solid #334155;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;overflow:hidden;min-height:190px}
+.qr-scanner-frame.scanning{box-shadow:0 0 0 3px rgba(13,148,136,.65)}
+.qr-brackets{position:relative;width:140px;height:140px;display:grid;place-items:center;padding:14px}
+.qr-brackets:before,.qr-brackets:after,.qr-brackets i:before,.qr-brackets i:after{content:"";position:absolute;width:24px;height:24px;border-color:#14b8a6;border-style:solid}
+.qr-brackets:before{top:0;left:0;border-width:3.5px 0 0 3.5px;border-radius:6px 0 0 0}
+.qr-brackets:after{top:0;right:0;border-width:3.5px 3.5px 0 0;border-radius:0 6px 0 0}
+.qr-brackets i{position:absolute;inset:0;pointer-events:none}
+.qr-brackets i:before{bottom:0;left:0;border-width:0 0 3.5px 3.5px;border-radius:0 0 0 6px}
+.qr-brackets i:after{bottom:0;right:0;border-width:0 3.5px 3.5px 0;border-radius:0 0 6px 0}
+.qr-mini-preview{width:98px;height:98px;background:#fff;border-radius:8px;padding:6px;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.qr-mini-preview svg{width:100%;height:100%;display:block}
+.qr-laser{position:absolute;left:14px;right:14px;height:2.5px;background:linear-gradient(90deg,transparent,#2dd4bf,#10b981,#2dd4bf,transparent);box-shadow:0 0 12px #14b8a6;animation:qrLaser 2.2s ease-in-out infinite}
+@keyframes qrLaser{0%,100%{top:18px;opacity:.75}50%{top:calc(100% - 20px);opacity:1}}
+.qr-scan-status{margin-top:10px;font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:700;color:#99f6e4;background:rgba(15,23,42,.78);border:1px solid rgba(45,212,191,.35);padding:4px 10px;border-radius:99px}
+.qr-scan-status.verified{background:#059669;color:#fff;border-color:#34d399}
+.qr-log-list{flex:1;display:flex;flex-direction:column;gap:8px;overflow-y:auto;min-height:0}
+.qr-log-item{background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:9px 11px;display:flex;flex-direction:column;gap:4px}
+.qr-log-item.new-item{background:#f0fdfa;border-color:#5eead4}
+.qr-log-top{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:11px}
+.qr-log-top b{font-family:"JetBrains Mono",monospace;color:var(--ink)}
+.qr-log-mid{font-size:11.5px;font-weight:700;color:var(--ink2)}
+.qr-log-bot{display:flex;justify-content:space-between;font-size:10px;color:var(--muted);font-weight:600}
+
+/* Fixed Modal Overlays */
+.modal-backdrop{position:fixed;inset:0;z-index:1000;background:rgba(15,23,42,.55);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:18px}
+.modal-backdrop.open{display:flex}
+.modal-box{width:100%;max-width:540px;background:#fff;border:1px solid #cbd5e1;border-radius:18px;box-shadow:0 28px 70px rgba(15,23,42,.26);overflow:hidden;animation:modalPop .2s ease}
+.modal-box.wide{max-width:780px}
+@keyframes modalPop{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
+.modal-hdr{padding:14px 18px;background:#f8fafc;border-bottom:1px solid #e2e8f0;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.modal-title{display:flex;align-items:center;gap:8px;font-family:"Outfit",sans-serif;font-size:17px;font-weight:800;color:var(--ink)}
+.modal-close{border:1px solid #cbd5e1;background:#fff;color:var(--ink2);width:30px;height:30px;border-radius:8px;font-size:18px;line-height:1;cursor:pointer;display:grid;place-items:center}
+.modal-close:hover{background:#fee2e2;color:#dc2626;border-color:#fca5a5}
+.modal-body{padding:16px 18px;display:flex;flex-direction:column;gap:12px}
+.qr-asset-summary{background:#f0fdfa;border:1px solid #99f6e4;border-radius:12px;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.qr-asset-summary b{font-family:"JetBrains Mono",monospace;font-size:13.5px;color:var(--ink)}
+.qr-asset-summary span{display:block;font-size:11.5px;color:var(--ink2);font-weight:600}
+.qr-field{display:flex;flex-direction:column;gap:5px}
+.qr-field label{font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.qr-pill-group{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.qr-pill-btn{border:1.5px solid #cbd5e1;background:#f8fafc;color:var(--ink2);border-radius:9px;padding:8px 10px;font-size:11.5px;font-weight:700;cursor:pointer;text-align:center;transition:all .15s}
+.qr-pill-btn.active-red{background:#fee2e2;border-color:#dc2626;color:#991b1b}
+.qr-pill-btn.active-amber{background:#fef3c7;border-color:#d97706;color:#92400e}
+.qr-pill-btn.active-green{background:#dcfce7;border-color:#16a34a;color:#166534}
+.qr-input,.qr-select{width:100%;border:1.5px solid #cbd5e1;border-radius:9px;padding:8px 11px;font:600 12.5px "Inter",sans-serif;color:var(--ink);background:#fff;outline:none;resize:vertical}
+.qr-input:focus,.qr-select:focus{border-color:var(--teal)}
+.modal-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:4px}
+
+.overview-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-height:60vh;overflow-y:auto}
+.overview-item{text-align:left;border:1px solid #cbd5e1;background:#f8fafc;border-radius:10px;padding:9px 11px;cursor:pointer;transition:all .15s;display:flex;align-items:center;gap:8px}
+.overview-item:hover{border-color:var(--teal);background:var(--teal-bg)}
+.overview-item.current{border-color:var(--teal);background:var(--teal-bg);box-shadow:0 0 0 2px rgba(13,148,136,.15)}
+.overview-num{font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:800;color:var(--teal);background:#fff;border:1px solid #99f6e4;border-radius:6px;padding:2px 6px}
+.overview-name{font-size:12px;font-weight:700;color:var(--ink)}
+
+/* Toast Notification */
+.toast{
+  position:fixed;bottom:74px;right:24px;z-index:1100;
+  background:#065f46;color:#fff;border:1px solid #34d399;
+  padding:11px 16px;border-radius:12px;font-size:12.5px;font-weight:700;
+  box-shadow:0 12px 30px rgba(6,95,70,.3);
+  opacity:0;transform:translateY(14px);pointer-events:none;
+  transition:opacity .25s ease,transform .25s ease;
+}
+.toast.show{opacity:1;transform:none}
+
+@media(max-width:850px){
+  .top{height:48px;padding:0 12px}.slide{inset:48px 0 54px;padding:1.5vh 3vw}
+  .cover,.principle{grid-template-columns:1fr}.hero-3d-card{min-height:260px}
+  .grid3,.grid2,.qr-grid,.overview-grid,.wf-tabs{grid-template-columns:1fr}
+  .analytics-grid{grid-template-columns:1fr;grid-template-rows:auto;height:auto}
+  .card{min-height:auto;padding:14px}
+  .footer{padding:0 10px;gap:8px}.top small,#slideTitle{display:none}
+  .screen-body{grid-template-columns:82px 1fr}.mech-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+@media print{@page{size:16in 9in;margin:0}html,body,.deck{height:auto;overflow:visible;background:#f4f7fc!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}.top,.footer,.modal-backdrop,.toast{display:none!important}.slides{height:auto}.slide,.slide.active{position:relative;inset:auto;visibility:visible;opacity:1;transform:none;width:16in;height:9in;page-break-after:always;break-after:page;padding:.45in .75in .35in;overflow:hidden}.slide:last-child{page-break-after:auto}}
+</style>
+</head>
+<body>
+<div class="deck">
+  <!-- Fixed Top Bar -->
+  <header class="top">
+    <div class="brand"><span class="brand-mark">G</span>GEAR <i>TRACK</i></div>
+    <div class="top-meta">
+      <small>Maintenance &amp; Asset Operations</small>
+      <span class="demo-pill">DEMO DATA</span>
+    </div>
+    <div class="toolbar-actions">
+      <button type="button" class="toolbtn" id="overviewBtn">&#9776; All 18 Slides</button>
+      <button type="button" class="toolbtn" id="printBtn">Print / PDF</button>
+    </div>
+  </header>
+
+  <main class="slides" aria-label="Gear Track client presentation">
+
+    <!-- SLIDE 1: PROJECT OVERVIEW WITH LIVE AUTO-MOVING 3D PLANT MODEL -->
+    <section class="slide active" aria-label="Slide 1: Overview">
+      <div class="content cover">
+        <div class="cover-copy">
+          <div class="kicker">Project overview · 3D Asset Twin</div>
+          <h1>Maintenance,<br><span style="color:var(--teal)">in motion.</span></h1>
+          <p class="subtitle">Gear Track connects Sewing Machines, Tables &amp; Chairs, Vehicles, and Laptops &amp; Mobiles into one unified maintenance workspace.</p>
+          <div class="cover-badges">
+            <span class="cover-badge"><i style="background:#0d9488"></i>Sewing Machines</span>
+            <span class="cover-badge"><i style="background:#7c3aed"></i>Tables &amp; Chairs</span>
+            <span class="cover-badge"><i style="background:#d97706"></i>Plant Vehicles</span>
+            <span class="cover-badge"><i style="background:#2563eb"></i>Laptops &amp; Mobiles</span>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px">
+            <div class="card" style="padding:12px;min-height:auto"><div class="number" style="margin-bottom:3px">TOTAL FLEET</div><b style="font-size:22px;font-family:'Outfit',sans-serif">495 Assets</b></div>
+            <div class="card" style="padding:12px;min-height:auto"><div class="number" style="margin-bottom:3px">UPTIME RATE</div><b style="font-size:22px;font-family:'Outfit',sans-serif;color:#059669">97.6%</b></div>
+            <div class="card" style="padding:12px;min-height:auto"><div class="number" style="margin-bottom:3px">OPEN CALLS</div><b style="font-size:22px;font-family:'Outfit',sans-serif;color:#dc2626">11 Active</b></div>
+          </div>
+          <div class="tagline">Know the asset · Coordinate the work · Track the outcome</div>
+        </div>
+
+        <div class="hero-3d-card">
+          <div class="hero-3d-bar">
+            <span>&#127981; Live 3D 4-Asset Showcase (Sewing · Table &amp; Chair · Vehicle · Laptop &amp; Mobile)</span>
+            <button type="button" id="toggle3dOrbit" class="toolbtn" style="padding:3px 9px;font-size:10.5px">&#10074;&#10074; Pause 3D Motion</button>
+          </div>
+          <div class="hero-3d-viewport" id="hero3dWrap">
+            <div class="hero-3d-hud">
+              <div class="hero-3d-legend">
+                <span class="tls tls-g">Active (483)</span>
+                <span class="tls tls-a">PPM Due / Standby (1)</span>
+                <span class="tls tls-r">In Repair (11)</span>
+              </div>
+              <span class="mono" style="color:#475569;font-size:10px">Drag to rotate · 4 Asset Classes</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: PEOPLE AND PROCESS -->
+    <section class="slide" aria-label="Slide 2: People and process">
+      <div class="slide-hdr">
+        <div class="slide-hdr-left">
+          <div class="kicker">Work principle · 01</div>
+          <h2>Start with the person closest to the work.</h2>
+        </div>
+        <p class="subtitle">Floor staff and maintenance teams operate from one shared digital service record.</p>
+      </div>
+      <div class="content principle">
+        <div class="photo">
+          <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1200&q=85" alt="Maintenance professional using a tablet at work" onerror="this.style.display='none'">
+          <div class="photo-caption"><b>One clear path from the floor to the team</b>Report, review, assign, and follow through.</div>
+        </div>
+        <div>
+          <div class="steps">
+            <div class="step"><b>01</b><div><h3>Identify via QR Tag</h3><p>Scan the asset QR sticker or search by machine ID and line location.</p></div></div>
+            <div class="step"><b>02</b><div><h3>Describe &amp; Book Call</h3><p>Submit a breakdown, PPM, or relocation request with fault category and priority.</p></div></div>
+            <div class="step"><b>03</b><div><h3>Coordinate &amp; Issue Spares</h3><p>Maintenance leads assign technicians and track checked-out crib parts.</p></div></div>
+            <div class="step"><b>04</b><div><h3>Close the Loop</h3><p>Record the repair or inspection so asset history and KPIs update automatically.</p></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: END-TO-END WORK PRINCIPLE (INTERACTIVE CARD & MODAL WORKSPACE LIKE SLIDE 4) -->
+    <section class="slide" aria-label="Slide 3: End-to-end work principle">
+      <div class="slide-hdr">
+        <div class="slide-hdr-left">
+          <div class="kicker">Work principle · 02 · Interactive workflow</div>
+          <h2>One traceable journey from request to record.</h2>
+        </div>
+        <p class="subtitle">Click any stage or advance the live workflow to see how context flows from QR scan to closed asset history.</p>
+      </div>
+      <div class="content" style="justify-content:flex-start;gap:12px">
+        <!-- Top 5-Step Interactive Pill Bar -->
+        <div class="wf-tabs" id="wfTabs">
+          <button type="button" class="wf-tab active" data-wf="0">
+            <span class="wf-tab-num">01 · QR SCAN</span>
+            <b>Find Asset</b>
+            <small>Scan QR tag or lookup ID</small>
+          </button>
+          <button type="button" class="wf-tab" data-wf="1">
+            <span class="wf-tab-num">02 · INTAKE</span>
+            <b>Book a Call</b>
+            <small>Log fault &amp; urgency</small>
+          </button>
+          <button type="button" class="wf-tab" data-wf="2">
+            <span class="wf-tab-num">03 · DISPATCH</span>
+            <b>Assign Work</b>
+            <small>Route to shift mechanic</small>
+          </button>
+          <button type="button" class="wf-tab" data-wf="3">
+            <span class="wf-tab-num">04 · EXECUTE</span>
+            <b>Service / Inspect</b>
+            <small>Repair &amp; log spares</small>
+          </button>
+          <button type="button" class="wf-tab" data-wf="4">
+            <span class="wf-tab-num">05 · DOSSIER</span>
+            <b>Review History</b>
+            <small>Archive &amp; update KPIs</small>
+          </button>
+        </div>
+
+        <!-- 3-Column Interactive Workspace Matching Slide 4 -->
+        <div class="qr-grid">
+          <!-- Card 1: Current Stage Action -->
+          <div class="qr-card">
+            <div class="qr-card-hdr">
+              <span id="wfStageTitle">1. Find Asset (QR Scan)</span>
+              <span class="qr-step-tag" id="wfStageBadge">Stage 1 of 5</span>
+            </div>
+            <p id="wfStageDesc" style="font-size:12.5px;line-height:1.45;color:var(--ink2);margin:0">
+              Floor supervisor scans the machine QR sticker to pull up exact model, zone, and live TLS status without manual typing.
+            </p>
+            <div class="wf-kv-grid">
+              <div class="wf-kv"><small>Asset ID</small><b class="mono">4DORD15615 · JUKI SNLS</b></div>
+              <div class="wf-kv"><small>Location</small><b>Line 08 · Stn 19</b></div>
+              <div class="wf-kv"><small>Timestamp</small><b class="mono" id="wfStageTime">09:14 AM · Shift A</b></div>
+              <div class="wf-kv"><small>Stage Owner</small><b id="wfStageOwner">Floor Supervisor</b></div>
+            </div>
+            <div style="margin-top:auto;display:flex;flex-direction:column;gap:8px">
+              <button type="button" class="qr-btn-primary" id="wfNextStageBtn">Next Stage &#8594;</button>
+              <button type="button" class="qr-btn-secondary" id="wfOpenModalBtn">&#128203; View Live Ticket Modal</button>
+            </div>
+          </div>
+
+          <!-- Card 2: Live Handoff Context -->
+          <div class="qr-card">
+            <div class="qr-card-hdr">
+              <span>Live Ticket · WO-4921</span>
+              <span class="tls tls-g" id="wfTicketPill">QR Verified</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;font-size:11px;font-weight:700;color:var(--ink2)">
+              <span>Workflow Progress</span>
+              <span class="mono" id="wfProgressLabel">20% Complete</span>
+            </div>
+            <div class="wf-progress-track">
+              <div class="wf-progress-fill" id="wfProgressFill" style="width:20%"></div>
+            </div>
+            <div class="wf-checklist" id="wfChecklist"></div>
+          </div>
+
+          <!-- Card 3: Traceable Audit Trail -->
+          <div class="qr-card">
+            <div class="qr-card-hdr">
+              <span>Traceable Audit Trail</span>
+              <span class="tls tls-g" id="wfAuditCount">1 / 5 Logged</span>
+            </div>
+            <div class="qr-log-list" id="wfAuditList"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: INTERACTIVE QR TAG GENERATOR, SCANNER & CALL BOOKING MODAL -->
+    <section class="slide" aria-label="Slide 4: QR scan and call booking">
+      <div class="slide-hdr">
+        <div class="slide-hdr-left">
+          <div class="kicker">QR workflow · Interactive demo</div>
+          <h2>Generate QR, scan the asset, book a call in seconds.</h2>
+        </div>
+        <p class="subtitle">Select any plant asset to generate its QR tag, scan it with the floor scanner, and launch the auto-filled Call Booking Modal.</p>
+      </div>
+      <div class="content">
+        <div class="qr-grid">
+          <!-- Panel 1: Select Asset & Generate QR Tag -->
+          <div class="qr-card">
+            <div class="qr-card-hdr">
+              <span>1. Select Asset &amp; Generate QR Tag</span>
+              <span class="qr-step-tag" id="qrGenBadge">Ready</span>
+            </div>
+            <div class="qr-field">
+              <label for="qrAssetSelect">Choose Plant Asset</label>
+              <select id="qrAssetSelect" class="qr-select">
+                <option value="4DORD15615">4DORD15615 · JUKI SNLS · Line 08</option>
+                <option value="8MOSG01148">8MOSG01148 · JUKI Overlock · Line 01</option>
+                <option value="ELC-UPS-09">ELC-UPS-09 · APC 60kVA UPS · Server</option>
+                <option value="VHC-FLT-02">VHC-FLT-02 · Toyota Forklift 2.5T · Bay 1</option>
+              </select>
+            </div>
+            <div class="qr-sticker">
+              <div class="qr-svg-box" id="qrStickerSvg" aria-label="Generated Asset QR Code"></div>
+              <div class="qr-sticker-meta">
+                <b id="qrStickerId">4DORD15615</b>
+                <span id="qrStickerModel">JUKI SNLS</span>
+                <small id="qrStickerLoc">Line 08 · UNIT-1 · Machine</small>
+                <div style="margin-top:4px"><span class="tls tls-g" id="qrStickerTls">ACTIVE</span></div>
+              </div>
+            </div>
+            <button type="button" class="qr-btn-secondary" id="qrGenerateBtn">&#9881; Regenerate QR</button>
+          </div>
+
+          <!-- Panel 2: Scan Asset QR -->
+          <div class="qr-card">
+            <div class="qr-card-hdr">
+              <span>2. Scan Asset QR</span>
+              <span class="qr-step-tag">Camera Scanner</span>
+            </div>
+            <div class="qr-scanner-frame" id="qrScannerFrame">
+              <div class="qr-laser"></div>
+              <div class="qr-brackets">
+                <i></i>
+                <div class="qr-mini-preview" id="qrScannerPreview"></div>
+              </div>
+              <div class="qr-scan-status" id="qrScanStatus">Ready to Scan</div>
+            </div>
+            <button type="button" class="qr-btn-primary" id="qrScanOpenBtn">&#128247; Scan QR &amp; Book Call</button>
+          </div>
+
+          <!-- Panel 3: Live QR Call Log -->
+          <div class="qr-card">
+            <div class="qr-card-hdr">
+              <span>3. Live QR Call Log</span>
+              <span class="tls tls-g" id="qrLogCount">2 Booked</span>
+            </div>
+            <div class="qr-log-list" id="qrLogList">
+              <div class="qr-log-item">
+                <div class="qr-log-top">
+                  <b>WO-9042 · 4DORD15615</b>
+                  <span class="tls tls-r">High</span>
+                </div>
+                <div class="qr-log-mid">Looper Timing / Thread Breakage</div>
+                <div class="qr-log-bot"><span>Assigned: Vinod</span><span>QR Scan · 10m ago</span></div>
+              </div>
+              <div class="qr-log-item">
+                <div class="qr-log-top">
+                  <b>WO-9038 · ELC-UPS-09</b>
+                  <span class="tls tls-a">Medium</span>
+                </div>
+                <div class="qr-log-mid">Cooling Fan Alert</div>
+                <div class="qr-log-bot"><span>Assigned: Prathap</span><span>QR Scan · 28m ago</span></div>
+              </div>
+            </div>
+            <button type="button" class="qr-btn-secondary" id="qrQuickModalBtn">+ Open Booking Modal</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 5: SERVICE CALL BOOKING WORKSPACE -->
+    <section class="slide ui-slide" aria-label="Slide 5: Service call booking">
+      <div class="slide-hdr">
+        <div class="slide-hdr-left">
+          <div class="kicker">Service call booking · Live workspace</div>
+          <h2>Identify the asset and book a maintenance call in seconds.</h2>
+        </div>
+        <p class="subtitle">Search or scan across 495 plant assets with instant full-row Traffic Light System (TLS) status visibility.</p>
+      </div>
+      <div class="content">
+        <div class="screen-frame">
+          <div class="screen-browser">localhost:3000 / geartrack / call-booking</div>
+          <div class="screen-appbar"><span class="screen-logo">gt. maintain</span><span class="screen-chip">All Units (495)</span><span class="screen-chip">QR Scan Ready</span><span class="screen-user">Floor Supervisor · Shift A</span></div>
+          <div class="call-box">
+            <div class="call-pills">
+              <div class="call-btn-red">&#9888; Breakdown Call (Urgent)</div>
+              <div class="call-btn-muted">&#128197; Preventive / Relocation Request</div>
+              <span class="screen-action">+ Scan Asset QR</span>
+            </div>
+            <div style="background:#fff;border:1px solid #cbd5e1;border-radius:9px;padding:8px 12px">
+              <div style="display:flex;justify-content:space-between;font-size:10.5px;font-weight:800;margin-bottom:5px">
+                <span>&#128269; 1. Identify Asset (Full-Row Traffic Light Status View)</span>
+                <span style="color:#64748b;font-weight:600">495 assets available · 9 sample records</span>
+              </div>
+              <table class="screen-table">
+                <thead><tr><th>ASSET ID &amp; MODEL</th><th>LINE &amp; UNIT</th><th>CATEGORY</th><th style="text-align:center;width:150px">TLS STATUS</th></tr></thead>
+                <tbody>
+                  <tr class="row-tls-g"><td><b>4DORD15615</b> · JUKI SNLS</td><td>Line 08 · UNIT-1</td><td>Machine</td><td class="cell-tls-g">&#9679; ACTIVE</td></tr>
+                  <tr class="row-tls-g"><td><b>ILDORGL6445</b> · JUKI SNLS</td><td>Line 02 · UNIT-1</td><td>Machine</td><td class="cell-tls-g">&#9679; ACTIVE</td></tr>
+                  <tr class="row-tls-g"><td><b>4DORD11838</b> · JUKI SNLS</td><td>Line 02 · UNIT-1</td><td>Machine</td><td class="cell-tls-g">&#9679; ACTIVE</td></tr>
+                  <tr class="row-tls-r"><td><b>8MOSG01148</b> · JUKI 4-Thread Overlock</td><td>Line 01 · UNIT-1</td><td>Machine</td><td class="cell-tls-r">&#9679; IN REPAIR</td></tr>
+                  <tr class="row-tls-a"><td><b>4DORD16212</b> · JUKI DDL-7000A</td><td>Line 03 · UNIT-2</td><td>Machine</td><td class="cell-tls-a">&#9679; ASSIGNED</td></tr>
+                  <tr class="row-tls-g"><td><b>ELC-PNL-04</b> · Main Busbar Power Panel</td><td>Utility · Sub-Stn A</td><td>Electronics</td><td class="cell-tls-g">&#9679; ACTIVE</td></tr>
+                  <tr class="row-tls-a"><td><b>ELC-UPS-09</b> · APC 60kVA Industrial UPS</td><td>Server · UNIT-1</td><td>Electronics</td><td class="cell-tls-a">&#9679; PPM DUE</td></tr>
+                  <tr class="row-tls-g"><td><b>VHC-FLT-02</b> · Toyota 2.5T Electric Forklift</td><td>Bay 1 · Warehouse</td><td>Vehicle</td><td class="cell-tls-g">&#9679; ACTIVE</td></tr>
+                  <tr class="row-tls-r"><td><b>VHC-TRK-05</b> · Hydraulic Pallet Stacker</td><td>Dispatch · Warehouse</td><td>Vehicle</td><td class="cell-tls-r">&#9679; IN REPAIR</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div style="display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:8px;margin-top:8px">
+              <div style="background:#fff;border:1px solid #cbd5e1;border-radius:8px;padding:7px 10px">
+                <div style="font-size:9px;font-weight:800;color:#64748b;text-transform:uppercase;margin-bottom:3px">2. Fault Category</div>
+                <div style="font-size:11px;font-weight:700;color:#0f172a">Looper Timing / Thread Breakage</div>
+              </div>
+              <div style="background:#fff;border:1px solid #cbd5e1;border-radius:8px;padding:7px 10px">
+                <div style="font-size:9px;font-weight:800;color:#64748b;text-transform:uppercase;margin-bottom:3px">3. Priority &amp; Routing</div>
+                <div style="font-size:11px;font-weight:700;color:#dc2626">High · Auto-Route to Line Mechanic</div>
+              </div>
+              <div style="background:#0d9488;color:#fff;border-radius:8px;padding:7px 12px;display:flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:800">
+                &#10003; Submit Service Call
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 6: WORK ALLOCATION (ENLARGED 6-CHART ANALYTICS) -->
+    <section class="slide" aria-label="Slide 6: Work allocation">
+      <div class="slide-hdr">
+        <div class="slide-hdr-left">
+          <div class="kicker">Team coordination · Live analytics</div>
+          <h2>Give the team a shared view of the work.</h2>
+        </div>
+        <p class="subtitle">Real-time shift queue distribution, SLA compliance, technician workload, and resolution velocity across trades.</p>
+      </div>
+      <div class="content">
+        <div class="analytics-grid">
+          <div class="analytics-card">
+            <div class="analytics-hdr"><span>Open Queue by Trade</span><span class="tls tls-a">29 Total Tasks</span></div>
+            <div class="mini-bar-row"><span>Sewing Lines</span><div class="mini-track"><div class="mini-fill" style="width:78%;background:#0d9488"></div></div><b>14</b></div>
+            <div class="mini-bar-row"><span>Electrical / UPS</span><div class="mini-track"><div class="mini-fill" style="width:45%;background:#2563eb"></div></div><b>6</b></div>
+            <div class="mini-bar-row"><span>Forklifts / Fleet</span><div class="mini-track"><div class="mini-fill" style="width:32%;background:#d97706"></div></div><b>5</b></div>
+            <div class="mini-bar-row"><span>Racks / Benches</span><div class="mini-track"><div class="mini-fill" style="width:24%;background:#7c3aed"></div></div><b>4</b></div>
+          </div>
+
+          <div class="analytics-card">
+            <div class="analytics-hdr"><span>Shift Ticket Closure Trend</span><span class="tls tls-g">88% SLA Met</span></div>
+            <div class="spark-bars">
+              <div class="spark-col"><div class="spark-bar" style="height:54%;background:#99f6e4"></div><span class="spark-lbl">Mon</span></div>
+              <div class="spark-col"><div class="spark-bar" style="height:72%;background:#5eead4"></div><span class="spark-lbl">Tue</span></div>
+              <div class="spark-col"><div class="spark-bar" style="height:64%;background:#2dd4bf"></div><span class="spark-lbl">Wed</span></div>
+              <div class="spark-col"><div class="spark-bar" style="height:88%;background:#14b8a6"></div><span class="spark-lbl">Thu</span></div>
+              <div class="spark-col"><div class="spark-bar" style="height:80%;background:#0d9488"></div><span class="spark-lbl">Fri</span></div>
+              <div class="spark-col"><div class="spark-bar" style="height:95%;background:#2563eb"></div><span class="spark-lbl">Sat</span></div>
+            </div>
+          </div>
+
+          <div class="analytics-card">
+            <div class="analytics-hdr"><span>Ticket Priority Split</span><span class="tls tls-r">3 Critical</span></div>
+            <div class="donut-wrap">
+              <svg viewBox="0 0 100 100">
+                <g transform="rotate(-90 50 50)" fill="none" stroke-width="15">
+                  <circle cx="50" cy="50" r="36" stroke="#e2e8f0"/>
+                  <circle cx="50" cy="50" r="36" stroke="#10b981" stroke-dasharray="135 226"/>
+                  <circle cx="50" cy="50" r="36" stroke="#f59e0b" stroke-dasharray="62 226" stroke-dashoffset="-135"/>
+                  <circle cx="50" cy="50" r="36" stroke="#ef4444" stroke-dasharray="29 226" stroke-dashoffset="-197"/>
+                </g>
+                <text x="50" y="55" text-anchor="middle" font-size="18" font-weight="800" fill="#0f172a">29</text>
+              </svg>
+              <div class="donut-legend">
+                <div><i style="background:#10b981"></i>Routine / Low: 17</div>
+                <div><i style="background:#f59e0b"></i>Medium Priority: 9</div>
+                <div><i style="background:#ef4444"></i>High / Critical: 3</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="analytics-card">
+            <div class="analytics-hdr"><span>Mean Response &amp; Triage</span><span class="tls tls-g">&lt; 12m Avg</span></div>
+            <div class="mini-bar-row"><span>QR Scan Intake</span><div class="mini-track"><div class="mini-fill" style="width:94%;background:#10b981"></div></div><b>4m</b></div>
+            <div class="mini-bar-row"><span>Mechanic Dispatch</span><div class="mini-track"><div class="mini-fill" style="width:82%;background:#0d9488"></div></div><b>8m</b></div>
+            <div class="mini-bar-row"><span>Spare Crib Issue</span><div class="mini-track"><div class="mini-fill" style="width:76%;background:#2563eb"></div></div><b>11m</b></div>
+            <div class="mini-bar-row"><span>Supervisor Sign-off</span><div class="mini-track"><div class="mini-fill" style="width:90%;background:#7c3aed"></div></div><b>6m</b></div>
+          </div>
+
+          <div class="analytics-card">
+            <div class="analytics-hdr"><span>Shift Mechanic Load</span><span class="tls tls-g">16 Active</span></div>
+            <div class="mini-bar-row"><span>Shift A (Morning)</span><div class="mini-track"><div class="mini-fill" style="width:88%;background:#0d9488"></div></div><b>88%</b></div>
+            <div class="mini-bar-row"><span>Shift B (Evening)</span><div class="mini-track"><div class="mini-fill" style="width:74%;background:#2563eb"></div></div><b>74%</b></div>
+            <div class="mini-bar-row"><span>Utility &amp; Power</span><div class="mini-track"><div class="mini-fill" style="width:65%;background:#d97706"></div></div><b>65%</b></div>
+            <div class="mini-bar-row"><span>Buffer Workshop</span><div class="mini-track"><div class="mini-fill" style="width:80%;background:#10b981"></div></div><b>80%</b></div>
+          </div>
+
+          <div class="analytics-card">
+            <div class="analytics-hdr"><span>First-Time Fix Rate</span><span class="tls tls-g">94.2%</span></div>
+            <div class="spark-bars">
+              <div class="spark-col"><div class="spark-bar" style="height:86%;background:#3b82f6"></div><span class="spark-lbl">SNLS</span></div>
+              <div class="spark-col"><div class="spark-bar" style="height:92%;background:#0d9488"></div><span class="spark-lbl">Overlock</span></div>
+              <div class="spark-col"><div class="spark-bar" style="height:95%;background:#10b981"></div><span class="spark-lbl">Flatlock</span></div>
+              <div class="spark-col"><div class="spark-bar" style="height:98%;background:#6366f1"></div><span class="spark-lbl">Power</span></div>
+              <div class="spark-col"><div class="spark-bar" style="height:89%;background:#f59e0b"></div><span class="spark-lbl">Fleet</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 7: PPM SCHEDULER (FULL-COLOR TLS MATRIX) -->
+    <section class="slide ui-slide" aria-label="Slide 7: PPM checks">
+      <div class="slide-hdr">
+        <div class="slide-hdr-left">
+          <div class="kicker">Preventive maintenance</div>
+          <h2>Routine maintenance, visible month by month.</h2>
+        </div>
+        <p class="subtitle">12-month Traffic Light System (TLS) completion matrix across 9 sample assets.</p>
+      </div>
+      <div class="content">
+        <div class="screen-frame">
+          <div class="screen-browser">localhost:3000 / geartrack / dashboard / ppm-scheduler</div>
+          <div class="screen-appbar"><span class="screen-logo">gt. maintain</span><span class="screen-chip">All Units (495)</span><span class="screen-chip">2026</span><span class="screen-user">Admin workspace</span></div>
+          <div class="screen-body">
+            <aside class="screen-nav"><b>MAINTAIN</b><span>Admin Dashboard</span><span>Team Overview</span><span class="sel">PPM Scheduler</span><span>T&amp;A</span><span>Asset</span><span>Lease Assets</span><span>Asset Log</span><span>Mechanic Indents</span><span>Department KPI</span></aside>
+            <div class="screen-content">
+              <div class="screen-toolbar" style="margin-top:0">
+                <span class="screen-chip">All Assets (495)</span>
+                <div class="screen-legend">
+                  <span class="tls tls-g">&#10003; Done</span>
+                  <span class="tls tls-a">&#10003; Coming Soon</span>
+                  <span class="tls tls-r">&times; Overdue</span>
+                </div>
+                <span class="grow"></span>
+                <span class="screen-action">Bulk Schedule PPM</span>
+              </div>
+              <table class="screen-table">
+                <thead><tr><th>ASSET / TYPE</th><th style="text-align:center">JAN</th><th style="text-align:center">FEB</th><th style="text-align:center">MAR</th><th style="text-align:center">APR</th><th style="text-align:center">MAY</th><th style="text-align:center">JUN</th><th style="text-align:center">JUL</th><th style="text-align:center">AUG</th><th style="text-align:center">SEP</th><th style="text-align:center">OCT</th><th style="text-align:center">NOV</th><th style="text-align:center">DEC</th></tr></thead>
+                <tbody>
+                  <tr class="row-tls-r"><td><b>4DORD15615</b> · SNLS / L08</td><td class="cell-tls-g">&#10003;</td><td class="ppm-n">-</td><td class="ppm-n">-</td><td class="ppm-n">-</td><td class="ppm-n">-</td><td class="ppm-n">-</td><td class="ppm-n">-</td><td class="cell-tls-g">&#10003;</td><td class="ppm-n">-</td><td class="cell-tls-r">&times;</td><td class="cell-tls-a">&#10003;</td><td class="cell-tls-a">&#10003;</td></tr>
+                  <tr class="row-tls-r"><td><b>ILDORGL6445</b> · SNLS / L02</td><td class="ppm-n">-</td><td class="cell-tls-a">&#10003;</td><td class="ppm-n">-</td><td class="cell-tls-g">&#10003;</td><td class="ppm-n">-</td><td class="ppm-n">-</td><td class="ppm-n">-</td><td class="ppm-n">-</td><td class="cell-tls-r">&times;</td><td class="cell-tls-r">&times;</td><td class="cell-tls-a">&#10003;</td><td class="ppm-n">-</td></tr>
+                  <tr class="row-tls-r"><td><b>4DORD11838</b> · SNLS / L02</td><td class="cell-tls-a">&#10003;</td><td class="ppm-n">-</td><td class="cell-tls-g">&#10003;</td><td class="ppm-n">-</td><td class="cell-tls-a">&#10003;</td><td class="ppm-n">-</td><td class="cell-tls-r">&times;</td><td class="ppm-n">-</td><td class="ppm-n">-</td><td class="ppm-n">-</td><td class="cell-tls-a">&#10003;</td><td class="ppm-n">-</td></tr>
+                  <tr class="row-tls-g"><td><b>ILDORHJ063</b> · SNLS / L08</td><td class="cell-tls-g">&#10003;</td><td class="ppm-n">-</td><td class="ppm-n">-</td><td class="cell-tls-g">&#10003;</td><td class="ppm-n">-</td><td class="ppm-n">-</td><td class="cell-tls-g">&#10003;</td><td class="ppm-n">-</td><td class="ppm-n">-</td><td class="cell-tls-g">&#10003;</td><td class="ppm-n">-</td><td class="cell-tls-a">&#10003;</td></tr>
+                  <tr class="row-tls-r"><td><b>8MOSG01148</b> · Overlock / L01</td><td class="cell-tls-g">&#10003;</td><td class="ppm-n">-</td><td class="cell-tls-g">&#10003;</td><td class="ppm-n">-</td><td class="cell-tls-g">&#10003;</td><td class="ppm-n">-</td><td class="cell-tls-g">&#10003;</td><td class="ppm-n">-</td><td class="cell-tls-g">&#10003;</td><td class="ppm-n">-</td><td class="cell-tls-r">&times;</td><td class="cell-tls-a">&#10003;</td></tr>
+                  <tr class="row-tls-g"><td><b>FLA-209441</b> · Flatlock / L05</td><td class="cell-tls-g">&#10003;</td><td class="ppm-n">-</td><td class="ppm-n">-</td><td class="cell-tls-g">&#10003;</td><td class="ppm-n">-</td><td class="ppm-n">-</td><td class="cell-tls-g">&#10003;</td><td class="ppm-n">-</td><td class="ppm-n">-</td><td class="cell-tls-g">&#10003;</td><td class="ppm-n">-</td><td class="cell-tls-a">&#10003;</td></tr>
+                  <tr class="row-tls-g"><td><b>ELC-PNL-04</b> · Busbar Panel / Util</td><td class="ppm-n">-</td><td class="ppm-n">-</td><td class="cell-tls-g">&#10003;</td><td class="ppm-n">-</td><td class="ppm-n">-</td><td class="cell-tls-g">&#10003;</td><td class="ppm-n">-</td><td class="ppm-n">-</td><td class="cell-tls-g">&#10003;</td><td class="ppm-n">-</td><td class="ppm-n">-</td><td class="cell-tls-a">&#10003;</td></tr>
+                  <tr class="row-tls-r"><td><b>ELC-UPS-09</b> · APC 60kVA UPS</td><td class="cell-tls-g">&#10003;</td><td class="ppm-n">-</td><td class="ppm-n">-</td><td class="cell-tls-g">&#10003;</td><td class="ppm-n">-</td><td class="ppm-n">-</td><td class="cell-tls-g">&#10003;</td><td class="ppm-n">-</td><td class="ppm-n">-</td><td class="cell-tls-r">&times;</td><td class="cell-tls-a">&#10003;</td><td class="ppm-n">-</td></tr>
+                  <tr class="row-tls-g"><td><b>VHC-FLT-02</b> · Toyota Forklift 2.5T</td><td class="ppm-n">-</td><td class="cell-tls-g">&#10003;</td><td class="ppm-n">-</td><td class="ppm-n">-</td><td class="cell-tls-g">&#10003;</td><td class="ppm-n">-</td><td class="ppm-n">-</td><td class="cell-tls-g">&#10003;</td><td class="ppm-n">-</td><td class="ppm-n">-</td><td class="cell-tls-g">&#10003;</td><td class="ppm-n">-</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 8: PPM IN PRACTICE (ENLARGED 6-CHART ANALYTICS) -->
+    <section class="slide" aria-label="Slide 8: PPM scheduling and checks">
+      <div class="slide-hdr">
+        <div class="slide-hdr-left">
+          <div class="kicker">PPM in practice · Analytics</div>
+          <h2>Plan work across the maintenance calendar.</h2>
+        </div>
+        <p class="subtitle">Zone compliance rates, monthly PPM status distribution, checklist pass rates, and breakdown reduction trends.</p>
+      </div>
+      <div class="content">
+        <div class="analytics-grid">
+          <div class="analytics-card">
+            <div class="analytics-hdr"><span>PPM Compliance by Zone</span><span class="tls tls-g">91.4% Avg</span></div>
+            <div class="mini-bar-row"><span>Nethaji Lines</span><div class="mini-track"><div class="mini-fill" style="width:96%;background:#059669"></div></div><b>96%</b></div>
+            <div class="mini-bar-row"><span>Peacock Lines</span><div class="mini-track"><div class="mini-fill" style="width:88%;background:#0d9488"></div></div><b>88%</b></div>
+            <div class="mini-bar-row"><span>Electrical / UPS</span><div class="mini-track"><div class="mini-fill" style="width:92%;background:#2563eb"></div></div><b>92%</b></div>
+            <div class="mini-bar-row"><span>Fleet / Forklifts</span><div class="mini-track"><div class="mini-fill" style="width:85%;background:#d97706"></div></div><b>85%</b></div>
+          </div>
+
+          <div class="analytics-card">
+            <div class="analytics-hdr"><span>Monthly PPM Status Mix</span><span class="tls tls-a">Dec 2026</span></div>
+            <div class="spark-bars">
+              <div class="spark-col"><div class="spark-bar" style="height:86%;background:#10b981"></div><span class="spark-lbl">Done (142)</span></div>
+              <div class="spark-col"><div class="spark-bar" style="height:48%;background:#f59e0b"></div><span class="spark-lbl">Due (38)</span></div>
+              <div class="spark-col"><div class="spark-bar" style="height:22%;background:#ef4444"></div><span class="spark-lbl">Late (9)</span></div>
+              <div class="spark-col"><div class="spark-bar" style="height:65%;background:#3b82f6"></div><span class="spark-lbl">Next (64)</span></div>
+            </div>
+          </div>
+
+          <div class="analytics-card">
+            <div class="analytics-hdr"><span>Annual PPM Coverage</span><span class="tls tls-g">253 Scheduled</span></div>
+            <div class="donut-wrap">
+              <svg viewBox="0 0 100 100">
+                <g transform="rotate(-90 50 50)" fill="none" stroke-width="15">
+                  <circle cx="50" cy="50" r="36" stroke="#e2e8f0"/>
+                  <circle cx="50" cy="50" r="36" stroke="#10b981" stroke-dasharray="182 226"/>
+                  <circle cx="50" cy="50" r="36" stroke="#f59e0b" stroke-dasharray="32 226" stroke-dashoffset="-182"/>
+                  <circle cx="50" cy="50" r="36" stroke="#ef4444" stroke-dasharray="12 226" stroke-dashoffset="-214"/>
+                </g>
+                <text x="50" y="55" text-anchor="middle" font-size="16" font-weight="800" fill="#0f172a">91%</text>
+              </svg>
+              <div class="donut-legend">
+                <div><i style="background:#10b981"></i>Completed: 206</div>
+                <div><i style="background:#f59e0b"></i>Coming Soon: 38</div>
+                <div><i style="background:#ef4444"></i>Overdue: 9</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="analytics-card">
+            <div class="analytics-hdr"><span>Checklist Inspection Pass Rate</span><span class="tls tls-g">8-Point Audit</span></div>
+            <div class="mini-bar-row"><span>Oil &amp; Lubrication</span><div class="mini-track"><div class="mini-fill" style="width:97%;background:#10b981"></div></div><b>97%</b></div>
+            <div class="mini-bar-row"><span>Looper &amp; Hook</span><div class="mini-track"><div class="mini-fill" style="width:84%;background:#0d9488"></div></div><b>84%</b></div>
+            <div class="mini-bar-row"><span>Belts &amp; Tension</span><div class="mini-track"><div class="mini-fill" style="width:89%;background:#2563eb"></div></div><b>89%</b></div>
+            <div class="mini-bar-row"><span>Safety Guards</span><div class="mini-track"><div class="mini-fill" style="width:99%;background:#7c3aed"></div></div><b>99%</b></div>
+          </div>
+
+          <div class="analytics-card">
+            <div class="analytics-hdr"><span>Unplanned Stops (Q1–Q4)</span><span class="tls tls-g">-42% Drop</span></div>
+            <div class="spark-bars">
+              <div class="spark-col"><div class="spark-bar" style="height:92%;background:#fca5a5"></div><span class="spark-lbl">Q1 (38)</span></div>
+              <div class="spark-col"><div class="spark-bar" style="height:74%;background:#fcd34d"></div><span class="spark-lbl">Q2 (31)</span></div>
+              <div class="spark-col"><div class="spark-bar" style="height:56%;background:#5eead4"></div><span class="spark-lbl">Q3 (24)</span></div>
+              <div class="spark-col"><div class="spark-bar" style="height:40%;background:#10b981"></div><span class="spark-lbl">Q4 (18)</span></div>
+            </div>
+          </div>
+
+          <div class="analytics-card">
+            <div class="analytics-hdr"><span>Weekly PPM Schedule Load</span><span class="tls tls-a">18 Due This Wk</span></div>
+            <div class="mini-bar-row"><span>Mon – Tue</span><div class="mini-track"><div class="mini-fill" style="width:85%;background:#0d9488"></div></div><b>7 tasks</b></div>
+            <div class="mini-bar-row"><span>Wed – Thu</span><div class="mini-track"><div class="mini-fill" style="width:65%;background:#2563eb"></div></div><b>5 tasks</b></div>
+            <div class="mini-bar-row"><span>Fri – Sat</span><div class="mini-track"><div class="mini-fill" style="width:75%;background:#d97706"></div></div><b>6 tasks</b></div>
+            <div class="mini-bar-row"><span>Sunday Audit</span><div class="mini-track"><div class="mini-fill" style="width:15%;background:#94a3b8"></div></div><b>0 tasks</b></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 9: ASSET SERVICE HISTORY -->
+    <section class="slide ui-slide" aria-label="Slide 9: Asset service history">
+      <div class="slide-hdr">
+        <div class="slide-hdr-left">
+          <div class="kicker">Asset maintenance record</div>
+          <h2>Follow an asset across its service life.</h2>
+        </div>
+        <p class="subtitle">Complete lifecycle dossier for JUKI SNLS (4DORD15615) with service history, downtime, and material spend.</p>
+      </div>
+      <div class="content">
+        <div class="screen-frame">
+          <div class="screen-browser">localhost:3000 / geartrack / dashboard / asset-types / history</div>
+          <div class="screen-appbar"><span class="screen-logo">GEAR TRACK · ASSET MODULE</span><span class="screen-chip">All Units (495)</span><span class="screen-chip">01-12-2026</span><span class="screen-user">Head Mechanic Manager</span></div>
+          <div class="screen-content">
+            <div class="screen-panel-title" style="font-size:13.5px">JUKI SNLS <span class="screen-chip">4DORD15615</span> <span class="tls tls-r" style="margin-left:6px">HIGH RISK</span> <span class="tls tls-g" style="float:right">Serviced / Closed</span></div>
+            <div class="screen-kpis" style="grid-template-columns:repeat(5,1fr)">
+              <div class="screen-kpi"><small>Lifetime services</small><strong>14</strong><em>Documented events</em></div>
+              <div class="screen-kpi red"><small>Total downtime</small><strong>929 min</strong><em>Production loss</em></div>
+              <div class="screen-kpi"><small>Purchase price</small><strong>INR 45,000</strong><em>Acquisition value</em></div>
+              <div class="screen-kpi"><small>Maintenance cost</small><strong>INR 2,450</strong><em>Cumulative lifecycle</em></div>
+              <div class="screen-kpi"><small>Age / in-service</small><strong>4 yrs</strong><em>Since 2022-01-01</em></div>
+            </div>
+            <div class="screen-panel">
+              <div class="screen-panel-title">Chronological Service &amp; Work Done History (9 Recent Events · Demo Data)</div>
+              <table class="screen-table">
+                <thead><tr><th>TICKET ID &amp; DATE</th><th>TYPE</th><th>ISSUE REPORTED</th><th>RESOLUTION &amp; ACTION</th><th>ATTENDED BY</th><th style="text-align:center">STATUS</th><th>DOWNTIME</th></tr></thead>
+                <tbody>
+                  <tr class="row-tls-g"><td><b>WO-db65</b> · 2026-11-28</td><td>Breakdown</td><td>Skipping stitches / looper timing misalignment</td><td>Action taken: OK · Timing reset</td><td>Vinod</td><td class="cell-tls-g">Closed</td><td>5 min</td></tr>
+                  <tr class="row-tls-g"><td><b>WO-10b5</b> · 2026-11-28</td><td>Breakdown</td><td>Thread tension / feed dog lint buildup</td><td>Machine cleaning, tension adjusted</td><td>Vinod</td><td class="cell-tls-g">Closed</td><td>5 min</td></tr>
+                  <tr class="row-tls-g"><td><b>PPM-812</b> · 2026-11-15</td><td>PPM</td><td>Monthly preventive oil &amp; hook inspection</td><td>Completed checklist (8/8 passed)</td><td>Sabaris</td><td class="cell-tls-g">Done</td><td>15 min</td></tr>
+                  <tr class="row-tls-g"><td><b>WO-992a</b> · 2026-10-29</td><td>Breakdown</td><td>Needle bar vertical play detected</td><td>Bushing tightened &amp; calibrated</td><td>JayaPrakash</td><td class="cell-tls-g">Closed</td><td>35 min</td></tr>
+                  <tr class="row-tls-g"><td><b>WO-941c</b> · 2026-10-12</td><td>Breakdown</td><td>Bobbin case latch spring broken</td><td>Replaced bobbin case assembly</td><td>Vinod</td><td class="cell-tls-g">Closed</td><td>20 min</td></tr>
+                  <tr class="row-tls-g"><td><b>PPM-744</b> · 2026-09-20</td><td>PPM</td><td>Quarterly belt drive &amp; motor mount check</td><td>Belt tensioned, guard verified</td><td>Robert</td><td class="cell-tls-g">Done</td><td>18 min</td></tr>
+                  <tr class="row-tls-g"><td><b>WO-887d</b> · 2026-08-30</td><td>Breakdown</td><td>Under-bed thread trimmer blade dull</td><td>Replaced moving &amp; fixed knives</td><td>Sabaris</td><td class="cell-tls-g">Closed</td><td>40 min</td></tr>
+                  <tr class="row-tls-g"><td><b>WO-831e</b> · 2026-08-11</td><td>Breakdown</td><td>Servo motor encoder error E-07</td><td>Cleaned encoder disc &amp; reset drive</td><td>Prathap</td><td class="cell-tls-g">Closed</td><td>55 min</td></tr>
+                  <tr class="row-tls-a"><td><b>REL-104</b> · 2026-01-05</td><td>Relocation</td><td>Transferred from Line 01 to Line 08 Stn 19</td><td>Approved &amp; commissioned</td><td>BOOPATHI</td><td class="cell-tls-a">Moved</td><td>15 min</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 10: ADMIN DASHBOARD -->
+    <section class="slide ui-slide" aria-label="Slide 10: Asset dashboard">
+      <div class="slide-hdr">
+        <div class="slide-hdr-left">
+          <div class="kicker">Asset dashboard</div>
+          <h2>Fleet status at a glance.</h2>
+        </div>
+        <p class="subtitle">Plant totals across Machines, Electronics, Vehicles, and Furniture, plus line-by-line availability.</p>
+      </div>
+      <div class="content">
+        <div class="screen-frame">
+          <div class="screen-browser">localhost:3000 / geartrack / dashboard</div>
+          <div class="screen-appbar"><span class="screen-logo">gt. maintain</span><span class="screen-chip">All Units (495)</span><span class="screen-chip">01-12-2026</span><span class="screen-user">BOOPATHI · Admin</span></div>
+          <div class="screen-body">
+            <aside class="screen-nav"><b>MAINTAIN</b><span class="sel">Admin Dashboard</span><span>Team Overview</span><span>PPM Scheduler</span><span>T&amp;A</span><span>Lease Assets</span><span>Asset Log</span><span>Mechanic Indents</span><span>Department KPI</span></aside>
+            <div class="screen-content">
+              <div class="screen-kpis">
+                <div class="screen-kpi"><small>Total client fleet</small><strong>495</strong><em>17 lines + Utility &amp; Store</em></div>
+                <div class="screen-kpi green"><small>Active assets</small><strong>483</strong><em>98% running</em></div>
+                <div class="screen-kpi amber"><small>Idle / standby</small><strong>1</strong><em>Ready for activation</em></div>
+                <div class="screen-kpi red"><small>In repair / breakdown</small><strong>11</strong><em>Needs attention</em></div>
+              </div>
+              <div class="screen-panel">
+                <div class="screen-panel-title">Line-Wise Machine Availability Report <span style="color:#0d9488;font-size:9.5px">2 zones / 17 lines</span></div>
+                <div class="screen-breakdown">
+                  <div class="screen-kpi"><small>NETHAJI ZONE</small><strong>247</strong><em>100% availability</em></div>
+                  <div class="screen-kpi"><small>PEACOCK ZONE</small><strong>248</strong><em>96% availability</em></div>
+                </div>
+                <div class="screen-panel-title" style="margin-top:8px">Full Plant Fleet Matrix</div>
+                <table class="screen-table">
+                  <thead><tr><th>ZONE</th><th>L01</th><th>L02</th><th>L03</th><th>L04</th><th>L05</th><th>L06</th><th>L07</th><th>L08</th><th>TOTAL</th><th style="text-align:center">AVAIL.</th></tr></thead>
+                  <tbody>
+                    <tr class="row-tls-g"><td><b>NETHAJI</b></td><td>27/27</td><td>25/25</td><td>33/33</td><td class="cell-tls-a">39/40</td><td>36/36</td><td>30/30</td><td>22/22</td><td>34/34</td><td><b>247</b></td><td class="cell-tls-g">100%</td></tr>
+                    <tr class="row-tls-a"><td><b>PEACOCK</b></td><td>30/30</td><td>34/34</td><td class="cell-tls-r">15/18</td><td class="cell-tls-r">27/32</td><td class="cell-tls-r">22/24</td><td>35/35</td><td>39/39</td><td>35/35</td><td><b>248</b></td><td class="cell-tls-a">96%</td></tr>
+                  </tbody>
+                </table>
+                <div class="screen-panel-title" style="margin-top:8px">Asset Category Breakdown (495 Registered Assets)</div>
+                <table class="screen-table">
+                  <thead><tr><th>CATEGORY</th><th>TOTAL</th><th>ACTIVE</th><th>IDLE</th><th>IN REPAIR</th><th style="text-align:center">STATUS</th></tr></thead>
+                  <tbody>
+                    <tr class="row-tls-g"><td><b>Production Machines</b> (SNLS, Overlock, Flatlock)</td><td>468</td><td class="status-ok">458</td><td>0</td><td class="status-late">10</td><td class="cell-tls-g">97.9% Healthy</td></tr>
+                    <tr class="row-tls-g"><td><b>Electronics &amp; Power</b> (Busbar Panels, 60kVA UPS)</td><td>14</td><td class="status-ok">14</td><td>0</td><td>0</td><td class="cell-tls-g">100% Healthy</td></tr>
+                    <tr class="row-tls-a"><td><b>Material-Handling Vehicles</b> (Forklifts, Stackers)</td><td>6</td><td class="status-ok">5</td><td>0</td><td class="status-late">1</td><td class="cell-tls-a">83.3% Watch</td></tr>
+                    <tr class="row-tls-g"><td><b>Workshop Furniture &amp; Racks</b> (ESD Benches, Roll Racks)</td><td>7</td><td class="status-ok">6</td><td>1</td><td>0</td><td class="cell-tls-g">85.7% Healthy</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 11: ASSET LOG & LINE-WISE STATUS LEDGER -->
+    <section class="slide ui-slide" aria-label="Slide 11: Asset Log and Line-Wise Availability">
+      <div class="slide-hdr">
+        <div class="slide-hdr-left">
+          <div class="kicker">Asset log · Live workspace</div>
+          <h2>Asset Log &amp; Line-Wise Status Ledger.</h2>
+        </div>
+        <p class="subtitle">Station-level status ledger across Nethaji, Peacock, Utility, and Warehouse zones (9 sample records).</p>
+      </div>
+      <div class="content">
+        <div class="screen-frame">
+          <div class="screen-browser">localhost:3000 / geartrack / dashboard / asset-log</div>
+          <div class="screen-appbar"><span class="screen-logo">gt. maintain</span><span class="screen-chip">All Units (495)</span><span class="screen-chip">NETHAJI 100% · PEACOCK 96%</span><span class="screen-user">BOOPATHI · Admin</span></div>
+          <div class="screen-body">
+            <aside class="screen-nav"><b>ASSET MGMT</b><span>Asset</span><span>Lease Assets</span><span>Asset Registration</span><span class="sel">Asset Log</span><span>Mechanic Indents</span><span>Department KPI</span></aside>
+            <div class="screen-content">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+                <span class="screen-action">Asset Status Ledger (495 Total · 9 Shown)</span>
+                <span style="font-size:10px;color:#475569;font-weight:700">Full-Row TLS Status &nbsp;|&nbsp; All Plants &middot; All Zones &middot; All 8 Lines</span>
+              </div>
+              <table class="screen-table">
+                <thead><tr><th>MACHINE / ASSET ID</th><th>CATEGORY</th><th>ZONE &amp; LINE</th><th>BRAND &amp; TYPE</th><th style="text-align:center">CURRENT STATUS</th><th>ACTIONS</th></tr></thead>
+                <tbody>
+                  <tr class="row-tls-g"><td><b>4DORD15615</b> · JUKI SNLS</td><td>Machine</td><td>NETHAJI · Line 08 · Stn 19</td><td>JUKI · SNLS</td><td class="cell-tls-g">&#9679; ACTIVE</td><td>Edit &middot; Move / Reassign</td></tr>
+                  <tr class="row-tls-g"><td><b>ILDORGL6445</b> · JUKI SNLS</td><td>Machine</td><td>NETHAJI · Line 02 · Stn 02</td><td>JUKI · SNLS</td><td class="cell-tls-g">&#9679; ACTIVE</td><td>Edit &middot; Move / Reassign</td></tr>
+                  <tr class="row-tls-r"><td><b>8MOSG01148</b> · 4-Thread Overlock</td><td>Machine</td><td>NETHAJI · Line 01 · Stn 16</td><td>JUKI · MO-6814S</td><td class="cell-tls-r">&#9679; IN REPAIR</td><td>Edit &middot; Move / Reassign</td></tr>
+                  <tr class="row-tls-r"><td><b>4DORD16212</b> · JUKI DDL-7000A</td><td>Machine</td><td>PEACOCK · Line 03 · Stn 76</td><td>JUKI · SNLS</td><td class="cell-tls-r">&#9679; IN REPAIR</td><td>Edit &middot; Move / Reassign</td></tr>
+                  <tr class="row-tls-a"><td><b>2BUFF00102</b> · Kansai Multi-Needle</td><td>Machine</td><td>PEACOCK · Buffer Workshop</td><td>KANSAI · SPECIAL</td><td class="cell-tls-a">&#9679; IDLE / STANDBY</td><td>Edit &middot; Move / Reassign</td></tr>
+                  <tr class="row-tls-g"><td><b>ELC-PNL-04</b> · Main Busbar Panel</td><td>Electronics</td><td>UTILITY · Sub-Station A</td><td>SCHNEIDER · 800A</td><td class="cell-tls-g">&#9679; ACTIVE</td><td>Edit &middot; Move / Reassign</td></tr>
+                  <tr class="row-tls-g"><td><b>VHC-FLT-02</b> · Toyota Forklift 2.5T</td><td>Vehicle</td><td>WAREHOUSE · Loading Bay 1</td><td>TOYOTA · 8FBE25</td><td class="cell-tls-g">&#9679; ACTIVE</td><td>Edit &middot; Move / Reassign</td></tr>
+                  <tr class="row-tls-r"><td><b>VHC-TRK-05</b> · Hydraulic Stacker</td><td>Vehicle</td><td>WAREHOUSE · Dispatch Bay</td><td>JUNGHEINRICH · EJC</td><td class="cell-tls-r">&#9679; IN REPAIR</td><td>Edit &middot; Move / Reassign</td></tr>
+                  <tr class="row-tls-g"><td><b>FUR-WKB-12</b> · ESD Calibration Bench</td><td>Furniture</td><td>BUFFER · Mechanic Bay 2</td><td>LISTA · ESD-2000</td><td class="cell-tls-g">&#9679; ACTIVE</td><td>Edit &middot; Move / Reassign</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 12: LEASE ASSETS MANAGEMENT -->
+    <section class="slide ui-slide" aria-label="Slide 12: Lease Assets Management">
+      <div class="slide-hdr">
+        <div class="slide-hdr-left">
+          <div class="kicker">Asset management · Lease tracking</div>
+          <h2>Lease Assets: Terms, Renewals &amp; Due Dates.</h2>
+        </div>
+        <p class="subtitle">Leased machines and equipment with Traffic Light System countdowns for 30-day renewals and overdue returns.</p>
+      </div>
+      <div class="content">
+        <div class="screen-frame">
+          <div class="screen-browser">localhost:3000 / geartrack / dashboard / lease-assets</div>
+          <div class="screen-appbar"><span class="screen-logo">gt. maintain</span><span class="screen-chip">All Units (495)</span><span class="screen-chip">01-12-2026</span><span class="screen-user">BOOPATHI · Admin</span></div>
+          <div class="screen-body">
+            <aside class="screen-nav"><b>ASSET MGMT</b><span>Asset</span><span class="sel">Lease Assets</span><span>Asset Registration</span><span>Asset Log</span><span>Mechanic Indents</span><span>Stock Maintenance</span></aside>
+            <div class="screen-content">
+              <div class="screen-kpis" style="grid-template-columns:repeat(3,1fr)">
+                <div class="screen-kpi green"><small>LEASES IN TERM</small><strong>16</strong><em>Active rental agreements</em></div>
+                <div class="screen-kpi amber"><small>DUE IN 30 DAYS</small><strong>4</strong><em>Renewal / return scheduling</em></div>
+                <div class="screen-kpi red"><small>OVERDUE</small><strong>2</strong><em>Immediate vendor review</em></div>
+              </div>
+              <div class="screen-panel">
+                <div class="screen-panel-title" style="display:flex;justify-content:space-between;align-items:center">
+                  <span>Lease Records (9 Sample Contracts · Demo Data)</span>
+                  <span class="screen-action">+ Add Lease Asset</span>
+                </div>
+                <table class="screen-table">
+                  <thead><tr><th>ASSET ID</th><th>ASSET NAME</th><th>VENDOR</th><th>LEASE DATE</th><th>DUE DATE</th><th style="text-align:center">REMAINING DAYS</th><th>DELIVERY</th></tr></thead>
+                  <tbody>
+                    <tr class="row-tls-g"><td><b>LSE-4012</b></td><td>JUKI DDL-9000C Digital Lockstitch</td><td>Metro Garment Leasing</td><td>2026-03-01</td><td>2027-03-01</td><td class="cell-tls-g">90 days left</td><td>Delivered</td></tr>
+                    <tr class="row-tls-a"><td><b>LSE-4018</b></td><td>Brother BAS-311H Pattern Sewer</td><td>SouthTech Rentals</td><td>2026-04-15</td><td>2026-12-19</td><td class="cell-tls-a">18 days left</td><td>Delivered</td></tr>
+                    <tr class="row-tls-r"><td><b>LSE-4024</b></td><td>Kansai Special DFB-1412P</td><td>Apex Machinery Rentals</td><td>2026-02-10</td><td>2026-11-27</td><td class="cell-tls-r">Overdue 4d</td><td>Return Pending</td></tr>
+                    <tr class="row-tls-g"><td><b>LSE-4029</b></td><td>Pegasus W664-01CB Flatlock</td><td>Apex Machinery Rentals</td><td>2026-06-01</td><td>2027-06-01</td><td class="cell-tls-g">182 days left</td><td>Delivered</td></tr>
+                    <tr class="row-tls-r"><td><b>LSE-4033</b></td><td>Siruba F007K-W122 Cylinder Bed</td><td>TexEquip Leasing</td><td>2026-01-15</td><td>2026-11-29</td><td class="cell-tls-r">Overdue 2d</td><td>Return Scheduled</td></tr>
+                    <tr class="row-tls-a"><td><b>LSE-4039</b></td><td>Veit 8363 Multiform Finisher</td><td>FinishingLine Rentals</td><td>2026-06-08</td><td>2026-12-08</td><td class="cell-tls-a">Due in 7 days</td><td>Delivered</td></tr>
+                    <tr class="row-tls-g"><td><b>LSE-4045</b></td><td>Atlas Copco GA-37 Air Compressor</td><td>AirPower Leasing</td><td>2026-01-20</td><td>2027-01-20</td><td class="cell-tls-g">50 days left</td><td>Delivered</td></tr>
+                    <tr class="row-tls-a"><td><b>LSE-4057</b></td><td>Toyota 2.5T Electric Forklift #2</td><td>LiftFleet Rentals</td><td>2026-06-15</td><td>2026-12-15</td><td class="cell-tls-a">14 days left</td><td>Delivered</td></tr>
+                    <tr class="row-tls-g"><td><b>LSE-4061</b></td><td>Cummins 250kVA Standby Genset</td><td>PowerGrid Hire</td><td>2026-09-01</td><td>2027-09-01</td><td class="cell-tls-g">274 days left</td><td>Delivered</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 13: T&A REPORT -->
+    <section class="slide ui-slide" aria-label="Slide 13: T&A report">
+      <div class="slide-hdr">
+        <div class="slide-hdr-left">
+          <div class="kicker">Maintenance reporting | T&amp;A</div>
+          <h2>Turn daily work into a report you can share.</h2>
+        </div>
+        <p class="subtitle">T&amp;A brings active and completed breakdown tickets and PPM work into one filtered table (9 sample records).</p>
+      </div>
+      <div class="content">
+        <div class="screen-frame">
+          <div class="screen-browser">localhost:3000 / geartrack / dashboard / history</div>
+          <div class="screen-appbar"><span class="screen-logo">gt. maintain</span><span class="screen-chip">All Units (495)</span><span class="screen-chip">01-12-2026</span><span class="screen-user">T&amp;A Report</span></div>
+          <div class="screen-body">
+            <aside class="screen-nav"><b>MAINTAIN</b><span>Admin Dashboard</span><span>PPM Scheduler</span><span class="sel">T&amp;A</span><span>Asset</span><span>Asset Log</span><span>Department KPI</span></aside>
+            <div class="screen-content">
+              <div class="screen-toolbar" style="margin-top:0"><span class="screen-chip">Custom Date: 01-11-2026 to 31-12-2026</span><span class="screen-chip">All Actions (88 total · 9 shown)</span><span class="grow"></span><span class="screen-action">Export PDF / Excel</span></div>
+              <table class="screen-table">
+                <thead><tr><th>#</th><th>REPORTED / STARTED</th><th>TICKET</th><th>TYPE</th><th>MACHINE &amp; LOCATION</th><th>ISSUE / TASK</th><th style="text-align:center">STATUS</th><th>TECHNICIAN</th><th>DOWNTIME</th></tr></thead>
+                <tbody>
+                  <tr class="row-tls-g"><td>1</td><td>30 Nov 2026 · 4:47 pm</td><td><b>WO-20ef</b></td><td>Breakdown</td><td><b>8MOSG01148</b> · JUKI Overlock · L01</td><td>Thread tension / seam puckering</td><td class="cell-tls-g">Completed</td><td>Vinod</td><td>5m</td></tr>
+                  <tr class="row-tls-g"><td>2</td><td>28 Nov 2026 · 7:29 pm</td><td><b>WO-db65</b></td><td>Breakdown</td><td><b>4DORD15615</b> · JUKI SNLS · L08</td><td>Skipping stitches / looper timing</td><td class="cell-tls-g">Completed</td><td>Vinod</td><td>45m</td></tr>
+                  <tr class="row-tls-a"><td>3</td><td>28 Nov 2026 · 5:22 pm</td><td><b>WO-fa3a</b></td><td>Breakdown</td><td><b>4DORD16212</b> · JUKI SNLS · L03</td><td>Frequent needle breakage</td><td class="cell-tls-a">Assigned</td><td>Sabaris</td><td>70m (Live)</td></tr>
+                  <tr class="row-tls-a"><td>4</td><td>28 Nov 2026 · 3:10 pm</td><td><b>WO-73f0</b></td><td>Breakdown</td><td><b>1124462</b> · JUKI Bartack · L03</td><td>Bobbin winder / cutter jam</td><td class="cell-tls-a">Assigned</td><td>Sabaris</td><td>65m (Live)</td></tr>
+                  <tr class="row-tls-g"><td>5</td><td>27 Nov 2026 · 2:15 pm</td><td><b>PPM-910</b></td><td>PPM</td><td><b>ILDORGL6445</b> · JUKI SNLS · L02</td><td>Monthly oil &amp; feed dog inspection</td><td class="cell-tls-g">Completed</td><td>JayaPrakash</td><td>15m</td></tr>
+                  <tr class="row-tls-r"><td>6</td><td>26 Nov 2026 · 4:05 pm</td><td><b>WO-84d2</b></td><td>Breakdown</td><td><b>VHC-TRK-05</b> · Hydraulic Stacker</td><td>Lift cylinder hydraulic seal leak</td><td class="cell-tls-r">In Progress</td><td>Robert</td><td>120m</td></tr>
+                  <tr class="row-tls-g"><td>7</td><td>26 Nov 2026 · 10:20 am</td><td><b>PPM-904</b></td><td>PPM</td><td><b>ELC-PNL-04</b> · Busbar Panel · Util</td><td>Thermal scan &amp; breaker torque check</td><td class="cell-tls-g">Completed</td><td>Prathap</td><td>20m</td></tr>
+                  <tr class="row-tls-g"><td>8</td><td>24 Nov 2026 · 3:30 pm</td><td><b>PPM-898</b></td><td>PPM</td><td><b>VHC-FLT-02</b> · Toyota Forklift 2.5T</td><td>Battery cell voltage &amp; brake check</td><td class="cell-tls-g">Completed</td><td>Robert</td><td>30m</td></tr>
+                  <tr class="row-tls-g"><td>9</td><td>18 Nov 2026 · 5:00 pm</td><td><b>WO-55d3</b></td><td>Breakdown</td><td><b>ELC-UPS-09</b> · APC 60kVA UPS</td><td>Cooling fan bearing noise alert</td><td class="cell-tls-g">Completed</td><td>Prathap</td><td>35m</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 14: SPARE PARTS INVENTORY -->
+    <section class="slide ui-slide" aria-label="Slide 14: Spare parts inventory">
+      <div class="slide-hdr">
+        <div class="slide-hdr-left">
+          <div class="kicker">Spare parts &amp; stores</div>
+          <h2>Know stock levels and inventory value.</h2>
+        </div>
+        <p class="subtitle">Tool crib inventory showing 9 sample SKUs across racks, Traffic Light stock health, and valuation.</p>
+      </div>
+      <div class="content">
+        <div class="screen-frame">
+          <div class="screen-browser">localhost:3000 / geartrack / dashboard / inventory</div>
+          <div class="screen-appbar"><span class="screen-logo">GEAR TRACK · STORES</span><span class="screen-chip">All Units (495)</span><span class="screen-chip">01-12-2026</span><span class="screen-user">Head Mechanic Manager</span><span class="screen-action">Export Reorder List</span></div>
+          <div class="screen-content">
+            <div class="screen-kpis">
+              <div class="screen-kpi"><small>Total catalog items</small><strong>260</strong><em>7 asset categories</em></div>
+              <div class="screen-kpi red"><small>Low stock warnings</small><strong>2 items</strong><em>Below safe buffer</em></div>
+              <div class="screen-kpi amber"><small>Pending approvals</small><strong>1</strong><em>1 Manager indent</em></div>
+              <div class="screen-kpi"><small>Total inventory value</small><strong>INR 17,96,610</strong><em>Tool crib stock valuation</em></div>
+            </div>
+            <div class="screen-panel">
+              <table class="screen-table">
+                <thead><tr><th>PART SKU &amp; SPECS</th><th>SHELF LOCATION</th><th>STOCK QTY</th><th style="text-align:center">TLS HEALTH</th><th>SCRAP RETURN</th><th>UNIT COST</th></tr></thead>
+                <tbody>
+                  <tr class="row-tls-g"><td><b>FLA-FOL-223</b> · Folding plate (Flatlock)</td><td>Rack P-03 / Bin 24</td><td>20 pcs (Min 8)</td><td class="cell-tls-g">Healthy</td><td>Standard issue</td><td>INR 340</td></tr>
+                  <tr class="row-tls-g"><td><b>FLA-JUK-030</b> · JUKI F/B needle plate</td><td>Rack P-03 / Bin 6</td><td>12 pcs (Min 5)</td><td class="cell-tls-g">Healthy</td><td>1:1 scrap return</td><td>INR 810</td></tr>
+                  <tr class="row-tls-r"><td><b>SNL-LPR-04</b> · Rotary Looper Assembly</td><td>Rack L-01 / Bin 4</td><td>3 pcs (Min 6)</td><td class="cell-tls-r">Low Stock</td><td>1:1 scrap return</td><td>INR 1,450</td></tr>
+                  <tr class="row-tls-g"><td><b>SNL-TEN-126</b> · Tension spring (RUF)</td><td>Rack T-06 / Bin 2</td><td>50 pcs (Min 15)</td><td class="cell-tls-g">Healthy</td><td>Standard issue</td><td>INR 35</td></tr>
+                  <tr class="row-tls-a"><td><b>MTR-BLT-28</b> · Servo Drive V-Belt M28</td><td>Rack M-04 / Bin 3</td><td>6 pcs (Min 5)</td><td class="cell-tls-a">Near Reorder</td><td>Standard issue</td><td>INR 280</td></tr>
+                  <tr class="row-tls-g"><td><b>ELC-BRK-63</b> · Schneider 63A 3P MCB</td><td>Rack E-01 / Bin 2</td><td>8 pcs (Min 4)</td><td class="cell-tls-g">Healthy</td><td>1:1 scrap return</td><td>INR 1,850</td></tr>
+                  <tr class="row-tls-r"><td><b>ELC-FAN-24</b> · UPS 24V Cooling Fan</td><td>Rack E-02 / Bin 9</td><td>2 pcs (Min 4)</td><td class="cell-tls-r">Low Stock</td><td>1:1 scrap return</td><td>INR 950</td></tr>
+                  <tr class="row-tls-g"><td><b>VHC-SEL-07</b> · Hydraulic Cylinder Seal Kit</td><td>Rack V-01 / Bin 5</td><td>6 kit (Min 3)</td><td class="cell-tls-g">Healthy</td><td>Standard issue</td><td>INR 2,100</td></tr>
+                  <tr class="row-tls-g"><td><b>FUR-MAT-03</b> · ESD Anti-Static Bench Mat</td><td>Rack G-03 / Bin 7</td><td>10 pcs (Min 3)</td><td class="cell-tls-g">Healthy</td><td>Standard issue</td><td>INR 1,120</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 15: MECHANIC INDENTS & TOOL CUSTODY -->
+    <section class="slide ui-slide" aria-label="Slide 15: Mechanic Indents and Tool Custody">
+      <div class="slide-hdr">
+        <div class="slide-hdr-left">
+          <div class="kicker">Store &amp; spares · Mechanic indents</div>
+          <h2>Mechanic Indents &amp; Tool Custody Accountability.</h2>
+        </div>
+        <p class="subtitle">Duty technicians on shift and tracked spare-part custody issues linked to machine IDs.</p>
+      </div>
+      <div class="content">
+        <div class="screen-frame">
+          <div class="screen-browser">localhost:3000 / geartrack / dashboard / store-inbox</div>
+          <div class="screen-appbar"><span class="screen-logo">GEAR TRACK · STORES</span><span class="screen-chip">All Units (495)</span><span class="screen-chip">13 Technicians On Duty</span><span class="screen-user">BOOPATHI · Admin</span></div>
+          <div class="screen-content">
+            <div class="screen-kpis">
+              <div class="screen-kpi red"><small>PENDING ISSUE</small><strong>4</strong><em>Awaiting Store</em></div>
+              <div class="screen-kpi green"><small>ISSUED &amp; DISPATCHED</small><strong>19</strong><em>Completed Orders</em></div>
+              <div class="screen-kpi"><small>REQUESTING MECHANICS</small><strong>6</strong><em>Active Floor Staff</em></div>
+              <div class="screen-kpi"><small>CRIB CATALOG PARTS</small><strong>260</strong><em>SKUs in Stock List</em></div>
+            </div>
+            <div class="screen-panel">
+              <div class="screen-panel-title">&#128295; Mechanic Tool Custody (10 Duty Technicians · Demo Data)</div>
+              <div class="mech-grid">
+                <div class="mech-card sel"><span class="mech-av">S</span><b>Sabaris</b> · <b style="color:#0d9488">8 pcs &#10003;</b></div>
+                <div class="mech-card"><span class="mech-av">J</span><b>JayaPrakash</b> · <b>3 pcs</b></div>
+                <div class="mech-card"><span class="mech-av">V</span><b>Vignesh</b> · <b>2 pcs</b></div>
+                <div class="mech-card"><span class="mech-av">R</span><b>Robert</b> · <b>4 pcs</b></div>
+                <div class="mech-card"><span class="mech-av">P</span><b>Prathap</b> · <b>1 pc</b></div>
+                <div class="mech-card"><span class="mech-av">V</span><b>Vignesh K</b> · <b>2 pcs</b></div>
+                <div class="mech-card"><span class="mech-av">K</span><b>Krishnamoorthy</b> · 0 pcs</div>
+                <div class="mech-card"><span class="mech-av">A</span><b>Azhaguraja</b> · <b>3 pcs</b></div>
+                <div class="mech-card"><span class="mech-av">V</span><b>Vinod</b> · <b>2 pcs</b></div>
+                <div class="mech-card"><span class="mech-av">R</span><b>Revathi</b> · Store Lead</div>
+              </div>
+              <div class="screen-panel-title" style="margin-top:6px;display:flex;justify-content:space-between">
+                <span>Handled Tools &amp; Parts Register (8 Recent Indents · Demo Data)</span>
+                <span class="screen-action">Full Custody Dossier</span>
+              </div>
+              <table class="screen-table">
+                <thead><tr><th>INDENT</th><th>TECHNICIAN</th><th>PART SKU &amp; DESCRIPTION</th><th>MACHINE ID</th><th>QTY</th><th style="text-align:center">STATUS</th></tr></thead>
+                <tbody>
+                  <tr class="row-tls-a"><td><b>IND-804</b></td><td>Sabaris</td><td>SNL-LPR-04 · Rotary Looper Assembly</td><td>4DORD16212</td><td>2 pcs</td><td class="cell-tls-a">Checked Out</td></tr>
+                  <tr class="row-tls-a"><td><b>IND-801</b></td><td>Sabaris</td><td>SNL-NDL-14 · Organ DBx1 Needles (Box)</td><td>4DORD16212</td><td>4 pcs</td><td class="cell-tls-a">Checked Out</td></tr>
+                  <tr class="row-tls-g"><td><b>IND-796</b></td><td>Sabaris</td><td>SNL-TEN-126 · Tension Spring (RUF)</td><td>4DORD15615</td><td>2 pcs</td><td class="cell-tls-g">Installed</td></tr>
+                  <tr class="row-tls-g"><td><b>IND-792</b></td><td>Vinod</td><td>SNL-BOB-09 · JUKI Steel Bobbin Case</td><td>4DORD15615</td><td>1 pc</td><td class="cell-tls-g">Installed</td></tr>
+                  <tr class="row-tls-g"><td><b>IND-785</b></td><td>JayaPrakash</td><td>MTR-BLT-28 · Servo Drive V-Belt M28</td><td>4DORD15615</td><td>1 pc</td><td class="cell-tls-g">Installed</td></tr>
+                  <tr class="row-tls-r"><td><b>IND-778</b></td><td>Robert</td><td>VHC-SEL-07 · Hydraulic Cylinder Seal Kit</td><td>VHC-TRK-05</td><td>1 kit</td><td class="cell-tls-r">Pending Return</td></tr>
+                  <tr class="row-tls-g"><td><b>IND-770</b></td><td>Prathap</td><td>ELC-FAN-24 · UPS 24V Cooling Fan</td><td>ELC-UPS-09</td><td>1 pc</td><td class="cell-tls-g">Installed</td></tr>
+                  <tr class="row-tls-g"><td><b>IND-766</b></td><td>Vignesh</td><td>OVR-KNF-11 · Upper/Lower Cutter Knife</td><td>8MOSG01148</td><td>2 set</td><td class="cell-tls-g">Installed</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 16: USERS KPI SCORECARD -->
+    <section class="slide ui-slide" aria-label="Slide 16: Users KPI Scorecard">
+      <div class="slide-hdr">
+        <div class="slide-hdr-left">
+          <div class="kicker">People &amp; performance · Department KPI</div>
+          <h2>Users KPI Scorecard: Technician Efficiency &amp; SLA.</h2>
+        </div>
+        <p class="subtitle">Ranked repair efficiency, MTTR restoration speeds, SLA on-time rates, and craftsmanship quality scores (9 sample staff).</p>
+      </div>
+      <div class="content">
+        <div class="screen-frame">
+          <div class="screen-browser">localhost:3000 / geartrack / dashboard / kpi</div>
+          <div class="screen-appbar"><span class="screen-logo">gt. maintain</span><span class="screen-chip">Department &amp; User Performance</span><span class="screen-chip">All Units (495)</span><span class="screen-user">Print Report</span></div>
+          <div class="screen-body">
+            <aside class="screen-nav"><b>PEOPLE</b><span>Admin Dashboard</span><span>PPM Scheduler</span><span>T&amp;A</span><span>Mechanic Indents</span><span class="sel">Department KPI</span><span>Settings</span></aside>
+            <div class="screen-content">
+              <div class="screen-kpis">
+                <div class="screen-kpi green"><small>FLEET KPI STANDARD</small><strong>77%</strong><em>&#8599; High Performance Index</em></div>
+                <div class="screen-kpi"><small>AVG RESTORATION MTTR</small><strong>42m</strong><em>Target: &lt;45 mins (100% SLA)</em></div>
+                <div class="screen-kpi"><small>RESOLVED WORK ORDERS</small><strong>186</strong><em>Breakdowns &amp; Preventive PPMs</em></div>
+                <div class="screen-kpi"><small>ACTIVE FLOOR STAFF</small><strong>16 / 17</strong><em>4 A-Tier Master Craftsmen</em></div>
+              </div>
+              <div class="screen-panel">
+                <div class="screen-panel-title">Users KPI Scorecard Leaderboard (9 Ranked Staff · Demo Data)</div>
+                <table class="screen-table">
+                  <thead><tr><th>RANK</th><th>TECHNICIAN PROFILE</th><th>TRADE &amp; UNIT</th><th>TASKS SOLVED</th><th>AVG MTTR</th><th>SLA ON-TIME</th><th>QUALITY</th><th style="text-align:center">PERFORMANCE TIER</th></tr></thead>
+                  <tbody>
+                    <tr class="row-tls-g"><td><b>&#129351; #1</b></td><td><b>Sabaris</b> · Line Sewing Mechanic (EMP-MEC-01)</td><td>MECHANIC · UNIT-2</td><td><b>29</b> (25 fix · 4 ppm)</td><td class="status-ok">34m</td><td class="status-ok">93%</td><td>&#9733; 91%</td><td class="cell-tls-g">A Tier · 91%</td></tr>
+                    <tr class="row-tls-g"><td><b>&#129352; #2</b></td><td><b>Vinod</b> · Mechanic Specialist (EMP-581)</td><td>MECHANIC · UNIT-1</td><td><b>41</b> (35 fix · 6 ppm)</td><td class="status-ok">38m</td><td class="status-ok">90%</td><td>&#9733; 89%</td><td class="cell-tls-g">A Tier · 89%</td></tr>
+                    <tr class="row-tls-g"><td><b>&#129353; #3</b></td><td><b>JayaPrakash</b> · Flatlock Tech (EMP-MEC-02)</td><td>MECHANIC · UNIT-2</td><td><b>22</b> (17 fix · 5 ppm)</td><td class="status-ok">41m</td><td class="status-ok">88%</td><td>&#9733; 87%</td><td class="cell-tls-g">A Tier · 87%</td></tr>
+                    <tr class="row-tls-g"><td><b>#4</b></td><td><b>Prathap</b> · Electrical &amp; Controls Tech (EMP-ELC-05)</td><td>ELECTRICAL · Utility</td><td><b>16</b> (10 fix · 6 ppm)</td><td class="status-ok">29m</td><td class="status-ok">94%</td><td>&#9733; 88%</td><td class="cell-tls-g">A Tier · 86%</td></tr>
+                    <tr class="row-tls-a"><td><b>#5</b></td><td><b>BOOPATHI</b> · Admin Specialist (EMP-ADM-01)</td><td>ADMIN · All Units</td><td><b>12</b> (8 fix · 4 audit)</td><td class="status-ok">15m</td><td class="status-ok">95%</td><td>&#9733; 86%</td><td class="cell-tls-a">B Tier · 84%</td></tr>
+                    <tr class="row-tls-a"><td><b>#6</b></td><td><b>Robert</b> · Fleet &amp; Hydraulics Tech (EMP-VHC-04)</td><td>FLEET · Warehouse</td><td><b>14</b> (9 fix · 5 ppm)</td><td class="status-due">46m</td><td class="status-ok">86%</td><td>&#9733; 85%</td><td class="cell-tls-a">B Tier · 83%</td></tr>
+                    <tr class="row-tls-a"><td><b>#7</b></td><td><b>Vignesh</b> · Overlock Specialist (EMP-MEC-03)</td><td>MECHANIC · UNIT-1</td><td><b>18</b> (14 fix · 4 ppm)</td><td class="status-ok">42m</td><td class="status-ok">85%</td><td>&#9733; 84%</td><td class="cell-tls-a">B Tier · 82%</td></tr>
+                    <tr class="row-tls-a"><td><b>#8</b></td><td><b>Revathi</b> · Tool Crib &amp; Store In-Charge (EMP-101)</td><td>STORES · All Units</td><td><b>19</b> (19 indents)</td><td class="status-ok">12m</td><td class="status-ok">96%</td><td>&#9733; 86%</td><td class="cell-tls-a">B Tier · 81%</td></tr>
+                    <tr class="row-tls-r"><td><b>#9</b></td><td><b>Gopalkrishnan</b> · Finisher &amp; Steam Tech (EMP-405)</td><td>UTILITY · Finish</td><td><b>7</b> (5 fix · 2 ppm)</td><td class="status-late">58m</td><td class="status-due">76%</td><td>&#9733; 78%</td><td class="cell-tls-r">C Tier · 74%</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 17: REPORTS AND EXPORTS (ENLARGED 6-CHART ANALYTICS) -->
+    <section class="slide" aria-label="Slide 17: Reports and exports">
+      <div class="slide-hdr">
+        <div class="slide-hdr-left">
+          <div class="kicker">More reports &amp; exports · Analytics</div>
+          <h2>Different reports for different decisions.</h2>
+        </div>
+        <p class="subtitle">Six visual operational dashboards with 1-click PDF, Excel (.xlsx), and CSV exports across every register.</p>
+      </div>
+      <div class="content">
+        <div class="analytics-grid">
+          <div class="analytics-card">
+            <div class="analytics-hdr"><span>Downtime by Root Cause (Hrs)</span><span class="tls tls-r">42.5h Total</span></div>
+            <div class="mini-bar-row"><span>Looper / Timing</span><div class="mini-track"><div class="mini-fill" style="width:74%;background:#dc2626"></div></div><b>16.2h</b></div>
+            <div class="mini-bar-row"><span>Needle / Tension</span><div class="mini-track"><div class="mini-fill" style="width:56%;background:#f59e0b"></div></div><b>11.8h</b></div>
+            <div class="mini-bar-row"><span>Hydraulics / Fleet</span><div class="mini-track"><div class="mini-fill" style="width:40%;background:#2563eb"></div></div><b>8.5h</b></div>
+            <div class="mini-bar-row"><span>Electrical / Power</span><div class="mini-track"><div class="mini-fill" style="width:28%;background:#7c3aed"></div></div><b>6.0h</b></div>
+          </div>
+
+          <div class="analytics-card">
+            <div class="analytics-hdr"><span>Monthly Maintenance Spend (INR)</span><span class="tls tls-g">Q4 Trend</span></div>
+            <div class="spark-bars">
+              <div class="spark-col"><div class="spark-bar" style="height:82%;background:#93c5fd"></div><span class="spark-lbl">Jul · 48k</span></div>
+              <div class="spark-col"><div class="spark-bar" style="height:70%;background:#60a5fa"></div><span class="spark-lbl">Aug · 41k</span></div>
+              <div class="spark-col"><div class="spark-bar" style="height:90%;background:#3b82f6"></div><span class="spark-lbl">Sep · 52k</span></div>
+              <div class="spark-col"><div class="spark-bar" style="height:62%;background:#2563eb"></div><span class="spark-lbl">Oct · 36k</span></div>
+              <div class="spark-col"><div class="spark-bar" style="height:50%;background:#0d9488"></div><span class="spark-lbl">Nov · 29k</span></div>
+              <div class="spark-col"><div class="spark-bar" style="height:44%;background:#10b981"></div><span class="spark-lbl">Dec · 24k</span></div>
+            </div>
+          </div>
+
+          <div class="analytics-card">
+            <div class="analytics-hdr"><span>Fleet Uptime by Asset Class</span><span class="tls tls-g">495 Total</span></div>
+            <div class="mini-bar-row"><span>Electronics (14)</span><div class="mini-track"><div class="mini-fill" style="width:100%;background:#10b981"></div></div><b>100%</b></div>
+            <div class="mini-bar-row"><span>Machines (468)</span><div class="mini-track"><div class="mini-fill" style="width:98%;background:#0d9488"></div></div><b>97.9%</b></div>
+            <div class="mini-bar-row"><span>Furniture (7)</span><div class="mini-track"><div class="mini-fill" style="width:86%;background:#2563eb"></div></div><b>85.7%</b></div>
+            <div class="mini-bar-row"><span>Vehicles (6)</span><div class="mini-track"><div class="mini-fill" style="width:83%;background:#d97706"></div></div><b>83.3%</b></div>
+          </div>
+
+          <div class="analytics-card">
+            <div class="analytics-hdr"><span>Tool Crib Stock Health</span><span class="tls tls-g">260 SKUs</span></div>
+            <div class="donut-wrap">
+              <svg viewBox="0 0 100 100">
+                <g transform="rotate(-90 50 50)" fill="none" stroke-width="15">
+                  <circle cx="50" cy="50" r="36" stroke="#e2e8f0"/>
+                  <circle cx="50" cy="50" r="36" stroke="#10b981" stroke-dasharray="198 226"/>
+                  <circle cx="50" cy="50" r="36" stroke="#f59e0b" stroke-dasharray="20 226" stroke-dashoffset="-198"/>
+                  <circle cx="50" cy="50" r="36" stroke="#ef4444" stroke-dasharray="8 226" stroke-dashoffset="-218"/>
+                </g>
+                <text x="50" y="55" text-anchor="middle" font-size="16" font-weight="800" fill="#0f172a">260</text>
+              </svg>
+              <div class="donut-legend">
+                <div><i style="background:#10b981"></i>Healthy Stock: 235</div>
+                <div><i style="background:#f59e0b"></i>Near Reorder: 23</div>
+                <div><i style="background:#ef4444"></i>Low Stock Alert: 2</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="analytics-card">
+            <div class="analytics-hdr"><span>Export Activity by Module</span><span class="tls tls-g">PDF / XLSX / CSV</span></div>
+            <div class="mini-bar-row"><span>T&amp;A History (XLSX)</span><div class="mini-track"><div class="mini-fill" style="width:92%;background:#0d9488"></div></div><b>88 rows</b></div>
+            <div class="mini-bar-row"><span>Asset Dossier (CSV)</span><div class="mini-track"><div class="mini-fill" style="width:85%;background:#2563eb"></div></div><b>495 rows</b></div>
+            <div class="mini-bar-row"><span>KPI Scorecard (PDF)</span><div class="mini-track"><div class="mini-fill" style="width:76%;background:#7c3aed"></div></div><b>16 staff</b></div>
+            <div class="mini-bar-row"><span>Reorder List (CSV)</span><div class="mini-track"><div class="mini-fill" style="width:68%;background:#d97706"></div></div><b>260 SKUs</b></div>
+          </div>
+
+          <div class="analytics-card">
+            <div class="analytics-hdr"><span>Leased Fleet Expiry Forecast</span><span class="tls tls-a">22 Contracts</span></div>
+            <div class="spark-bars">
+              <div class="spark-col"><div class="spark-bar" style="height:24%;background:#ef4444"></div><span class="spark-lbl">Late (2)</span></div>
+              <div class="spark-col"><div class="spark-bar" style="height:45%;background:#f59e0b"></div><span class="spark-lbl">&lt;30d (4)</span></div>
+              <div class="spark-col"><div class="spark-bar" style="height:75%;background:#3b82f6"></div><span class="spark-lbl">90d (8)</span></div>
+              <div class="spark-col"><div class="spark-bar" style="height:95%;background:#10b981"></div><span class="spark-lbl">180d+ (8)</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 18: CLIENT VALUE AND NEXT STEPS -->
+    <section class="slide" aria-label="Slide 18: Client value and next steps">
+      <div class="slide-hdr">
+        <div class="slide-hdr-left">
+          <div class="kicker">Client value</div>
+          <h2>A stronger operating picture for maintenance teams.</h2>
+        </div>
+        <p class="subtitle">Gear Track gives the organization a practical foundation for connected asset care.</p>
+      </div>
+      <div class="content">
+        <div class="grid3">
+          <div class="adv"><i>&#8599;</i><p><b>More organized intake</b>Consistent call booking details help teams triage requests fast.</p></div>
+          <div class="adv"><i>&#9678;</i><p><b>Better asset context</b>Asset records, lease terms, and QR access speed information lookup.</p></div>
+          <div class="adv"><i>&#9638;</i><p><b>Planned maintenance</b>Monthly PPM schedules support routine maintenance discipline.</p></div>
+          <div class="adv"><i>&#8596;</i><p><b>Clearer handoffs</b>Assignments, tool custody, and work notes keep teams aligned.</p></div>
+          <div class="adv"><i>&#9636;</i><p><b>Useful history</b>Recorded service helps identify recurring needs and lifecycle costs.</p></div>
+          <div class="adv"><i>&#9673;</i><p><b>Operational visibility</b>Dashboards and KPI scorecards summarize asset and team status.</p></div>
+        </div>
+        <div class="callout">A successful rollout pairs the system with accurate asset data, configured roles, trained users, and agreed maintenance processes.</div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Fixed Bottom Frosted Navigation Bar -->
+  <footer class="footer">
+    <span id="slideTitle">Project overview (3D)</span>
+    <div class="progress" id="progressTrack" title="Click anywhere on bar to jump to slide">
+      <i id="progressBar" style="width:5.55%"></i>
+    </div>
+    <div class="controls">
+      <button type="button" id="autoBtn" class="auto-on" aria-label="Toggle auto slideshow" title="Pause or Resume Auto Slideover (Space)">&#10074;&#10074; Auto: On</button>
+      <button type="button" id="prev" aria-label="Previous slide" title="Previous Slide">&#8592; Prev</button>
+      <span class="slide-count" id="count">01 / 18</span>
+      <button type="button" id="next" class="primary-next" aria-label="Next slide" title="Next Slide">Next Slide &#8594;</button>
+    </div>
+  </footer>
+</div>
+
+<!-- Interactive Call Booking Modal -->
+<div class="modal-backdrop" id="qrBookingModal" role="dialog" aria-modal="true" aria-labelledby="qrModalTitle">
+  <div class="modal-box">
+    <div class="modal-hdr">
+      <div class="modal-title" id="qrModalTitle">
+        <span>Book Service Call</span>
+        <span class="tls tls-g">&#10003; QR Verified</span>
+      </div>
+      <button type="button" class="modal-close" id="qrModalClose" aria-label="Close modal">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div class="qr-asset-summary">
+        <div>
+          <b id="modalAssetId">4DORD15615</b>
+          <span id="modalAssetMeta">JUKI SNLS · Line 08 · UNIT-1 · Machine</span>
+        </div>
+        <span class="tls tls-g" id="modalAssetTls">ACTIVE</span>
+      </div>
+
+      <div class="qr-field">
+        <label for="modalFaultSelect">Fault Category</label>
+        <select id="modalFaultSelect" class="qr-select">
+          <option value="Looper Timing / Thread Breakage">Looper Timing / Thread Breakage</option>
+          <option value="Needle Breakage">Needle Breakage</option>
+          <option value="Hydraulic Seal Leak">Hydraulic Seal Leak</option>
+          <option value="Cooling Fan Alert">Cooling Fan Alert</option>
+          <option value="Preventive Check">Preventive Check</option>
+        </select>
+      </div>
+
+      <div class="qr-field">
+        <label>Priority</label>
+        <div class="qr-pill-group" id="modalPriority">
+          <button type="button" class="qr-pill-btn active-red" data-val="High">High</button>
+          <button type="button" class="qr-pill-btn" data-val="Medium">Medium</button>
+          <button type="button" class="qr-pill-btn" data-val="Low">Low</button>
+        </div>
+      </div>
+
+      <div class="qr-field">
+        <label for="modalNoteInput">Shift / Issue Notes</label>
+        <textarea id="modalNoteInput" class="qr-input" rows="2">Shift A operator scanned asset QR; needs immediate inspection.</textarea>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="qr-btn-secondary" id="modalCancelBtn">Cancel</button>
+        <button type="button" class="qr-btn-primary" id="modalSubmitBtn">&#10003; Submit Service Call</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Slide 3: Live Ticket End-to-End Audit Dossier Modal -->
+<div class="modal-backdrop" id="flowTicketModal" role="dialog" aria-modal="true" aria-labelledby="flowModalTitle">
+  <div class="modal-box">
+    <div class="modal-hdr">
+      <div class="modal-title" id="flowModalTitle">
+        <span>Ticket Dossier · WO-4921</span>
+        <span class="tls tls-g" id="flowModalPill">QR Verified</span>
+      </div>
+      <button type="button" class="modal-close" id="flowModalClose" aria-label="Close dossier">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div class="qr-asset-summary">
+        <div>
+          <b>4DORD15615 · JUKI SNLS</b>
+          <span>Line 08 · Stn 19 · UNIT-1 · Looper Timing / Thread Breakage</span>
+        </div>
+        <span class="tls tls-g">Traceable</span>
+      </div>
+      <div class="wf-timeline" id="flowModalTimeline"></div>
+      <div class="modal-actions">
+        <button type="button" class="qr-btn-secondary" id="flowModalCloseBtn">Close</button>
+        <button type="button" class="qr-btn-primary" id="flowModalNextBtn">Advance Stage &#8594;</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- All 18 Slides Quick-Jump Overview Modal -->
+<div class="modal-backdrop" id="overviewModal" role="dialog" aria-modal="true" aria-labelledby="overviewTitle">
+  <div class="modal-box wide">
+    <div class="modal-hdr">
+      <div class="modal-title" id="overviewTitle">All 18 Slides · Quick Jump</div>
+      <button type="button" class="modal-close" id="overviewClose" aria-label="Close overview">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div class="overview-grid" id="overviewGrid"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Toast Notification -->
+<div class="toast" id="qrToast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+  'use strict';
+
+  const slides = [...document.querySelectorAll('.slide')];
+  const count = document.getElementById('count');
+  const bar = document.getElementById('progressBar');
+  const track = document.getElementById('progressTrack');
+  const title = document.getElementById('slideTitle');
+  const autoBtn = document.getElementById('autoBtn');
+  const prevBtn = document.getElementById('prev');
+  const nextBtn = document.getElementById('next');
+  const printBtn = document.getElementById('printBtn');
+  const overviewBtn = document.getElementById('overviewBtn');
+  const overviewModal = document.getElementById('overviewModal');
+  const overviewGrid = document.getElementById('overviewGrid');
+  const overviewClose = document.getElementById('overviewClose');
+  const qrBookingModal = document.getElementById('qrBookingModal');
+  const flowTicketModal = document.getElementById('flowTicketModal');
+
+  let n = 0;
+  const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let autoPlay = !prefersReduced;
+  const SLIDE_MS = 6500;
+  let elapsed = 0;
+  let lastTime = 0;
+  let playbackRate = 1;
+  let lastStateSent = 0;
+
+  function reportState() {
+    if (window.parent === window) return;
+    window.parent.postMessage({
+      type: 'texplus:state',
+      total: slides.length,
+      current: n,
+      progress: autoPlay ? Math.min(1, elapsed / SLIDE_MS) : 1,
+      playing: autoPlay,
+      speed: playbackRate
+    }, '*');
+  }
+
+  // Resize hook for Slide 1 3D canvas
+  let resizeHero3D = null;
+
+  const names = [
+    'Project overview (3D)',
+    'People and process',
+    'End-to-end work principle',
+    'QR scan & call booking',
+    'Service call booking',
+    'Team coordination',
+    'PPM scheduler',
+    'PPM in practice',
+    'Asset service history',
+    'Admin dashboard',
+    'Asset log & availability',
+    'Lease assets management',
+    'T&A report',
+    'Spare parts inventory',
+    'Mechanic indents & custody',
+    'Users KPI scorecard',
+    'Reports and exports',
+    'Client value'
+  ];
+
+  function updateAutoBtn() {
+    if (!autoBtn) return;
+    autoBtn.innerHTML = autoPlay ? '&#10074;&#10074; Auto: On' : '&#9654; Auto: Off';
+    autoBtn.className = autoPlay ? 'auto-on' : 'auto-off';
+  }
+
+  function show(i) {
+    if (!slides.length) return;
+    if (window.parent !== window && i >= slides.length) {
+      autoPlay = false;
+      updateAutoBtn();
+      window.parent.postMessage({ type: 'texplus:project-end', auto: false }, '*');
+      reportState();
+      return;
+    }
+    n = (i + slides.length) % slides.length;
+    elapsed = 0;
+    slides.forEach((s, j) => {
+      s.classList.toggle('active', j === n);
+      s.setAttribute('aria-hidden', j === n ? 'false' : 'true');
+    });
+    if (count) count.textContent = String(n + 1).padStart(2, '0') + ' / ' + slides.length;
+    if (bar) bar.style.width = ((n + 1) / slides.length * 100) + '%';
+    if (title) title.textContent = names[n] || '';
+    try { history.replaceState(null, '', '#slide-' + (n + 1)); } catch (_) {}
+
+    // Explicitly resize Three.js canvas on Slide 1 after layout paints
+    if (n === 0 && typeof resizeHero3D === 'function') {
+      requestAnimationFrame(() => resizeHero3D());
+    }
+    if (window.parent !== window && n < slides.length - 1) {
+      window.parent.postMessage({ type: 'texplus:project-not-end' }, '*');
+    }
+    reportState();
+  }
+
+  function tick(now) {
+    requestAnimationFrame(tick);
+    if (!lastTime) lastTime = now;
+    const dt = Math.min(100, now - lastTime);
+    lastTime = now;
+
+    if (autoPlay && slides.length) {
+      elapsed += dt * playbackRate;
+      const basePct = (n / slides.length) * 100;
+      const slicePct = (1 / slides.length) * 100;
+      if (bar) bar.style.width = (basePct + slicePct * Math.min(1, elapsed / SLIDE_MS)) + '%';
+      if (now - lastStateSent >= 160) {
+        lastStateSent = now;
+        reportState();
+      }
+      if (elapsed >= SLIDE_MS) {
+        if (window.parent !== window && n >= slides.length - 1) {
+          autoPlay = false;
+          updateAutoBtn();
+          elapsed = SLIDE_MS;
+          window.parent.postMessage({ type: 'texplus:project-end', auto: true }, '*');
+          reportState();
+        } else {
+          show(n + 1);
+        }
+      }
+    }
+  }
+
+  if (prevBtn) prevBtn.addEventListener('click', () => show(n - 1));
+  if (nextBtn) nextBtn.addEventListener('click', () => show(n + 1));
+  if (autoBtn) {
+    autoBtn.addEventListener('click', () => {
+      autoPlay = !autoPlay;
+      updateAutoBtn();
+      reportState();
+    });
+  }
+  if (track) {
+    track.addEventListener('click', e => {
+      const rect = track.getBoundingClientRect();
+      if (rect.width <= 0) return;
+      const ratio = Math.max(0, Math.min(0.999, (e.clientX - rect.left) / rect.width));
+      show(Math.floor(ratio * slides.length));
+    });
+  }
+  if (printBtn) {
+    printBtn.addEventListener('click', () => {
+      autoPlay = false;
+      updateAutoBtn();
+      window.print();
+    });
+  }
+
+  // All 18 Slides Quick-Jump Modal
+  if (overviewBtn && overviewModal && overviewGrid) {
+    overviewBtn.addEventListener('click', () => {
+      overviewGrid.innerHTML = names.map((nm, idx) => `
+        <button type="button" class="overview-item ${idx === n ? 'current' : ''}" data-idx="${idx}">
+          <span class="overview-num">${String(idx + 1).padStart(2, '0')}</span>
+          <span class="overview-name">${nm}</span>
+        </button>
+      `).join('');
+      overviewGrid.querySelectorAll('.overview-item').forEach(btn => {
+        btn.addEventListener('click', () => {
+          show(Number(btn.dataset.idx));
+          overviewModal.classList.remove('open');
+        });
+      });
+      overviewModal.classList.add('open');
+    });
+  }
+  if (overviewClose && overviewModal) {
+    overviewClose.addEventListener('click', () => overviewModal.classList.remove('open'));
+  }
+  if (overviewModal) {
+    overviewModal.addEventListener('click', e => {
+      if (e.target === overviewModal) overviewModal.classList.remove('open');
+    });
+  }
+
+  // Keyboard shortcuts (ignore when typing in inputs/selects/textareas or when modals are open)
+  window.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      if (qrBookingModal) qrBookingModal.classList.remove('open');
+      if (flowTicketModal) flowTicketModal.classList.remove('open');
+      if (overviewModal) overviewModal.classList.remove('open');
+      return;
+    }
+    const tag = document.activeElement ? document.activeElement.tagName : '';
+    if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA') return;
+    if (qrBookingModal && qrBookingModal.classList.contains('open')) return;
+    if (flowTicketModal && flowTicketModal.classList.contains('open')) return;
+    if (overviewModal && overviewModal.classList.contains('open')) return;
+
+    if (e.key === 'ArrowRight' || e.key === 'PageDown') {
+      e.preventDefault();
+      show(n + 1);
+    } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+      e.preventDefault();
+      show(n - 1);
+    } else if (e.key === ' ') {
+      e.preventDefault();
+      autoPlay = !autoPlay;
+      updateAutoBtn();
+    } else if (e.key === 'Home') {
+      e.preventDefault();
+      show(0);
+    } else if (e.key === 'End') {
+      e.preventDefault();
+      show(slides.length - 1);
+    }
+  });
+
+  // Touch swipe navigation
+  let startX = 0;
+  document.addEventListener('touchstart', e => {
+    if (e.changedTouches && e.changedTouches[0]) startX = e.changedTouches[0].screenX;
+  }, { passive: true });
+  document.addEventListener('touchend', e => {
+    if (!e.changedTouches || !e.changedTouches[0]) return;
+    const d = e.changedTouches[0].screenX - startX;
+    if (Math.abs(d) > 70) show(n + (d < 0 ? 1 : -1));
+  }, { passive: true });
+
+  // -------------------------------------------------------------------------
+  // SLIDE 1: CUSTOM 4-ASSET 3D SHOWCASE (SEWING, CHAIR & TABLE, VEHICLE, LAPTOP & MOBILE)
+  // -------------------------------------------------------------------------
+  const wrap3d = document.getElementById('hero3dWrap');
+  const toggle3dBtn = document.getElementById('toggle3dOrbit');
+  let orbit3dActive = !prefersReduced;
+
+  function renderHero2DFallback() {
+    if (!wrap3d) return;
+    const hud = wrap3d.querySelector('.hero-3d-hud');
+    wrap3d.innerHTML = `
+      <svg viewBox="0 0 640 360" style="width:100%;height:100%;display:block" role="img" aria-label="2.5D 4-Asset Showcase">
+        <polygon points="320,24 600,175 320,326 40,175" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2"/>
+        <polygon points="320,38 576,175 320,312 64,175" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+        <g transform="translate(185,115)"><rect x="-26" y="-12" width="52" height="24" rx="4" fill="#0d9488"/><text y="4" text-anchor="middle" fill="#fff" font-size="9" font-weight="800">SEWING</text></g>
+        <g transform="translate(425,115)"><rect x="-32" y="-12" width="64" height="24" rx="4" fill="#7c3aed"/><text y="4" text-anchor="middle" fill="#fff" font-size="9" font-weight="800">TABLE/CHAIR</text></g>
+        <g transform="translate(185,225)"><rect x="-28" y="-12" width="56" height="24" rx="4" fill="#d97706"/><text y="4" text-anchor="middle" fill="#fff" font-size="9" font-weight="800">VEHICLE</text></g>
+        <g transform="translate(425,225)"><rect x="-34" y="-12" width="68" height="24" rx="4" fill="#2563eb"/><text y="4" text-anchor="middle" fill="#fff" font-size="9" font-weight="800">LAPTOP/MOB</text></g>
+      </svg>
+    `;
+    if (hud) wrap3d.appendChild(hud);
+  }
+
+  try {
+    if (!wrap3d || typeof THREE === 'undefined') throw new Error('WebGL unavailable');
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0xeef6fc);
+    scene.fog = new THREE.Fog(0xeef6fc, 24, 52);
+
+    const w = wrap3d.clientWidth || 620;
+    const h = wrap3d.clientHeight || 360;
+    const camera = new THREE.PerspectiveCamera(37, w / h, 0.1, 100);
+    const renderer = new THREE.WebGLRenderer({ antialias: true });
+    renderer.setSize(w, h);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    wrap3d.insertBefore(renderer.domElement, wrap3d.firstChild);
+
+    scene.add(new THREE.HemisphereLight(0xffffff, 0xcbd5e1, 1.1));
+    const dirLight = new THREE.DirectionalLight(0xffffff, 0.9);
+    dirLight.position.set(10, 18, 12);
+    scene.add(dirLight);
+
+    // Bright white gridded factory floor + 4 subtle quadrant pads
+    const floor = new THREE.Mesh(
+      new THREE.BoxGeometry(16.4, 0.24, 12.4),
+      new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.85 })
+    );
+    floor.position.y = -0.12;
+    scene.add(floor);
+
+    const grid = new THREE.GridHelper(16, 16, 0x94a3b8, 0xe2e8f0);
+    grid.position.y = 0.01;
+    scene.add(grid);
+
+    const matMetal = new THREE.MeshStandardMaterial({ color: 0x334155, metalness: 0.45, roughness: 0.35 });
+    const matSilver = new THREE.MeshStandardMaterial({ color: 0xcbd5e1, metalness: 0.55, roughness: 0.25 });
+    const matWhite = new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.35 });
+    const matTeal = new THREE.MeshStandardMaterial({ color: 0x0d9488, roughness: 0.35, metalness: 0.2 });
+
+    function addBeacon(parent, x, y, z, colorHex) {
+      const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.55, 10), matSilver);
+      pole.position.set(x, y + 0.27, z);
+      parent.add(pole);
+      const orb = new THREE.Mesh(new THREE.SphereGeometry(0.16, 16, 16), new THREE.MeshBasicMaterial({ color: colorHex }));
+      orb.position.set(x, y + 0.62, z);
+      parent.add(orb);
+      return orb;
+    }
+
+    function addQuadPad(x, z, colorHex) {
+      const pad = new THREE.Mesh(
+        new THREE.BoxGeometry(5.6, 0.04, 4.4),
+        new THREE.MeshStandardMaterial({ color: colorHex, roughness: 0.9 })
+      );
+      pad.position.set(x, 0.02, z);
+      scene.add(pad);
+    }
+
+    // -----------------------------------------------------------------
+    // 1. INDUSTRIAL SEWING MACHINE (Top-Left Quadrant: -3.6, -2.6)
+    // -----------------------------------------------------------------
+    addQuadPad(-3.6, -2.6, 0xf0fdfa);
+    const sewGrp = new THREE.Group();
+    sewGrp.position.set(-3.6, 0.04, -2.6);
+
+    // Workbench tabletop + 4 metal legs + foot pedal
+    const sewTop = new THREE.Mesh(new THREE.BoxGeometry(3.2, 0.14, 1.8), new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.55 }));
+    sewTop.position.y = 1.25;
+    sewGrp.add(sewTop);
+    [[-1.4, -0.75], [1.4, -0.75], [-1.4, 0.75], [1.4, 0.75]].forEach(([lx, lz]) => {
+      const leg = new THREE.Mesh(new THREE.BoxGeometry(0.1, 1.25, 0.1), matMetal);
+      leg.position.set(lx, 0.625, lz);
+      sewGrp.add(leg);
+    });
+    const pedal = new THREE.Mesh(new THREE.BoxGeometry(0.65, 0.06, 0.45), matMetal);
+    pedal.position.set(0, 0.14, 0.25);
+    pedal.rotation.x = 0.22;
+    sewGrp.add(pedal);
+
+    // Sewing machine bed plate, vertical pillar, overhanging top arm
+    const sewBed = new THREE.Mesh(new THREE.BoxGeometry(1.75, 0.14, 0.78), matWhite);
+    sewBed.position.set(0, 1.39, 0);
+    sewGrp.add(sewBed);
+    const sewPillar = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.92, 0.46), matWhite);
+    sewPillar.position.set(0.62, 1.9, 0);
+    sewGrp.add(sewPillar);
+    const sewArm = new THREE.Mesh(new THREE.BoxGeometry(1.62, 0.34, 0.42), matWhite);
+    sewArm.position.set(0.04, 2.24, 0);
+    sewGrp.add(sewArm);
+    const sewHead = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.46, 0.38), matTeal);
+    sewHead.position.set(-0.68, 2.08, 0);
+    sewGrp.add(sewHead);
+
+    // Spinning side handwheel
+    const handwheel = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.26, 0.12, 20), matMetal);
+    handwheel.rotation.z = Math.PI / 2;
+    handwheel.position.set(0.92, 2.22, 0);
+    sewGrp.add(handwheel);
+
+    // Reciprocating needle bar
+    const needleBar = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.015, 0.42, 10), matSilver);
+    needleBar.position.set(-0.68, 1.72, 0);
+    sewGrp.add(needleBar);
+
+    // Thread spool cone on top
+    const spool = new THREE.Mesh(new THREE.ConeGeometry(0.11, 0.32, 14), new THREE.MeshStandardMaterial({ color: 0xe11d48, roughness: 0.45 }));
+    spool.position.set(0.45, 2.56, 0);
+    sewGrp.add(spool);
+
+    addBeacon(sewGrp, 0.62, 2.42, -0.2, 0x10b981);
+    scene.add(sewGrp);
+
+    // -----------------------------------------------------------------
+    // 2. CHAIR & TABLE (Top-Right Quadrant: 3.6, -2.6)
+    // -----------------------------------------------------------------
+    addQuadPad(3.6, -2.6, 0xf5f3ff);
+    const deskGrp = new THREE.Group();
+    deskGrp.position.set(3.6, 0.04, -2.6);
+
+    // Modern workstation table
+    const tableTop = new THREE.Mesh(new THREE.BoxGeometry(2.9, 0.12, 1.5), new THREE.MeshStandardMaterial({ color: 0xd97706, roughness: 0.55 }));
+    tableTop.position.set(0, 1.32, -0.35);
+    deskGrp.add(tableTop);
+    [[-1.3, -1.0], [1.3, -1.0], [-1.3, 0.3], [1.3, 0.3]].forEach(([lx, lz]) => {
+      const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 1.32, 12), matMetal);
+      leg.position.set(lx, 0.66, lz);
+      deskGrp.add(leg);
+    });
+
+    // Detailed ergonomic office chair tucked slightly angled
+    const chairGrp = new THREE.Group();
+    chairGrp.position.set(0.15, 0, 0.72);
+    chairGrp.rotation.y = -0.32;
+    const chairCol = new THREE.MeshStandardMaterial({ color: 0x7c3aed, roughness: 0.5 });
+
+    // 5-star wheeled base
+    for (let k = 0; k < 5; k++) {
+      const ang = (k / 5) * Math.PI * 2;
+      const spoke = new THREE.Mesh(new THREE.BoxGeometry(0.52, 0.05, 0.07), matMetal);
+      spoke.position.set(Math.cos(ang) * 0.24, 0.1, Math.sin(ang) * 0.24);
+      spoke.rotation.y = -ang;
+      chairGrp.add(spoke);
+      const wheel = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.06, 10), matMetal);
+      wheel.rotation.z = Math.PI / 2;
+      wheel.position.set(Math.cos(ang) * 0.46, 0.05, Math.sin(ang) * 0.46);
+      chairGrp.add(wheel);
+    }
+    const post = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.07, 0.65, 12), matSilver);
+    post.position.y = 0.42;
+    chairGrp.add(post);
+
+    const seat = new THREE.Mesh(new THREE.BoxGeometry(0.92, 0.12, 0.88), chairCol);
+    seat.position.y = 0.78;
+    chairGrp.add(seat);
+
+    const backRest = new THREE.Mesh(new THREE.BoxGeometry(0.86, 0.92, 0.12), chairCol);
+    backRest.position.set(0, 1.3, 0.38);
+    backRest.rotation.x = 0.08;
+    chairGrp.add(backRest);
+
+    [-0.48, 0.48].forEach(ax => {
+      const arm = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.06, 0.56), matMetal);
+      arm.position.set(ax, 1.06, 0.06);
+      chairGrp.add(arm);
+    });
+
+    deskGrp.add(chairGrp);
+    addBeacon(deskGrp, -1.1, 1.38, -0.8, 0x10b981);
+    scene.add(deskGrp);
+
+    // -----------------------------------------------------------------
+    // 3. VEHICLE / ELECTRIC FORKLIFT (Bottom-Left Quadrant: -3.6, 2.7)
+    // -----------------------------------------------------------------
+    addQuadPad(-3.6, 2.7, 0xfffbeb);
+    const vehGrp = new THREE.Group();
+    vehGrp.position.set(-3.6, 0.04, 2.7);
+
+    const matAmber = new THREE.MeshStandardMaterial({ color: 0xf59e0b, roughness: 0.35, metalness: 0.25 });
+    const matTire = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.85 });
+
+    // Chassis body
+    const chassis = new THREE.Mesh(new THREE.BoxGeometry(2.1, 0.72, 1.25), matAmber);
+    chassis.position.set(-0.2, 0.62, 0);
+    vehGrp.add(chassis);
+
+    // 4 black cylindrical tires with silver hubs
+    const wheels = [];
+    [[-0.95, 0.66], [-0.95, -0.66], [0.55, 0.66], [0.55, -0.66]].forEach(([wx, wz]) => {
+      const wGrp = new THREE.Group();
+      wGrp.position.set(wx, 0.32, wz);
+      const tire = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.32, 0.22, 18), matTire);
+      tire.rotation.x = Math.PI / 2;
+      wGrp.add(tire);
+      const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.14, 0.24, 12), matSilver);
+      hub.rotation.x = Math.PI / 2;
+      wGrp.add(hub);
+      vehGrp.add(wGrp);
+      wheels.push(wGrp);
+    });
+
+    // Cab roll-cage pillars & roof
+    [[-0.9, -0.5], [-0.9, 0.5], [0.35, -0.5], [0.35, 0.5]].forEach(([px, pz]) => {
+      const pil = new THREE.Mesh(new THREE.BoxGeometry(0.08, 1.1, 0.08), matMetal);
+      pil.position.set(px, 1.5, pz);
+      vehGrp.add(pil);
+    });
+    const cabRoof = new THREE.Mesh(new THREE.BoxGeometry(1.42, 0.08, 1.15), matMetal);
+    cabRoof.position.set(-0.28, 2.06, 0);
+    vehGrp.add(cabRoof);
+
+    // Headlights
+    [-0.42, 0.42].forEach(hz => {
+      const hl = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.14, 0.18), new THREE.MeshBasicMaterial({ color: 0xfef08a }));
+      hl.position.set(0.86, 0.78, hz);
+      vehGrp.add(hl);
+    });
+
+    // Front mast + lifting forks + small pallet
+    [-0.36, 0.36].forEach(mz => {
+      const mast = new THREE.Mesh(new THREE.BoxGeometry(0.1, 1.85, 0.1), matMetal);
+      mast.position.set(0.95, 1.1, mz);
+      vehGrp.add(mast);
+      const fork = new THREE.Mesh(new THREE.BoxGeometry(1.05, 0.06, 0.14), matSilver);
+      fork.position.set(1.48, 0.24, mz);
+      vehGrp.add(fork);
+    });
+    const pallet = new THREE.Mesh(new THREE.BoxGeometry(0.85, 0.14, 0.95), new THREE.MeshStandardMaterial({ color: 0xb45309, roughness: 0.8 }));
+    pallet.position.set(1.5, 0.34, 0);
+    vehGrp.add(pallet);
+    const cargo = new THREE.Mesh(new THREE.BoxGeometry(0.72, 0.56, 0.78), new THREE.MeshStandardMaterial({ color: 0x0d9488, roughness: 0.45 }));
+    cargo.position.set(1.5, 0.69, 0);
+    vehGrp.add(cargo);
+
+    addBeacon(vehGrp, -0.28, 2.1, 0, 0xf59e0b);
+    scene.add(vehGrp);
+
+    // -----------------------------------------------------------------
+    // 4. LAPTOP & MOBILE (Bottom-Right Quadrant: 3.6, 2.7)
+    // -----------------------------------------------------------------
+    addQuadPad(3.6, 2.7, 0xeff6ff);
+    const techGrp = new THREE.Group();
+    techGrp.position.set(3.6, 0.04, 2.7);
+
+    // Sleek tech display table/pedestal
+    const pedBase = new THREE.Mesh(new THREE.BoxGeometry(2.8, 0.92, 1.5), new THREE.MeshStandardMaterial({ color: 0xf1f5f9, roughness: 0.4 }));
+    pedBase.position.y = 0.46;
+    techGrp.add(pedBase);
+    const pedTop = new THREE.Mesh(new THREE.BoxGeometry(2.96, 0.08, 1.66), matWhite);
+    pedTop.position.y = 0.96;
+    techGrp.add(pedTop);
+
+    // Open 3D Laptop (silver base, dark keyboard, angled lid with glowing screen)
+    const lapGrp = new THREE.Group();
+    lapGrp.position.set(-0.45, 1.0, 0);
+    const lapBase = new THREE.Mesh(new THREE.BoxGeometry(1.35, 0.06, 0.92), matSilver);
+    lapBase.position.y = 0.03;
+    lapGrp.add(lapBase);
+    const lapKeys = new THREE.Mesh(new THREE.BoxGeometry(1.16, 0.02, 0.56), matMetal);
+    lapKeys.position.set(0, 0.065, -0.05);
+    lapGrp.add(lapKeys);
+
+    const lapLid = new THREE.Group();
+    lapLid.position.set(0, 0.06, -0.45);
+    lapLid.rotation.x = -0.28;
+    const lidBack = new THREE.Mesh(new THREE.BoxGeometry(1.35, 0.88, 0.05), matSilver);
+    lidBack.position.y = 0.44;
+    lapLid.add(lidBack);
+    const lidScreen = new THREE.Mesh(new THREE.BoxGeometry(1.24, 0.76, 0.02), new THREE.MeshBasicMaterial({ color: 0x0ea5e9 }));
+    lidScreen.position.set(0, 0.44, 0.03);
+    lapLid.add(lidScreen);
+    lapGrp.add(lapLid);
+    techGrp.add(lapGrp);
+
+    // 3D Smartphone on a small stand right beside the laptop
+    const mobGrp = new THREE.Group();
+    mobGrp.position.set(0.85, 1.0, 0.12);
+    mobGrp.rotation.y = -0.25;
+    const mobStand = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.08, 0.36), matMetal);
+    mobStand.position.y = 0.04;
+    mobGrp.add(mobStand);
+    const mobBody = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.76, 0.06), matMetal);
+    mobBody.position.set(0, 0.42, 0);
+    mobBody.rotation.x = -0.22;
+    mobGrp.add(mobBody);
+    const mobScreen = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.66, 0.02), new THREE.MeshBasicMaterial({ color: 0x14b8a6 }));
+    mobScreen.position.set(0, 0.42, 0.035);
+    mobScreen.rotation.x = -0.22;
+    mobGrp.add(mobScreen);
+    techGrp.add(mobGrp);
+
+    addBeacon(techGrp, 0, 1.0, -0.65, 0x10b981);
+    scene.add(techGrp);
+
+    let orbitAngle = 0.52;
+    let isDragging = false;
+    let prevX = 0;
+
+    wrap3d.addEventListener('pointerdown', e => { isDragging = true; prevX = e.clientX; });
+    window.addEventListener('pointermove', e => {
+      if (!isDragging) return;
+      orbitAngle += (e.clientX - prevX) * 0.008;
+      prevX = e.clientX;
+    });
+    window.addEventListener('pointerup', () => { isDragging = false; });
+
+    if (toggle3dBtn) {
+      toggle3dBtn.addEventListener('click', () => {
+        orbit3dActive = !orbit3dActive;
+        toggle3dBtn.innerHTML = orbit3dActive ? '&#10074;&#10074; Pause 3D Motion' : '&#9654; Resume 3D Motion';
+      });
+    }
+
+    resizeHero3D = () => {
+      if (!wrap3d) return;
+      const nw = wrap3d.clientWidth;
+      const nh = wrap3d.clientHeight;
+      if (nw > 0 && nh > 0) {
+        camera.aspect = nw / nh;
+        camera.updateProjectionMatrix();
+        renderer.setSize(nw, nh);
+      }
+    };
+    window.addEventListener('resize', resizeHero3D);
+
+    function animateHero3D(ms) {
+      requestAnimationFrame(animateHero3D);
+      if (n !== 0) return;
+      const t = ms * 0.001;
+      if (orbit3dActive && !isDragging) orbitAngle += 0.004;
+      if (orbit3dActive) {
+        // Sewing machine handwheel & reciprocating needle bar
+        handwheel.rotation.x = t * 5.0;
+        needleBar.position.y = 1.72 + Math.sin(t * 14.0) * 0.09;
+        // Vehicle gently driving forward/backward with rotating tires
+        const vx = Math.sin(t * 0.85) * 0.85;
+        vehGrp.position.x = -3.6 + vx;
+        wheels.forEach(wh => { wh.rotation.z = -vx * 2.4; });
+      }
+      const radius = 15.8;
+      camera.position.set(Math.sin(orbitAngle) * radius, 8.8, Math.cos(orbitAngle) * radius);
+      camera.lookAt(0, 0.7, 0);
+      renderer.render(scene, camera);
+    }
+    requestAnimationFrame(animateHero3D);
+  } catch (_) {
+    renderHero2DFallback();
+  }
+
+  // -------------------------------------------------------------------------
+  // SLIDE 3: INTERACTIVE 5-STAGE WORKFLOW WORKSPACE & LIVE TICKET MODAL
+  // -------------------------------------------------------------------------
+  const wfStages = [
+    {
+      title: '1. Find Asset (QR Scan)',
+      badge: 'Stage 1 of 5',
+      pill: 'QR Verified',
+      pillCls: 'tls-g',
+      desc: 'Floor supervisor scans the machine QR sticker to pull up exact model, zone, and live TLS status without manual typing.',
+      time: '09:14 AM · Shift A',
+      owner: 'Floor Supervisor',
+      logTitle: 'QR Tag Verified · 4DORD15615',
+      logDetail: 'JUKI SNLS · Line 08 Stn 19 identified via QR',
+      checkLabel: 'Asset QR scanned & verified'
+    },
+    {
+      title: '2. Book a Call',
+      badge: 'Stage 2 of 5',
+      pill: 'Call Logged',
+      pillCls: 'tls-r',
+      desc: 'Guided call intake captures the fault category (Looper Timing / Thread Breakage), High urgency, and shift notes.',
+      time: '09:15 AM · Shift A',
+      owner: 'System Router',
+      logTitle: 'Breakdown Call WO-4921 Logged',
+      logDetail: 'Priority: High · Looper Timing / Thread Breakage',
+      checkLabel: 'Fault category & priority captured'
+    },
+    {
+      title: '3. Assign Work',
+      badge: 'Stage 3 of 5',
+      pill: 'Dispatched to Sabaris',
+      pillCls: 'tls-a',
+      desc: 'Maintenance lead routes WO-4921 to Technician Sabaris on Line 08 with instant mobile alert and spare crib access.',
+      time: '09:18 AM · Shift A',
+      owner: 'Maintenance Lead',
+      logTitle: 'Dispatched to Technician Sabaris',
+      logDetail: 'SLA target: <45 mins · Accepted on mobile',
+      checkLabel: 'Technician assigned & notified'
+    },
+    {
+      title: '4. Service / Inspect',
+      badge: 'Stage 4 of 5',
+      pill: 'Repair & Spares Logged',
+      pillCls: 'tls-a',
+      desc: 'Sabaris resets looper timing, replaces tension spring (SNL-TEN-126), and verifies stitch quality with operator sign-off.',
+      time: '09:42 AM · Shift A',
+      owner: 'Technician Sabaris',
+      logTitle: 'Repair Completed · 24m Downtime',
+      logDetail: 'Spares issued: 1x SNL-TEN-126 · Test stitch OK',
+      checkLabel: 'Repair performed & spares linked'
+    },
+    {
+      title: '5. Review History',
+      badge: 'Stage 5 of 5',
+      pill: 'Closed & Archived',
+      pillCls: 'tls-g',
+      desc: 'WO-4921 closes automatically—updating JUKI SNLS 4DORD15615 lifecycle cost, downtime totals, and Sabaris KPI score.',
+      time: '09:45 AM · Shift A',
+      owner: 'Asset Dossier',
+      logTitle: 'Archived to Asset Dossier',
+      logDetail: 'MTTR & KPI scorecard updated · Machine ACTIVE',
+      checkLabel: 'Asset history & KPIs updated'
+    }
+  ];
+
+  let wfIndex = 0;
+  const wfTabs = [...document.querySelectorAll('#wfTabs .wf-tab')];
+  const wfStageTitle = document.getElementById('wfStageTitle');
+  const wfStageBadge = document.getElementById('wfStageBadge');
+  const wfStageDesc = document.getElementById('wfStageDesc');
+  const wfStageTime = document.getElementById('wfStageTime');
+  const wfStageOwner = document.getElementById('wfStageOwner');
+  const wfTicketPill = document.getElementById('wfTicketPill');
+  const wfProgressLabel = document.getElementById('wfProgressLabel');
+  const wfProgressFill = document.getElementById('wfProgressFill');
+  const wfChecklist = document.getElementById('wfChecklist');
+  const wfAuditList = document.getElementById('wfAuditList');
+  const wfAuditCount = document.getElementById('wfAuditCount');
+  const wfNextStageBtn = document.getElementById('wfNextStageBtn');
+  const wfOpenModalBtn = document.getElementById('wfOpenModalBtn');
+  const flowModalPill = document.getElementById('flowModalPill');
+  const flowModalTimeline = document.getElementById('flowModalTimeline');
+  const flowModalClose = document.getElementById('flowModalClose');
+  const flowModalCloseBtn = document.getElementById('flowModalCloseBtn');
+  const flowModalNextBtn = document.getElementById('flowModalNextBtn');
+
+  function renderWfStage(idx) {
+    wfIndex = (idx + wfStages.length) % wfStages.length;
+    const st = wfStages[wfIndex];
+    const pct = (wfIndex + 1) * 20;
+
+    wfTabs.forEach((t, i) => t.classList.toggle('active', i === wfIndex));
+    if (wfStageTitle) wfStageTitle.textContent = st.title;
+    if (wfStageBadge) wfStageBadge.textContent = st.badge;
+    if (wfStageDesc) wfStageDesc.textContent = st.desc;
+    if (wfStageTime) wfStageTime.textContent = st.time;
+    if (wfStageOwner) wfStageOwner.textContent = st.owner;
+    if (wfTicketPill) {
+      wfTicketPill.textContent = st.pill;
+      wfTicketPill.className = 'tls ' + st.pillCls;
+    }
+    if (wfProgressLabel) wfProgressLabel.textContent = pct + '% Complete';
+    if (wfProgressFill) wfProgressFill.style.width = pct + '%';
+    if (wfAuditCount) wfAuditCount.textContent = (wfIndex + 1) + ' / 5 Logged';
+
+    if (wfChecklist) {
+      wfChecklist.innerHTML = wfStages.map((s, i) => {
+        const cls = i < wfIndex ? 'done' : (i === wfIndex ? 'current' : '');
+        const mark = i <= wfIndex ? '&#10003;' : (i + 1);
+        return `<div class="wf-check-item ${cls}"><span class="wf-check-dot">${mark}</span><span>${s.checkLabel}</span></div>`;
+      }).join('');
+    }
+
+    if (wfAuditList) {
+      const items = wfStages.slice(0, wfIndex + 1).reverse();
+      wfAuditList.innerHTML = items.map((s, revIdx) => `
+        <div class="qr-log-item ${revIdx === 0 ? 'new-item' : ''}">
+          <div class="qr-log-top">
+            <b>${s.logTitle}</b>
+            <span class="tls ${s.pillCls}">${s.pill}</span>
+          </div>
+          <div class="qr-log-mid">${s.logDetail}</div>
+          <div class="qr-log-bot"><span>Role: ${s.owner}</span><span>${s.time}</span></div>
+        </div>
+      `).join('');
+    }
+
+    if (flowModalPill) {
+      flowModalPill.textContent = st.pill;
+      flowModalPill.className = 'tls ' + st.pillCls;
+    }
+    if (flowModalTimeline) {
+      flowModalTimeline.innerHTML = wfStages.map((s, i) => {
+        const cls = i < wfIndex ? 'done' : (i === wfIndex ? 'current' : '');
+        const mark = i <= wfIndex ? '&#10003;' : (i + 1);
+        return `
+          <div class="wf-tl-row ${cls}">
+            <span class="wf-check-dot" style="${i <= wfIndex ? 'background:#10b981;color:#fff' : ''}">${mark}</span>
+            <div>
+              <div style="font-size:12px;font-weight:800;color:var(--ink)">${s.logTitle}</div>
+              <div style="font-size:11px;color:var(--ink2)">${s.logDetail} · <b>${s.owner}</b></div>
+            </div>
+            <span class="mono" style="font-size:10px;color:var(--muted)">${i <= wfIndex ? s.time : 'Pending'}</span>
+          </div>
+        `;
+      }).join('');
+    }
+  }
+
+  wfTabs.forEach((tab, idx) => tab.addEventListener('click', () => renderWfStage(idx)));
+  if (wfNextStageBtn) wfNextStageBtn.addEventListener('click', () => renderWfStage(wfIndex + 1));
+  if (flowModalNextBtn) flowModalNextBtn.addEventListener('click', () => renderWfStage(wfIndex + 1));
+
+  if (wfOpenModalBtn && flowTicketModal) {
+    wfOpenModalBtn.addEventListener('click', () => {
+      if (autoPlay) { autoPlay = false; updateAutoBtn(); }
+      renderWfStage(wfIndex);
+      flowTicketModal.classList.add('open');
+    });
+  }
+  const closeFlowModal = () => { if (flowTicketModal) flowTicketModal.classList.remove('open'); };
+  if (flowModalClose) flowModalClose.addEventListener('click', closeFlowModal);
+  if (flowModalCloseBtn) flowModalCloseBtn.addEventListener('click', closeFlowModal);
+  if (flowTicketModal) {
+    flowTicketModal.addEventListener('click', e => { if (e.target === flowTicketModal) closeFlowModal(); });
+  }
+  renderWfStage(0);
+
+  // -------------------------------------------------------------------------
+  // SLIDE 4: INTERACTIVE QR TAG GENERATOR, SCANNER & CALL BOOKING MODAL
+  // -------------------------------------------------------------------------
+  const qrAssets = {
+    '4DORD15615': { id: '4DORD15615', model: 'JUKI SNLS', loc: 'Line 08 · UNIT-1', cat: 'Machine', status: 'ACTIVE', tls: 'tls-g', tech: 'Vinod', fault: 'Looper Timing / Thread Breakage' },
+    '8MOSG01148': { id: '8MOSG01148', model: 'JUKI 4-Thread Overlock', loc: 'Line 01 · UNIT-1', cat: 'Machine', status: 'IN REPAIR', tls: 'tls-r', tech: 'Sabaris', fault: 'Needle Breakage' },
+    'ELC-UPS-09': { id: 'ELC-UPS-09', model: 'APC 60kVA Industrial UPS', loc: 'Server · UNIT-1', cat: 'Electronics', status: 'PPM DUE', tls: 'tls-a', tech: 'Prathap', fault: 'Cooling Fan Alert' },
+    'VHC-FLT-02': { id: 'VHC-FLT-02', model: 'Toyota 2.5T Electric Forklift', loc: 'Bay 1 · Warehouse', cat: 'Vehicle', status: 'ACTIVE', tls: 'tls-g', tech: 'Robert', fault: 'Hydraulic Seal Leak' }
+  };
+
+  let currentAssetId = '4DORD15615';
+  let selectedPriority = 'High';
+  let qrBookedCount = 2;
+  let qrSalt = 0;
+
+  function buildDeterministicQR(text) {
+    let hash = 2166136261;
+    for (let i = 0; i < text.length; i++) {
+      hash ^= text.charCodeAt(i);
+      hash = Math.imul(hash, 16777619);
+    }
+    const size = 21;
+    let rects = '';
+    const finder = (ox, oy) => {
+      rects += `<rect x="${ox}" y="${oy}" width="7" height="7" fill="#0f172a" rx="1"/>`;
+      rects += `<rect x="${ox + 1}" y="${oy + 1}" width="5" height="5" fill="#fff"/>`;
+      rects += `<rect x="${ox + 2}" y="${oy + 2}" width="3" height="3" fill="#0d9488"/>`;
+    };
+    finder(0, 0);
+    finder(size - 7, 0);
+    finder(0, size - 7);
+
+    let seed = hash >>> 0;
+    for (let y = 0; y < size; y++) {
+      for (let x = 0; x < size; x++) {
+        const inFinder = (x < 8 && y < 8) || (x >= size - 8 && y < 8) || (x < 8 && y >= size - 8);
+        if (inFinder) continue;
+        seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+        if ((seed >>> 24) % 2 === 0) {
+          rects += `<rect x="${x}" y="${y}" width="1" height="1" fill="#0f172a"/>`;
+        }
+      }
+    }
+    return `<svg viewBox="0 0 ${size} ${size}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="QR Code for ${text}">${rects}</svg>`;
+  }
+
+  const qrAssetSelect = document.getElementById('qrAssetSelect');
+  const qrStickerSvg = document.getElementById('qrStickerSvg');
+  const qrScannerPreview = document.getElementById('qrScannerPreview');
+  const qrStickerId = document.getElementById('qrStickerId');
+  const qrStickerModel = document.getElementById('qrStickerModel');
+  const qrStickerLoc = document.getElementById('qrStickerLoc');
+  const qrStickerTls = document.getElementById('qrStickerTls');
+  const qrScanStatus = document.getElementById('qrScanStatus');
+  const qrGenBadge = document.getElementById('qrGenBadge');
+  const qrScannerFrame = document.getElementById('qrScannerFrame');
+  const qrGenerateBtn = document.getElementById('qrGenerateBtn');
+  const qrScanOpenBtn = document.getElementById('qrScanOpenBtn');
+  const qrQuickModalBtn = document.getElementById('qrQuickModalBtn');
+  const qrModalClose = document.getElementById('qrModalClose');
+  const modalCancelBtn = document.getElementById('modalCancelBtn');
+  const modalSubmitBtn = document.getElementById('modalSubmitBtn');
+  const modalAssetId = document.getElementById('modalAssetId');
+  const modalAssetMeta = document.getElementById('modalAssetMeta');
+  const modalAssetTls = document.getElementById('modalAssetTls');
+  const modalFaultSelect = document.getElementById('modalFaultSelect');
+  const modalNoteInput = document.getElementById('modalNoteInput');
+  const qrLogList = document.getElementById('qrLogList');
+  const qrLogCount = document.getElementById('qrLogCount');
+  const qrToast = document.getElementById('qrToast');
+
+  let toastTimer = null;
+  function showToast(msg) {
+    if (!qrToast) return;
+    qrToast.textContent = msg;
+    qrToast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => qrToast.classList.remove('show'), 3200);
+  }
+
+  function selectQrAsset(id) {
+    const asset = qrAssets[id];
+    if (!asset) return;
+    currentAssetId = id;
+    const svg = buildDeterministicQR(asset.id + (qrSalt ? '-' + qrSalt : ''));
+    if (qrStickerSvg) qrStickerSvg.innerHTML = svg;
+    if (qrScannerPreview) qrScannerPreview.innerHTML = svg;
+    if (qrStickerId) qrStickerId.textContent = asset.id;
+    if (qrStickerModel) qrStickerModel.textContent = asset.model;
+    if (qrStickerLoc) qrStickerLoc.textContent = `${asset.loc} · ${asset.cat}`;
+    if (qrStickerTls) {
+      qrStickerTls.textContent = asset.status;
+      qrStickerTls.className = 'tls ' + asset.tls;
+    }
+    if (qrScanStatus) {
+      qrScanStatus.textContent = `Ready to Scan`;
+      qrScanStatus.classList.remove('verified');
+    }
+  }
+
+  function openBookingModal() {
+    const asset = qrAssets[currentAssetId];
+    if (!asset || !qrBookingModal) return;
+    if (autoPlay) {
+      autoPlay = false;
+      updateAutoBtn();
+    }
+    if (modalAssetId) modalAssetId.textContent = asset.id;
+    if (modalAssetMeta) modalAssetMeta.textContent = `${asset.model} · ${asset.loc} · ${asset.cat}`;
+    if (modalAssetTls) {
+      modalAssetTls.textContent = asset.status;
+      modalAssetTls.className = 'tls ' + asset.tls;
+    }
+    if (modalFaultSelect) modalFaultSelect.value = asset.fault;
+    if (modalNoteInput) modalNoteInput.value = `QR-scanned on ${asset.loc}. Dispatching ${asset.tech} for inspection.`;
+    qrBookingModal.classList.add('open');
+  }
+
+  function closeBookingModal() {
+    if (qrBookingModal) qrBookingModal.classList.remove('open');
+  }
+
+  if (qrAssetSelect) {
+    qrAssetSelect.addEventListener('change', () => {
+      qrSalt = 0;
+      selectQrAsset(qrAssetSelect.value);
+    });
+  }
+
+  if (qrGenerateBtn) {
+    qrGenerateBtn.addEventListener('click', () => {
+      qrSalt++;
+      selectQrAsset(currentAssetId);
+      if (qrGenBadge) {
+        qrGenBadge.textContent = 'QR Updated ✓';
+        setTimeout(() => { qrGenBadge.textContent = 'Ready'; }, 1400);
+      }
+    });
+  }
+
+  if (qrScanOpenBtn) {
+    qrScanOpenBtn.addEventListener('click', () => {
+      if (qrScannerFrame) qrScannerFrame.classList.add('scanning');
+      if (qrScanStatus) {
+        qrScanStatus.textContent = `Scanning ${currentAssetId}...`;
+        qrScanStatus.classList.remove('verified');
+      }
+      setTimeout(() => {
+        if (qrScannerFrame) qrScannerFrame.classList.remove('scanning');
+        if (qrScanStatus) {
+          qrScanStatus.textContent = `QR Verified ✓`;
+          qrScanStatus.classList.add('verified');
+        }
+        openBookingModal();
+      }, 450);
+    });
+  }
+
+  if (qrQuickModalBtn) qrQuickModalBtn.addEventListener('click', openBookingModal);
+  if (qrModalClose) qrModalClose.addEventListener('click', closeBookingModal);
+  if (modalCancelBtn) modalCancelBtn.addEventListener('click', closeBookingModal);
+  if (qrBookingModal) {
+    qrBookingModal.addEventListener('click', e => {
+      if (e.target === qrBookingModal) closeBookingModal();
+    });
+  }
+
+  document.querySelectorAll('#modalPriority .qr-pill-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      selectedPriority = btn.dataset.val || 'High';
+      document.querySelectorAll('#modalPriority .qr-pill-btn').forEach(b => { b.className = 'qr-pill-btn'; });
+      const cls = selectedPriority === 'High' ? 'active-red' : (selectedPriority === 'Medium' ? 'active-amber' : 'active-green');
+      btn.className = 'qr-pill-btn ' + cls;
+    });
+  });
+
+  if (modalSubmitBtn) {
+    modalSubmitBtn.addEventListener('click', () => {
+      const asset = qrAssets[currentAssetId];
+      if (!asset) return;
+      const ticketId = 'WO-' + Math.floor(1000 + Math.random() * 8999);
+      const fault = modalFaultSelect ? modalFaultSelect.value : asset.fault;
+      const prioTls = selectedPriority === 'High' ? 'tls-r' : (selectedPriority === 'Medium' ? 'tls-a' : 'tls-g');
+      qrBookedCount++;
+      if (qrLogCount) qrLogCount.textContent = `${qrBookedCount} Booked`;
+      if (qrLogList) {
+        const item = document.createElement('div');
+        item.className = 'qr-log-item new-item';
+        item.innerHTML = `
+          <div class="qr-log-top">
+            <b>${ticketId} · ${asset.id}</b>
+            <span class="tls ${prioTls}">${selectedPriority}</span>
+          </div>
+          <div class="qr-log-mid">${fault}</div>
+          <div class="qr-log-bot"><span>Assigned: ${asset.tech}</span><span>Just now</span></div>
+        `;
+        qrLogList.insertBefore(item, qrLogList.firstChild);
+      }
+      closeBookingModal();
+      showToast(`✓ Ticket ${ticketId} booked for ${asset.id} (${asset.tech} dispatched)`);
+    });
+  }
+
+  // Initialize deck
+  selectQrAsset('4DORD15615');
+  updateAutoBtn();
+  const initial = location.hash.match(/slide-(\d+)/);
+  show(initial ? Number(initial[1]) - 1 : 0);
+  window.addEventListener('message', e => {
+    if (!e.data || typeof e.data !== 'object') return;
+    if (e.data.type === 'texplus:ping') reportState();
+    else if (e.data.type === 'texplus:cmd') {
+      const a = e.data.action;
+      if (a === 'prev') show(n - 1);
+      else if (a === 'next') show(n + 1);
+      else if (a === 'togglePlay') {
+        autoPlay = !autoPlay;
+        updateAutoBtn();
+        reportState();
+      } else if (a === 'goto') {
+        show(Math.max(0, Math.min(slides.length - 1, Number(e.data.index) || 0)));
+      } else if (a === 'speed') {
+        playbackRate = Number(e.data.value) || 1;
+        reportState();
+      }
+    }
+  });
+  reportState();
+  requestAnimationFrame(tick);
+})();
+</script>
+<script>
+(function(){
+  if(window.parent===window)return;
+  let wallCooldown=0;
+  function hitWall(){
+    const now=Date.now();if(now-wallCooldown<500)return;wallCooldown=now;
+    if(document.fullscreenElement){try{document.exitFullscreen().catch(()=>{})}catch(_){}}
+    window.parent.postMessage({type:'texplus:open-sidebar'},'*');
+  }
+  window.addEventListener('mousemove',e=>{if(e.clientX<=10)hitWall()},{passive:true});
+  window.addEventListener('touchstart',e=>{if(e.touches&&e.touches[0]&&e.touches[0].clientX<=14)hitWall()},{passive:true});
+})();
+</script>
+<style>.footer{display:none!important}.slide{bottom:52px!important}</style>
+</body>
+</html>

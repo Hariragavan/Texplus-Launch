@@ -4012,6 +4012,22 @@
         if (window.parent !== window && currentIndex < slides.length - 1) {
           window.parent.postMessage({ type: 'texplus:project-not-end' }, '*');
         }
+        reportState();
+      }
+
+      let playbackSpeed = 1;
+      let lastReportAt = 0;
+      function reportState() {
+        if (window.parent === window) return;
+        const totalMs = Math.max(1, slideDurationSec * 1000);
+        window.parent.postMessage({
+          type: 'texplus:state',
+          total: slides.length,
+          current: currentIndex,
+          progress: Math.min(1, elapsedMs / totalMs),
+          playing: isPlaying,
+          speed: playbackSpeed
+        }, '*');
       }
 
       function progressLoop(now) {
@@ -4022,13 +4038,17 @@
         const loaderActive = loaderEl && !loaderEl.classList.contains('loader-hidden');
 
         if (isPlaying && !loaderActive) {
-          elapsedMs += dt;
+          elapsedMs += dt * playbackSpeed;
           const totalMs = slideDurationSec * 1000;
           const ratio = Math.min(elapsedMs / totalMs, 1);
           const remainingSec = Math.max(0, (totalMs - elapsedMs) / 1000).toFixed(1);
 
           progressBadgeEl.textContent = `${progressBadgeEl.dataset.baseLabel} • ${remainingSec}s`;
           dockVector.update(ratio, now * 0.001);
+          if (now - lastReportAt >= 160) {
+            lastReportAt = now;
+            reportState();
+          }
 
           // Smooth auto-scroll down ONLY on 5th page (index 4: Capacity Study -> Pitch Diagram)
           if (currentIndex === 4) {
@@ -4077,6 +4097,7 @@
         slideshowIsPlaying = isPlaying;
         btnPlayPause.textContent = isPlaying ? '❚❚ Pause' : '▶ Play';
         btnPlayPause.classList.toggle('active', isPlaying);
+        reportState();
       });
 
       btnNext.addEventListener('click', () => showSlide(currentIndex + 1));
@@ -4139,9 +4160,34 @@
         lastTick = performance.now();
         showSlide(0, 0);
       });
+      window.addEventListener('message', (e) => {
+        if (!e.data || typeof e.data !== 'object') return;
+        if (e.data.type === 'texplus:ping') {
+          reportState();
+        } else if (e.data.type === 'texplus:cmd') {
+          const a = e.data.action;
+          if (a === 'prev') showSlide(currentIndex - 1);
+          else if (a === 'next') {
+            if (window.parent !== window && currentIndex >= slides.length - 1) {
+              isPlaying = false; slideshowIsPlaying = false;
+              window.parent.postMessage({ type: 'texplus:project-end', auto: false }, '*');
+              reportState();
+            } else showSlide(currentIndex + 1);
+          } else if (a === 'togglePlay') {
+            btnPlayPause.click();
+          } else if (a === 'goto') {
+            showSlide(Math.max(0, Math.min(slides.length - 1, Number(e.data.index) || 0)));
+          } else if (a === 'speed') {
+            playbackSpeed = Number(e.data.value) || 1;
+            reportState();
+          }
+        }
+      });
+      reportState();
       requestAnimationFrame(progressLoop);
     })();
   </script>
+  <style>.bottom-dock{display:none!important}.slideshow-viewport{padding-bottom:64px!important}</style>
   <script>
   (function(){
     if(window.parent===window)return;

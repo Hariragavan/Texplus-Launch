@@ -1035,10 +1035,26 @@ function fit(){
 addEventListener("resize",fit);
 fit();
 
+let playbackRate=1,lastStateSent=0;
+function reportState(){
+  if(window.parent===window)return;
+  const idx=Math.max(0,cur);
+  const dur=(SC[idx]&&SC[idx].dur)||1;
+  window.parent.postMessage({
+    type:"texplus:state",
+    total:SC.length,
+    current:idx,
+    progress:started&&cur>=0?cl(st/dur):0,
+    playing:playing&&started,
+    speed:playbackRate
+  },"*");
+}
+
 function go(i){
   i=cl(i,0,SC.length-1);
   if(i===cur)return;
   $("end-overlay").classList.remove("open");
+  if(window.parent!==window&&i<SC.length-1)window.parent.postMessage({type:"texplus:project-not-end"},"*");
   cur=i;st=0;lastCap=-1;
   document.body.className=`act-${SC[i].act}`;
   document.body.style.background=SC[i].bg;
@@ -1053,6 +1069,7 @@ function go(i){
   segs.forEach((e,k)=>e.firstChild.style.width=k<i?"100%":"0");
   ditems.forEach(e=>e.classList.toggle("act",+e.dataset.i===i));
   requestAnimationFrame(syncAnimations);
+  reportState();
 }
 
 function setPlay(p){
@@ -1060,6 +1077,7 @@ function setPlay(p){
   $("fit").classList.toggle("paused",!p);
   $("bt").innerHTML=p?"&#10074;&#10074;":"&#9654;";
   syncAnimations();
+  reportState();
 }
 
 function tick(t){
@@ -1069,7 +1087,8 @@ function tick(t){
   last=t;
   if(!started||cur<0)return;
   if(playing){
-    st+=dt;
+    st+=dt*playbackRate;
+    if(t-lastStateSent>=180){lastStateSent=t;reportState();}
     if(st>=SC[cur].dur){
       if(cur<SC.length-1){
         go(cur+1);
@@ -1084,6 +1103,7 @@ function tick(t){
           if(document.fullscreenElement){try{document.exitFullscreen().catch(()=>{})}catch(_){}}
           window.parent.postMessage({type:"texplus:project-end",auto:true},"*");
         }
+        reportState();
       }
     }
   }
@@ -1220,8 +1240,26 @@ addEventListener("mousemove",wake);
 addEventListener("touchstart",wake);
 addEventListener("keydown",wake);
 wake();
+window.addEventListener("message",e=>{
+  if(!e.data||typeof e.data!=="object")return;
+  if(e.data.type==="texplus:ping")reportState();
+  else if(e.data.type==="texplus:cmd"){
+    const a=e.data.action;
+    if(a==="prev"){if(!started)startAt(0);else $("bp").click();}
+    else if(a==="next"){
+      if(!started)startAt(0);
+      else if(cur>=SC.length-1&&window.parent!==window){window.parent.postMessage({type:"texplus:project-end",auto:false},"*");}
+      else $("bn").click();
+    }
+    else if(a==="togglePlay"){if(!started)startAt(0);else $("bt").click();}
+    else if(a==="goto"){const k=cl(Number(e.data.index)||0,0,SC.length-1);if(!started)startAt(k);else{cur=-1;go(k);setPlay(true);}}
+    else if(a==="speed"){playbackRate=Number(e.data.value)||1;reportState();}
+  }
+});
+reportState();
 })();
 </script>
+<style>#ctl,.ctl{display:none!important}#cap{bottom:66px!important}</style>
 <script>
 (function(){
   if(window.parent===window)return;
