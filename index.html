@@ -2512,7 +2512,7 @@
       function goToProject(id, requestFs) {
         const resolved = resolveId(id);
         const project = byId[resolved] || PROJECTS[0];
-        if (requestFs) enterShellFullscreen();
+        scrollingToProjects = true;
         closeSidebarNow();
         hideUpNext();
         if (location.hash !== `#/${project.id}`) {
@@ -2520,11 +2520,22 @@
         } else {
           loadProject(project.id);
         }
+        const fsP = requestFs ? enterShellFullscreen() : Promise.resolve();
+        fsP.then(() => {
+          requestAnimationFrame(() => {
+            alignProjectsView(false);
+            setTimeout(() => {
+              if (projectsSection.getBoundingClientRect().top < window.innerHeight * 0.85 && Math.abs(projectsSection.getBoundingClientRect().top) > 2) {
+                alignProjectsView(false);
+              }
+              scrollingToProjects = false;
+            }, 90);
+          });
+        });
       }
 
       function alignProjectsView(smooth = true) {
-        const top = projectsSection.offsetTop || window.innerHeight * 2;
-        window.scrollTo({ top, behavior: smooth ? "smooth" : "auto" });
+        projectsSection.scrollIntoView({ behavior: smooth ? "smooth" : "auto", block: "start" });
       }
 
       function scrollToModules() {
@@ -2563,6 +2574,10 @@
         if (activeId) {
           loader.classList.add("hidden");
           syncFrameContext();
+          try { frame.contentWindow.dispatchEvent(new Event("resize")); } catch (_) { }
+          if (!scrollingToProjects && projectsSection.getBoundingClientRect().top < window.innerHeight * 0.65 && Math.abs(projectsSection.getBoundingClientRect().top) > 2) {
+            alignProjectsView(false);
+          }
         }
       });
 
@@ -2693,7 +2708,19 @@
         goToProject(project.id, Boolean(document.fullscreenElement));
       });
 
-      document.addEventListener("fullscreenchange", syncFrameContext);
+      document.addEventListener("fullscreenchange", () => {
+        syncFrameContext();
+        if (activeId && projectsSection.getBoundingClientRect().top < window.innerHeight * 0.85) {
+          requestAnimationFrame(() => {
+            alignProjectsView(false);
+            try { frame.contentWindow && frame.contentWindow.dispatchEvent(new Event("resize")); } catch (_) { }
+            setTimeout(() => {
+              alignProjectsView(false);
+              try { frame.contentWindow && frame.contentWindow.dispatchEvent(new Event("resize")); } catch (_) { }
+            }, 80);
+          });
+        }
+      });
 
       $("#back-top").addEventListener("click", () => {
         closeSidebarNow();

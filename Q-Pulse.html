@@ -3087,6 +3087,295 @@ h2{
 .s10-step-trk{background:#e2e8f0 !important}
 .s10-step-trk i{background:linear-gradient(90deg, #4f46e5, #10b981) !important}
 
+
+/* ==========================================================================
+   V12: FULL GLASSMORPHISM UI SYSTEM
+   - Translucent Frosted Glass UI Backgrounds Over Running Animations & Actions
+   - Unified Frosted Glass Containers for All Texts, Headers, Captions & Panels
+   ========================================================================== */
+:root{
+  --glass-bg:rgba(255, 255, 255, 0.54);
+  --glass-bg-strong:rgba(255, 255, 255, 0.68);
+  --glass-bg-soft:rgba(255, 255, 255, 0.40);
+  --glass-border:rgba(255, 255, 255, 0.78);
+  --glass-border-accent:rgba(79, 70, 229, 0.24);
+  --glass-blur:blur(18px) saturate(1.45);
+  --glass-shadow:0 14px 36px rgba(27, 33, 64, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.90);
+}
+
+/* Make ambient background orbs & network slightly richer so frosted glass refracts them visibly */
+.orb{opacity:0.36 !important}
+
+/* 1. Glass UI for All Slide Headers, Titles & Subtitles Over Ambient Animation */
+.slide-head{
+  background:var(--glass-bg) !important;
+  backdrop-filter:var(--glass-blur) !important;
+  -webkit-backdrop-filter:var(--glass-blur) !important;
+  border:1px solid var(--glass-border) !important;
+  border-radius:18px !important;
+  padding:12px 74px 12px 20px !important;
+  box-shadow:var(--glass-shadow) !important;
+}
+.garment-emblem{
+  top:10px !important;
+  right:12px !important;
+  background:var(--glass-bg-strong) !important;
+  backdrop-filter:var(--glass-blur) !important;
+  -webkit-backdrop-filter:var(--glass-blur) !important;
+  border:1px solid var(--glass-border) !important;
+}
+
+/* Slide 1 Hero Text Blocks & Slide 4 Filter Chips in Glass UI */
+.hero-left h1.mask-reveal{
+  background:var(--glass-bg) !important;
+  backdrop-filter:var(--glass-blur) !important;
+  -webkit-backdrop-filter:var(--glass-blur) !important;
+  border:1px solid var(--glass-border) !important;
+  border-radius:20px !important;
+  padding:12px 20px !important;
+  box-shadow:var(--glass-shadow) !important;
+  width:100%;
+}
+.hero-sub{
+  background:var(--glass-bg) !important;
+  backdrop-filter:var(--glass-blur) !important;
+  -webkit-backdrop-filter:var(--glass-blur) !important;
+  border:1px solid var(--glass-border) !important;
+  border-radius:14px !important;
+  padding:10px 16px !important;
+  box-shadow:var(--glass-shadow) !important;
+  color:#1e293b !important;
+  min-height:auto !important;
+  width:100%;
+}
+.eyebrow-pill{
+  background:var(--glass-bg-strong) !important;
+  backdrop-filter:var(--glass-blur) !important;
+  -webkit-backdrop-filter:var(--glass-blur) !important;
+  border:1px solid var(--glass-border) !important;
+}
+.s4-chips{
+  background:var(--glass-bg) !important;
+  backdrop-filter:var(--glass-blur) !important;
+  -webkit-backdrop-filter:var(--glass-blur) !important;
+  border:1px solid var(--glass-border) !important;
+  border-radius:14px !important;
+  padding:8px 12px !important;
+  box-shadow:var(--glass-shadow) !important;
+}
+
+/* 2. Frosted Glass UI Across All Deck Cards, Columns & Tables (Slides 1–9, 11, 12) */
+.feature-card,
+.lang-card,
+.stats-bar,
+.studio-card,
+.step-card,
+.flow-callout,
+.solve-col,
+.q7-table-card,
+.top10-card,
+.el-tablet,
+.rp-card,
+.rp6-card,
+.el8-card,
+.el9-card,
+.imp-card,
+.kpi-card,
+.chart-card,
+.detail-card,
+.thanks-center{
+  background:var(--glass-bg) !important;
+  backdrop-filter:var(--glass-blur) !important;
+  -webkit-backdrop-filter:var(--glass-blur) !important;
+  border:1px solid var(--glass-border) !important;
+  box-shadow:var(--glass-shadow) !important;
+}
+.solve-col{
+  border-radius:18px !important;
+  padding:14px 14px 16px !important;
+}
+.solve-item{
+  background:rgba(255, 255, 255, 0.58) !important;
+  backdrop-filter:blur(10px) !important;
+  -webkit-backdrop-filter:blur(10px) !important;
+  border:1px solid rgba(255, 255, 255, 0.80) !important;
+}
+.thanks-center{
+  border-radius:28px !important;
+  padding:44px 56px !important;
+  max-width:680px;
+  margin:0 auto;
+}
+.rp6-card.hl,
+.el9-card.hl{
+  background:linear-gradient(135deg, rgba(238, 242, 255, 0.68) 0%, rgba(224, 231, 255, 0.62) 56%, rgba(236, 254, 255, 0.68) 100%) !important;
+  backdrop-filter:var(--glass-blur) !important;
+  -webkit-backdrop-filter:var(--glass-blur) !important;
+  border:1.5px solid rgba(79, 70, 229, 0.55) !important;
+}
+.el9-topband{
+  background:linear-gradient(90deg, rgba(241, 245, 253, 0.65) 0%, rgba(255, 255, 255, 0.55) 100%) !important;
+}
+.q7-table-banner,
+.q7-tbl thead th,
+.el-log-box,
+.insight-item,
+.top10-item,
+.lang-preview{
+  background:rgba(255, 255, 255, 0.48) !important;
+}
+#nav{
+  background:rgba(255, 255, 255, 0.58) !important;
+  backdrop-filter:var(--glass-blur) !important;
+  -webkit-backdrop-filter:var(--glass-blur) !important;
+  border-top:1px solid var(--glass-border) !important;
+}
+
+/* 3. Translucent Frosted Glass UI Over Running Floor & Office Animations (#rv, #rv2, #rv3, #rv4) */
+.rv .rv-panel,
+.rv.wide .rv-panel,
+.rv.endline-v .rv-panel,
+#rv4.rv.endline-v .rv-panel{
+  background:rgba(255, 255, 255, 0.44) !important;
+  backdrop-filter:blur(18px) saturate(1.5) !important;
+  -webkit-backdrop-filter:blur(18px) saturate(1.5) !important;
+  border:1px solid rgba(255, 255, 255, 0.78) !important;
+  box-shadow:0 20px 48px rgba(15, 23, 42, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.92) !important;
+  color:#0f172a !important;
+}
+.rv .rv-panel li,
+.rv.endline-v .rv-panel li,
+#rv4.rv.endline-v .rv-panel li{
+  background:rgba(255, 255, 255, 0.40) !important;
+  backdrop-filter:blur(8px) !important;
+  -webkit-backdrop-filter:blur(8px) !important;
+  border:1px solid rgba(255, 255, 255, 0.65) !important;
+  color:#0f172a !important;
+}
+.rv .rv-panel li.active-pt,
+.rv.endline-v .rv-panel li.active-pt,
+#rv4.rv.endline-v .rv-panel li.active-pt{
+  background:rgba(255, 255, 255, 0.78) !important;
+  border-color:rgba(79, 70, 229, 0.68) !important;
+  box-shadow:0 10px 26px rgba(79, 70, 229, 0.16), inset 0 1px 0 #ffffff !important;
+}
+.rv .rv-box,
+.rv.endline-v .rv-box,
+#rv4.rv.endline-v .rv-box{
+  background:rgba(241, 245, 253, 0.52) !important;
+  backdrop-filter:blur(10px) !important;
+  -webkit-backdrop-filter:blur(10px) !important;
+  border:1px solid rgba(255, 255, 255, 0.78) !important;
+}
+.rv .rv-box.alt{
+  background:rgba(255, 255, 255, 0.46) !important;
+}
+.rv-mbi-wrap{
+  background:rgba(255, 255, 255, 0.56) !important;
+  backdrop-filter:blur(12px) !important;
+  -webkit-backdrop-filter:blur(12px) !important;
+  border:1px solid rgba(255, 255, 255, 0.80) !important;
+}
+.rv-mbi-in{
+  background:rgba(255, 255, 255, 0.72) !important;
+}
+
+/* Live Bottom Subtitle Caption, Stage Badge, Top Pills, Finale Banner & Footer in Glass UI */
+.rv .rv-cap,
+.rv.wide .rv-cap{
+  color:#0f172a !important;
+  background:rgba(255, 255, 255, 0.56) !important;
+  backdrop-filter:blur(16px) saturate(1.45) !important;
+  -webkit-backdrop-filter:blur(16px) saturate(1.45) !important;
+  border:1px solid rgba(255, 255, 255, 0.82) !important;
+  box-shadow:0 12px 30px rgba(15, 23, 42, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.92) !important;
+}
+.rv-stage-badge,
+.rv-pill,
+.rv-fs{
+  background:rgba(255, 255, 255, 0.58) !important;
+  backdrop-filter:blur(14px) saturate(1.4) !important;
+  -webkit-backdrop-filter:blur(14px) saturate(1.4) !important;
+  border:1px solid rgba(255, 255, 255, 0.80) !important;
+  box-shadow:0 8px 22px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+}
+.rv .rv-foot,
+.rv.endline-v .rv-foot,
+#rv4.rv.endline-v .rv-foot{
+  background:rgba(255, 255, 255, 0.56) !important;
+  backdrop-filter:blur(16px) saturate(1.45) !important;
+  -webkit-backdrop-filter:blur(16px) saturate(1.45) !important;
+  border-top:1px solid rgba(255, 255, 255, 0.78) !important;
+}
+.rv .rv-foot .rv-btn,
+.rv.endline-v .rv-foot .rv-btn,
+#rv4.rv.endline-v .rv-foot .rv-btn{
+  background:rgba(255, 255, 255, 0.72) !important;
+  backdrop-filter:blur(10px) !important;
+  -webkit-backdrop-filter:blur(10px) !important;
+  border:1px solid rgba(255, 255, 255, 0.85) !important;
+}
+.rv-final{
+  background:rgba(255, 255, 255, 0.56) !important;
+  backdrop-filter:blur(18px) saturate(1.45) !important;
+  -webkit-backdrop-filter:blur(18px) saturate(1.45) !important;
+  border:1px solid rgba(255, 255, 255, 0.84) !important;
+  box-shadow:0 20px 48px rgba(15, 23, 42, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.92) !important;
+}
+
+/* Floating Action Callout Tags (.ov-tag) Inside Tablet/Laptop Animations in Glass UI */
+.ov-tag{
+  color:#0f172a !important;
+  background:rgba(255, 255, 255, 0.72) !important;
+  backdrop-filter:blur(14px) saturate(1.4) !important;
+  -webkit-backdrop-filter:blur(14px) saturate(1.4) !important;
+  border:1.5px solid rgba(79, 70, 229, 0.55) !important;
+  box-shadow:0 10px 26px rgba(15, 23, 42, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+}
+.ov-tag.ok{
+  color:#065f46 !important;
+  background:rgba(236, 253, 245, 0.78) !important;
+  border-color:rgba(16, 185, 129, 0.65) !important;
+}
+.ov-tag.warn{
+  color:#92400e !important;
+  background:rgba(255, 251, 235, 0.80) !important;
+  border-color:rgba(245, 158, 11, 0.68) !important;
+}
+.ov-tag.err{
+  color:#991b1b !important;
+  background:rgba(254, 242, 242, 0.80) !important;
+  border-color:rgba(239, 68, 68, 0.65) !important;
+}
+
+/* 4. Slide 10 Modern Showcase — Translucent Glass UI Over Running Right-Side Visuals */
+.s10-topbar{
+  background:rgba(255, 255, 255, 0.52) !important;
+  backdrop-filter:blur(16px) saturate(1.4) !important;
+  -webkit-backdrop-filter:blur(16px) saturate(1.4) !important;
+  border-bottom:1px solid rgba(255, 255, 255, 0.78) !important;
+}
+.s10-card{
+  background:rgba(255, 255, 255, 0.54) !important;
+  backdrop-filter:blur(18px) saturate(1.45) !important;
+  -webkit-backdrop-filter:blur(18px) saturate(1.45) !important;
+  border:1px solid rgba(255, 255, 255, 0.82) !important;
+  border-left:5px solid #4f46e5 !important;
+  box-shadow:0 22px 52px rgba(79, 70, 229, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.92) !important;
+}
+.s10-chip{
+  background:rgba(255, 255, 255, 0.62) !important;
+  backdrop-filter:blur(8px) !important;
+  -webkit-backdrop-filter:blur(8px) !important;
+  border:1px solid rgba(255, 255, 255, 0.85) !important;
+}
+.s10-progress-bar{
+  background:rgba(255, 255, 255, 0.56) !important;
+  backdrop-filter:blur(16px) saturate(1.4) !important;
+  -webkit-backdrop-filter:blur(16px) saturate(1.4) !important;
+  border:1px solid rgba(255, 255, 255, 0.80) !important;
+}
+
 </style>
 </head>
 <body>
@@ -5965,12 +6254,14 @@ function drawSpeech(ctx, x, topY, speaker, roleCol, text, bounds) {
   ctx.shadowColor = 'rgba(15, 23, 42, 0.24)';
   ctx.shadowBlur = 16;
   ctx.shadowOffsetY = 6;
-  rr(ctx, bx, by, bw, bh, 12, 'rgba(255, 255, 255, 0.97)', roleCol || '#2f5fa8', 2);
+  rr(ctx, bx, by, bw, bh, 12, 'rgba(255, 255, 255, 0.68)', roleCol || '#2f5fa8', 1.8);
   ctx.shadowColor = 'transparent';
+  /* Specular glass inner highlight */
+  rr(ctx, bx + 1.5, by + 1.5, bw - 3, bh - 3, 10.5, null, 'rgba(255, 255, 255, 0.85)', 1);
 
   /* Pointer Tail toward speaker */
   const tailX = cl(x, bx + 18, bx + bw - 18);
-  ctx.fillStyle = 'rgba(255, 255, 255, 0.97)';
+  ctx.fillStyle = 'rgba(255, 255, 255, 0.72)';
   ctx.beginPath();
   ctx.moveTo(tailX - 8, by + bh - 1);
   ctx.lineTo(tailX + 8, by + bh - 1);
