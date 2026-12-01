@@ -1,0 +1,3117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>AuditShield – Digital Audit, NC &amp; CAPA Management Platform</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================================
+   AuditShield – Executive 12-View 2D Flat Vector Presentation Tokens
+   ========================================================================== */
+:root {
+  --stage: #f1f5f9;
+  --card: #ffffff;
+  --surface: #f8fafc;
+  --border: #dce4ef;
+  --border-strong: #c5d2e3;
+  --navy: #0f2942;
+  --navy-soft: #e9eff6;
+  --blue: #2563eb;
+  --blue-soft: #eff6ff;
+  --indigo: #4f46e5;
+  --indigo-soft: #eef2ff;
+  --teal: #0d9488;
+  --teal-soft: #f0fdfa;
+  --emerald: #10b981;
+  --emerald-soft: #ecfdf5;
+  --amber: #d97706;
+  --amber-soft: #fffbeb;
+  --red: #dc2626;
+  --red-soft: #fef2f2;
+  --grey: #475569;
+  --grey-muted: #64748b;
+  --grey-soft: #f1f5f9;
+  --nav-h: 64px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --shadow-sheet: 0 10px 30px rgba(15, 41, 66, 0.08), 0 1px 3px rgba(15, 41, 66, 0.04);
+  --shadow-sm: 0 2px 8px rgba(15, 41, 66, 0.05);
+  color-scheme: light;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background-color: var(--stage);
+}
+
+body {
+  font-family: "DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--navy);
+  -webkit-font-smoothing: antialiased;
+  font-variant-numeric: tabular-nums;
+}
+
+h1, h2, h3, h4, .font-head {
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.font-mono {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* ==========================================================================
+   Toast Notification (No alert/confirm)
+   ========================================================================== */
+.toast-box {
+  position: fixed;
+  top: 18px;
+  right: 22px;
+  z-index: 120;
+  background: var(--navy);
+  color: #ffffff;
+  border: 1px solid rgba(94, 234, 212, 0.4);
+  border-radius: 10px;
+  padding: 11px 16px;
+  font-size: 13.5px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 0 12px 28px rgba(15, 41, 66, 0.24);
+  opacity: 0;
+  transform: translateY(-14px);
+  pointer-events: none;
+  transition: opacity 0.28s var(--ease), transform 0.28s var(--ease);
+}
+.toast-box.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ==========================================================================
+   Fixed Bottom Navigation Dock (Hidden on View 0, Glides in on Views 1–11)
+   ========================================================================== */
+.bottom-nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: var(--nav-h);
+  background: var(--card);
+  border-top: 1px solid var(--border);
+  z-index: 80;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 18px;
+  gap: 12px;
+  box-shadow: 0 -4px 18px rgba(15, 41, 66, 0.06);
+  transform: translateY(0);
+  transition: transform 0.45s var(--ease), opacity 0.35s ease;
+}
+.bottom-nav.nav-hidden {
+  transform: translateY(100%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.nav-progress-track {
+  position: absolute;
+  top: -1px;
+  left: 0;
+  right: 0;
+  height: 3.5px;
+  background: var(--grey-soft);
+  pointer-events: none;
+  overflow: hidden;
+}
+.nav-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--teal) 0%, var(--blue) 55%, var(--indigo) 100%);
+  transition: width 0.5s var(--ease);
+}
+
+.nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-shrink: 0;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 4px 7px;
+  border-radius: 9px;
+  transition: background 0.2s ease;
+}
+.nav-brand:hover { background: var(--surface); }
+.shield-badge {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: var(--navy);
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 3px 10px rgba(15, 41, 66, 0.16);
+}
+.shield-badge svg { width: 19px; height: 19px; }
+.nav-brand-name {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 13.5px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  color: var(--navy);
+  text-transform: uppercase;
+}
+
+.nav-chapters {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: 1;
+  justify-content: center;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.nav-chapters::-webkit-scrollbar { display: none; }
+
+.chap-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 10px;
+  border-radius: 99px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--grey-muted);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+}
+.chap-btn:hover {
+  background: var(--surface);
+  color: var(--navy);
+  border-color: var(--border);
+}
+.chap-btn.active {
+  background: var(--navy);
+  color: #ffffff;
+  border-color: var(--navy);
+  box-shadow: 0 2px 8px rgba(15, 41, 66, 0.16);
+}
+.chap-num {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10.5px;
+  font-weight: 700;
+  opacity: 0.85;
+}
+.chap-btn.active .chap-num { color: #5eead4; opacity: 1; }
+.chap-lbl { font-size: 11.5px; font-weight: 600; }
+
+.nav-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.nav-counter {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--grey);
+  min-width: 52px;
+  text-align: center;
+}
+.nav-btn-row { display: flex; gap: 5px; }
+.nav-icon-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--navy);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: all 0.2s ease;
+}
+.nav-icon-btn:hover:not(:disabled) {
+  background: var(--blue-soft);
+  border-color: var(--blue);
+  color: var(--blue);
+}
+.nav-icon-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+.nav-icon-btn svg { width: 16px; height: 16px; }
+button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   2D Flat Vector & Articulated Character Keyframes
+   ========================================================================== */
+@keyframes lineGrowX { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes strokeDraw { to { stroke-dashoffset: 0; } }
+@keyframes barFill { from { width: 0; } to { width: var(--w); } }
+@keyframes dashFlow { to { stroke-dashoffset: -36; } }
+@keyframes dashFlowRev { to { stroke-dashoffset: 36; } }
+@keyframes spinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@keyframes spinSlowRev { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
+@keyframes pulseRing { 0% { transform: scale(0.8); opacity: 0.88; } 100% { transform: scale(1.72); opacity: 0; } }
+@keyframes dotPulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.4; transform: scale(0.75); } }
+
+/* Articulated Character Animations (transform-box: fill-box) */
+@keyframes walkLegA { 0%, 100% { transform: rotate(-18deg); } 50% { transform: rotate(18deg); } }
+@keyframes walkLegB { 0%, 100% { transform: rotate(18deg); } 50% { transform: rotate(-18deg); } }
+@keyframes walkBob { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-4px); } }
+@keyframes headNod { 0%, 100% { transform: rotate(0deg); } 45% { transform: rotate(7deg); } 75% { transform: rotate(-3deg); } }
+@keyframes armPoint { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(8deg); } }
+@keyframes armScanQR { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(5deg); } }
+@keyframes laserSweepY { 0%, 100% { transform: translateY(-20px); } 50% { transform: translateY(20px); } }
+@keyframes flashBurst { 0%, 62%, 100% { opacity: 0; transform: scale(0.5); } 74% { opacity: 0.92; transform: scale(1.25); } 86% { opacity: 0; transform: scale(1.6); } }
+@keyframes phoneVibe { 0%, 100% { transform: rotate(0deg); } 20% { transform: rotate(-10deg); } 40% { transform: rotate(10deg); } 60% { transform: rotate(-8deg); } 80% { transform: rotate(8deg); } }
+@keyframes operatorWork { 0%, 100% { transform: translateY(0px) rotate(0deg); } 50% { transform: translateY(-5px) rotate(-6deg); } }
+@keyframes wrenchTurn { 0%, 100% { transform: rotate(-22deg); } 50% { transform: rotate(22deg); } }
+@keyframes sparkPop { 0%, 35%, 100% { opacity: 0; transform: scale(0.3); } 55% { opacity: 1; transform: scale(1.25); } 75% { opacity: 0; transform: scale(0.6); } }
+@keyframes guardClose { 0%, 15% { transform: translateY(-16px); opacity: 0.45; } 50%, 100% { transform: translateY(0px); opacity: 1; } }
+@keyframes ppeEquip { 0%, 20% { transform: translateY(10px) scale(0.75); opacity: 0; } 50%, 100% { transform: translateY(0px) scale(1); opacity: 1; } }
+@keyframes scanlineSweep { 0%, 100% { transform: translateX(0px); } 50% { transform: translateX(442px); } }
+@keyframes paperShake { 0%, 100% { transform: translateY(0px) rotate(-5deg); } 50% { transform: translateY(-7px) rotate(4deg); } }
+@keyframes ticketBounce { 0%, 100% { transform: translateX(0px); } 45% { transform: translateX(72px); } 60% { transform: translateX(48px); } }
+@keyframes magSweep { 0%, 100% { transform: translateX(-34px); } 50% { transform: translateX(34px); } }
+
+.v-dash-flow { stroke-dasharray: 6 6; animation: dashFlow 1.4s linear infinite; }
+.v-dash-flow-rev { stroke-dasharray: 7 5; animation: dashFlowRev 1.4s linear infinite; }
+.v-spin-slow { transform-box: fill-box; transform-origin: center; animation: spinSlow 20s linear infinite; }
+.v-spin-fast { transform-box: fill-box; transform-origin: center; animation: spinSlow 4s linear infinite; }
+.v-spin-rev { transform-box: fill-box; transform-origin: center; animation: spinSlowRev 14s linear infinite; }
+.v-pulse-ring { transform-box: fill-box; transform-origin: center; animation: pulseRing 1.9s ease-out infinite; }
+.live-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; animation: dotPulse 1.5s ease-in-out infinite; }
+
+.char-bob { transform-box: fill-box; transform-origin: center bottom; animation: walkBob 0.55s ease-in-out infinite; }
+.char-leg-a { transform-box: fill-box; transform-origin: 50% 6%; animation: walkLegA 0.55s ease-in-out infinite; }
+.char-leg-b { transform-box: fill-box; transform-origin: 50% 6%; animation: walkLegB 0.55s ease-in-out infinite; }
+.char-head-nod { transform-box: fill-box; transform-origin: 50% 85%; animation: headNod 2.1s ease-in-out infinite; }
+.char-arm-point { transform-box: fill-box; transform-origin: 12% 20%; animation: armPoint 1.5s ease-in-out infinite; }
+.char-arm-scan { transform-box: fill-box; transform-origin: 10% 35%; animation: armScanQR 1.7s ease-in-out infinite; }
+.char-phone-vibe { transform-box: fill-box; transform-origin: center; animation: phoneVibe 0.65s ease-in-out infinite; }
+.char-op-hand { transform-box: fill-box; transform-origin: 15% 50%; animation: operatorWork 0.9s ease-in-out infinite; }
+.char-wrench { transform-box: fill-box; transform-origin: 15% 80%; animation: wrenchTurn 0.85s ease-in-out infinite; }
+.v-laser-y { animation: laserSweepY 1.5s ease-in-out infinite; }
+.v-flash { transform-box: fill-box; transform-origin: center; animation: flashBurst 2.1s ease-out infinite; }
+.v-spark { transform-box: fill-box; transform-origin: center; animation: sparkPop 0.85s ease-out infinite; }
+.v-guard-anim { animation: guardClose 2.6s var(--ease) infinite; }
+.v-ppe-anim { transform-box: fill-box; transform-origin: center; animation: ppeEquip 2.6s var(--ease) infinite; }
+.v-scanline { animation: scanlineSweep 3.4s ease-in-out infinite; }
+.v-paper-shake { transform-box: fill-box; transform-origin: center; animation: paperShake 2.4s ease-in-out infinite; }
+.v-ticket-bounce { transform-box: fill-box; transform-origin: center; animation: ticketBounce 2s ease-in-out infinite; }
+.v-mag-sweep { transform-box: fill-box; transform-origin: center; animation: magSweep 2.6s ease-in-out infinite; }
+
+/* ==========================================================================
+   Bulletproof Deck Stage & Slide Visibility
+   ========================================================================== */
+.deck-stage {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  transition: bottom 0.45s var(--ease), height 0.45s var(--ease);
+}
+.deck-stage.has-nav {
+  bottom: var(--nav-h);
+  height: calc(100% - var(--nav-h));
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  z-index: 1;
+  transform: translateX(44px);
+  transition: opacity 0.48s var(--ease), transform 0.48s var(--ease), visibility 0.48s;
+}
+.slide.no-trans { transition: none !important; }
+.slide.from-right { transform: translateX(44px); opacity: 0; }
+.slide.from-left { transform: translateX(-44px); opacity: 0; }
+.slide.exit-left { transform: translateX(-36px); opacity: 0; visibility: hidden; z-index: 1; }
+.slide.exit-right { transform: translateX(36px); opacity: 0; visibility: hidden; z-index: 1; }
+.slide.on {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  z-index: 5;
+  transform: translateX(0);
+}
+
+.slide-sheet {
+  width: 100%;
+  max-width: 1380px;
+  height: 100%;
+  max-height: 820px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: var(--shadow-sheet);
+  padding: 18px 26px 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 11px;
+  position: relative;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+/* Shared Slide Header */
+.sheet-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+  position: relative;
+  flex-shrink: 0;
+}
+.sheet-header::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 78px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--blue);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+.on .sheet-header::after { animation: lineGrowX 0.5s var(--ease) 0.12s forwards; }
+
+.header-left { display: flex; flex-direction: column; gap: 2px; }
+.slide-kicker {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--teal);
+}
+.sheet-header h2 {
+  font-size: clamp(24px, 2.25vw, 33px);
+  font-weight: 800;
+  color: var(--navy);
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+}
+.header-sub {
+  font-size: clamp(13.5px, 1.08vw, 15.5px);
+  color: var(--grey);
+  font-weight: 500;
+}
+.header-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; flex-wrap: wrap; }
+.header-tag {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--navy);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 5px 11px;
+  border-radius: 7px;
+  white-space: nowrap;
+}
+.action-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--blue-soft);
+  border: 1px solid rgba(37, 99, 235, 0.3);
+  color: var(--blue);
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 12px;
+  font-weight: 800;
+  padding: 6px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.action-pill-btn:hover { background: var(--blue); color: #ffffff; }
+.action-pill-btn svg { width: 13px; height: 13px; }
+
+/* ==========================================================================
+   VIEW 0 (PRE-FRONT LAUNCH) & VIEW 11 (THANK YOU)
+   ========================================================================== */
+.launch-sheet, .thanks-sheet {
+  justify-content: center !important;
+  align-items: center;
+  text-align: center;
+  background: linear-gradient(155deg, #ffffff 0%, #f8fafc 58%, #eef6ff 100%);
+}
+.splash-bg-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+.splash-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  max-width: 780px;
+  padding: 12px 20px;
+}
+.splash-emblem { width: 152px; height: 152px; }
+.splash-title {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: clamp(46px, 5vw, 62px);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.04;
+  color: var(--navy);
+}
+.splash-sub {
+  font-size: clamp(16px, 1.45vw, 20px);
+  font-weight: 500;
+  color: var(--grey);
+  line-height: 1.45;
+  max-width: 640px;
+}
+.splash-pills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 9px;
+}
+.splash-pill {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--navy);
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid var(--border-strong);
+  padding: 6px 14px;
+  border-radius: 99px;
+  box-shadow: var(--shadow-sm);
+}
+.start-btn {
+  margin-top: 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 100%);
+  color: #ffffff;
+  border: none;
+  border-radius: 99px;
+  padding: 15px 34px;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 17px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 12px 28px rgba(37, 99, 235, 0.28);
+  transition: transform 0.22s var(--ease), box-shadow 0.22s var(--ease);
+}
+.start-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 34px rgba(37, 99, 235, 0.36);
+}
+.start-btn svg { width: 20px; height: 20px; transition: transform 0.22s var(--ease); }
+.start-btn:hover svg { transform: translateX(4px); }
+
+.thanks-recap {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--teal);
+  background: var(--teal-soft);
+  border: 1px solid rgba(13, 148, 136, 0.28);
+  padding: 7px 16px;
+  border-radius: 99px;
+}
+.thanks-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 6px;
+}
+.btn-secondary-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--card);
+  color: var(--navy);
+  border: 1.5px solid var(--border-strong);
+  border-radius: 99px;
+  padding: 12px 24px;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.22s var(--ease);
+}
+.btn-secondary-cta:hover {
+  border-color: var(--blue);
+  color: var(--blue);
+  background: var(--blue-soft);
+  transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   SLIDE 01 – Executive Cover & Closed-Loop QMS Vision
+   ========================================================================== */
+.s1-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1.06fr 1fr;
+  gap: 24px;
+  align-items: center;
+  min-height: 0;
+}
+.s1-left { display: flex; flex-direction: column; gap: 13px; }
+.brand-pill {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 99px;
+  background: var(--indigo-soft);
+  border: 1px solid rgba(79, 70, 229, 0.28);
+  color: var(--indigo);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+.brand-pill svg { width: 15px; height: 15px; }
+.s1-title {
+  font-size: clamp(34px, 3.3vw, 48px);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  color: var(--navy);
+}
+.s1-sub { font-size: clamp(14.5px, 1.15vw, 16px); color: var(--grey); line-height: 1.55; }
+.ind-chips { display: flex; flex-wrap: wrap; gap: 7px; }
+.ind-chip {
+  font-size: 12.5px; font-weight: 600; color: var(--navy);
+  background: var(--surface); border: 1px solid var(--border);
+  padding: 5px 12px; border-radius: 7px;
+}
+.roles-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.role-box {
+  background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--rc);
+  border-radius: 10px; padding: 11px 13px; display: flex; flex-direction: column; gap: 3px;
+}
+.role-box b { font-family: "Plus Jakarta Sans", sans-serif; font-size: 15.5px; font-weight: 800; color: var(--navy); }
+.role-box span { font-size: 13.5px; color: var(--grey); line-height: 1.38; }
+
+.s1-right {
+  height: 100%;
+  max-height: 560px;
+  background: linear-gradient(155deg, #f8fafc 0%, #eff6ff 55%, #f0fdfa 100%);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px;
+  gap: 8px;
+}
+.s1-right svg { width: 100%; flex: 1; min-height: 0; max-height: 460px; }
+.s1-ticker {
+  width: 100%;
+  background: var(--navy);
+  color: #ffffff;
+  border-radius: 9px;
+  padding: 8px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.s1-ticker-code {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  font-weight: 700;
+  color: #5eead4;
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   SLIDES 02 & 04 – Moving Character Theater + Narrative + 4 Step Cards
+   ========================================================================== */
+.theater-stage {
+  flex: 1;
+  min-height: 220px;
+  background: linear-gradient(180deg, #f8fafc 0%, #eef2f6 100%);
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 12px;
+  overflow: hidden;
+}
+.theater-stage svg { width: 100%; height: 100%; max-height: 360px; display: block; }
+
+.narrative-bar {
+  background: var(--navy);
+  color: #ffffff;
+  border-radius: 10px;
+  padding: 9px 15px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-shrink: 0;
+}
+.narrative-text { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 500; line-height: 1.35; flex-wrap: wrap; }
+.narrative-pill {
+  font-family: "JetBrains Mono", monospace; font-size: 11px; font-weight: 700;
+  background: var(--teal); color: #ffffff; padding: 3px 9px; border-radius: 6px; white-space: nowrap;
+}
+.owner-badge {
+  font-family: "JetBrains Mono", monospace; font-size: 11px; font-weight: 700;
+  background: rgba(255,255,255,0.14); color: #93c5fd; padding: 3px 9px; border-radius: 6px; white-space: nowrap;
+}
+.step-arrow-group { display: flex; gap: 6px; flex-shrink: 0; }
+.step-arrow-btn {
+  width: 30px; height: 30px; border-radius: 7px; border: 1px solid rgba(255,255,255,0.25);
+  background: rgba(255,255,255,0.1); color: #ffffff; display: grid; place-items: center; cursor: pointer;
+}
+.step-arrow-btn:hover { background: var(--blue); border-color: var(--blue); }
+.step-arrow-btn svg { width: 15px; height: 15px; }
+
+.step-cards-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; flex-shrink: 0; }
+.step-card {
+  background: var(--surface); border: 1.5px solid var(--border); border-top: 4px solid var(--sc, var(--border-strong));
+  border-radius: 10px; padding: 9px 12px; text-align: left; cursor: pointer;
+  display: flex; flex-direction: column; gap: 3px; transition: all 0.2s var(--ease);
+}
+.step-card:hover, .step-card.active {
+  background: var(--card); border-color: var(--sc, var(--blue));
+  box-shadow: 0 5px 16px rgba(15, 41, 66, 0.08); transform: translateY(-2px);
+}
+.step-num {
+  font-family: "JetBrains Mono", monospace; font-size: 11px; font-weight: 700;
+  color: var(--sc, var(--blue)); background: var(--sbg, var(--blue-soft));
+  padding: 2px 7px; border-radius: 5px; align-self: flex-start;
+}
+.step-card h3 { font-size: 15px; font-weight: 800; color: var(--navy); }
+.step-card p { font-size: 12.8px; color: var(--grey); line-height: 1.35; }
+
+/* ==========================================================================
+   SLIDE 03 – Digital NC Creation (Log NC Modal)
+   ========================================================================== */
+.s3-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 0.34fr 0.66fr;
+  gap: 16px;
+  min-height: 0;
+  align-items: stretch;
+}
+.s3-left { display: flex; flex-direction: column; justify-content: space-between; gap: 9px; }
+.s3-pipe-box {
+  flex: 1;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.s3-pipe-box svg { width: 100%; height: 100%; max-height: 310px; }
+.s3-micro-steps { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; }
+.s3-mstep {
+  background: var(--surface); border: 1px solid var(--border); border-left: 3.5px solid var(--blue);
+  border-radius: 8px; padding: 7px 9px;
+}
+.s3-mstep b { font-size: 12.5px; font-weight: 800; color: var(--navy); display: block; }
+.s3-mstep span { font-size: 11.5px; color: var(--grey); }
+
+.lognc-modal {
+  background: var(--card); border: 1.5px solid var(--border-strong); border-radius: 14px;
+  box-shadow: 0 10px 28px rgba(15, 41, 66, 0.08); display: flex; flex-direction: column; overflow: hidden;
+}
+.lognc-head {
+  padding: 11px 18px; border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; background: #fafbff;
+}
+.lognc-head-left { display: flex; align-items: center; gap: 11px; }
+.lognc-shield {
+  width: 36px; height: 36px; border-radius: 10px;
+  background: linear-gradient(135deg, #4f46e5, #7c3aed);
+  color: #ffffff; display: grid; place-items: center; flex-shrink: 0;
+}
+.lognc-shield svg { width: 19px; height: 19px; }
+.lognc-head h3 { font-size: 16.5px; font-weight: 800; color: var(--navy); }
+.lognc-head p { font-size: 12.5px; color: var(--grey-muted); }
+.qr-autofill-pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-family: "JetBrains Mono", monospace; font-size: 11px; font-weight: 700;
+  color: var(--emerald); background: var(--emerald-soft);
+  border: 1px solid rgba(16, 185, 129, 0.35); padding: 4px 10px; border-radius: 99px;
+}
+.lognc-body { padding: 12px 16px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; flex: 1; overflow-y: auto; }
+.form-col { display: flex; flex-direction: column; gap: 9px; }
+.f-card {
+  background: var(--surface); border: 1.5px solid var(--border); border-radius: 10px;
+  padding: 8px 11px; display: flex; flex-direction: column; gap: 4px;
+}
+.f-lbl-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.f-lbl { font-size: 12.2px; font-weight: 700; color: var(--navy); }
+.f-lbl em { color: var(--red); font-style: normal; }
+.f-tag-blue { font-size: 10.5px; font-weight: 700; color: var(--indigo); background: var(--indigo-soft); padding: 2px 7px; border-radius: 5px; }
+.f-tag-amber { font-family: "JetBrains Mono", monospace; font-size: 10.5px; font-weight: 700; color: var(--amber); background: var(--amber-soft); padding: 2px 7px; border-radius: 5px; }
+.f-tag-purple { font-family: "JetBrains Mono", monospace; font-size: 10.5px; font-weight: 700; color: #ffffff; background: #7c3aed; padding: 2px 7px; border-radius: 4px; }
+.f-tag-green { font-size: 10.5px; font-weight: 700; color: var(--emerald); background: var(--emerald-soft); padding: 2px 7px; border-radius: 5px; }
+.f-select-box {
+  background: var(--card); border: 1px solid var(--border-strong); border-radius: 7px;
+  padding: 6px 10px; font-size: 13px; font-weight: 600; color: var(--navy);
+  display: flex; align-items: center; justify-content: space-between;
+}
+.f-sub { font-size: 11px; color: var(--grey-muted); }
+.sla-pills { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 2px; }
+.sla-pill {
+  font-family: "JetBrains Mono", monospace; font-size: 11px; font-weight: 700;
+  padding: 4px 8px; border-radius: 6px; border: 1px solid var(--border-strong);
+  background: var(--card); color: var(--grey); cursor: pointer;
+}
+.sla-pill.active { background: var(--amber); border-color: var(--amber); color: #ffffff; }
+.f-textarea {
+  width: 100%; min-height: 52px; background: var(--card); border: 1px solid var(--border-strong);
+  border-radius: 7px; padding: 6px 9px; font-family: "DM Sans", sans-serif;
+  font-size: 12.5px; color: var(--navy); resize: none;
+}
+.preset-chips { display: flex; flex-wrap: wrap; gap: 5px; }
+.preset-chip {
+  font-size: 11px; font-weight: 600; color: var(--blue); background: var(--blue-soft);
+  border: 1px solid rgba(37, 99, 235, 0.22); padding: 3px 7px; border-radius: 5px; cursor: pointer;
+}
+.preset-chip:hover { background: var(--blue); color: #ffffff; }
+.owner-mini-card {
+  background: var(--card); border: 1px solid var(--border); border-radius: 8px;
+  padding: 6px 10px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+}
+.owner-avatar {
+  width: 28px; height: 28px; border-radius: 7px; background: var(--indigo);
+  color: #ffffff; font-weight: 800; font-size: 12px; display: grid; place-items: center; flex-shrink: 0;
+}
+.capa-input { background: var(--card); border: 1px solid var(--border); border-radius: 6px; padding: 5px 8px; font-size: 12px; color: var(--grey); }
+
+/* ==========================================================================
+   SLIDE 05 – Before & After Evidence Verification (NC: CMP-58845)
+   ========================================================================== */
+.cmp-modal {
+  flex: 1; min-height: 0; background: var(--card); border: 1.5px solid var(--border-strong);
+  border-radius: 14px; box-shadow: 0 8px 24px rgba(15, 41, 66, 0.08);
+  display: flex; flex-direction: column; justify-content: space-between; overflow: hidden;
+}
+.cmp-head {
+  padding: 9px 16px; border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+}
+.cmp-head-left { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
+.cmp-id-pill {
+  font-family: "JetBrains Mono", monospace; font-size: 13px; font-weight: 700;
+  color: var(--navy); background: var(--navy-soft); border: 1px solid var(--border-strong);
+  padding: 3.5px 9px; border-radius: 7px;
+}
+.cmp-title { font-size: 16px; font-weight: 800; color: var(--navy); }
+.pill-high { font-family: "JetBrains Mono", monospace; font-size: 11px; font-weight: 700; color: var(--red); background: var(--red-soft); border: 1px solid rgba(220,38,38,0.25); padding: 2px 8px; border-radius: 5px; }
+.pill-closed { font-size: 11.5px; font-weight: 700; color: var(--emerald); background: var(--emerald-soft); border: 1px solid rgba(16,185,129,0.3); padding: 2.5px 9px; border-radius: 99px; }
+.btn-pdf {
+  display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700;
+  color: var(--red); background: var(--red-soft); border: 1px solid rgba(220,38,38,0.28);
+  padding: 5px 11px; border-radius: 7px; cursor: pointer;
+}
+.btn-pdf:hover { background: var(--red); color: #ffffff; }
+
+.cmp-photos-grid { padding: 10px 16px 6px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; flex: 1; min-height: 0; }
+.evidence-frame { position: relative; border-radius: 11px; border: 2px solid var(--border); overflow: hidden; display: flex; align-items: center; justify-content: center; }
+.evidence-frame.before { border-color: rgba(220, 38, 38, 0.45); background: #fff5f5; }
+.evidence-frame.after { border-color: rgba(16, 185, 129, 0.5); background: #f0fdfa; }
+.evidence-frame svg { width: 100%; height: 100%; max-height: 225px; display: block; }
+.ev-badge {
+  position: absolute; left: 10px; bottom: 8px; font-family: "JetBrains Mono", monospace;
+  font-size: 11px; font-weight: 700; color: #ffffff; padding: 3.5px 10px; border-radius: 6px;
+}
+.ev-badge.red { background: var(--red); }
+.ev-badge.green { background: var(--emerald); }
+
+.cmp-meta-strip {
+  margin: 0 16px; padding: 7px 12px; background: var(--surface); border: 1px solid var(--border);
+  border-radius: 9px; display: grid; grid-template-columns: 1.2fr 0.85fr 1fr 1.15fr; gap: 10px;
+}
+.cmp-meta-col small { display: block; font-size: 10px; font-weight: 700; text-transform: uppercase; color: var(--grey-muted); }
+.cmp-meta-col b { font-size: 12.5px; font-weight: 700; color: var(--navy); }
+
+.delta-strip {
+  margin: 6px 16px 10px; background: var(--surface); border: 1px solid var(--border);
+  border-radius: 10px; padding: 8px 12px; display: flex; flex-direction: column; gap: 6px;
+}
+.delta-title { font-family: "Plus Jakarta Sans", sans-serif; font-size: 12px; font-weight: 800; color: var(--navy); text-transform: uppercase; }
+.delta-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.delta-item { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 6px 9px; display: flex; flex-direction: column; gap: 2px; }
+.delta-cat { font-size: 10.5px; font-weight: 800; color: var(--grey-muted); text-transform: uppercase; }
+.delta-miss { font-size: 11.5px; font-weight: 700; color: var(--red); }
+.delta-fix { font-size: 12px; font-weight: 700; color: var(--emerald); }
+
+/* ==========================================================================
+   SLIDE 06 – NC & CAPA Command Dashboard (Unit 1 — BIGGER Charts)
+   ========================================================================== */
+.dash-topbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; flex-shrink: 0; }
+.dash-subbar {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 9px;
+  padding: 6px 13px; display: flex; align-items: center; justify-content: space-between;
+  gap: 10px; flex-wrap: wrap; font-size: 12.5px; flex-shrink: 0;
+}
+.dash-live-telemetry { display: flex; align-items: center; gap: 10px; font-family: "JetBrains Mono", monospace; font-size: 11.5px; font-weight: 700; }
+
+.kpi-8grid { display: grid; grid-template-columns: repeat(8, 1fr); gap: 7px; flex-shrink: 0; }
+.d-kpi {
+  background: var(--surface); border: 1px solid var(--border); border-top: 3px solid var(--kc);
+  border-radius: 9px; padding: 7px 9px; display: flex; flex-direction: column; gap: 1px;
+}
+.d-kpi-lbl { font-size: 10.5px; font-weight: 700; color: var(--grey); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.d-kpi-val { font-family: "JetBrains Mono", monospace; font-size: 21px; font-weight: 700; color: var(--kc); line-height: 1.1; }
+.d-kpi-sub { font-size: 10px; color: var(--grey-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.dash-3charts { flex: 1; min-height: 295px; display: grid; grid-template-columns: 1.24fr 1fr 1fr; gap: 13px; }
+.d-chart-card {
+  background: var(--card); border: 1.5px solid var(--border); border-radius: 13px;
+  padding: 14px 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 8px;
+  box-shadow: var(--shadow-sm);
+}
+.d-chart-card h3 { font-size: 16px; font-weight: 800; color: var(--navy); }
+.d-chart-card small { font-size: 12px; color: var(--grey-muted); display: block; }
+.donut-row { flex: 1; display: flex; align-items: center; justify-content: center; gap: 16px; }
+.donut-svg-wrap { position: relative; width: 172px; height: 172px; flex-shrink: 0; }
+.donut-svg-wrap svg { width: 100%; height: 100%; }
+.d-seg { fill: none; stroke-width: 18; stroke-dasharray: var(--dash) 376.99; stroke-dashoffset: var(--dash); }
+.on .d-seg { animation: strokeDraw 1s var(--ease) calc(var(--d) * 0.12s + 0.3s) forwards; }
+.donut-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.donut-center strong { font-family: "JetBrains Mono", monospace; font-size: 28px; font-weight: 700; color: var(--navy); line-height: 1; }
+.donut-center span { font-size: 10.5px; font-weight: 700; color: var(--grey-muted); margin-top: 3px; }
+.donut-legend { display: flex; flex-direction: column; gap: 9px; font-size: 13px; flex: 1; }
+.dleg-item { display: flex; align-items: center; gap: 7px; font-weight: 600; color: var(--navy); }
+.dleg-item i { width: 10px; height: 10px; border-radius: 50%; background: var(--dc); flex-shrink: 0; }
+.dleg-item b { margin-left: auto; font-family: "JetBrains Mono", monospace; font-size: 12.5px; color: var(--grey); }
+
+/* ==========================================================================
+   SLIDE 07 – Compliance Certification Management
+   ========================================================================== */
+.radar-timeline-box { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 5px 14px; flex-shrink: 0; }
+.radar-timeline-box svg { width: 100%; height: 48px; display: block; }
+.cert-kpi-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; flex-shrink: 0; }
+.cert-kpi {
+  background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--cc);
+  border-radius: 10px; padding: 9px 14px; display: flex; align-items: center; justify-content: space-between;
+}
+.cert-kpi b { font-family: "JetBrains Mono", monospace; font-size: 25px; color: var(--cc); }
+.cert-kpi span { font-size: 13.5px; font-weight: 700; color: var(--navy); display: block; }
+.cert-kpi small { font-size: 11px; color: var(--grey-muted); }
+.watchlist-bar {
+  background: var(--amber-soft); border: 1px solid rgba(217, 119, 6, 0.35); border-radius: 9px;
+  padding: 7px 14px; display: flex; align-items: center; justify-content: space-between;
+  gap: 10px; flex-wrap: wrap; font-size: 13px; font-weight: 700; color: var(--amber); flex-shrink: 0;
+}
+.wl-badges { display: flex; flex-wrap: wrap; gap: 6px; }
+.wl-badge { font-family: "JetBrains Mono", monospace; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 6px; background: #ffffff; border: 1px solid rgba(220, 38, 38, 0.35); color: var(--red); }
+.wl-badge.warn { border-color: rgba(217, 119, 6, 0.45); color: var(--amber); }
+.cert-filter-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; flex-shrink: 0; }
+.cert-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+.cert-tab { font-size: 12.5px; font-weight: 700; padding: 5px 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); color: var(--grey); cursor: pointer; }
+.cert-tab.active { background: var(--indigo); border-color: var(--indigo); color: #ffffff; }
+.cert-unit-select { font-family: "DM Sans", sans-serif; font-size: 12.5px; font-weight: 600; padding: 5px 10px; border-radius: 8px; border: 1px solid var(--border-strong); background: var(--card); color: var(--navy); }
+.cert-table-wrap { flex: 1; min-height: 120px; overflow-y: auto; border: 1px solid var(--border); border-radius: 10px; }
+.cert-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.cert-table th { position: sticky; top: 0; background: var(--surface); text-align: left; padding: 8px 12px; font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--grey-muted); border-bottom: 1px solid var(--border); }
+.cert-table td { padding: 7.5px 12px; border-bottom: 1px solid var(--border); color: var(--navy); font-weight: 500; }
+.st-valid { font-size: 11.5px; font-weight: 700; color: var(--emerald); background: var(--emerald-soft); padding: 2.5px 9px; border-radius: 99px; }
+.st-exp { font-size: 11.5px; font-weight: 700; color: var(--amber); background: var(--amber-soft); padding: 2.5px 9px; border-radius: 99px; }
+
+/* ==========================================================================
+   SLIDE 08 – 24 Operational Bottlenecks Eliminated (Rich 2-Line Highlighted Cards)
+   ========================================================================== */
+.pillar-tabs-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; flex-shrink: 0; }
+.pillar-tab {
+  background: var(--surface); border: 1.5px solid var(--border); border-radius: 9px;
+  padding: 8px 12px; text-align: left; cursor: pointer; display: flex; flex-direction: column; gap: 2px;
+}
+.pillar-tab.active { background: var(--card); border-color: var(--pc); box-shadow: 0 4px 14px rgba(15,41,66,0.08); }
+.pillar-tab span { font-family: "JetBrains Mono", monospace; font-size: 10.5px; font-weight: 700; color: var(--pc); }
+.pillar-tab b { font-size: 14px; font-weight: 800; color: var(--navy); }
+
+.s8-visual-stage {
+  background: linear-gradient(180deg, #f8fafc 0%, #eef2f6 100%);
+  border: 1px solid var(--border); border-radius: 12px; padding: 6px 14px; flex-shrink: 0;
+}
+.s8-visual-stage svg { width: 100%; height: 175px; display: block; }
+
+.solved-3x2 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 11px; flex: 1; min-height: 0; }
+.solved-card {
+  background: var(--surface); border: 1px solid var(--border); border-top: 3.5px solid var(--pc);
+  border-radius: 11px; padding: 11px 13px; display: flex; flex-direction: column; gap: 6px;
+  box-shadow: var(--shadow-sm);
+}
+.solved-card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.solved-card-head-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.solved-num {
+  font-family: "JetBrains Mono", monospace; font-size: 11px; font-weight: 700;
+  color: var(--pc); background: var(--pbg); padding: 2.5px 7px; border-radius: 6px; flex-shrink: 0;
+}
+.solved-card h4 { font-size: 14.5px; font-weight: 800; color: var(--navy); line-height: 1.2; }
+.solved-chk { width: 18px; height: 18px; color: var(--emerald); flex-shrink: 0; }
+.solved-card p { font-size: 13.5px; color: var(--grey); line-height: 1.48; }
+.hl {
+  background: var(--pbg); color: var(--pc); font-weight: 700;
+  padding: 1px 5px; border-radius: 4px;
+}
+
+/* ==========================================================================
+   SLIDE 09 – 25-Report Intelligence Suite Explorer
+   ========================================================================== */
+.seg-meter {
+  display: flex; width: 100%; height: 36px; border-radius: 10px; overflow: hidden;
+  border: 1px solid var(--border-strong); flex-shrink: 0;
+}
+.seg-btn {
+  border: none; cursor: pointer; display: flex; align-items: center; justify-content: center;
+  color: #ffffff; font-family: "Plus Jakarta Sans", sans-serif; font-size: 12.5px; font-weight: 800;
+}
+.seg-btn.dimmed { opacity: 0.42; }
+
+.s9-split { flex: 1; min-height: 0; display: grid; grid-template-columns: 1.72fr 1fr; gap: 14px; }
+.report-matrix-wrap { display: flex; flex-direction: column; justify-content: space-between; gap: 8px; overflow-y: auto; padding-right: 4px; }
+.domain-ribbon { background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--dc); border-radius: 10px; padding: 8px 11px; }
+.domain-ribbon.dimmed { opacity: 0.35; }
+.domain-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+.domain-head b { font-family: "Plus Jakarta Sans", sans-serif; font-size: 13.5px; font-weight: 800; color: var(--navy); }
+.domain-head span { font-family: "JetBrains Mono", monospace; font-size: 11px; font-weight: 700; color: var(--dc); }
+.rep-pill-grid { display: flex; flex-wrap: wrap; gap: 6px; }
+.rep-pill {
+  display: inline-flex; align-items: center; gap: 5px; background: var(--card);
+  border: 1px solid var(--border); border-radius: 7px; padding: 4.5px 9px;
+  font-size: 12px; font-weight: 600; color: var(--navy); cursor: pointer;
+}
+.rep-pill:hover, .rep-pill.active { border-color: var(--dc); background: var(--dbg); color: var(--dc); }
+.rep-pill code { font-family: "JetBrains Mono", monospace; font-size: 10px; font-weight: 700; color: var(--dc); }
+
+.blueprint-card {
+  background: var(--surface); border: 1.5px solid var(--border-strong); border-radius: 13px;
+  padding: 14px 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+}
+.bp-preview-svg { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 8px; }
+.bp-preview-svg svg { width: 100%; height: 165px; display: block; }
+.bp-outcomes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; }
+.bp-out-pill { background: var(--card); border: 1.5px solid var(--border); border-radius: 8px; padding: 7px 9px; font-size: 12px; font-weight: 700; color: var(--grey); }
+.bp-out-pill.lit { border-color: var(--teal); background: var(--teal-soft); color: var(--navy); }
+
+/* ==========================================================================
+   SLIDE 10 – Multi-Unit Readiness & Executive Summary
+   ========================================================================== */
+.s10-split { flex: 1; min-height: 0; display: grid; grid-template-columns: 1.15fr 1fr; gap: 18px; align-items: center; }
+.s10-net-box {
+  height: 100%; max-height: 390px; background: linear-gradient(155deg, #f8fafc 0%, #eff6ff 55%, #f0fdfa 100%);
+  border: 1px solid var(--border); border-radius: 13px; display: flex; align-items: center; justify-content: center; padding: 10px;
+}
+.s10-net-box svg { width: 100%; height: 100%; max-height: 360px; }
+.s10-right { display: flex; flex-direction: column; gap: 11px; }
+.unit-card {
+  background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--uc);
+  border-radius: 10px; padding: 11px 14px; display: flex; flex-direction: column; gap: 6px;
+}
+.unit-card-top { display: flex; align-items: center; justify-content: space-between; font-size: 14.5px; font-weight: 800; color: var(--navy); }
+.unit-pill { font-family: "JetBrains Mono", monospace; font-size: 10.5px; font-weight: 700; padding: 2.5px 8px; border-radius: 99px; background: var(--ubg); color: var(--uc); }
+.unit-track { height: 8px; background: var(--border); border-radius: 99px; overflow: hidden; }
+.unit-track i { display: block; height: 100%; width: 0; border-radius: 99px; background: var(--uc); }
+.on .unit-track i { animation: barFill 0.9s var(--ease) calc(var(--i) * 0.1s + 0.3s) forwards; }
+
+.closing-banner {
+  background: var(--navy); color: #ffffff; border-radius: 12px; padding: 14px 22px;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  position: relative; overflow: hidden; flex-shrink: 0;
+}
+.closing-banner svg.bg-wave { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.24; pointer-events: none; }
+.closing-quote { position: relative; z-index: 1; font-family: "Plus Jakarta Sans", sans-serif; font-size: clamp(14.5px, 1.25vw, 17.5px); font-weight: 800; line-height: 1.38; }
+.closing-sub { position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 7px; font-family: "JetBrains Mono", monospace; font-size: 11.5px; font-weight: 700; color: #5eead4; white-space: nowrap; }
+
+/* ==========================================================================
+   Responsive Breakpoints
+   ========================================================================== */
+@media (max-width: 1180px) {
+  .kpi-8grid { grid-template-columns: repeat(4, 1fr); }
+  .dash-3charts { grid-template-columns: 1fr 1fr; }
+  .s9-split { grid-template-columns: 1fr; }
+  .delta-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 900px) {
+  .slide { padding: 10px; align-items: flex-start; }
+  .slide-sheet { padding: 16px; }
+  .s1-grid, .s3-grid, .s10-split, .lognc-body, .cmp-photos-grid, .cmp-meta-strip, .dash-3charts { grid-template-columns: 1fr; }
+  .step-cards-4, .cert-kpi-4, .pillar-tabs-4 { grid-template-columns: repeat(2, 1fr); }
+  .solved-3x2 { grid-template-columns: repeat(2, 1fr); }
+  .closing-banner { flex-direction: column; align-items: flex-start; }
+  .chap-lbl, .nav-brand-name { display: none; }
+}
+@media (max-width: 560px) {
+  .roles-grid, .kpi-8grid, .step-cards-4, .cert-kpi-4, .solved-3x2, .delta-grid { grid-template-columns: 1fr; }
+  .nav-counter { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: 0.01ms !important; animation-delay: 0ms !important; transition-duration: 0.01ms !important; }
+}
+</style>
+</head>
+<body>
+
+<div class="toast-box" id="toast-box" role="status" aria-live="polite"></div>
+
+<!-- ========================================================================
+     12-View Executive Presentation Stage (View 0 Launch + Slides 01–10 + View 11 Thank You)
+     ======================================================================== -->
+<main class="deck-stage" id="deck">
+
+  <!-- ======================================================================
+       VIEW 0: PRE-FRONT LAUNCH PAGE (class="slide on" immediately visible!)
+       ====================================================================== -->
+  <section class="slide on" aria-label="Launch: AuditShield Presentation">
+    <div class="slide-sheet launch-sheet">
+      <svg class="splash-bg-svg" viewBox="0 0 1360 760" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <pattern id="launch-grid" width="48" height="48" patternUnits="userSpaceOnUse">
+            <path d="M 48 0 L 0 0 0 48" fill="none" stroke="#dce4ef" stroke-width="0.8" opacity="0.6"/>
+          </pattern>
+        </defs>
+        <rect width="1360" height="760" fill="url(#launch-grid)"/>
+        <path id="l-curve-1" class="v-dash-flow" d="M -40 580 C 260 440, 480 680, 780 520 C 1020 390, 1200 500, 1400 410" fill="none" stroke="#93c5fd" stroke-width="2.2" opacity="0.65"/>
+        <path id="l-curve-2" class="v-dash-flow-rev" d="M -40 200 C 240 110, 520 260, 820 150 C 1060 60, 1220 170, 1400 110" fill="none" stroke="#5eead4" stroke-width="2" opacity="0.55"/>
+        <circle r="5.5" fill="#2563eb" opacity="0.75"><animateMotion dur="9s" repeatCount="indefinite"><mpath href="#l-curve-1"/></animateMotion></circle>
+        <circle r="5" fill="#0d9488" opacity="0.75"><animateMotion dur="8.5s" repeatCount="indefinite"><mpath href="#l-curve-2"/></animateMotion></circle>
+      </svg>
+
+      <div class="splash-content">
+        <svg class="splash-emblem" viewBox="0 0 180 180" aria-hidden="true">
+          <circle class="v-spin-slow" cx="90" cy="90" r="82" fill="none" stroke="#93c5fd" stroke-width="2" stroke-dasharray="8 8"/>
+          <circle class="v-spin-rev" cx="90" cy="90" r="66" fill="none" stroke="#0d9488" stroke-width="2" stroke-dasharray="6 7"/>
+          <circle class="v-pulse-ring" cx="90" cy="90" r="52" fill="none" stroke="#2563eb" stroke-width="2.4"/>
+          <circle cx="90" cy="90" r="50" fill="#0f2942"/>
+          <path d="M90 54 L118 67 V89 C118 106 105 119 90 126 C75 119 62 106 62 89 V67 Z" fill="#0d9488"/>
+          <path d="M79 90 L87 98 L103 80" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+
+        <h1 class="splash-title">AuditShield</h1>
+        <p class="splash-sub">Digital Audit, Non-Conformity &amp; CAPA Management Platform</p>
+
+        <div class="splash-pills">
+          <span class="splash-pill">✓ QR Floor Audit</span>
+          <span class="splash-pill">✓ Closed-Loop CAPA</span>
+          <span class="splash-pill">✓ Live Dashboards</span>
+          <span class="splash-pill">✓ Multi-Unit Compliance</span>
+        </div>
+
+        <button type="button" class="start-btn" id="btn-start-deck">
+          <span>Start Presentation</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       SLIDE 01: Executive Cover & Vision
+       ====================================================================== -->
+  <section class="slide" aria-label="Slide 1: AuditShield Executive Cover">
+    <div class="slide-sheet">
+      <div class="s1-grid">
+        <div class="s1-left">
+          <span class="brand-pill">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+            AUDITSHIELD · CLOSED-LOOP QMS &amp; NC/CAPA
+          </span>
+          <h1 class="s1-title">AuditShield<br>Compliance Platform</h1>
+          <p class="s1-sub">
+            An industry-independent digital audit, Non-Conformity (NC), CAPA, and Certification platform — uniting QR-enabled shop-floor capture, Before/After photo proof, and real-time multi-unit governance.
+          </p>
+          <div class="ind-chips">
+            <span class="ind-chip">Manufacturing</span>
+            <span class="ind-chip">Healthcare</span>
+            <span class="ind-chip">IT &amp; Services</span>
+            <span class="ind-chip">Construction</span>
+            <span class="ind-chip">Retail &amp; Logistics</span>
+          </div>
+          <div class="roles-grid">
+            <div class="role-box" style="--rc:var(--navy)">
+              <b>Admin</b>
+              <span>Plant units, departments, roles &amp; accreditation setup.</span>
+            </div>
+            <div class="role-box" style="--rc:var(--blue)">
+              <b>Internal Auditor</b>
+              <span>QR floor scanning, NC logging &amp; evidence verification.</span>
+            </div>
+            <div class="role-box" style="--rc:var(--teal)">
+              <b>Supervisor / Dept</b>
+              <span>Root-cause CAPA execution &amp; after-photo proof upload.</span>
+            </div>
+            <div class="role-box" style="--rc:var(--indigo)">
+              <b>Management</b>
+              <span>Live Unit dashboards, SLA alerts &amp; 25 audit reports.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="s1-right">
+          <svg viewBox="0 0 540 460" aria-label="5-Station Closed-Loop Compliance Flow">
+            <defs>
+              <path id="s1-loop-track" d="M 270 68 C 378 68, 434 128, 434 202 C 434 294, 396 368, 356 384 C 310 402, 230 402, 184 384 C 144 368, 106 294, 106 202 C 106 128, 162 68, 270 68 Z"/>
+            </defs>
+            <use href="#s1-loop-track" fill="none" stroke="#cbd5e1" stroke-width="2.5" stroke-dasharray="6 6"/>
+            <use href="#s1-loop-track" fill="none" stroke="#2563eb" stroke-width="2.2" class="v-dash-flow" opacity="0.55"/>
+            <circle r="7" fill="#2563eb"><animateMotion dur="7.5s" repeatCount="indefinite"><mpath href="#s1-loop-track"/></animateMotion></circle>
+            <circle r="6" fill="#0d9488"><animateMotion dur="7.5s" begin="2.5s" repeatCount="indefinite"><mpath href="#s1-loop-track"/></animateMotion></circle>
+            <circle r="6" fill="#4f46e5"><animateMotion dur="7.5s" begin="5.0s" repeatCount="indefinite"><mpath href="#s1-loop-track"/></animateMotion></circle>
+
+            <g transform="translate(270, 232)">
+              <circle class="v-spin-slow" r="82" fill="none" stroke="#93c5fd" stroke-width="1.8" stroke-dasharray="7 7"/>
+              <circle class="v-pulse-ring" r="66" fill="none" stroke="#0d9488" stroke-width="2.2"/>
+              <circle r="60" fill="#0f2942"/>
+              <path d="M0 -28 L24 -17 V4 C24 16 12 25 0 30 C-12 25 -24 16 -24 4 V-17 Z" fill="#0d9488"/>
+              <path d="M-9 2 L-2.5 8.5 L11 -6" fill="none" stroke="#ffffff" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+              <text y="45" text-anchor="middle" font-family="Plus Jakarta Sans" font-size="9.5" font-weight="800" fill="#ffffff">CLOSED LOOP</text>
+            </g>
+
+            <g transform="translate(270, 68)">
+              <rect x="-74" y="-26" width="148" height="52" rx="12" fill="#ffffff" stroke="#0f2942" stroke-width="2"/>
+              <text y="-4" text-anchor="middle" font-family="JetBrains Mono" font-size="9.5" font-weight="700" fill="#2563eb">01 · IDENTIFY</text>
+              <text y="13" text-anchor="middle" font-family="Plus Jakarta Sans" font-size="12" font-weight="800" fill="#0f2942">Floor Inspection</text>
+            </g>
+            <g transform="translate(434, 198)">
+              <rect x="-74" y="-26" width="148" height="52" rx="12" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+              <text y="-4" text-anchor="middle" font-family="JetBrains Mono" font-size="9.5" font-weight="700" fill="#2563eb">02 · QR SCAN</text>
+              <text y="13" text-anchor="middle" font-family="Plus Jakarta Sans" font-size="12" font-weight="800" fill="#0f2942">Auto-Log NC</text>
+            </g>
+            <g transform="translate(362, 382)">
+              <rect x="-74" y="-26" width="148" height="52" rx="12" fill="#ffffff" stroke="#0d9488" stroke-width="2"/>
+              <text y="-4" text-anchor="middle" font-family="JetBrains Mono" font-size="9.5" font-weight="700" fill="#0d9488">03 · CAPA</text>
+              <text y="13" text-anchor="middle" font-family="Plus Jakarta Sans" font-size="12" font-weight="800" fill="#0f2942">Root-Cause Fix</text>
+            </g>
+            <g transform="translate(178, 382)">
+              <rect x="-74" y="-26" width="148" height="52" rx="12" fill="#ffffff" stroke="#10b981" stroke-width="2"/>
+              <text y="-4" text-anchor="middle" font-family="JetBrains Mono" font-size="9.5" font-weight="700" fill="#10b981">04 · VERIFY</text>
+              <text y="13" text-anchor="middle" font-family="Plus Jakarta Sans" font-size="12" font-weight="800" fill="#0f2942">Before / After</text>
+            </g>
+            <g transform="translate(106, 198)">
+              <rect x="-74" y="-26" width="148" height="52" rx="12" fill="#ffffff" stroke="#4f46e5" stroke-width="2"/>
+              <text y="-4" text-anchor="middle" font-family="JetBrains Mono" font-size="9.5" font-weight="700" fill="#4f46e5">05 · CERTIFY</text>
+              <text y="13" text-anchor="middle" font-family="Plus Jakarta Sans" font-size="12" font-weight="800" fill="#0f2942">Certs &amp; Closure</text>
+            </g>
+          </svg>
+          <div class="s1-ticker">
+            <span class="s1-ticker-code" id="s1-ticker-code">AS-NC-018 · STAGE 1/5</span>
+            <span id="s1-ticker-msg">Factory Inspection: Auditor identifies floor deviation</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       SLIDE 02: Factory Floor Scenario – QR Scan & NC Discovery
+       ====================================================================== -->
+  <section class="slide" aria-label="Slide 2: Factory Floor QR Scan and NC Discovery">
+    <div class="slide-sheet">
+      <div class="sheet-header">
+        <div class="header-left">
+          <span class="slide-kicker">LIVE FACTORY FLOOR SCENARIO · UNIT 1 · LINE B</span>
+          <h2>QR Scan &amp; Non-Conformity Discovery</h2>
+          <p class="header-sub">Articulated 2D flat vector Internal Auditor walks to Line B, spots missing PPE, scans the QR plaque, and routes NC: CMP-58845.</p>
+        </div>
+        <div class="header-right">
+          <button type="button" class="action-pill-btn" id="s2-play-btn" aria-label="Pause or resume Slide 2 animation">
+            <svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+            <span>Auto-Playing</span>
+          </button>
+          <span class="header-tag">4-Step Scenario</span>
+        </div>
+      </div>
+
+      <div class="theater-stage">
+        <svg id="svg-s2-theater" viewBox="0 0 1040 355" aria-label="Factory floor QR scanning 2D flat vector character animation"></svg>
+      </div>
+
+      <div class="narrative-bar">
+        <div class="narrative-text">
+          <span class="narrative-pill" id="s2-narr-pill">STEP 01</span>
+          <span class="owner-badge" id="s2-owner-pill">Owner: Internal Auditor</span>
+          <span id="s2-narr-text">Auditor walks up to UNIT 1 · LINE B Label Attaching Station and spots bare hands with NO PPE GLOVES &amp; GUARD OPEN.</span>
+        </div>
+        <div class="step-arrow-group">
+          <button type="button" class="step-arrow-btn" id="s2-prev" aria-label="Previous step"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg></button>
+          <button type="button" class="step-arrow-btn" id="s2-next" aria-label="Next step"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg></button>
+        </div>
+      </div>
+
+      <div class="step-cards-4" id="s2-steps">
+        <button type="button" class="step-card active" data-s2="0" style="--sc:var(--red);--sbg:var(--red-soft)">
+          <span class="step-num">STEP 01</span>
+          <h3>Spot Defect</h3>
+          <p>Auditor walks to Line B; red pins flag NO PPE GLOVES &amp; GUARD OPEN.</p>
+        </button>
+        <button type="button" class="step-card" data-s2="1" style="--sc:var(--blue);--sbg:var(--blue-soft)">
+          <span class="step-num">STEP 02</span>
+          <h3>Scan Station QR</h3>
+          <p>Laser sweeps UNIT 1 · LINE B QR plaque; corner brackets lock zone.</p>
+        </button>
+        <button type="button" class="step-card" data-s2="2" style="--sc:var(--indigo);--sbg:var(--indigo-soft)">
+          <span class="step-num">STEP 03</span>
+          <h3>Capture Photo &amp; Form</h3>
+          <p>Flash snaps Before photo; floating mini-form auto-populates Unit 1.</p>
+        </button>
+        <button type="button" class="step-card" data-s2="3" style="--sc:var(--teal);--sbg:var(--teal-soft)">
+          <span class="step-num">STEP 04</span>
+          <h3>Raise &amp; Route NC</h3>
+          <p>CMP-58845 launches along Bezier curve to Praveen Kumar M's phone.</p>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       SLIDE 03: Digital NC Creation (Recreated Log NC Modal)
+       ====================================================================== -->
+  <section class="slide" aria-label="Slide 3: Digital NC Creation Form">
+    <div class="slide-sheet">
+      <div class="sheet-header">
+        <div class="header-left">
+          <span class="slide-kicker">STAGES 01 – 04 · QR-TO-FORM AUTO-FILL &amp; ASSIGNMENT</span>
+          <h2>Log NC / Create Non-Conformance</h2>
+          <p class="header-sub">Click any Quick SLA button or defect preset chip inside the recreated AuditShield modal to test live auditor entry.</p>
+        </div>
+        <span class="header-tag">Interactive Software UI</span>
+      </div>
+
+      <div class="s3-grid">
+        <div class="s3-left">
+          <div class="s3-pipe-box">
+            <svg viewBox="0 0 320 300" aria-label="QR-to-Form Auto-Fill Pipeline">
+              <g transform="translate(86, 10)">
+                <rect width="148" height="62" rx="10" fill="#ffffff" stroke="#4f46e5" stroke-width="2"/>
+                <rect x="12" y="12" width="38" height="38" rx="5" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.4"/>
+                <rect x="18" y="18" width="10" height="10" fill="#0f2942"/><rect x="34" y="18" width="10" height="10" fill="#0f2942"/>
+                <rect x="18" y="34" width="10" height="10" fill="#0f2942"/><rect x="34" y="34" width="10" height="10" fill="#2563eb"/>
+                <text x="60" y="28" font-family="JetBrains Mono" font-size="10" font-weight="700" fill="#4f46e5">QR SCANNED</text>
+                <text x="60" y="44" font-family="Plus Jakarta Sans" font-size="11.5" font-weight="800" fill="#0f2942">Unit 1 · Line B</text>
+              </g>
+              <path id="q3-1" d="M 160 72 C 160 112, 210 108, 310 108" fill="none" stroke="#4f46e5" stroke-width="2" class="v-dash-flow"/>
+              <path id="q3-2" d="M 160 72 C 160 152, 210 148, 310 148" fill="none" stroke="#2563eb" stroke-width="2" class="v-dash-flow"/>
+              <path id="q3-3" d="M 160 72 C 160 192, 210 188, 310 188" fill="none" stroke="#0d9488" stroke-width="2" class="v-dash-flow"/>
+              <path id="q3-4" d="M 160 72 C 160 232, 210 228, 310 228" fill="none" stroke="#d97706" stroke-width="2" class="v-dash-flow"/>
+              <path id="q3-5" d="M 160 72 C 160 272, 210 268, 310 268" fill="none" stroke="#10b981" stroke-width="2" class="v-dash-flow"/>
+              <circle r="4.5" fill="#4f46e5"><animateMotion dur="2s" repeatCount="indefinite"><mpath href="#q3-1"/></animateMotion></circle>
+              <circle r="4.5" fill="#2563eb"><animateMotion dur="2s" begin="0.3s" repeatCount="indefinite"><mpath href="#q3-2"/></animateMotion></circle>
+              <circle r="4.5" fill="#0d9488"><animateMotion dur="2s" begin="0.6s" repeatCount="indefinite"><mpath href="#q3-3"/></animateMotion></circle>
+              <circle r="4.5" fill="#d97706"><animateMotion dur="2s" begin="0.9s" repeatCount="indefinite"><mpath href="#q3-4"/></animateMotion></circle>
+              <circle r="4.5" fill="#10b981"><animateMotion dur="2s" begin="1.2s" repeatCount="indefinite"><mpath href="#q3-5"/></animateMotion></circle>
+
+              <rect x="18" y="94" width="128" height="24" rx="6" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.2"/>
+              <text x="82" y="110" text-anchor="middle" font-family="JetBrains Mono" font-size="10.5" font-weight="700" fill="#4f46e5">Unit 1</text>
+              <rect x="18" y="134" width="128" height="24" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+              <text x="82" y="150" text-anchor="middle" font-family="JetBrains Mono" font-size="10.5" font-weight="700" fill="#2563eb">Production</text>
+              <rect x="18" y="174" width="128" height="24" rx="6" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.2"/>
+              <text x="82" y="190" text-anchor="middle" font-family="JetBrains Mono" font-size="10.5" font-weight="700" fill="#0d9488">Workplace Safety</text>
+              <rect x="18" y="214" width="128" height="24" rx="6" fill="#fffbeb" stroke="#d97706" stroke-width="1.2"/>
+              <text x="82" y="230" text-anchor="middle" font-family="JetBrains Mono" font-size="10.5" font-weight="700" fill="#d97706">16h SLA</text>
+              <rect x="18" y="254" width="128" height="24" rx="6" fill="#ecfdf5" stroke="#10b981" stroke-width="1.2"/>
+              <text x="82" y="270" text-anchor="middle" font-family="JetBrains Mono" font-size="10.5" font-weight="700" fill="#047857">Praveen K.</text>
+            </svg>
+          </div>
+          <div class="s3-micro-steps">
+            <div class="s3-mstep" style="border-left-color:var(--navy)"><b>01 Setup</b><span>Units &amp; roles</span></div>
+            <div class="s3-mstep" style="border-left-color:var(--red)"><b>02 Identify</b><span>Floor hazard</span></div>
+            <div class="s3-mstep" style="border-left-color:var(--blue)"><b>03 Record</b><span>QR auto-fill</span></div>
+            <div class="s3-mstep" style="border-left-color:var(--teal)"><b>04 Assign</b><span>Manager SLA</span></div>
+          </div>
+        </div>
+
+        <div class="lognc-modal">
+          <div class="lognc-head">
+            <div class="lognc-head-left">
+              <div class="lognc-shield">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              </div>
+              <div>
+                <h3>Log NC / Create Non-Conformance</h3>
+                <p>Single-page auditor defect entry and corrective action assignment</p>
+              </div>
+            </div>
+            <span class="qr-autofill-pill"><i class="live-dot" style="background:var(--emerald)"></i>QR Auto-Filled</span>
+          </div>
+
+          <div class="lognc-body">
+            <div class="form-col">
+              <div class="f-card">
+                <div class="f-lbl-row"><span class="f-lbl">Factory Plant Unit <em>*</em></span><span class="f-tag-blue">Unit Selectable</span></div>
+                <div class="f-select-box"><span>Unit 1</span><span>▾</span></div>
+              </div>
+              <div class="f-card">
+                <span class="f-lbl">Department <em>*</em></span>
+                <div class="f-select-box"><span>Production</span><span>▾</span></div>
+                <span class="f-sub">Selected zone: <b style="color:var(--indigo)">Production</b> · Production Floor Section</span>
+              </div>
+              <div class="f-card">
+                <span class="f-lbl">Defect Category <em>*</em></span>
+                <div class="f-select-box"><span>Workplace Safety</span><span>▾</span></div>
+              </div>
+              <div class="f-card">
+                <span class="f-lbl">Risk / Severity Level <em>*</em></span>
+                <div class="f-select-box"><span>Critical Risk (AQL 0.0 - Embargo / Safety)</span><span>▾</span></div>
+                <div style="display:flex;align-items:center;gap:8px;margin-top:2px;">
+                  <span class="f-tag-purple">HIGH</span>
+                  <span class="f-sub">Standard audit observation</span>
+                </div>
+              </div>
+              <div class="f-card">
+                <div class="f-lbl-row"><span class="f-lbl">Rectification Due Date &amp; Time <em>*</em></span><span class="f-tag-amber" id="s3-sla-badge">16h Target</span></div>
+                <div class="f-select-box font-mono" style="font-size:12px;"><span id="s3-due-time">02-12-2026 05:31 AM</span><span>📅</span></div>
+                <div class="sla-pills" id="s3-sla-pills">
+                  <button type="button" class="sla-pill" data-sla="12h Target" data-due="02-12-2026 01:31 AM">12h</button>
+                  <button type="button" class="sla-pill active" data-sla="16h Target" data-due="02-12-2026 05:31 AM">16h (Shift)</button>
+                  <button type="button" class="sla-pill" data-sla="24h Target" data-due="03-12-2026 01:31 PM">24h (Standard)</button>
+                  <button type="button" class="sla-pill" data-sla="48h Target" data-due="04-12-2026 01:31 PM">48h (Rework)</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-col">
+              <div class="f-card">
+                <span class="f-lbl">Findings / Observation <em>*</em></span>
+                <textarea class="f-textarea" id="s3-findings" aria-label="Findings and Observation">Operator found running label-attaching press without protective PPE gloves or locked guard.</textarea>
+                <div class="preset-chips" id="s3-presets">
+                  <button type="button" class="preset-chip">+ Skipped stitches</button>
+                  <button type="button" class="preset-chip">+ Oil / stain</button>
+                  <button type="button" class="preset-chip">+ Missing PPE gloves</button>
+                  <button type="button" class="preset-chip">+ Guard unlatched</button>
+                </div>
+              </div>
+              <div class="f-card">
+                <div class="f-lbl-row"><span class="f-lbl">Responsible Person <em>*</em></span><span class="f-sub">Dept: Production</span></div>
+                <div class="f-select-box" style="font-size:12px;"><span>PRAVEEN KUMAR M (PRD-507) — FACTORY MANAGER • Busy</span><span>▾</span></div>
+                <div class="owner-mini-card">
+                  <div style="display:flex;align-items:center;gap:8px;">
+                    <div class="owner-avatar">P</div>
+                    <div>
+                      <div style="font-size:12.5px;font-weight:700;color:var(--navy)">PRAVEEN KUMAR M (PRD-507)</div>
+                      <div style="font-size:11px;color:var(--grey-muted)">FACTORY MANAGER · Production</div>
+                    </div>
+                  </div>
+                  <span class="f-tag-green">Responsible Person</span>
+                </div>
+              </div>
+              <div class="f-card">
+                <div class="f-lbl-row"><span class="f-lbl">CAPA (Corrective &amp; Preventive Action)</span><span class="f-tag-blue">☑ CAPA Mandatory</span></div>
+                <div class="capa-input">1. Immediate Containment Action: Halt machine &amp; issue blue PPE gloves</div>
+                <div class="capa-input">2. Corrective &amp; Preventive Action Directive: Lock guard &amp; weekly check</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       SLIDE 04: Corrective Action & Rework Loop (Stages 05–08)
+       ====================================================================== -->
+  <section class="slide" aria-label="Slide 4: Corrective Action and Rework Loop">
+    <div class="slide-sheet">
+      <div class="sheet-header">
+        <div class="header-left">
+          <span class="slide-kicker">STAGES 05 – 08 · MOVING 2D VECTOR CHARACTERS</span>
+          <h2>Corrective Action, Proof Upload &amp; Rework Loop</h2>
+          <p class="header-sub">Supervisor, Technician, and Internal Auditor execute CAPA repair, upload After proof, and enforce the Stage 08 Rework Loop.</p>
+        </div>
+        <div class="header-right">
+          <button type="button" class="action-pill-btn" id="s4-play-btn" aria-label="Pause or resume Slide 4 animation">
+            <svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+            <span>Auto-Playing</span>
+          </button>
+          <span class="header-tag">Stages 05 – 08</span>
+        </div>
+      </div>
+
+      <div class="theater-stage">
+        <svg id="svg-s4-theater" viewBox="0 0 1040 355" aria-label="Corrective action and rework loop 2D vector animation"></svg>
+      </div>
+
+      <div class="narrative-bar">
+        <div class="narrative-text">
+          <span class="narrative-pill" id="s4-narr-pill">STAGE 05</span>
+          <span class="owner-badge" id="s4-owner-pill">Owner: Supervisor</span>
+          <span id="s4-narr-text">Supervisor's smartphone vibrates with NEW NC: CMP-58845 • 16h SLA and directs Technician to Line B.</span>
+        </div>
+        <div class="step-arrow-group">
+          <button type="button" class="step-arrow-btn" id="s4-prev" aria-label="Previous stage"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg></button>
+          <button type="button" class="step-arrow-btn" id="s4-next" aria-label="Next stage"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg></button>
+        </div>
+      </div>
+
+      <div class="step-cards-4" id="s4-steps">
+        <button type="button" class="step-card active" data-s4="0" style="--sc:var(--blue);--sbg:var(--blue-soft)">
+          <span class="step-num">STAGE 05</span>
+          <h3>Receive &amp; Plan</h3>
+          <p>Supervisor's phone vibrates with 16h SLA alert &amp; briefs Technician.</p>
+        </button>
+        <button type="button" class="step-card" data-s4="1" style="--sc:var(--teal);--sbg:var(--teal-soft)">
+          <span class="step-num">STAGE 06</span>
+          <h3>Execute CAPA Fix</h3>
+          <p>Technician turns wrench on guard; Operator equips gloves &amp; mask.</p>
+        </button>
+        <button type="button" class="step-card" data-s4="2" style="--sc:var(--emerald);--sbg:var(--emerald-soft)">
+          <span class="step-num">STAGE 07</span>
+          <h3>Upload After-Photo</h3>
+          <p>Camera flash captures AFTER_PROOF.JPG &amp; uploads to cloud.</p>
+        </button>
+        <button type="button" class="step-card" data-s4="3" style="--sc:var(--amber);--sbg:var(--amber-soft)">
+          <span class="step-num">STAGE 08</span>
+          <h3>Verify / Rework Loop</h3>
+          <p>Amber Rework Loop returns incomplete fixes; Verified moves to Stage 09.</p>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       SLIDE 05: Before & After Verification (NC: CMP-58845 Modal)
+       ====================================================================== -->
+  <section class="slide" aria-label="Slide 5: Before and After Evidence Verification">
+    <div class="slide-sheet">
+      <div class="sheet-header">
+        <div class="header-left">
+          <span class="slide-kicker">STAGE 09 · PHOTO EVIDENCE VERIFICATION INSPECTOR</span>
+          <h2>Before &amp; After Verification: Missing vs. Fixed</h2>
+          <p class="header-sub">Recreated AuditShield NC: CMP-58845 modal with sweeping comparison scanlines, pulsing audit pins, and 4-point delta.</p>
+        </div>
+        <span class="header-tag">Closed · SLA Met</span>
+      </div>
+
+      <div class="cmp-modal">
+        <div class="cmp-head">
+          <div class="cmp-head-left">
+            <span class="cmp-id-pill">NC: CMP-58845</span>
+            <span class="cmp-title">MACHINE MAINTENANCE Non-Conformance</span>
+            <span class="pill-high">HIGH</span>
+            <span class="pill-closed">Closed (SLA Met)</span>
+          </div>
+          <button type="button" class="btn-pdf" id="btn-pdf-toast">📄 PDF Report</button>
+        </div>
+
+        <div class="cmp-photos-grid">
+          <div class="evidence-frame before">
+            <svg viewBox="0 0 480 220" aria-label="Before Rectification showing missing PPE gloves, mask, and open guard">
+              <rect width="480" height="220" fill="#fff5f5"/>
+              <rect x="28" y="142" width="424" height="16" rx="4" fill="#cbd5e1"/>
+              <rect x="52" y="158" width="14" height="56" fill="#94a3b8"/>
+              <rect x="414" y="158" width="14" height="56" fill="#94a3b8"/>
+              <rect x="182" y="52" width="116" height="90" rx="8" fill="#475569"/>
+              <rect x="196" y="64" width="88" height="24" rx="4" fill="#1e293b"/>
+              <rect x="218" y="96" width="44" height="46" fill="#f59e0b"/>
+              <rect x="198" y="42" width="84" height="10" rx="3" fill="#dc2626"/>
+              <g transform="translate(110, 106)">
+                <circle cx="0" cy="-32" r="18" fill="#e0a986"/>
+                <path d="M-18 -34 C -18 -54, 18 -54, 18 -34 Z" fill="#1e293b"/>
+                <path d="M-24 36 L-18 -10 H18 L24 36 Z" fill="#64748b"/>
+                <g class="char-op-hand"><path d="M16 4 L82 26" stroke="#e0a986" stroke-width="13" stroke-linecap="round"/></g>
+              </g>
+              <circle class="v-pulse-ring" cx="195" cy="132" r="15" fill="none" stroke="#dc2626" stroke-width="2.2"/>
+              <rect x="20" y="168" width="146" height="22" rx="5" fill="#dc2626"/>
+              <text x="93" y="183" text-anchor="middle" font-family="JetBrains Mono" font-size="10" font-weight="700" fill="#ffffff">1. No Safety Gloves</text>
+
+              <circle class="v-pulse-ring" cx="110" cy="82" r="14" fill="none" stroke="#dc2626" stroke-width="2.2"/>
+              <rect x="20" y="14" width="154" height="22" rx="5" fill="#dc2626"/>
+              <text x="97" y="29" text-anchor="middle" font-family="JetBrains Mono" font-size="10" font-weight="700" fill="#ffffff">2. No Face Mask / PPE</text>
+
+              <circle class="v-pulse-ring" cx="240" cy="48" r="15" fill="none" stroke="#dc2626" stroke-width="2.2"/>
+              <rect x="302" y="22" width="158" height="22" rx="5" fill="#dc2626"/>
+              <text x="381" y="37" text-anchor="middle" font-family="JetBrains Mono" font-size="10" font-weight="700" fill="#ffffff">3. Safety Guard Open</text>
+
+              <line class="v-scanline" x1="16" y1="0" x2="16" y2="220" stroke="#dc2626" stroke-width="2.2" opacity="0.45"/>
+            </svg>
+            <span class="ev-badge red">BEFORE RECTIFICATION</span>
+          </div>
+
+          <div class="evidence-frame after">
+            <svg viewBox="0 0 480 220" aria-label="After Proof Resolved showing blue gloves, face mask, and locked guard">
+              <rect width="480" height="220" fill="#f0fdfa"/>
+              <rect x="28" y="142" width="424" height="16" rx="4" fill="#cbd5e1"/>
+              <rect x="52" y="158" width="14" height="56" fill="#94a3b8"/>
+              <rect x="414" y="158" width="14" height="56" fill="#94a3b8"/>
+              <rect x="182" y="52" width="116" height="90" rx="8" fill="#0f2942"/>
+              <rect x="196" y="64" width="88" height="24" rx="4" fill="#1e293b"/>
+              <rect x="200" y="94" width="80" height="48" rx="4" fill="rgba(16,185,129,0.28)" stroke="#10b981" stroke-width="2.8"/>
+              <g transform="translate(110, 106)">
+                <circle cx="0" cy="-32" r="18" fill="#e0a986"/>
+                <path d="M-18 -34 C -18 -54, 18 -54, 18 -34 Z" fill="#1e293b"/>
+                <rect x="-11" y="-29" width="22" height="11" rx="4" fill="#2563eb"/>
+                <path d="M-24 36 L-18 -10 H18 L24 36 Z" fill="#2563eb"/>
+                <g class="char-op-hand">
+                  <path d="M16 4 L72 24" stroke="#2563eb" stroke-width="13" stroke-linecap="round"/>
+                  <circle cx="80" cy="27" r="9.5" fill="#0284c7" stroke="#ffffff" stroke-width="1.5"/>
+                </g>
+              </g>
+              <circle class="v-pulse-ring" cx="192" cy="132" r="15" fill="none" stroke="#10b981" stroke-width="2.2"/>
+              <rect x="18" y="168" width="166" height="22" rx="5" fill="#10b981"/>
+              <text x="101" y="183" text-anchor="middle" font-family="JetBrains Mono" font-size="10" font-weight="700" fill="#ffffff">1. Gloves Equipped</text>
+
+              <circle class="v-pulse-ring" cx="110" cy="82" r="14" fill="none" stroke="#10b981" stroke-width="2.2"/>
+              <rect x="20" y="14" width="154" height="22" rx="5" fill="#10b981"/>
+              <text x="97" y="29" text-anchor="middle" font-family="JetBrains Mono" font-size="10" font-weight="700" fill="#ffffff">2. Face Mask Worn</text>
+
+              <circle class="v-pulse-ring" cx="240" cy="118" r="15" fill="none" stroke="#10b981" stroke-width="2.2"/>
+              <rect x="298" y="22" width="164" height="22" rx="5" fill="#10b981"/>
+              <text x="380" y="37" text-anchor="middle" font-family="JetBrains Mono" font-size="10" font-weight="700" fill="#ffffff">3. Guard Locked</text>
+
+              <line class="v-scanline" x1="16" y1="0" x2="16" y2="220" stroke="#10b981" stroke-width="2.2" opacity="0.5"/>
+            </svg>
+            <span class="ev-badge green">AFTER PROOF (RESOLVED)</span>
+          </div>
+        </div>
+
+        <div class="cmp-meta-strip">
+          <div class="cmp-meta-col"><small>Department &amp; Location</small><b>MACHINE MAINTENANCE · Floor Section</b></div>
+          <div class="cmp-meta-col"><small>Defect Category</small><b style="color:var(--indigo)">Workplace Safety</b></div>
+          <div class="cmp-meta-col"><small>CAPA Status</small><b style="color:var(--amber)">Mandatory CAPA — Root Cause Verified</b></div>
+          <div class="cmp-meta-col"><small>Assigned To</small><b>SANTHOSH KUMAR D</b></div>
+        </div>
+
+        <div class="delta-strip">
+          <div class="delta-title">Verification Audit Delta (Missing vs. Fixed)</div>
+          <div class="delta-grid">
+            <div class="delta-item"><span class="delta-cat">1. Hand Protection</span><span class="delta-miss">✕ Bare hands near press</span><span class="delta-fix">✓ Gloves equipped</span></div>
+            <div class="delta-item"><span class="delta-cat">2. Respiratory PPE</span><span class="delta-miss">✕ No face mask worn</span><span class="delta-fix">✓ Face mask worn</span></div>
+            <div class="delta-item"><span class="delta-cat">3. Machine Guarding</span><span class="delta-miss">✕ Safety latch open</span><span class="delta-fix">✓ Guard locked &amp; tested</span></div>
+            <div class="delta-item"><span class="delta-cat">4. Audit Outcome</span><span class="delta-miss">✕ High-Risk Open NC</span><span class="delta-fix">✓ Closed within SLA</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       SLIDE 06: NC & CAPA Command Dashboard (Unit 1 — BIGGER Charts)
+       ====================================================================== -->
+  <section class="slide" aria-label="Slide 6: NC and CAPA Command Dashboard">
+    <div class="slide-sheet">
+      <div class="dash-topbar">
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <h2 style="font-size:clamp(24px,2.1vw,30px);font-weight:800;color:var(--navy);">NC &amp; CAPA Dashboard</h2>
+          <span class="f-tag-blue" style="font-family:'JetBrains Mono',monospace;">📍 UNIT 1</span>
+          <span class="header-tag">All Time History (Live)</span>
+        </div>
+        <div class="header-right">
+          <span style="background:var(--surface);border:1px solid var(--border);border-radius:7px;padding:5px 11px;font-size:12px;color:var(--grey-muted);">🔍 Search NC ID, Dept...</span>
+          <span style="background:var(--blue);color:#ffffff;font-weight:700;font-size:12.5px;padding:6px 13px;border-radius:8px;">+ Log NC</span>
+        </div>
+      </div>
+
+      <div class="dash-subbar">
+        <span style="font-weight:700;color:var(--navy);">Isolated quality metrics, overdue SLA analysis &amp; CAP progress for Unit 1</span>
+        <div class="dash-live-telemetry">
+          <span style="color:var(--grey-muted)">Floor Live:</span>
+          <span style="color:var(--emerald)"><i class="live-dot" style="background:var(--emerald);margin-right:4px;"></i>8 Staff</span>
+          <span style="color:var(--amber)"><i class="live-dot" style="background:var(--amber);margin-right:4px;"></i>2 Busy</span>
+          <span style="color:var(--indigo)">3 In Progress</span>
+        </div>
+      </div>
+
+      <div class="kpi-8grid" id="s6-kpis">
+        <div class="d-kpi" style="--kc:var(--navy)"><span class="d-kpi-lbl">Total NCs</span><span class="d-kpi-val" data-target="36">36</span><span class="d-kpi-sub">21 of 36 resolved</span></div>
+        <div class="d-kpi" style="--kc:var(--amber)"><span class="d-kpi-lbl">Open NCs</span><span class="d-kpi-val" data-target="12">12</span><span class="d-kpi-sub">12 awaiting action</span></div>
+        <div class="d-kpi" style="--kc:var(--indigo)"><span class="d-kpi-lbl">In Progress</span><span class="d-kpi-val" data-target="3">3</span><span class="d-kpi-sub">3 active floor tasks</span></div>
+        <div class="d-kpi" style="--kc:var(--red)"><span class="d-kpi-lbl">Critical NCs</span><span class="d-kpi-val" data-target="15">15</span><span class="d-kpi-sub">Immediate attention</span></div>
+        <div class="d-kpi" style="--kc:var(--blue)"><span class="d-kpi-lbl">Pending CAPs</span><span class="d-kpi-val" data-target="15">15</span><span class="d-kpi-sub">15 under review</span></div>
+        <div class="d-kpi" style="--kc:var(--emerald)"><span class="d-kpi-lbl">Resolved NCs</span><span class="d-kpi-val" data-target="21">21</span><span class="d-kpi-sub">58% closure rate</span></div>
+        <div class="d-kpi" style="--kc:#7c3aed"><span class="d-kpi-lbl">Resolution %</span><span class="d-kpi-val" data-target="58" data-suffix="%">58%</span><span class="d-kpi-sub">21 of 36 resolved</span></div>
+        <div class="d-kpi" style="--kc:var(--red)"><span class="d-kpi-lbl">Overdue Tasks</span><span class="d-kpi-val" data-target="15">15</span><span class="d-kpi-sub">15 exceeded SLA</span></div>
+      </div>
+
+      <div class="dash-3charts">
+        <div class="d-chart-card">
+          <div>
+            <h3>NC Inflow &amp; Resolution Trend</h3>
+            <small>Monthly registered defects vs resolved actions (Jul – Dec)</small>
+          </div>
+          <svg viewBox="0 0 400 220" style="width:100%;height:auto;flex:1;" aria-label="NC Inflow and Resolution Trend">
+            <line x1="34" y1="26" x2="380" y2="26" stroke="#e2e8f0" stroke-dasharray="3 3"/>
+            <line x1="34" y1="78" x2="380" y2="78" stroke="#e2e8f0" stroke-dasharray="3 3"/>
+            <line x1="34" y1="130" x2="380" y2="130" stroke="#e2e8f0" stroke-dasharray="3 3"/>
+            <line x1="34" y1="184" x2="380" y2="184" stroke="#cbd5e1" stroke-width="1.5"/>
+            <text x="24" y="30" text-anchor="end" font-size="10.5" fill="#64748b">36</text>
+            <text x="24" y="82" text-anchor="end" font-size="10.5" fill="#64748b">24</text>
+            <text x="24" y="134" text-anchor="end" font-size="10.5" fill="#64748b">12</text>
+            <text x="24" y="188" text-anchor="end" font-size="10.5" fill="#64748b">0</text>
+            <rect x="276" y="30" width="22" height="154" rx="4" fill="#2563eb"/>
+            <rect x="303" y="94" width="22" height="90" rx="4" fill="#10b981"/>
+            <path id="s6-trend-line" d="M 56 184 L 116 184 L 176 184 L 236 184 L 300 94 L 360 184" fill="none" stroke="#4f46e5" stroke-width="3"/>
+            <circle r="5.5" fill="#4f46e5"><animateMotion dur="3.4s" repeatCount="indefinite"><mpath href="#s6-trend-line"/></animateMotion></circle>
+            <circle cx="56" cy="184" r="4" fill="#fff" stroke="#4f46e5" stroke-width="2.2"/>
+            <circle cx="116" cy="184" r="4" fill="#fff" stroke="#4f46e5" stroke-width="2.2"/>
+            <circle cx="176" cy="184" r="4" fill="#fff" stroke="#4f46e5" stroke-width="2.2"/>
+            <circle cx="236" cy="184" r="4" fill="#fff" stroke="#4f46e5" stroke-width="2.2"/>
+            <circle cx="300" cy="94" r="5.5" fill="#fff" stroke="#4f46e5" stroke-width="2.8"/>
+            <circle cx="360" cy="184" r="4" fill="#fff" stroke="#4f46e5" stroke-width="2.2"/>
+            <text x="56" y="206" text-anchor="middle" font-size="11.5" font-weight="600" fill="#64748b">Jul</text>
+            <text x="116" y="206" text-anchor="middle" font-size="11.5" font-weight="600" fill="#64748b">Aug</text>
+            <text x="176" y="206" text-anchor="middle" font-size="11.5" font-weight="600" fill="#64748b">Sep</text>
+            <text x="236" y="206" text-anchor="middle" font-size="11.5" font-weight="600" fill="#64748b">Oct</text>
+            <text x="300" y="206" text-anchor="middle" font-size="12" font-weight="800" fill="#0f2942">Nov</text>
+            <text x="360" y="206" text-anchor="middle" font-size="11.5" font-weight="600" fill="#64748b">Dec</text>
+          </svg>
+        </div>
+
+        <div class="d-chart-card">
+          <div>
+            <h3>NC Severity Breakdown</h3>
+            <small>Risk distribution of active non-conformances</small>
+          </div>
+          <div class="donut-row">
+            <div class="donut-svg-wrap">
+              <svg viewBox="0 0 156 156">
+                <g transform="rotate(-90 78 78)">
+                  <circle cx="78" cy="78" r="60" fill="none" stroke="#e2e8f0" stroke-width="18"/>
+                  <circle class="d-seg" cx="78" cy="78" r="60" stroke="#ef4444" style="--dash:354.37;--d:0"/>
+                  <circle class="d-seg" cx="78" cy="78" r="60" stroke="#3b82f6" transform="rotate(338.4 78 78)" style="--dash:22.62;--d:1"/>
+                </g>
+              </svg>
+              <div class="donut-center"><strong>36</strong><span>TOTAL NCS</span></div>
+            </div>
+            <div class="donut-legend">
+              <div class="dleg-item"><i style="--dc:#ef4444"></i><span>Critical / High</span><b>34 (94%)</b></div>
+              <div class="dleg-item"><i style="--dc:#f59e0b"></i><span>Medium</span><b>0 (0%)</b></div>
+              <div class="dleg-item"><i style="--dc:#3b82f6"></i><span>Low / Minor</span><b>2 (6%)</b></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="d-chart-card">
+          <div>
+            <h3>CAP Status Breakdown</h3>
+            <small>Corrective &amp; preventive action lifecycle</small>
+          </div>
+          <div class="donut-row">
+            <div class="donut-svg-wrap">
+              <svg viewBox="0 0 156 156">
+                <g transform="rotate(-90 78 78)">
+                  <circle cx="78" cy="78" r="60" fill="none" stroke="#e2e8f0" stroke-width="18"/>
+                  <circle class="d-seg" cx="78" cy="78" r="60" stroke="#10b981" style="--dash:218.65;--d:0"/>
+                  <circle class="d-seg" cx="78" cy="78" r="60" stroke="#3b82f6" transform="rotate(208.8 78 78)" style="--dash:30.16;--d:1"/>
+                  <circle class="d-seg" cx="78" cy="78" r="60" stroke="#ef4444" transform="rotate(237.6 78 78)" style="--dash:128.18;--d:2"/>
+                </g>
+              </svg>
+              <div class="donut-center"><strong>36</strong><span>TOTAL NCS</span></div>
+            </div>
+            <div class="donut-legend">
+              <div class="dleg-item"><i style="--dc:#10b981"></i><span>Closed / Verified</span><b>21 (58%)</b></div>
+              <div class="dleg-item"><i style="--dc:#3b82f6"></i><span>In Progress</span><b>3 (8%)</b></div>
+              <div class="dleg-item"><i style="--dc:#f59e0b"></i><span>Pending Review</span><b>0 (0%)</b></div>
+              <div class="dleg-item"><i style="--dc:#ef4444"></i><span>Open / Not Started</span><b>12 (33%)</b></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       SLIDE 07: Compliance Certification Management
+       ====================================================================== -->
+  <section class="slide" aria-label="Slide 7: Compliance Certification Management">
+    <div class="slide-sheet">
+      <div class="sheet-header">
+        <div class="header-left">
+          <span class="slide-kicker">PLANT ACCREDITATIONS &amp; 90-DAY RENEWAL RADAR</span>
+          <h2>Compliance Certification Management</h2>
+          <p class="header-sub">Live multi-unit factory accreditation tracking with automated renewal watchlists and instant status/unit filtering.</p>
+        </div>
+        <span style="background:var(--indigo);color:#fff;font-weight:700;font-size:12.5px;padding:7px 14px;border-radius:8px;">+ Add Certificate</span>
+      </div>
+
+      <div class="radar-timeline-box">
+        <svg viewBox="0 0 1000 50" aria-label="90-Day Accreditation Renewal Radar">
+          <rect x="16" y="16" width="120" height="18" rx="9" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.2"/>
+          <text x="76" y="29" text-anchor="middle" font-family="JetBrains Mono" font-size="9.5" font-weight="700" fill="#dc2626">0 EXPIRED</text>
+          <rect x="144" y="16" width="320" height="18" rx="9" fill="#fffbeb" stroke="#d97706" stroke-width="1.4"/>
+          <text x="304" y="29" text-anchor="middle" font-family="JetBrains Mono" font-size="9.5" font-weight="700" fill="#b45309">≤90d RENEWAL WATCHLIST: GOTS (24d) · OCS/GRS (24d) · OEKO-TEX (61d)</text>
+          <rect x="472" y="16" width="512" height="18" rx="9" fill="#ecfdf5" stroke="#10b981" stroke-width="1.4"/>
+          <text x="728" y="29" text-anchor="middle" font-family="JetBrains Mono" font-size="9.5" font-weight="700" fill="#047857">VALID &amp; COMPLIANT &gt;90d: WRAP (235d) · WRAP-II (190d) · BSCI (418d)</text>
+          <circle class="v-pulse-ring" cx="144" cy="25" r="14" fill="none" stroke="#4f46e5" stroke-width="2"/>
+          <circle cx="144" cy="25" r="6.5" fill="#4f46e5" stroke="#ffffff" stroke-width="2"/>
+        </svg>
+      </div>
+
+      <div class="cert-kpi-4" id="s7-kpis">
+        <div class="cert-kpi" style="--cc:var(--indigo)"><div><span>Total Accreditations</span><small>Active factory records</small></div><b data-target="11">11</b></div>
+        <div class="cert-kpi" style="--cc:var(--emerald)"><div><span>Valid &amp; Compliant</span><small>&gt; 90 days remaining</small></div><b data-target="7">7</b></div>
+        <div class="cert-kpi" style="--cc:var(--amber)"><div><span>Expiring Soon</span><small>Renewal within ≤ 90 days</small></div><b data-target="4">4</b></div>
+        <div class="cert-kpi" style="--cc:var(--red)"><div><span>Expired</span><small>Zero expired records</small></div><b data-target="0">0</b></div>
+      </div>
+
+      <div class="watchlist-bar">
+        <span>⚠ Expiry Watchlist: 4 certifications approaching renewal window</span>
+        <div class="wl-badges">
+          <span class="wl-badge">GOTS (24d)</span>
+          <span class="wl-badge">OCS, GRS (24d)</span>
+          <span class="wl-badge">GRTS (24d)</span>
+          <span class="wl-badge warn">OEKO-TEX (61d)</span>
+        </div>
+      </div>
+
+      <div class="cert-filter-bar">
+        <div class="cert-tabs" id="cert-tabs">
+          <button type="button" class="cert-tab active" data-cfilter="all">All Certifications (11)</button>
+          <button type="button" class="cert-tab" data-cfilter="Valid">Valid (7)</button>
+          <button type="button" class="cert-tab" data-cfilter="Expiring Soon">Expiring Soon (4)</button>
+          <button type="button" class="cert-tab" data-cfilter="Expired">Expired (0)</button>
+        </div>
+        <select class="cert-unit-select" id="cert-unit-select" aria-label="Filter by Plant Unit">
+          <option value="all">Plant Unit: All Units</option>
+          <option value="Unit 1">Plant Unit: Unit 1</option>
+          <option value="Unit 2">Plant Unit: Unit 2</option>
+        </select>
+      </div>
+
+      <div class="cert-table-wrap">
+        <table class="cert-table">
+          <thead>
+            <tr>
+              <th>Certification &amp; Scope</th>
+              <th>Certificate Number</th>
+              <th>Plant Unit</th>
+              <th>Validity Period</th>
+              <th>Days Left</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="cert-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       SLIDE 08: 24 Operational Bottlenecks Eliminated
+       ====================================================================== -->
+  <section class="slide" aria-label="Slide 8: 24 Operational Bottlenecks Eliminated">
+    <div class="slide-sheet">
+      <div class="sheet-header">
+        <div class="header-left">
+          <span class="slide-kicker">AUDITSHIELD IMPACT SCORECARD · 24 SOLVED BOTTLENECKS</span>
+          <h2>Operational Bottlenecks Eliminated</h2>
+          <p class="header-sub">Each pillar pairs a content-matched 2D vector animation with 6 structured impact cards highlighting exact operational gains.</p>
+        </div>
+        <div class="header-right">
+          <button type="button" class="action-pill-btn" id="s8-play-btn" aria-label="Pause or resume Slide 8 pillars">
+            <svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+            <span>Auto-Playing</span>
+          </button>
+          <span class="header-tag">4 Pillars · 24 Points</span>
+        </div>
+      </div>
+
+      <div class="pillar-tabs-4" id="s8-pillar-tabs"></div>
+
+      <div class="s8-visual-stage">
+        <svg id="svg-s8-visual" viewBox="0 0 1040 185" aria-label="Content-matched bottleneck transformation animation"></svg>
+      </div>
+
+      <div class="solved-3x2" id="s8-solved-grid"></div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       SLIDE 09: 25-Report Intelligence Suite Explorer
+       ====================================================================== -->
+  <section class="slide" aria-label="Slide 9: 25-Report Intelligence Suite">
+    <div class="slide-sheet">
+      <div class="sheet-header">
+        <div class="header-left">
+          <span class="slide-kicker">AUDITSHIELD ANALYTICS · 25 AUTOMATED REPORTS</span>
+          <h2>25-Report Intelligence Suite &amp; Strategic Outcomes</h2>
+          <p class="header-sub">Click any category segment or individual report chip (`R-01`–`R-25`) to inspect its live animated blueprint preview.</p>
+        </div>
+        <button type="button" class="action-pill-btn" id="s9-all-btn">View All 25</button>
+      </div>
+
+      <div class="seg-meter" id="s9-seg-meter">
+        <button type="button" class="seg-btn" data-dom="0" style="width:28%;background:#0f2942;">A. NC Reports · 7 (28%)</button>
+        <button type="button" class="seg-btn" data-dom="1" style="width:24%;background:#2563eb;">B. Dept &amp; Responsibility · 6 (24%)</button>
+        <button type="button" class="seg-btn" data-dom="2" style="width:24%;background:#0d9488;">C. CAPA &amp; Evidence · 6 (24%)</button>
+        <button type="button" class="seg-btn" data-dom="3" style="width:24%;background:#4f46e5;">D. Performance &amp; Mgmt · 6 (24%)</button>
+      </div>
+
+      <div class="s9-split">
+        <div class="report-matrix-wrap" id="s9-matrix"></div>
+
+        <div class="blueprint-card">
+          <div>
+            <span class="slide-kicker" id="bp-code">R-01 · NC REPORTS</span>
+            <h3 id="bp-title" style="font-size:18px;font-weight:800;color:var(--navy);margin-top:2px;">Total NC Report</h3>
+            <p id="bp-desc" style="font-size:13px;color:var(--grey);margin-top:2px;">Complete cross-unit register of all logged Non-Conformities with live status and photo evidence links.</p>
+          </div>
+          <div class="bp-preview-svg">
+            <svg id="svg-s9-blueprint" viewBox="0 0 340 175" aria-label="Content-matched animated report blueprint preview"></svg>
+          </div>
+          <div>
+            <div style="font-size:11px;font-weight:700;text-transform:uppercase;color:var(--grey-muted);margin-bottom:6px;">Drives Strategic Business Outcomes:</div>
+            <div class="bp-outcomes" id="bp-outcomes">
+              <div class="bp-out-pill lit" data-out="0">✓ Transparency</div>
+              <div class="bp-out-pill" data-out="1">✓ Accountability</div>
+              <div class="bp-out-pill" data-out="2">✓ Traceability</div>
+              <div class="bp-out-pill" data-out="3">✓ Continuous Improvement</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       SLIDE 10: Multi-Unit Readiness & Executive Summary
+       ====================================================================== -->
+  <section class="slide" aria-label="Slide 10: Multi-Unit Readiness and Executive Summary">
+    <div class="slide-sheet">
+      <div class="sheet-header">
+        <div class="header-left">
+          <span class="slide-kicker">MULTI-UNIT GOVERNANCE &amp; EXECUTIVE SUMMARY</span>
+          <h2>Multi-Unit Closed-Loop Plant Network</h2>
+          <p class="header-sub">All four factory units streaming live verified closures and certification status into the Master Governance Shield.</p>
+        </div>
+        <span class="header-tag">4 Units Connected</span>
+      </div>
+
+      <div class="s10-split">
+        <div class="s10-net-box">
+          <svg viewBox="0 0 600 350" aria-label="Multi-Unit Closed-Loop Plant Network">
+            <path id="n10-1" d="M 150 76 C 220 76, 240 175, 274 175" fill="none" stroke="#0d9488" stroke-width="2.5" class="v-dash-flow"/>
+            <path id="n10-2" d="M 150 274 C 220 274, 240 175, 274 175" fill="none" stroke="#2563eb" stroke-width="2.5" class="v-dash-flow"/>
+            <path id="n10-3" d="M 450 76 C 380 76, 360 175, 326 175" fill="none" stroke="#0d9488" stroke-width="2.5" class="v-dash-flow"/>
+            <path id="n10-4" d="M 450 274 C 380 274, 360 175, 326 175" fill="none" stroke="#10b981" stroke-width="2.5" class="v-dash-flow"/>
+
+            <circle r="5" fill="#0d9488"><animateMotion dur="2.1s" repeatCount="indefinite"><mpath href="#n10-1"/></animateMotion></circle>
+            <circle r="5" fill="#2563eb"><animateMotion dur="2.3s" begin="0.4s" repeatCount="indefinite"><mpath href="#n10-2"/></animateMotion></circle>
+            <circle r="5" fill="#0d9488"><animateMotion dur="2.2s" begin="0.8s" repeatCount="indefinite"><mpath href="#n10-3"/></animateMotion></circle>
+            <circle r="5" fill="#10b981"><animateMotion dur="2.0s" begin="1.1s" repeatCount="indefinite"><mpath href="#n10-4"/></animateMotion></circle>
+
+            <g transform="translate(18, 36)">
+              <rect width="134" height="80" rx="10" fill="#ffffff" stroke="#0d9488" stroke-width="2"/>
+              <path d="M14 44 V24 L32 34 V24 L50 34 V44 Z" fill="#0f2942"/>
+              <text x="60" y="34" font-family="Plus Jakarta Sans" font-size="13" font-weight="800" fill="#0f2942">UNIT 1</text>
+              <text x="60" y="50" font-family="JetBrains Mono" font-size="10.5" font-weight="700" fill="#0d9488">89% Closed</text>
+              <text x="14" y="68" font-family="DM Sans" font-size="10.5" fill="#64748b">Main Garment Plant</text>
+            </g>
+            <g transform="translate(18, 234)">
+              <rect width="134" height="80" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+              <path d="M14 44 V24 L32 34 V24 L50 34 V44 Z" fill="#0f2942"/>
+              <text x="60" y="34" font-family="Plus Jakarta Sans" font-size="13" font-weight="800" fill="#0f2942">UNIT 2</text>
+              <text x="60" y="50" font-family="JetBrains Mono" font-size="10.5" font-weight="700" fill="#2563eb">84% Verified</text>
+              <text x="14" y="68" font-family="DM Sans" font-size="10.5" fill="#64748b">Printing &amp; Finish</text>
+            </g>
+            <g transform="translate(448, 36)">
+              <rect width="134" height="80" rx="10" fill="#ffffff" stroke="#0d9488" stroke-width="2"/>
+              <path d="M14 44 V24 L32 34 V24 L50 34 V44 Z" fill="#0f2942"/>
+              <text x="60" y="34" font-family="Plus Jakarta Sans" font-size="13" font-weight="800" fill="#0f2942">UNIT 3</text>
+              <text x="60" y="50" font-family="JetBrains Mono" font-size="10.5" font-weight="700" fill="#0d9488">92% On Track</text>
+              <text x="14" y="68" font-family="DM Sans" font-size="10.5" fill="#64748b">Packing &amp; Dispatch</text>
+            </g>
+            <g transform="translate(448, 234)">
+              <rect width="134" height="80" rx="10" fill="#ffffff" stroke="#10b981" stroke-width="2"/>
+              <path d="M14 44 V24 L32 34 V24 L50 34 V44 Z" fill="#0f2942"/>
+              <text x="60" y="34" font-family="Plus Jakarta Sans" font-size="13" font-weight="800" fill="#0f2942">UNIT 4</text>
+              <text x="60" y="50" font-family="JetBrains Mono" font-size="10.5" font-weight="700" fill="#10b981">100% SLA</text>
+              <text x="14" y="68" font-family="DM Sans" font-size="10.5" fill="#64748b">Live Closed-Loop</text>
+            </g>
+
+            <g transform="translate(300, 175)">
+              <circle class="v-spin-slow" r="72" fill="none" stroke="#93c5fd" stroke-width="2" stroke-dasharray="7 7"/>
+              <circle class="v-pulse-ring" r="56" fill="none" stroke="#0d9488" stroke-width="2.2"/>
+              <circle r="52" fill="#0f2942"/>
+              <path d="M0 -24 L20 -14 V3 C20 14 10 22 0 26 C-10 22 -20 14 -20 3 V-14 Z" fill="#0d9488"/>
+              <path d="M-8 2 L-2 8 L9 -5" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <text y="38" text-anchor="middle" font-family="Plus Jakarta Sans" font-size="8.5" font-weight="800" fill="#ffffff">GOVERNANCE</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="s10-right">
+          <div class="unit-card" style="--i:0;--w:89%;--uc:var(--teal);--ubg:var(--teal-soft)">
+            <div class="unit-card-top"><span>Unit 1 · 89% Closed</span><span class="unit-pill">On Track</span></div>
+            <div class="unit-track"><i></i></div>
+          </div>
+          <div class="unit-card" style="--i:1;--w:84%;--uc:var(--blue);--ubg:var(--blue-soft)">
+            <div class="unit-card-top"><span>Unit 2 · 84% Closed</span><span class="unit-pill">Verified</span></div>
+            <div class="unit-track"><i></i></div>
+          </div>
+          <div class="unit-card" style="--i:2;--w:92%;--uc:var(--teal);--ubg:var(--teal-soft)">
+            <div class="unit-card-top"><span>Unit 3 · 92% Closed</span><span class="unit-pill">Active</span></div>
+            <div class="unit-track"><i></i></div>
+          </div>
+          <div class="unit-card" style="--i:3;--w:100%;--uc:var(--emerald);--ubg:var(--emerald-soft)">
+            <div class="unit-card-top"><span>Unit 4 · 100% SLA</span><span class="unit-pill">Live Closed-Loop QMS</span></div>
+            <div class="unit-track"><i></i></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="closing-banner">
+        <svg class="bg-wave" viewBox="0 0 1000 80" preserveAspectRatio="none" aria-hidden="true">
+          <path class="v-dash-flow" d="M 0 56 C 200 10, 400 76, 600 34 C 780 6, 900 66, 1000 30" fill="none" stroke="#5eead4" stroke-width="2.6"/>
+        </svg>
+        <p class="closing-quote">“Identify the Problem. Assign Responsibility. Implement Corrective Action. Verify the Result. Achieve Compliance.”</p>
+        <span class="closing-sub">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+          AuditShield — From Non-Conformity to Verified Closure.
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       VIEW 11: FINAL THANK YOU CLOSING PAGE
+       ====================================================================== -->
+  <section class="slide" aria-label="Thank You: AuditShield Closing">
+    <div class="slide-sheet thanks-sheet">
+      <svg class="splash-bg-svg" viewBox="0 0 1360 760" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <pattern id="thanks-grid" width="48" height="48" patternUnits="userSpaceOnUse">
+            <path d="M 48 0 L 0 0 0 48" fill="none" stroke="#dce4ef" stroke-width="0.8" opacity="0.6"/>
+          </pattern>
+        </defs>
+        <rect width="1360" height="760" fill="url(#thanks-grid)"/>
+        <path id="t-wave-1" class="v-dash-flow" d="M -40 540 C 280 420, 560 660, 880 510 C 1100 410, 1260 520, 1400 450" fill="none" stroke="#5eead4" stroke-width="2.4" opacity="0.7"/>
+        <path id="t-wave-2" class="v-dash-flow-rev" d="M -40 220 C 280 130, 620 270, 940 160 C 1120 95, 1260 190, 1400 130" fill="none" stroke="#93c5fd" stroke-width="2.2" opacity="0.6"/>
+        <circle r="6" fill="#10b981"><animateMotion dur="8s" repeatCount="indefinite"><mpath href="#t-wave-1"/></animateMotion></circle>
+        <circle r="5.5" fill="#2563eb"><animateMotion dur="8.5s" repeatCount="indefinite"><mpath href="#t-wave-2"/></animateMotion></circle>
+      </svg>
+
+      <div class="splash-content">
+        <svg class="splash-emblem" viewBox="0 0 180 180" aria-hidden="true">
+          <circle class="v-spin-slow" cx="90" cy="90" r="82" fill="none" stroke="#5eead4" stroke-width="2.2" stroke-dasharray="9 7"/>
+          <circle class="v-spin-rev" cx="90" cy="90" r="66" fill="none" stroke="#93c5fd" stroke-width="2" stroke-dasharray="6 6"/>
+          <circle class="v-pulse-ring" cx="90" cy="90" r="52" fill="none" stroke="#10b981" stroke-width="2.5"/>
+          <circle cx="90" cy="90" r="50" fill="#0f2942"/>
+          <path d="M90 54 L118 67 V89 C118 106 105 119 90 126 C75 119 62 106 62 89 V67 Z" fill="#10b981"/>
+          <path d="M79 90 L87 98 L103 80" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+
+        <div class="splash-pills">
+          <span class="splash-pill">✓ QR Verified</span>
+          <span class="splash-pill">✓ 100% SLA</span>
+          <span class="splash-pill">✓ Zero Paper</span>
+          <span class="splash-pill">✓ Audit Ready</span>
+        </div>
+
+        <h1 class="splash-title">Thank You</h1>
+        <p class="splash-sub">AuditShield — From Non-Conformity to Verified Closure.</p>
+
+        <div class="thanks-recap">10-Stage Closed-Loop Workflow · 25 Automated Reports · Multi-Unit Compliance</div>
+
+        <div class="thanks-actions">
+          <button type="button" class="start-btn" id="btn-replay-deck" style="margin-top:0;padding:12px 26px;font-size:15px;">
+            <span>Replay Presentation ↺</span>
+          </button>
+          <button type="button" class="btn-secondary-cta" id="btn-jump-dash">
+            <span>Back to Dashboard</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ========================================================================
+     Fixed Bottom Navigation Dock (Hidden on View 0, Visible on Views 1–11)
+     ======================================================================== -->
+<nav class="bottom-nav nav-hidden" id="bottom-nav" aria-label="Presentation navigation">
+  <div class="nav-progress-track" aria-hidden="true">
+    <div class="nav-progress-fill" id="nav-progress"></div>
+  </div>
+
+  <button type="button" class="nav-brand" id="nav-home-btn" title="Return to Launch Page">
+    <div class="shield-badge" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+    </div>
+    <span class="nav-brand-name">AuditShield</span>
+  </button>
+
+  <div class="nav-chapters" id="nav-chapters" role="tablist" aria-label="Slides">
+    <button class="chap-btn" type="button" data-slide="1" role="tab" aria-selected="false"><span class="chap-num">01</span><span class="chap-lbl">Cover</span></button>
+    <button class="chap-btn" type="button" data-slide="2" role="tab" aria-selected="false"><span class="chap-num">02</span><span class="chap-lbl">Floor QR</span></button>
+    <button class="chap-btn" type="button" data-slide="3" role="tab" aria-selected="false"><span class="chap-num">03</span><span class="chap-lbl">Log NC</span></button>
+    <button class="chap-btn" type="button" data-slide="4" role="tab" aria-selected="false"><span class="chap-num">04</span><span class="chap-lbl">CAPA Loop</span></button>
+    <button class="chap-btn" type="button" data-slide="5" role="tab" aria-selected="false"><span class="chap-num">05</span><span class="chap-lbl">Evidence</span></button>
+    <button class="chap-btn" type="button" data-slide="6" role="tab" aria-selected="false"><span class="chap-num">06</span><span class="chap-lbl">Dashboard</span></button>
+    <button class="chap-btn" type="button" data-slide="7" role="tab" aria-selected="false"><span class="chap-num">07</span><span class="chap-lbl">Certs</span></button>
+    <button class="chap-btn" type="button" data-slide="8" role="tab" aria-selected="false"><span class="chap-num">08</span><span class="chap-lbl">Solved</span></button>
+    <button class="chap-btn" type="button" data-slide="9" role="tab" aria-selected="false"><span class="chap-num">09</span><span class="chap-lbl">Reports</span></button>
+    <button class="chap-btn" type="button" data-slide="10" role="tab" aria-selected="false"><span class="chap-num">10</span><span class="chap-lbl">Summary</span></button>
+    <button class="chap-btn" type="button" data-slide="11" role="tab" aria-selected="false"><span class="chap-num">End</span><span class="chap-lbl">Thanks</span></button>
+  </div>
+
+  <div class="nav-controls">
+    <span class="nav-counter" id="slide-counter" aria-live="polite">01 / 10</span>
+    <div class="nav-btn-row">
+      <button class="nav-icon-btn" id="btn-prev" type="button" aria-label="Previous slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><polyline points="15 18 9 12 15 6"/></svg></button>
+      <button class="nav-icon-btn" id="btn-next" type="button" aria-label="Next slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><polyline points="9 18 15 12 9 6"/></svg></button>
+      <button class="nav-icon-btn" id="btn-fs" type="button" aria-label="Toggle fullscreen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg></button>
+    </div>
+  </div>
+</nav>
+
+<script>
+(function () {
+  const $ = (s, r = document) => r ? r.querySelector(s) : null;
+  const $$ = (s, r = document) => r ? [...r.querySelectorAll(s)] : [];
+  const slides = $$('.slide');
+  const chapBtns = $$('#nav-chapters .chap-btn');
+  const total = slides.length;
+  let cur = 0;
+  let activeIntervals = [];
+  let activeRafs = [];
+
+  function clearLoops() {
+    activeIntervals.forEach(clearInterval);
+    activeRafs.forEach(cancelAnimationFrame);
+    activeIntervals = [];
+    activeRafs = [];
+  }
+
+  function showToast(msg) {
+    const t = $('#toast-box');
+    if (!t) return;
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2800);
+  }
+
+  function updateToggleBtn(sel, playing) {
+    const btn = $(sel);
+    if (!btn) return;
+    btn.innerHTML = playing
+      ? '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg><span>Auto-Playing</span>'
+      : '<svg viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Paused · Resume</span>';
+  }
+
+  /* ========================================================================
+     SLIDE 01: Live Synced Status Ticker
+     ======================================================================== */
+  const S1_TICKER = [
+    ['AS-NC-018 · STAGE 1/5', 'Factory Inspection: Auditor identifies floor deviation'],
+    ['AS-NC-018 · STAGE 2/5', 'QR Code Scan: Unit 1 · Line B metadata auto-loaded'],
+    ['AS-NC-018 · STAGE 3/5', 'CAPA Repair: Root-cause fix & PPE compliance applied'],
+    ['AS-NC-018 · STAGE 4/5', 'Before/After Proof: Photo evidence verified by Auditor'],
+    ['AS-NC-018 · STAGE 5/5', 'Verified Closure & Cert: Archived in live compliance trail']
+  ];
+  let s1TickIdx = 0;
+
+  /* ========================================================================
+     SLIDE 02: Moving 2D Flat Vector Character Choreography (QR Floor)
+     ======================================================================== */
+  let s2Idx = 0;
+  let s2Auto = true;
+  const S2_NARR = [
+    ['STEP 01', 'Owner: Internal Auditor', 'Auditor walks up to UNIT 1 · LINE B Label Attaching Station and spots bare hands with NO PPE GLOVES & GUARD OPEN.'],
+    ['STEP 02', 'Owner: Internal Auditor', 'Auditor raises smartphone toward UNIT 1 · LINE B QR plaque; cyan laser sweeps vertically and locks QR VERIFIED.'],
+    ['STEP 03', 'Owner: Internal Auditor', 'Camera flash fires onto the workstation while a floating mini-form auto-populates Unit 1, Production & Workplace Safety.'],
+    ['STEP 04', 'Owner: Factory Manager', 'NC ticket CMP-58845 launches along a curved Bezier path to Praveen Kumar M — vibrating phone receives instant alert.']
+  ];
+
+  function renderSlide2SVG(step) {
+    const el = $('#svg-s2-theater');
+    if (!el) return;
+    const audX = step === 0 ? 355 : step === 1 ? 470 : step === 2 ? 430 : 450;
+    const isWalking = step === 0;
+    el.innerHTML = `
+      <defs>
+        <pattern id="s2-g" width="40" height="40" patternUnits="userSpaceOnUse">
+          <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#dce4ef" stroke-width="0.8" opacity="0.65"/>
+        </pattern>
+      </defs>
+      <rect width="1040" height="355" fill="url(#s2-g)" rx="12"/>
+      <rect x="0" y="298" width="1040" height="57" fill="#e2e8f0" opacity="0.55"/>
+      <line x1="0" y1="298" x2="1040" y2="298" stroke="#cbd5e1" stroke-width="2"/>
+
+      <g transform="translate(48, 138)">
+        <rect x="0" y="102" width="240" height="16" rx="4" fill="#94a3b8"/>
+        <rect x="18" y="118" width="14" height="42" fill="#64748b"/>
+        <rect x="208" y="118" width="14" height="42" fill="#64748b"/>
+        <g transform="translate(56, 72)">
+          <circle cx="0" cy="-26" r="15" fill="#e0a986"/>
+          <path d="M-15 -28 C -15 -45, 15 -45, 15 -28 Z" fill="#1e293b"/>
+          <path d="M-18 30 L-14 -8 H14 L18 30 Z" fill="#64748b"/>
+          <g class="char-op-hand"><path d="M12 4 L56 18" stroke="#e0a986" stroke-width="10" stroke-linecap="round"/></g>
+        </g>
+        <rect x="108" y="28" width="112" height="74" rx="8" fill="#0f2942"/>
+        <rect x="120" y="38" width="88" height="22" rx="4" fill="#1e293b"/>
+        <text x="164" y="53" text-anchor="middle" font-family="JetBrains Mono" font-size="8.5" font-weight="700" fill="#38bdf8">LABEL ATTACHING</text>
+        <rect x="146" y="68" width="36" height="34" fill="#f59e0b"/>
+        <circle class="v-pulse-ring" cx="122" cy="88" r="22" fill="none" stroke="#dc2626" stroke-width="2.4"/>
+        <rect x="12" y="-16" width="108" height="22" rx="5" fill="#dc2626"/>
+        <text x="66" y="-1" text-anchor="middle" font-family="JetBrains Mono" font-size="9.5" font-weight="700" fill="#ffffff">NO PPE GLOVES</text>
+        <rect x="126" y="-16" width="96" height="22" rx="5" fill="#dc2626"/>
+        <text x="174" y="-1" text-anchor="middle" font-family="JetBrains Mono" font-size="9.5" font-weight="700" fill="#ffffff">GUARD OPEN</text>
+        ${step === 2 ? `<circle class="v-flash" cx="145" cy="72" r="54" fill="#fef08a"/>` : ''}
+      </g>
+
+      <g transform="translate(590, 86)">
+        <rect width="112" height="128" rx="11" fill="#ffffff" stroke="${step===1?'#2563eb':'#cbd5e1'}" stroke-width="${step===1?'3':'1.8'}"/>
+        <rect x="10" y="10" width="92" height="19" rx="4" fill="#0f2942"/>
+        <text x="56" y="23" text-anchor="middle" font-family="JetBrains Mono" font-size="8.5" font-weight="700" fill="#ffffff">UNIT 1 · LINE B</text>
+        <g transform="translate(26, 38)">
+          <rect width="18" height="18" fill="#0f2942"/><rect x="4" y="4" width="10" height="10" fill="#fff"/><rect x="7" y="7" width="4" height="4" fill="#0f2942"/>
+          <rect x="42" width="18" height="18" fill="#0f2942"/><rect x="46" y="4" width="10" height="10" fill="#fff"/><rect x="49" y="7" width="4" height="4" fill="#0f2942"/>
+          <rect y="42" width="18" height="18" fill="#0f2942"/><rect x="4" y="46" width="10" height="10" fill="#fff"/><rect x="7" y="49" width="4" height="4" fill="#0f2942"/>
+          <rect x="24" y="24" width="12" height="12" fill="#2563eb"/><rect x="42" y="28" width="10" height="10" fill="#0f2942"/>
+          <rect x="26" y="44" width="12" height="12" fill="#0f2942"/><rect x="46" y="46" width="12" height="12" fill="#0d9488"/>
+        </g>
+        ${step === 1 ? `
+          <path d="M18 44 V34 H28 M94 44 V34 H84 M18 92 V102 H28 M94 92 V102 H84" fill="none" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+          <line class="v-laser-y" x1="18" y1="68" x2="94" y2="68" stroke="#06b6d4" stroke-width="3.4" stroke-linecap="round"/>
+          <rect x="-10" y="-32" width="132" height="24" rx="7" fill="#10b981"/>
+          <text x="56" y="-16" text-anchor="middle" font-family="JetBrains Mono" font-size="10" font-weight="700" fill="#ffffff">QR VERIFIED ✓</text>
+        ` : ''}
+      </g>
+
+      <g transform="translate(${audX}, 298)" style="transition: transform 0.6s cubic-bezier(0.22,1,0.36,1)">
+        <ellipse cx="0" cy="0" rx="34" ry="7" fill="rgba(15,41,66,0.14)"/>
+        <g class="${isWalking ? 'char-bob' : ''}">
+          <g class="${isWalking ? 'char-leg-a' : ''}"><rect x="-14" y="-68" width="12" height="64" rx="6" fill="#0f2942"/><ellipse cx="-8" cy="-2" rx="11" ry="4.5" fill="#0f172a"/></g>
+          <g class="${isWalking ? 'char-leg-b' : ''}"><rect x="3" y="-68" width="12" height="64" rx="6" fill="#1e293b"/><ellipse cx="10" cy="-2" rx="11" ry="4.5" fill="#0f172a"/></g>
+          <rect x="-20" y="-128" width="40" height="64" rx="10" fill="#0f2942"/>
+          <rect x="-18" y="-124" width="13" height="56" rx="4" fill="#eab308"/>
+          <rect x="5" y="-124" width="13" height="56" rx="4" fill="#eab308"/>
+          <rect x="-18" y="-88" width="36" height="5" fill="#ffffff" opacity="0.88"/>
+          <g class="char-head-nod">
+            <circle cx="0" cy="-148" r="17" fill="#e0a986"/>
+            <path d="M-17 -150 C -17 -170, 17 -170, 17 -150 C 12 -158, -10 -158, -17 -150 Z" fill="#1e293b"/>
+            <circle cx="${step===0||step===2 ? -6 : 7}" cy="-148" r="2" fill="#0f2942"/>
+          </g>
+          ${step === 0 ? `
+            <g class="char-arm-point"><path d="M-14 -116 L-50 -106" stroke="#0f2942" stroke-width="11" stroke-linecap="round"/><circle cx="-54" cy="-105" r="6" fill="#e0a986"/></g>
+          ` : step === 1 ? `
+            <g class="char-arm-scan"><path d="M14 -116 L50 -132" stroke="#0f2942" stroke-width="11" stroke-linecap="round"/><rect x="48" y="-148" width="14" height="24" rx="3" fill="#0f2942"/><rect x="50" y="-145" width="10" height="17" rx="1.5" fill="#38bdf8"/><polygon points="62,-138 118,-164 118,-108" fill="rgba(37,99,235,0.18)"/></g>
+          ` : step === 2 ? `
+            <g class="char-arm-scan"><path d="M-14 -116 L-48 -124" stroke="#0f2942" stroke-width="11" stroke-linecap="round"/><rect x="-60" y="-138" width="14" height="24" rx="3" fill="#0f2942"/><rect x="-58" y="-135" width="10" height="17" rx="1.5" fill="#38bdf8"/></g>
+          ` : `
+            <g class="char-arm-scan"><path d="M14 -116 L46 -112" stroke="#0f2942" stroke-width="11" stroke-linecap="round"/><rect x="44" y="-126" width="14" height="24" rx="3" fill="#0f2942"/><rect x="46" y="-123" width="10" height="17" rx="1.5" fill="#10b981"/></g>
+          `}
+        </g>
+      </g>
+
+      ${step === 2 ? `
+        <g transform="translate(500, 224)">
+          <rect width="214" height="66" rx="10" fill="#ffffff" stroke="#4f46e5" stroke-width="2.4"/>
+          <text x="12" y="20" font-family="JetBrains Mono" font-size="10.5" font-weight="700" fill="#4f46e5">MINI NC FORM AUTO-FILLED</text>
+          <text x="12" y="39" font-family="DM Sans" font-size="12" font-weight="700" fill="#0f2942">Unit 1 · Production · Safety</text>
+          <text x="12" y="55" font-family="JetBrains Mono" font-size="10" font-weight="700" fill="#dc2626">BEFORE PHOTO ATTACHED ✓</text>
+        </g>
+      ` : ''}
+
+      ${step === 3 ? `
+        <path id="s2-route-arc" d="M 505 178 C 610 56, 720 56, 820 174" fill="none" stroke="#0d9488" stroke-width="3.2" class="v-dash-flow"/>
+        <circle r="7" fill="#0d9488"><animateMotion dur="1.7s" repeatCount="indefinite"><mpath href="#s2-route-arc"/></animateMotion></circle>
+        <rect x="605" y="64" width="132" height="24" rx="7" fill="#0d9488"/>
+        <text x="671" y="80" text-anchor="middle" font-family="JetBrains Mono" font-size="10.5" font-weight="700" fill="#ffffff">CMP-58845</text>
+      ` : ''}
+
+      <g transform="translate(888, 298)">
+        <ellipse cx="0" cy="0" rx="34" ry="7" fill="rgba(15,41,66,0.14)"/>
+        <rect x="-14" y="-68" width="12" height="64" rx="6" fill="#0f2942"/>
+        <rect x="3" y="-68" width="12" height="64" rx="6" fill="#1e293b"/>
+        <rect x="-20" y="-128" width="40" height="64" rx="10" fill="#0d9488"/>
+        <circle cx="0" cy="-148" r="17" fill="#d49b76"/>
+        <path d="M-19 -152 A 19 18 0 0 1 19 -152 Z" fill="#0f2942"/>
+        <g class="${step===3 ? 'char-arm-scan' : ''}">
+          <path d="M-14 -112 L-46 -118" stroke="#0d9488" stroke-width="11" stroke-linecap="round"/>
+          <g class="${step===3 ? 'char-phone-vibe' : ''}" transform="translate(-58, -132)">
+            <rect width="14" height="24" rx="3" fill="#0f2942"/>
+            <rect x="2" y="3" width="10" height="17" rx="1.5" fill="${step===3?'#f59e0b':'#cbd5e1'}"/>
+          </g>
+          ${step === 3 ? `<circle class="v-pulse-ring" cx="-51" cy="-120" r="22" fill="none" stroke="#d97706" stroke-width="2.4"/>` : ''}
+        </g>
+        <rect x="-92" y="-212" width="180" height="40" rx="8" fill="#ffffff" stroke="${step===3?'#0d9488':'#dce4ef'}" stroke-width="1.8"/>
+        <text x="-2" y="-195" text-anchor="middle" font-family="Plus Jakarta Sans" font-size="11.5" font-weight="800" fill="#0f2942">PRAVEEN KUMAR M</text>
+        <text x="-2" y="-179" text-anchor="middle" font-family="JetBrains Mono" font-size="9.5" font-weight="700" fill="${step===3?'#0d9488':'#64748b'}">${step===3?'NOTIFIED · 16h SLA':'FACTORY MANAGER'}</text>
+      </g>
+    `;
+  }
+
+  function setSlide2Step(idx, pause = false) {
+    s2Idx = (idx + 4) % 4;
+    if (pause) { s2Auto = false; updateToggleBtn('#s2-play-btn', false); }
+    renderSlide2SVG(s2Idx);
+    const p = $('#s2-narr-pill'), o = $('#s2-owner-pill'), t = $('#s2-narr-text');
+    if (p) p.textContent = S2_NARR[s2Idx][0];
+    if (o) o.textContent = S2_NARR[s2Idx][1];
+    if (t) t.textContent = S2_NARR[s2Idx][2];
+    $$('#s2-steps .step-card').forEach((c, i) => c.classList.toggle('active', i === s2Idx));
+  }
+
+  /* ========================================================================
+     SLIDE 04: CAPA Execution, Evidence Upload & Rework Loop (Stages 05–08)
+     ======================================================================== */
+  let s4Idx = 0;
+  let s4Auto = true;
+  const S4_NARR = [
+    ['STAGE 05', 'Owner: Supervisor', 'Supervisor’s smartphone vibrates with NEW NC: CMP-58845 • 16h SLA; Supervisor nods and directs Technician.'],
+    ['STAGE 06', 'Owner: Technician', 'Technician actively turns wrench on the safety guard (rotating gear + amber sparks) while Operator equips blue PPE.'],
+    ['STAGE 07', 'Owner: Supervisor', 'Supervisor raises smartphone; camera flash fires and AFTER_PROOF.JPG shoots upward to AuditShield Cloud.'],
+    ['STAGE 08', 'Owner: Internal Auditor', 'Auditor inspects Before vs. After — amber Rework Loop returns incomplete fixes to Stage 06; Verified proceeds to Stage 09.']
+  ];
+
+  function renderSlide4SVG(step) {
+    const el = $('#svg-s4-theater');
+    if (!el) return;
+    const isFixed = step >= 1;
+    el.innerHTML = `
+      <defs>
+        <pattern id="s4-g" width="40" height="40" patternUnits="userSpaceOnUse">
+          <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#dce4ef" stroke-width="0.8" opacity="0.65"/>
+        </pattern>
+      </defs>
+      <rect width="1040" height="355" fill="url(#s4-g)" rx="12"/>
+      <rect x="0" y="298" width="1040" height="57" fill="#e2e8f0" opacity="0.55"/>
+      <line x1="0" y1="298" x2="1040" y2="298" stroke="#cbd5e1" stroke-width="2"/>
+
+      <path id="s4-rw-arc" d="M 780 116 C 640 8, 360 8, 250 116" fill="none" stroke="#d97706" stroke-width="${step===3?'3.5':'2'}" class="v-dash-flow" opacity="${step===3?'1':'0.45'}"/>
+      <circle r="${step===3?'7':'4.5'}" fill="#d97706"><animateMotion dur="2.3s" repeatCount="indefinite"><mpath href="#s4-rw-arc"/></animateMotion></circle>
+      <rect x="368" y="16" width="304" height="26" rx="13" fill="#fffbeb" stroke="#d97706" stroke-width="1.6"/>
+      <text x="520" y="33" text-anchor="middle" font-family="JetBrains Mono" font-size="10.5" font-weight="700" fill="#b45309">REWORK LOOP (INSUFFICIENT → STAGE 06)</text>
+
+      <g transform="translate(56, 148)">
+        <rect x="0" y="94" width="215" height="15" rx="4" fill="#94a3b8"/>
+        <rect x="18" y="109" width="14" height="41" fill="#64748b"/>
+        <rect x="183" y="109" width="14" height="41" fill="#64748b"/>
+        <g transform="translate(48, 66)">
+          <circle cx="0" cy="-24" r="15" fill="#e0a986"/>
+          <path d="M-15 -26 C -15 -42, 15 -42, 15 -26 Z" fill="#1e293b"/>
+          ${isFixed ? `<rect class="v-ppe-anim" x="-9" y="-21" width="18" height="9" rx="3" fill="#2563eb"/>` : ''}
+          <path d="M-18 28 L-13 -8 H13 L18 28 Z" fill="#2563eb"/>
+          ${isFixed ? `<circle class="v-ppe-anim" cx="24" cy="14" r="7.5" fill="#0284c7" stroke="#fff" stroke-width="1.4"/>` : ''}
+        </g>
+        <rect x="96" y="24" width="106" height="70" rx="8" fill="#0f2942"/>
+        <circle class="${step===1?'v-spin-fast':''}" cx="149" cy="58" r="15" fill="none" stroke="${isFixed?'#10b981':'#f59e0b'}" stroke-width="4" stroke-dasharray="6 4"/>
+        <circle cx="149" cy="58" r="5" fill="#ffffff"/>
+        <rect class="${step===1?'v-guard-anim':''}" x="114" y="48" width="70" height="46" rx="4" fill="${isFixed?'rgba(16,185,129,0.26)':'rgba(245,158,11,0.18)'}" stroke="${isFixed?'#10b981':'#d97706'}" stroke-width="2.6"/>
+        ${step === 1 ? `<circle class="v-spark" cx="188" cy="64" r="7" fill="#facc15"/><circle class="v-spark" cx="196" cy="52" r="4.5" fill="#fb923c"/>` : ''}
+      </g>
+
+      <g transform="translate(344, 298)">
+        <ellipse cx="0" cy="0" rx="32" ry="6.5" fill="rgba(15,41,66,0.14)"/>
+        <rect x="-14" y="-68" width="12" height="64" rx="6" fill="#0f2942"/>
+        <rect x="3" y="-68" width="12" height="64" rx="6" fill="#1e293b"/>
+        <rect x="-20" y="-128" width="40" height="64" rx="10" fill="#0d9488"/>
+        <g class="char-head-nod">
+          <circle cx="0" cy="-148" r="17" fill="#d49b76"/>
+          <path d="M-19 -152 A 19 18 0 0 1 19 -152 Z" fill="#0d9488"/>
+        </g>
+        <g class="${step===1?'char-wrench':'char-arm-point'}">
+          <path d="M-16 -112 L-56 -96" stroke="#0d9488" stroke-width="11" stroke-linecap="round"/>
+          <line x1="-56" y1="-96" x2="-82" y2="-112" stroke="#475569" stroke-width="5.5" stroke-linecap="round"/>
+          <circle cx="-84" cy="-114" r="6.5" fill="#64748b"/>
+        </g>
+      </g>
+
+      <g transform="translate(510, 298)">
+        <ellipse cx="0" cy="0" rx="32" ry="6.5" fill="rgba(15,41,66,0.14)"/>
+        <rect x="-14" y="-68" width="12" height="64" rx="6" fill="#0f2942"/>
+        <rect x="3" y="-68" width="12" height="64" rx="6" fill="#1e293b"/>
+        <rect x="-20" y="-128" width="40" height="64" rx="10" fill="#0f2942"/>
+        <g class="char-head-nod">
+          <circle cx="0" cy="-148" r="17" fill="#e0a986"/>
+          <path d="M-19 -152 A 19 18 0 0 1 19 -152 Z" fill="#0d9488"/>
+        </g>
+        <g class="${step===0||step===2 ? 'char-arm-scan' : ''}">
+          <path d="M-14 -112 L-46 -122" stroke="#0f2942" stroke-width="11" stroke-linecap="round"/>
+          <g class="${step===0 ? 'char-phone-vibe' : ''}" transform="translate(-58, -136)">
+            <rect width="14" height="24" rx="3" fill="#0f2942"/>
+            <rect x="2" y="3" width="10" height="17" rx="1.5" fill="${step===0?'#f59e0b':'#10b981'}"/>
+          </g>
+          ${step === 0 ? `<circle class="v-pulse-ring" cx="-51" cy="-124" r="22" fill="none" stroke="#d97706" stroke-width="2.4"/>` : ''}
+          ${step === 2 ? `<circle class="v-flash" cx="-72" cy="-124" r="32" fill="#fef08a"/>` : ''}
+        </g>
+      </g>
+
+      ${step === 2 ? `
+        <path id="s4-up-arc" d="M 465 170 C 510 92, 560 92, 610 112" fill="none" stroke="#10b981" stroke-width="3.2" class="v-dash-flow"/>
+        <circle r="6.5" fill="#10b981"><animateMotion dur="1.5s" repeatCount="indefinite"><mpath href="#s4-up-arc"/></animateMotion></circle>
+        <g transform="translate(596, 86)">
+          <rect width="140" height="44" rx="12" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+          <text x="70" y="19" text-anchor="middle" font-family="JetBrains Mono" font-size="9.5" font-weight="700" fill="#047857">AFTER_PROOF.JPG</text>
+          <text x="70" y="34" text-anchor="middle" font-family="Plus Jakarta Sans" font-size="11" font-weight="800" fill="#0f2942">Uploaded to Cloud ✓</text>
+        </g>
+      ` : ''}
+
+      <g transform="translate(780, 298)">
+        <ellipse cx="0" cy="0" rx="32" ry="6.5" fill="rgba(15,41,66,0.14)"/>
+        <rect x="-14" y="-68" width="12" height="64" rx="6" fill="#0f2942"/>
+        <rect x="3" y="-68" width="12" height="64" rx="6" fill="#1e293b"/>
+        <rect x="-20" y="-128" width="40" height="64" rx="10" fill="#2563eb"/>
+        <rect x="-18" y="-124" width="13" height="56" rx="4" fill="#eab308"/>
+        <rect x="5" y="-124" width="13" height="56" rx="4" fill="#eab308"/>
+        <g class="char-head-nod">
+          <circle cx="0" cy="-148" r="17" fill="#e0a986"/>
+          <path d="M-17 -150 C -17 -170, 17 -170, 17 -150 C 12 -158, -10 -158, -17 -150 Z" fill="#1e293b"/>
+        </g>
+        <path d="M-14 -112 L-46 -104" stroke="#2563eb" stroke-width="11" stroke-linecap="round"/>
+        <rect x="-62" y="-122" width="22" height="28" rx="4" fill="#0f2942"/>
+        <rect x="-59" y="-118" width="16" height="20" rx="2" fill="#10b981"/>
+      </g>
+
+      <path d="M 808 192 L 866 192" fill="none" stroke="#10b981" stroke-width="3" class="v-dash-flow"/>
+      <g transform="translate(868, 158)">
+        <rect width="146" height="66" rx="11" fill="${step===3?'#ecfdf5':'#ffffff'}" stroke="#10b981" stroke-width="${step===3?'2.6':'1.8'}"/>
+        <text x="73" y="26" text-anchor="middle" font-family="JetBrains Mono" font-size="10.5" font-weight="700" fill="#10b981">VERIFIED ✓</text>
+        <text x="73" y="48" text-anchor="middle" font-family="Plus Jakarta Sans" font-size="13" font-weight="800" fill="#0f2942">Stage 09 Closure</text>
+      </g>
+    `;
+  }
+
+  function setSlide4Step(idx, pause = false) {
+    s4Idx = (idx + 4) % 4;
+    if (pause) { s4Auto = false; updateToggleBtn('#s4-play-btn', false); }
+    renderSlide4SVG(s4Idx);
+    const p = $('#s4-narr-pill'), o = $('#s4-owner-pill'), t = $('#s4-narr-text');
+    if (p) p.textContent = S4_NARR[s4Idx][0];
+    if (o) o.textContent = S4_NARR[s4Idx][1];
+    if (t) t.textContent = S4_NARR[s4Idx][2];
+    $$('#s4-steps .step-card').forEach((c, i) => c.classList.toggle('active', i === s4Idx));
+  }
+
+  /* ========================================================================
+     SLIDE 03: Interactive Quick SLA & Defect Preset Chips
+     ======================================================================== */
+  const slaWrap = $('#s3-sla-pills');
+  if (slaWrap) {
+    slaWrap.addEventListener('click', (e) => {
+      const btn = e.target.closest('.sla-pill');
+      if (!btn) return;
+      $$('#s3-sla-pills .sla-pill').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const badge = $('#s3-sla-badge'), due = $('#s3-due-time');
+      if (badge) badge.textContent = btn.dataset.sla;
+      if (due) due.textContent = btn.dataset.due;
+    });
+  }
+
+  const presetWrap = $('#s3-presets');
+  if (presetWrap) {
+    presetWrap.addEventListener('click', (e) => {
+      const chip = e.target.closest('.preset-chip');
+      const ta = $('#s3-findings');
+      if (!chip || !ta) return;
+      const txt = chip.textContent.replace(/^\+\s*/, '');
+      ta.value = ta.value.trim() ? `${ta.value.trim()} · ${txt}` : txt;
+    });
+  }
+
+  /* ========================================================================
+     SLIDE 05: Interactive PDF Export Toast
+     ======================================================================== */
+  const pdfBtn = $('#btn-pdf-toast');
+  if (pdfBtn) {
+    pdfBtn.addEventListener('click', () => {
+      showToast('📄 Exporting CMP-58845_Verification_Report.pdf...');
+    });
+  }
+
+  /* ========================================================================
+     SLIDE 06 & 07: Animated KPI Counters
+     ======================================================================== */
+  function animateCounters(selector) {
+    const els = $$(selector);
+    if (!els.length) return;
+    const start = performance.now();
+    const dur = 900;
+    function tick(now) {
+      const t = Math.min((now - start) / dur, 1);
+      const ease = 1 - Math.pow(1 - t, 3);
+      els.forEach(el => {
+        const target = Number(el.dataset.target || 0);
+        const suf = el.dataset.suffix || '';
+        el.textContent = Math.round(target * ease) + suf;
+      });
+      if (t < 1) activeRafs.push(requestAnimationFrame(tick));
+    }
+    activeRafs.push(requestAnimationFrame(tick));
+  }
+
+  /* ========================================================================
+     SLIDE 07: Live-Filtering Certification Table
+     ======================================================================== */
+  const CERTS = [
+    { name: 'WRAP (HO)', scope: 'Worldwide Responsible Accredited Production', num: 'WRAP-HO-2026', unit: 'Unit 1', period: '24 Jul 2026 – 25 Jul 2027', days: '235d Left', status: 'Valid' },
+    { name: 'WRAP (UNIT-II)', scope: 'Worldwide Responsible Accredited Production', num: 'WRAP-U2-2026', unit: 'Unit 2', period: '09 Jun 2026 – 10 Jun 2027', days: '190d Left', status: 'Valid' },
+    { name: 'BSCI', scope: 'amfori BSCI Social Compliance', num: 'BSCI-2026-9812', unit: 'Unit 1', period: '16 Jun 2026 – 24 Jan 2028', days: '418d Left', status: 'Valid' },
+    { name: 'GOTS', scope: 'Global Organic Textile Standard', num: 'GOTS-2026-4412', unit: 'Unit 1', period: '29 Apr 2026 – 26 Dec 2026', days: '24d Left', status: 'Expiring Soon' },
+    { name: 'OCS, GRS', scope: 'Textile Exchange / Control Union', num: 'OCS-GRS-2025-1102', unit: 'Unit 1', period: '26 Dec 2025 – 26 Dec 2026', days: '24d Left', status: 'Expiring Soon' },
+    { name: 'OEKO-TEX', scope: 'STANDARD 100 by OEKO-TEX', num: 'OEKO-2026-3310', unit: 'Unit 2', period: '01 Feb 2026 – 02 Feb 2027', days: '61d Left', status: 'Expiring Soon' }
+  ];
+  let cStatus = 'all';
+  let cUnit = 'all';
+
+  function renderCertTable() {
+    const tbody = $('#cert-tbody');
+    if (!tbody) return;
+    const rows = CERTS.filter(c =>
+      (cStatus === 'all' || c.status === cStatus) &&
+      (cUnit === 'all' || c.unit === cUnit)
+    );
+    tbody.innerHTML = rows.length ? rows.map(c => `
+      <tr>
+        <td><b>${c.name}</b><br><small style="color:var(--grey-muted)">${c.scope}</small></td>
+        <td class="font-mono" style="font-size:12px">${c.num}</td>
+        <td><span class="f-tag-blue">${c.unit}</span></td>
+        <td class="font-mono" style="font-size:11.5px">${c.period}</td>
+        <td class="font-mono" style="font-weight:700;color:${c.status==='Valid'?'var(--emerald)':'var(--red)'}">${c.days}</td>
+        <td><span class="${c.status==='Valid'?'st-valid':'st-exp'}">${c.status}</span></td>
+      </tr>
+    `).join('') : `<tr><td colspan="6" style="text-align:center;padding:18px;color:var(--grey-muted);font-weight:600;">Zero expired records — 100% factory compliance maintained!</td></tr>`;
+  }
+
+  const certTabs = $('#cert-tabs');
+  if (certTabs) {
+    certTabs.addEventListener('click', (e) => {
+      const btn = e.target.closest('.cert-tab');
+      if (!btn) return;
+      $$('#cert-tabs .cert-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      cStatus = btn.dataset.cfilter;
+      renderCertTable();
+    });
+  }
+  const certUnitSel = $('#cert-unit-select');
+  if (certUnitSel) {
+    certUnitSel.addEventListener('change', (e) => {
+      cUnit = e.target.value;
+      renderCertTable();
+    });
+  }
+
+  /* ========================================================================
+     SLIDE 08: 24 Operational Bottlenecks Eliminated (Rich 2-Line Highlighted Cards)
+     ======================================================================== */
+  const SOLVED_PILLARS = [
+    {
+      num: '01–06', title: 'Digital Capture & Documentation', pc: '#0f2942', pbg: '#e9eff6',
+      items: [
+        ['01', 'Zero Paper NC Registers', 'Replaces manual floor clipboards with <span class="hl">structured digital NC creation</span> synced across units in real time.'],
+        ['02', 'Instant Hazard Photo Vault', 'Captures and binds <span class="hl">high-resolution defect photos</span> directly inside each NC ticket without lost gallery files.'],
+        ['03', 'Standardized Audit Fields', 'Enforces <span class="hl">mandatory severity &amp; category tags</span> so every audit observation is uniform and complete.'],
+        ['04', 'Exact Department Tagging', 'Eliminates routing confusion by mapping every deviation to its <span class="hl">exact plant unit &amp; floor zone</span>.'],
+        ['05', 'Direct Owner Assignment', 'Removes ambiguous accountability via <span class="hl">named supervisor assignment</span> at the moment of discovery.'],
+        ['06', 'QR Station Binding', 'Cuts auditor entry time by <span class="hl">auto-populating station metadata</span> from wall-mounted factory QR plaques.']
+      ]
+    },
+    {
+      num: '07–12', title: 'Communication & SLA Tracking', pc: '#2563eb', pbg: '#eff6ff',
+      items: [
+        ['07', 'Instant Mobile Alerts', 'Eliminates verbal handoff delays by firing <span class="hl">instant push notifications</span> to assigned department owners.'],
+        ['08', 'Centralized NC Queue', 'Streamlines tracking of <span class="hl">all open &amp; active floor NCs</span> in one unified supervisor workspace.'],
+        ['09', 'Live Pending Visibility', 'Gives managers real-time clarity into <span class="hl">pending corrective actions</span> before buyer audits arrive.'],
+        ['10', 'Early Delay Detection', 'Flags stalled follow-ups early with <span class="hl">automated SLA countdowns</span> and amber warning beacons.'],
+        ['11', 'Digital Progress Logs', 'Replaces manual follow-up registers with <span class="hl">timestamped digital status updates</span> from the floor.'],
+        ['12', 'Automated SLA Escalation', 'Automatically escalates overdue critical tasks to <span class="hl">plant leadership</span> when shift targets expire.']
+      ]
+    },
+    {
+      num: '13–18', title: 'Evidence & Verification Gate', pc: '#0d9488', pbg: '#f0fdfa',
+      items: [
+        ['13', 'Mandatory After-Photo Proof', 'Enforces <span class="hl">after-rectification photo uploads</span> before any department can mark a task complete.'],
+        ['14', 'Side-by-Side Comparison', 'Enables auditors to inspect <span class="hl">Before vs. After proof</span> together inside a single verification screen.'],
+        ['15', 'Streamlined Auditor Queue', 'Eliminates manual verification chasing with a <span class="hl">dedicated auditor sign-off queue</span>.'],
+        ['16', 'Zero Unverified Closures', 'Blocks premature ticket closure with a <span class="hl">hard digital verification gate</span> requiring auditor approval.'],
+        ['17', 'Structured Rework Loop', 'Returns insufficient fixes directly to <span class="hl">Stage 06 CAPA execution</span> with clear rejection remarks.'],
+        ['18', 'Mandatory CAPA Containment', 'Requires documented <span class="hl">root-cause &amp; preventive directives</span> to stop recurring floor defects.']
+      ]
+    },
+    {
+      num: '19–24', title: 'Traceability & Executive Visibility', pc: '#4f46e5', pbg: '#eef2ff',
+      items: [
+        ['19', '0.2s Audit Vault Retrieval', 'Retrieves complete <span class="hl">historical NC &amp; photo trails</span> in milliseconds during external buyer inspections.'],
+        ['20', 'Department Scorecards', 'Monitors <span class="hl">department-wise closure rates</span> and recurring defect hotspots across every shift.'],
+        ['21', 'Owner KPI Accountability', 'Tracks individual <span class="hl">supervisor &amp; manager SLA performance</span> with transparent metrics.'],
+        ['22', 'Zero Manual Excel Reports', 'Eliminates hours of spreadsheet compilation with <span class="hl">25 one-click automated reports</span>.'],
+        ['23', 'Live Executive Dashboards', 'Delivers instant leadership visibility into <span class="hl">multi-unit compliance health</span> and risk levels.'],
+        ['24', 'Real-Time Certification Sync', 'Protects plant accreditations (WRAP, BSCI, GOTS) with a <span class="hl">90-day renewal watchlist</span>.']
+      ]
+    }
+  ];
+
+  let s8Idx = 0;
+  let s8Auto = true;
+
+  function renderSlide8Visual(idx) {
+    const el = $('#svg-s8-visual');
+    if (!el) return;
+    let svg = '';
+    if (idx === 0) {
+      svg = `
+        <g class="v-paper-shake" transform="translate(52, 34)">
+          <rect width="128" height="62" rx="8" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.8"/>
+          <line x1="16" y1="22" x2="96" y2="22" stroke="#f87171" stroke-width="2.2"/>
+          <line x1="16" y1="36" x2="80" y2="36" stroke="#f87171" stroke-width="2.2"/>
+          <rect x="14" y="42" width="100" height="16" rx="4" fill="#dc2626"/>
+          <text x="64" y="53" text-anchor="middle" font-family="JetBrains Mono" font-size="8.5" font-weight="700" fill="#ffffff">MANUAL ERROR</text>
+        </g>
+        <g class="v-paper-shake" transform="translate(96, 108)">
+          <rect width="118" height="48" rx="8" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.6"/>
+          <text x="59" y="29" text-anchor="middle" font-family="JetBrains Mono" font-size="9.5" font-weight="700" fill="#b91c1c">LOOSE SLIPS</text>
+        </g>
+        <path id="v8-1a" d="M 218 92 L 420 92" fill="none" stroke="#dc2626" stroke-width="2.4" class="v-dash-flow"/>
+        <circle r="5" fill="#dc2626"><animateMotion dur="1.8s" repeatCount="indefinite"><mpath href="#v8-1a"/></animateMotion></circle>
+
+        <g transform="translate(428, 22)">
+          <rect width="176" height="140" rx="14" fill="#0f2942"/>
+          <rect x="20" y="26" width="56" height="86" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="1.8"/>
+          <rect x="28" y="40" width="40" height="54" rx="3" fill="#eff6ff"/>
+          <rect x="104" y="38" width="52" height="52" rx="6" fill="#ffffff"/>
+          <rect x="112" y="46" width="12" height="12" fill="#0f2942"/><rect x="136" y="46" width="12" height="12" fill="#0f2942"/>
+          <rect x="112" y="70" width="12" height="12" fill="#0f2942"/><rect x="136" y="70" width="12" height="12" fill="#2563eb"/>
+          <line class="v-laser-y" x1="104" y1="64" x2="156" y2="64" stroke="#06b6d4" stroke-width="3"/>
+          <circle class="v-flash" cx="130" cy="64" r="24" fill="#fef08a"/>
+          <text x="88" y="126" text-anchor="middle" font-family="JetBrains Mono" font-size="9.5" font-weight="700" fill="#5eead4">QR SCAN + PHOTO</text>
+        </g>
+
+        <path id="v8-1b" d="M 608 92 L 748 92" fill="none" stroke="#0f2942" stroke-width="3" class="v-dash-flow"/>
+        <circle r="6" fill="#10b981"><animateMotion dur="1.6s" repeatCount="indefinite"><mpath href="#v8-1b"/></animateMotion></circle>
+
+        <g transform="translate(756, 26)">
+          <rect width="246" height="132" rx="12" fill="#ffffff" stroke="#0f2942" stroke-width="2.2"/>
+          <rect x="14" y="14" width="112" height="22" rx="5" fill="#e9eff6"/>
+          <text x="70" y="29" text-anchor="middle" font-family="JetBrains Mono" font-size="10.5" font-weight="700" fill="#0f2942">AS-NC-018</text>
+          <text x="14" y="58" font-family="Plus Jakarta Sans" font-size="13" font-weight="800" fill="#0f2942">✓ Photo Attached</text>
+          <text x="14" y="80" font-family="Plus Jakarta Sans" font-size="13" font-weight="800" fill="#0d9488">✓ Owner Tagged</text>
+          <rect x="14" y="94" width="218" height="24" rx="6" fill="#ecfdf5"/>
+          <text x="123" y="110" text-anchor="middle" font-family="JetBrains Mono" font-size="10" font-weight="700" fill="#047857">STRUCTURED DIGITAL RECORD</text>
+        </g>
+      `;
+    } else if (idx === 1) {
+      svg = `
+        <g transform="translate(56, 36)">
+          <rect width="154" height="114" rx="12" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.8"/>
+          <path d="M58 26 H96 L77 54 L96 82 H58 L77 54 Z" fill="#cbd5e1" stroke="#64748b" stroke-width="2"/>
+          <text x="77" y="102" text-anchor="middle" font-family="JetBrains Mono" font-size="9.5" font-weight="700" fill="#64748b">STALLED HANDOFF</text>
+        </g>
+        <path id="v8-2a" d="M 214 92 C 280 34, 340 34, 396 92" fill="none" stroke="#2563eb" stroke-width="3" class="v-dash-flow"/>
+        <circle r="6" fill="#2563eb"><animateMotion dur="1.6s" repeatCount="indefinite"><mpath href="#v8-2a"/></animateMotion></circle>
+
+        <g transform="translate(404, 24)">
+          <rect width="218" height="136" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+          <g class="char-phone-vibe" transform="translate(26, 32)">
+            <rect width="42" height="70" rx="8" fill="#0f2942"/>
+            <rect x="5" y="10" width="32" height="48" rx="3" fill="#38bdf8"/>
+          </g>
+          <circle class="v-pulse-ring" cx="47" cy="67" r="28" fill="none" stroke="#2563eb" stroke-width="2"/>
+          <text x="84" y="54" font-family="JetBrains Mono" font-size="10" font-weight="700" fill="#2563eb">INSTANT ALERT</text>
+          <text x="84" y="76" font-family="Plus Jakarta Sans" font-size="13" font-weight="800" fill="#0f2942">ASSIGNED:</text>
+          <text x="84" y="96" font-family="JetBrains Mono" font-size="12" font-weight="700" fill="#d97706">16h SHIFT SLA</text>
+        </g>
+
+        <path id="v8-2b" d="M 626 92 L 732 92" fill="none" stroke="#2563eb" stroke-width="3" class="v-dash-flow"/>
+        <circle r="6" fill="#10b981"><animateMotion dur="1.5s" repeatCount="indefinite"><mpath href="#v8-2b"/></animateMotion></circle>
+
+        <g transform="translate(740, 28)">
+          <rect width="262" height="128" rx="12" fill="#ffffff" stroke="#2563eb" stroke-width="2.2"/>
+          <text x="16" y="28" font-family="JetBrains Mono" font-size="10.5" font-weight="700" fill="#2563eb">LIVE SLA TRACKER</text>
+          <rect x="16" y="44" width="230" height="16" rx="8" fill="#e2e8f0"/>
+          <rect x="16" y="44" width="168" height="16" rx="8" fill="#10b981"/>
+          <text x="16" y="84" font-family="Plus Jakarta Sans" font-size="12.5" font-weight="800" fill="#0f2942">Open → In Progress → On-Time</text>
+          <rect x="16" y="94" width="180" height="22" rx="6" fill="#fffbeb" stroke="#d97706" stroke-width="1"/>
+          <text x="106" y="109" text-anchor="middle" font-family="JetBrains Mono" font-size="9.5" font-weight="700" fill="#b45309">EARLY ESCALATION BEACON</text>
+        </g>
+      `;
+    } else if (idx === 2) {
+      svg = `
+        <g class="v-ticket-bounce" transform="translate(46, 20)">
+          <rect width="176" height="48" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+          <text x="88" y="21" text-anchor="middle" font-family="JetBrains Mono" font-size="9.5" font-weight="700" fill="#dc2626">NO AFTER-PHOTO</text>
+          <text x="88" y="38" text-anchor="middle" font-family="Plus Jakarta Sans" font-size="11.5" font-weight="800" fill="#b91c1c">Close Attempt →</text>
+        </g>
+        <rect x="304" y="14" width="16" height="62" rx="6" fill="#dc2626"/>
+        <rect x="330" y="24" width="212" height="40" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.6"/>
+        <text x="436" y="48" text-anchor="middle" font-family="JetBrains Mono" font-size="10" font-weight="700" fill="#dc2626">🔒 BLOCKED: PHOTO MANDATORY</text>
+
+        <g transform="translate(46, 110)">
+          <rect width="176" height="48" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="2"/>
+          <text x="88" y="21" text-anchor="middle" font-family="JetBrains Mono" font-size="9.5" font-weight="700" fill="#0d9488">AFTER-PHOTO ✓</text>
+          <text x="88" y="38" text-anchor="middle" font-family="Plus Jakarta Sans" font-size="11.5" font-weight="800" fill="#0f2942">Passes Proof Gate</text>
+        </g>
+        <path id="v8-3ok" d="M 226 134 L 580 134" fill="none" stroke="#0d9488" stroke-width="3.2" class="v-dash-flow"/>
+        <circle r="6.5" fill="#10b981"><animateMotion dur="1.8s" repeatCount="indefinite"><mpath href="#v8-3ok"/></animateMotion></circle>
+
+        <g transform="translate(592, 22)">
+          <rect width="406" height="140" rx="13" fill="#ffffff" stroke="#0d9488" stroke-width="2.4"/>
+          <rect x="16" y="18" width="112" height="72" rx="7" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.6"/>
+          <text x="72" y="58" text-anchor="middle" font-family="JetBrains Mono" font-size="10" font-weight="700" fill="#dc2626">BEFORE</text>
+          <rect x="142" y="18" width="112" height="72" rx="7" fill="#ecfdf5" stroke="#10b981" stroke-width="1.8"/>
+          <text x="198" y="58" text-anchor="middle" font-family="JetBrains Mono" font-size="10" font-weight="700" fill="#047857">AFTER ✓</text>
+          <rect x="268" y="24" width="122" height="60" rx="10" fill="#0f2942"/>
+          <text x="329" y="50" text-anchor="middle" font-family="JetBrains Mono" font-size="10" font-weight="700" fill="#5eead4">VERIFIED &amp;</text>
+          <text x="329" y="68" text-anchor="middle" font-family="Plus Jakarta Sans" font-size="13" font-weight="800" fill="#ffffff">CLOSED</text>
+          <text x="203" y="122" text-anchor="middle" font-family="JetBrains Mono" font-size="10" font-weight="700" fill="#0d9488">SIDE-BY-SIDE AUDITOR VERIFICATION GATE</text>
+        </g>
+      `;
+    } else {
+      svg = `
+        <g class="v-paper-shake" transform="translate(46, 38)">
+          <rect width="152" height="106" rx="10" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.8"/>
+          <line x1="16" y1="30" x2="136" y2="30" stroke="#cbd5e1" stroke-width="2"/>
+          <line x1="16" y1="50" x2="136" y2="50" stroke="#cbd5e1" stroke-width="2"/>
+          <line x1="16" y1="70" x2="136" y2="70" stroke="#cbd5e1" stroke-width="2"/>
+          <text x="76" y="94" text-anchor="middle" font-family="JetBrains Mono" font-size="9.5" font-weight="700" fill="#475569">MANUAL EXCEL</text>
+        </g>
+        <path id="v8-4a" d="M 204 92 L 352 92" fill="none" stroke="#4f46e5" stroke-width="2.8" class="v-dash-flow"/>
+        <circle r="5.5" fill="#4f46e5"><animateMotion dur="1.7s" repeatCount="indefinite"><mpath href="#v8-4a"/></animateMotion></circle>
+
+        <g transform="translate(360, 22)">
+          <rect width="268" height="140" rx="14" fill="#0f2942"/>
+          <text x="134" y="34" text-anchor="middle" font-family="JetBrains Mono" font-size="10.5" font-weight="700" fill="#5eead4">AUDITSHIELD VAULT (0.2s)</text>
+          <rect x="24" y="48" width="220" height="44" rx="8" fill="#1e293b" stroke="#4f46e5" stroke-width="1.6"/>
+          <text x="134" y="74" text-anchor="middle" font-family="JetBrains Mono" font-size="11" font-weight="700" fill="#ffffff">2025–2026 NC TRAIL ✓</text>
+          <g class="v-mag-sweep" transform="translate(134, 70)">
+            <circle r="16" fill="rgba(94,234,212,0.18)" stroke="#5eead4" stroke-width="2.6"/>
+            <line x1="11" y1="11" x2="22" y2="22" stroke="#5eead4" stroke-width="3.2" stroke-linecap="round"/>
+          </g>
+          <text x="134" y="122" text-anchor="middle" font-family="DM Sans" font-size="11.5" font-weight="700" fill="#93c5fd">Instant Historical Retrieval</text>
+        </g>
+
+        <path id="v8-4b" d="M 632 92 L 732 92" fill="none" stroke="#10b981" stroke-width="3" class="v-dash-flow"/>
+        <circle r="6" fill="#10b981"><animateMotion dur="1.5s" repeatCount="indefinite"><mpath href="#v8-4b"/></animateMotion></circle>
+
+        <g transform="translate(740, 22)">
+          <rect width="262" height="140" rx="12" fill="#ffffff" stroke="#4f46e5" stroke-width="2.2"/>
+          <text x="16" y="26" font-family="JetBrains Mono" font-size="10" font-weight="700" fill="#4f46e5">LIVE EXECUTIVE SCORECARD</text>
+          <rect x="26" y="84" width="32" height="40" rx="4" fill="#2563eb"/>
+          <rect x="74" y="64" width="32" height="60" rx="4" fill="#4f46e5"/>
+          <rect x="122" y="50" width="32" height="74" rx="4" fill="#0d9488"/>
+          <rect x="170" y="38" width="32" height="86" rx="4" fill="#10b981"/>
+          <text x="228" y="76" text-anchor="middle" font-family="JetBrains Mono" font-size="15" font-weight="700" fill="#10b981">100%</text>
+          <text x="228" y="94" text-anchor="middle" font-family="Plus Jakarta Sans" font-size="10" font-weight="800" fill="#0f2942">READY</text>
+        </g>
+      `;
+    }
+    el.innerHTML = svg;
+  }
+
+  function renderSlide8(idx, pause = false) {
+    s8Idx = idx;
+    if (pause) { s8Auto = false; updateToggleBtn('#s8-play-btn', false); }
+    const p = SOLVED_PILLARS[idx];
+    $$('#s8-pillar-tabs .pillar-tab').forEach((t, i) => t.classList.toggle('active', i === idx));
+    renderSlide8Visual(idx);
+    const grid = $('#s8-solved-grid');
+    if (!grid) return;
+    grid.innerHTML = p.items.map(it => `
+      <div class="solved-card" style="--pc:${p.pc};--pbg:${p.pbg}">
+        <div class="solved-card-head">
+          <div class="solved-card-head-left">
+            <span class="solved-num">${it[0]}</span>
+            <h4>${it[1]}</h4>
+          </div>
+          <svg class="solved-chk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" opacity="0.22" fill="currentColor" stroke="none"/>
+            <polyline points="8 12.5 11 15.5 16.5 9.5"/>
+          </svg>
+        </div>
+        <p>${it[2]}</p>
+      </div>
+    `).join('');
+  }
+
+  /* ========================================================================
+     SLIDE 09: 25-Report Intelligence Suite Explorer
+     ======================================================================== */
+  const DOMAINS = [
+    {
+      name: 'A. NC Reports', dc: '#0f2942', dbg: '#e9eff6', outcome: 0,
+      items: [
+        ['R-01', 'Total NC Report'], ['R-02', 'Open NC Report'], ['R-03', 'Closed NC Report'],
+        ['R-04', 'Pending NC Report'], ['R-05', 'NC Status Report'], ['R-06', 'NC Creation Report'], ['R-07', 'NC History Report']
+      ]
+    },
+    {
+      name: 'B. Dept & Responsibility', dc: '#2563eb', dbg: '#eff6ff', outcome: 1,
+      items: [
+        ['R-08', 'Department-Wise NC'], ['R-09', 'Employee-Wise NC'], ['R-10', 'Supervisor-Wise'],
+        ['R-11', 'Unit-Wise NC'], ['R-12', 'Assignment Report'], ['R-13', 'Unassigned NC Report']
+      ]
+    },
+    {
+      name: 'C. CAPA & Evidence', dc: '#0d9488', dbg: '#f0fdfa', outcome: 2,
+      items: [
+        ['R-14', 'Corrective Action Report'], ['R-15', 'CAP Pending'], ['R-16', 'CAP Completion'],
+        ['R-17', 'CAP Evidence (Before/After)'], ['R-18', 'CAP Verification'], ['R-19', 'Reopened / Rework NC']
+      ]
+    },
+    {
+      name: 'D. Performance & Management', dc: '#4f46e5', dbg: '#eef2ff', outcome: 3,
+      items: [
+        ['R-20', 'Monthly NC Report'], ['R-21', 'Daily Compliance Report'], ['R-22', 'Department Performance'],
+        ['R-23', 'Assignment Pending'], ['R-24', 'NC Closure Trend'], ['R-25', 'Compliance Summary']
+      ]
+    }
+  ];
+
+  function renderBlueprint(domIdx, code, name) {
+    const d = DOMAINS[domIdx];
+    const bpCode = $('#bp-code'), bpTitle = $('#bp-title'), bpSvg = $('#svg-s9-blueprint');
+    if (bpCode) bpCode.textContent = `${code} · ${d.name.toUpperCase()}`;
+    if (bpTitle) bpTitle.textContent = name;
+    $$('#bp-outcomes .bp-out-pill').forEach((el, i) => el.classList.toggle('lit', i === d.outcome));
+    if (!bpSvg) return;
+
+    let bodySvg = '';
+    if (domIdx === 0) {
+      bodySvg = `
+        <rect x="20" y="52" width="300" height="22" rx="4" fill="#e9eff6"/>
+        <text x="30" y="66" font-family="JetBrains Mono" font-size="9" font-weight="700" fill="#0f2942">CMP-58845 · SAFETY · CLOSED ✓</text>
+        <rect x="20" y="80" width="300" height="22" rx="4" fill="#eff6ff"/>
+        <text x="30" y="94" font-family="JetBrains Mono" font-size="9" font-weight="700" fill="#2563eb">CMP-58846 · QUALITY · IN PROGRESS</text>
+        <rect x="20" y="108" width="300" height="22" rx="4" fill="#fffbeb"/>
+        <text x="30" y="122" font-family="JetBrains Mono" font-size="9" font-weight="700" fill="#b45309">CMP-58847 · GUARD · PENDING VERIF</text>
+      `;
+    } else if (domIdx === 1) {
+      bodySvg = `
+        <text x="20" y="66" font-family="DM Sans" font-size="10.5" font-weight="700" fill="#0f2942">Production</text>
+        <rect x="102" y="56" width="196" height="12" rx="6" fill="#2563eb"/>
+        <text x="20" y="94" font-family="DM Sans" font-size="10.5" font-weight="700" fill="#0f2942">Maintenance</text>
+        <rect x="102" y="84" width="154" height="12" rx="6" fill="#0d9488"/>
+        <text x="20" y="122" font-family="DM Sans" font-size="10.5" font-weight="700" fill="#0f2942">Finishing</text>
+        <rect x="102" y="112" width="118" height="12" rx="6" fill="#4f46e5"/>
+      `;
+    } else if (domIdx === 2) {
+      bodySvg = `
+        <rect x="20" y="54" width="142" height="78" rx="7" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5"/>
+        <text x="91" y="96" text-anchor="middle" font-family="JetBrains Mono" font-size="10" font-weight="700" fill="#dc2626">BEFORE PHOTO</text>
+        <rect x="178" y="54" width="142" height="78" rx="7" fill="#ecfdf5" stroke="#10b981" stroke-width="1.8"/>
+        <text x="249" y="96" text-anchor="middle" font-family="JetBrains Mono" font-size="10" font-weight="700" fill="#047857">AFTER PROOF ✓</text>
+      `;
+    } else {
+      bodySvg = `
+        <path id="bp-exec-curve" d="M 28 126 C 90 108, 140 120, 200 78 C 245 52, 275 68, 312 46" fill="none" stroke="#4f46e5" stroke-width="3"/>
+        <circle r="5" fill="#10b981"><animateMotion dur="2.4s" repeatCount="indefinite"><mpath href="#bp-exec-curve"/></animateMotion></circle>
+        <text x="170" y="146" text-anchor="middle" font-family="JetBrains Mono" font-size="9.5" font-weight="700" fill="#4f46e5">MONTHLY CLOSURE VELOCITY +24%</text>
+      `;
+    }
+
+    bpSvg.innerHTML = `
+      <rect x="6" y="6" width="328" height="163" rx="10" fill="#ffffff" stroke="${d.dc}" stroke-width="1.8"/>
+      <rect x="20" y="18" width="136" height="14" rx="4" fill="${d.dc}"/>
+      <rect x="202" y="16" width="118" height="22" rx="6" fill="#10b981"/>
+      <text x="261" y="30" text-anchor="middle" font-family="JetBrains Mono" font-size="9" font-weight="700" fill="#ffffff">EXPORT PDF / XLS</text>
+      ${bodySvg}
+      <text x="20" y="156" font-family="JetBrains Mono" font-size="9.5" font-weight="700" fill="#64748b">LIVE SYNCED · ${code}</text>
+    `;
+  }
+
+  function filterReportsDomain(domIdx) {
+    $$('#s9-seg-meter .seg-btn').forEach((b, i) => b.classList.toggle('dimmed', domIdx !== -1 && i !== domIdx));
+    $$('#s9-matrix .domain-ribbon').forEach((r, i) => r.classList.toggle('dimmed', domIdx !== -1 && i !== domIdx));
+    if (domIdx !== -1) {
+      const first = DOMAINS[domIdx].items[0];
+      renderBlueprint(domIdx, first[0], first[1]);
+    }
+  }
+
+  /* ========================================================================
+     Slide Lifecycle Hooks & Navigation Engine
+     ======================================================================== */
+  const hooks = {
+    1: () => {
+      s1TickIdx = 0;
+      const c = $('#s1-ticker-code'), m = $('#s1-ticker-msg');
+      if (c) c.textContent = S1_TICKER[0][0];
+      if (m) m.textContent = S1_TICKER[0][1];
+      activeIntervals.push(setInterval(() => {
+        s1TickIdx = (s1TickIdx + 1) % S1_TICKER.length;
+        if (c) c.textContent = S1_TICKER[s1TickIdx][0];
+        if (m) m.textContent = S1_TICKER[s1TickIdx][1];
+      }, 2400));
+    },
+    2: () => {
+      s2Auto = true; updateToggleBtn('#s2-play-btn', true); setSlide2Step(0, false);
+      activeIntervals.push(setInterval(() => { if (s2Auto) setSlide2Step((s2Idx + 1) % 4, false); }, 3600));
+    },
+    4: () => {
+      s4Auto = true; updateToggleBtn('#s4-play-btn', true); setSlide4Step(0, false);
+      activeIntervals.push(setInterval(() => { if (s4Auto) setSlide4Step((s4Idx + 1) % 4, false); }, 3600));
+    },
+    6: () => animateCounters('#s6-kpis .d-kpi-val'),
+    7: () => animateCounters('#s7-kpis b[data-target]'),
+    8: () => {
+      s8Auto = true; updateToggleBtn('#s8-play-btn', true); renderSlide8(0, false);
+      activeIntervals.push(setInterval(() => { if (s8Auto) renderSlide8((s8Idx + 1) % 4, false); }, 4200));
+    }
+  };
+
+  function go(nextIdx) {
+    nextIdx = Math.max(0, Math.min(total - 1, nextIdx));
+    if (nextIdx === cur) return;
+    clearLoops();
+
+    const forward = nextIdx > cur;
+    const prevSlide = slides[cur];
+    const nextSlide = slides[nextIdx];
+
+    if (prevSlide) {
+      prevSlide.classList.remove('on', 'from-right', 'from-left', 'exit-left', 'exit-right');
+      prevSlide.classList.add(forward ? 'exit-left' : 'exit-right');
+    }
+    if (nextSlide) {
+      nextSlide.classList.add('no-trans');
+      nextSlide.classList.remove('on', 'exit-left', 'exit-right', 'from-right', 'from-left');
+      nextSlide.classList.add(forward ? 'from-right' : 'from-left');
+      void nextSlide.offsetWidth;
+      nextSlide.classList.remove('no-trans', 'from-right', 'from-left');
+      nextSlide.classList.add('on');
+    }
+
+    cur = nextIdx;
+    const isLaunch = cur === 0;
+    const navEl = $('#bottom-nav'), deckEl = $('#deck');
+    if (navEl) navEl.classList.toggle('nav-hidden', isLaunch);
+    if (deckEl) deckEl.classList.toggle('has-nav', !isLaunch);
+
+    chapBtns.forEach((btn) => {
+      const active = Number(btn.dataset.slide) === cur;
+      btn.classList.toggle('active', active);
+      btn.setAttribute('aria-selected', active ? 'true' : 'false');
+    });
+
+    const prog = $('#nav-progress'), cnt = $('#slide-counter'), prevB = $('#btn-prev'), nextB = $('#btn-next');
+    if (prog) prog.style.width = (cur === 0 ? 0 : (cur / (total - 1)) * 100) + '%';
+    if (cnt) cnt.textContent = cur === 0 ? 'Start' : cur === total - 1 ? 'End' : `${String(cur).padStart(2, '0')} / 10`;
+    if (prevB) prevB.disabled = cur === 0;
+    if (nextB) nextB.disabled = cur === total - 1;
+
+    try { if (hooks[cur]) hooks[cur](); } catch (_) {}
+    if (window.parent !== window) {
+      if (cur === total - 1) {
+        if (document.fullscreenElement) { try { document.exitFullscreen().catch(() => {}); } catch (_) {} }
+        window.parent.postMessage({ type: 'texplus:project-end', auto: true }, '*');
+      } else {
+        window.parent.postMessage({ type: 'texplus:project-not-end' }, '*');
+      }
+    }
+    slideElapsed = 0;
+    reportState();
+  }
+
+  let autoPlaying = (window.parent !== window), playbackSpeed = 1, slideElapsed = 0;
+  const SLIDE_DUR = 9000;
+  function reportState() {
+    if (window.parent === window) return;
+    window.parent.postMessage({
+      type: 'texplus:state',
+      total: total,
+      current: Math.max(0, cur),
+      progress: autoPlaying ? Math.min(1, slideElapsed / SLIDE_DUR) : 1,
+      playing: autoPlaying,
+      speed: playbackSpeed
+    }, '*');
+  }
+  setInterval(() => {
+    if (!autoPlaying || cur < 0) return;
+    slideElapsed += 150 * playbackSpeed;
+    if (slideElapsed >= SLIDE_DUR) {
+      slideElapsed = 0;
+      if (cur < total - 1) {
+        go(cur + 1);
+      } else {
+        autoPlaying = false;
+        if (window.parent !== window) window.parent.postMessage({ type: 'texplus:project-end', auto: true }, '*');
+        reportState();
+      }
+    } else {
+      reportState();
+    }
+  }, 150);
+  window.addEventListener('message', (e) => {
+    if (!e.data || typeof e.data !== 'object') return;
+    if (e.data.type === 'texplus:fs-state') { window.__tpParentFs = !!e.data.active; }
+    else if (e.data.type === 'texplus:ping') { reportState(); }
+    else if (e.data.type === 'texplus:cmd') {
+      const a = e.data.action;
+      if (a === 'prev') go(cur - 1);
+      else if (a === 'next') {
+        if (cur >= total - 1 && window.parent !== window) {
+          autoPlaying = false;
+          window.parent.postMessage({ type: 'texplus:project-end', auto: false }, '*');
+          reportState();
+        } else go(cur + 1);
+      } else if (a === 'togglePlay') {
+        autoPlaying = !autoPlaying;
+        reportState();
+      } else if (a === 'goto') {
+        go(Number(e.data.index) || 0);
+      } else if (a === 'speed') {
+        playbackSpeed = Number(e.data.value) || 1;
+        reportState();
+      }
+    }
+  });
+
+  /* ========================================================================
+     Synchronous Safe Initialization (Zero reliance on window.onload)
+     ======================================================================== */
+  try {
+    // Populate Slide 7 table, Slide 8 tabs + initial pillar, Slide 9 matrix + initial blueprint
+    renderCertTable();
+
+    const s8Tabs = $('#s8-pillar-tabs');
+    if (s8Tabs) {
+      s8Tabs.innerHTML = SOLVED_PILLARS.map((p, i) => `
+        <button type="button" class="pillar-tab${i===0?' active':''}" data-s8="${i}" style="--pc:${p.pc}">
+          <span>ITEMS ${p.num}</span>
+          <b>${p.title}</b>
+        </button>
+      `).join('');
+    }
+    renderSlide8(0, false);
+
+    const s9Mat = $('#s9-matrix');
+    if (s9Mat) {
+      s9Mat.innerHTML = DOMAINS.map((d, di) => `
+        <div class="domain-ribbon" data-dom="${di}" style="--dc:${d.dc};--dbg:${d.dbg}">
+          <div class="domain-head"><b>${d.name}</b><span>${d.items.length} Reports</span></div>
+          <div class="rep-pill-grid">
+            ${d.items.map(it => `<button type="button" class="rep-pill" data-dom="${di}" data-code="${it[0]}" data-name="${it[1]}"><code>${it[0]}</code>${it[1]}</button>`).join('')}
+          </div>
+        </div>
+      `).join('');
+      s9Mat.addEventListener('click', (e) => {
+        const pill = e.target.closest('.rep-pill');
+        if (!pill) return;
+        $$('#s9-matrix .rep-pill').forEach(p => p.classList.remove('active'));
+        pill.classList.add('active');
+        renderBlueprint(Number(pill.dataset.dom), pill.dataset.code, pill.dataset.name);
+      });
+    }
+    renderBlueprint(0, 'R-01', 'Total NC Report');
+
+    const segMeter = $('#s9-seg-meter');
+    if (segMeter) segMeter.addEventListener('click', (e) => { const b = e.target.closest('.seg-btn'); if (b) filterReportsDomain(Number(b.dataset.dom)); });
+    const s9All = $('#s9-all-btn');
+    if (s9All) s9All.addEventListener('click', () => filterReportsDomain(-1));
+
+    // Pre-render Slide 2 & Slide 4 SVGs so they are ready immediately
+    renderSlide2SVG(0);
+    renderSlide4SVG(0);
+
+    // Wire Navigation & CTA Buttons
+    const startBtn = $('#btn-start-deck'), homeBtn = $('#nav-home-btn'), replayBtn = $('#btn-replay-deck'), dashBtn = $('#btn-jump-dash');
+    if (startBtn) startBtn.addEventListener('click', () => go(1));
+    if (homeBtn) homeBtn.addEventListener('click', () => go(0));
+    if (replayBtn) replayBtn.addEventListener('click', () => go(0));
+    if (dashBtn) dashBtn.addEventListener('click', () => go(6));
+
+    const prevB = $('#btn-prev'), nextB = $('#btn-next'), chapNav = $('#nav-chapters'), fsB = $('#btn-fs');
+    if (prevB) prevB.addEventListener('click', () => go(cur - 1));
+    if (nextB) nextB.addEventListener('click', () => go(cur + 1));
+    if (chapNav) chapNav.addEventListener('click', (e) => { const btn = e.target.closest('button[data-slide]'); if (btn) go(Number(btn.dataset.slide)); });
+    if (fsB) fsB.addEventListener('click', () => {
+      try {
+        if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
+        else document.exitFullscreen().catch(() => {});
+      } catch (_) {}
+    });
+
+    // Delegated Interactive Controls for Slides 02, 04, 08
+    document.addEventListener('click', (e) => {
+      const s2b = e.target.closest('[data-s2]');
+      if (s2b) { setSlide2Step(Number(s2b.dataset.s2), true); return; }
+      if (e.target.closest('#s2-prev')) { setSlide2Step(s2Idx - 1, true); return; }
+      if (e.target.closest('#s2-next')) { setSlide2Step(s2Idx + 1, true); return; }
+      if (e.target.closest('#s2-play-btn')) { s2Auto = !s2Auto; updateToggleBtn('#s2-play-btn', s2Auto); return; }
+
+      const s4b = e.target.closest('[data-s4]');
+      if (s4b) { setSlide4Step(Number(s4b.dataset.s4), true); return; }
+      if (e.target.closest('#s4-prev')) { setSlide4Step(s4Idx - 1, true); return; }
+      if (e.target.closest('#s4-next')) { setSlide4Step(s4Idx + 1, true); return; }
+      if (e.target.closest('#s4-play-btn')) { s4Auto = !s4Auto; updateToggleBtn('#s4-play-btn', s4Auto); return; }
+
+      const s8b = e.target.closest('[data-s8]');
+      if (s8b) { renderSlide8(Number(s8b.dataset.s8), true); return; }
+      if (e.target.closest('#s8-play-btn')) { s8Auto = !s8Auto; updateToggleBtn('#s8-play-btn', s8Auto); return; }
+    });
+
+    // Keyboard & Touch Swipe Controls
+    window.addEventListener('keydown', (e) => {
+      const isInteractive = e.target && ['BUTTON', 'A', 'INPUT', 'SELECT', 'TEXTAREA'].includes(e.target.tagName);
+      if (cur === 0 && (e.key === 'Enter' || e.key === ' ') && !isInteractive) {
+        e.preventDefault(); go(1); return;
+      }
+      if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); go(cur + 1); }
+      else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); go(cur - 1); }
+      else if (e.key === 'Home') { e.preventDefault(); go(0); }
+      else if (e.key === 'End') { e.preventDefault(); go(total - 1); }
+      else if ((e.key === 'f' || e.key === 'F') && !isInteractive && fsB) { fsB.click(); }
+    });
+
+    let sx = 0, sy = 0;
+    window.addEventListener('touchstart', (e) => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+    window.addEventListener('touchend', (e) => {
+      const dx = e.changedTouches[0].clientX - sx;
+      const dy = e.changedTouches[0].clientY - sy;
+      if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.2) go(cur + (dx < 0 ? 1 : -1));
+    }, { passive: true });
+    if (window.parent !== window) {
+      let wallCooldown = 0;
+      function hitWall() {
+        const now = Date.now(); if (now - wallCooldown < 500) return; wallCooldown = now;
+        if (document.fullscreenElement) { try { document.exitFullscreen().catch(() => {}); } catch (_) {} }
+        window.parent.postMessage({ type: 'texplus:open-sidebar' }, '*');
+      }
+      window.addEventListener('mousemove', e => { if (e.clientX <= 10) hitWall(); }, { passive: true });
+      window.addEventListener('touchstart', e => { if (e.touches && e.touches[0] && e.touches[0].clientX <= 14) hitWall(); }, { passive: true });
+    }
+    reportState();
+  } catch (_) {}
+})();
+</script>
+<style>#bottom-nav,.bottom-nav{display:none!important}#deck{padding-bottom:54px!important}</style>
+</body>
+</html>
