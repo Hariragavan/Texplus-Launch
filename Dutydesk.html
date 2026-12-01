@@ -1,0 +1,2026 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DutyDesk – Unified Workforce Gate Control, Leave &amp; HR Analytics (18 Pages)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700;800&family=Manrope:wght@700;800&family=Noto+Sans+Devanagari:wght@500;700&family=Noto+Sans+Oriya:wght@500;700&family=Noto+Sans+Tamil:wght@500;700&family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Poppins:wght@600;700;800&family=Roboto:wght@500;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light;
+  --ink:#0F172A;
+  --ink-2:#1E293B;
+  --mut:#475569;
+  --line:#E2E8F0;
+  --blue:#2563EB;
+  --indigo:#4338CA;
+  --teal:#0D9488;
+  --emerald:#059669;
+  --amber:#D97706;
+  --red:#DC2626;
+  --violet:#7C3AED;
+  --font-head:'Outfit','Inter',system-ui,sans-serif;
+  --font-body:'Inter','Noto Sans Tamil','Noto Sans Devanagari','Noto Sans Oriya',system-ui,sans-serif;
+  --font-mono:'JetBrains Mono',monospace;
+  box-sizing:border-box;
+}
+*{box-sizing:border-box;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:geometricPrecision}
+html,body{
+  height:100%;width:100%;margin:0;padding:0;overflow:hidden;
+  background:#F8FAFC;
+  font-family:var(--font-body);
+  color:var(--ink);
+  transition:background .85s cubic-bezier(.22,1,.36,1);
+}
+.head{font-family:var(--font-head);letter-spacing:-.026em}
+.mono{font-family:var(--font-mono);font-variant-numeric:tabular-nums}
+
+#fit{position:fixed;inset:0;overflow:hidden;z-index:1}
+#frame{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;shape-rendering:geometricPrecision}
+
+#grid-bg{
+  position:absolute;inset:0;pointer-events:none;z-index:0;opacity:.6;
+  background-image:
+    linear-gradient(to right, rgba(13,148,136,.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(37,99,235,.06) 1px, transparent 1px);
+  background-size:44px 44px;
+}
+.orb{position:absolute;border-radius:50%;filter:blur(85px);pointer-events:none;z-index:0;opacity:.55;transition:all .9s ease}
+
+.scene{
+  position:absolute;inset:0;opacity:0;visibility:hidden;
+  transform:translateY(12px) scale(.992);
+  transition:opacity .55s cubic-bezier(.22,1,.36,1),transform .6s cubic-bezier(.22,1,.36,1);
+  z-index:1;
+}
+.scene.on{opacity:1;visibility:visible;transform:none}
+.x{position:absolute}
+.a{opacity:0}
+.on .a{animation:var(--an,fu) var(--du,.65s) cubic-bezier(.16,1,.3,1) var(--d,0s) both}
+.paused *{animation-play-state:paused!important}
+
+@keyframes fu{from{opacity:0;transform:translateY(42px)}to{opacity:1;transform:none}}
+@keyframes fl{from{opacity:0;transform:translateX(-90px)}to{opacity:1;transform:none}}
+@keyframes fr{from{opacity:0;transform:translateX(90px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{opacity:0;transform:scale(.35)}72%{opacity:1;transform:scale(1.06)}100%{opacity:1;transform:scale(1)}}
+@keyframes fd{from{opacity:0}to{opacity:1}}
+@keyframes gx{from{opacity:1;transform:scaleX(0)}to{opacity:1;transform:scaleX(1)}}
+@keyframes ty{from{opacity:1;width:0}to{opacity:1;width:var(--w)}}
+@keyframes dr{to{stroke-dashoffset:0}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes stamp{0%{opacity:0;transform:scale(2.6) rotate(-16deg)}65%{opacity:1;transform:scale(.94) rotate(-6deg)}100%{opacity:1;transform:scale(1) rotate(-6deg)}}
+@keyframes laserScan{0%,100%{top:18px;opacity:.95}50%{top:230px;opacity:1}}
+@keyframes pulseRing{0%{transform:scale(.82);opacity:.85}100%{transform:scale(1.55);opacity:0}}
+@keyframes cf{0%{transform:translateY(-20px) rotate(0);opacity:0}20%{opacity:1}100%{transform:translateY(640px) rotate(540deg);opacity:0}}
+@keyframes drawPath{to{stroke-dashoffset:0}}
+@keyframes wavePulse{0%,100%{transform:scaleY(.35)}50%{transform:scaleY(1)}}
+
+.on .loop{animation:bob 2.3s ease-in-out infinite}
+.on .bl{animation:blink 1.1s infinite}
+.on .sp{animation:spin 6s linear infinite}
+.on .sp-slow{animation:spin 24s linear infinite}
+.on .ty{animation:ty var(--t,1s) steps(var(--n,12)) var(--d) both}
+.ty{overflow:hidden;white-space:nowrap;width:0;display:block}
+.on .st{animation:stamp .5s var(--d) both}
+.on .laser{animation:laserScan 2.2s ease-in-out infinite}
+.on .pring{animation:pulseRing 2s cubic-bezier(.16,1,.3,1) infinite}
+
+.cd{
+  background:rgba(255,255,255,.97);
+  border:1px solid rgba(15,23,42,.10);
+  border-radius:28px;
+  box-shadow:0 24px 60px rgba(15,23,42,.08),0 2px 8px rgba(15,23,42,.03);
+}
+.ch{
+  display:inline-flex;align-items:center;gap:8px;
+  background:linear-gradient(180deg,#F8FAFC,#EFF6FF);
+  border:1px solid rgba(37,99,235,.22);color:#1E40AF;
+  border-radius:14px;padding:10px 20px;font-weight:700;font-size:21px;
+  box-shadow:0 4px 12px rgba(37,99,235,.07);
+}
+.ch.r{background:linear-gradient(180deg,#FFF5F5,#FEE2E2);border-color:#FCA5A5;color:#991B1B}
+.ch.g{background:linear-gradient(180deg,#F0FDF4,#DCFCE7);border-color:#86EFAC;color:#065F46}
+.ch.a{background:linear-gradient(180deg,#FFFBEB,#FEF3C7);border-color:#FCD34D;color:#92400E}
+.ch.w{background:#fff;border-color:#E2E8F0;color:#1E293B;box-shadow:none}
+
+.big{
+  font-family:var(--font-head);font-size:66px;font-weight:800;letter-spacing:-.03em;line-height:1.06;
+  background:linear-gradient(100deg,#0F172A 10%,#0D9488 54%,#2563EB 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.mid{font-family:var(--font-head);font-size:35px;font-weight:700;letter-spacing:-.02em;color:var(--ink)}
+
+.hud-left{
+  position:absolute;left:36px;top:24px;z-index:7;
+  display:flex;align-items:center;gap:12px;
+  background:rgba(255,255,255,.95);backdrop-filter:blur(12px);
+  border:1px solid rgba(15,23,42,.09);
+  padding:9px 22px 9px 10px;border-radius:99px;
+  box-shadow:0 10px 28px rgba(15,23,42,.07);
+}
+.act-pill{
+  font-family:var(--font-mono);font-size:13px;font-weight:800;letter-spacing:.06em;
+  padding:5px 13px;border-radius:99px;text-transform:uppercase;
+}
+.act-1 .act-pill{background:#FEF2F2;color:#B91C1C;border:1px solid #FECACA}
+.act-2 .act-pill{background:#F0FDFA;color:#0F766E;border:1px solid #99F6E4}
+.act-3 .act-pill{background:#FFFBEB;color:#B45309;border:1px solid #FDE68A}
+.act-4 .act-pill{background:#EFF6FF;color:#1D4ED8;border:1px solid #BFDBFE}
+.scene-name{font-weight:700;font-size:20px;color:var(--ink)}
+
+.brand{
+  position:absolute;right:36px;top:22px;display:flex;gap:11px;align-items:center;
+  font-family:var(--font-head);font-weight:800;font-size:24px;z-index:7;
+  background:rgba(255,255,255,.95);backdrop-filter:blur(12px);
+  border:1px solid rgba(15,23,42,.09);
+  padding:7px 22px 7px 9px;border-radius:99px;
+  box-shadow:0 10px 28px rgba(15,23,42,.07);color:var(--ink);
+}
+.brand i{
+  width:38px;height:38px;border-radius:11px;
+  background:linear-gradient(135deg,#0D9488,#2563EB);
+  color:#fff;display:grid;place-items:center;font-style:normal;font-size:18px;font-weight:800;
+}
+
+#cap{
+  position:absolute;left:160px;right:160px;bottom:68px;min-height:106px;
+  display:flex;align-items:center;justify-content:center;text-align:center;
+  font-size:36px;font-weight:600;line-height:1.34;color:var(--ink);
+  background:rgba(255,255,255,.96);backdrop-filter:blur(16px);
+  border:1px solid rgba(15,23,42,.09);
+  border-radius:26px;padding:18px 38px;
+  box-shadow:0 18px 46px rgba(15,23,42,.12);
+  z-index:8;transition:opacity .28s ease,transform .28s ease;
+}
+#cap.h{opacity:0;transform:translateY(6px)}
+
+.rt{width:100%;border-collapse:collapse;font-size:17px;background:#fff;border-radius:16px;overflow:hidden;border:1px solid #E2E8F0}
+.rt th{text-align:left;padding:11px 13px;color:#475569;font-size:12.5px;letter-spacing:.05em;background:#F8FAFC;border-bottom:1px solid #E2E8F0;font-weight:800;text-transform:uppercase;white-space:nowrap}
+.rt td{padding:10px 13px;border-bottom:1px solid #EEF2F7;font-weight:600;white-space:nowrap;color:var(--ink-2)}
+.rt tr:nth-child(even) td{background:#FAFBFE}
+.pl{padding:4px 12px;border-radius:99px;font-size:13.5px;font-weight:800;display:inline-flex;align-items:center;gap:6px}
+.pl.ok{background:#DCFCE7;color:#166534}.pl.lt{background:#FEF3C7;color:#92400E}.pl.sb{background:#FEE2E2;color:#991B1B}.pl.bl{background:#DBEAFE;color:#1E40AF}.pl.gy{background:#F1F5F9;color:#475569;border:1px solid #CBD5E1}.pl.or{background:#FFEDD5;color:#9A3412}
+
+.ws-bar{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:13px 28px;background:#FFFFFF;border-bottom:1px solid #E2E8F0;
+}
+.ws-tabs{display:flex;gap:10px;padding:12px 28px 0;background:#F8FAFC;flex-wrap:wrap}
+.ws-tab{
+  padding:8px 16px;border-radius:99px;font-size:14.5px;font-weight:700;
+  background:#FFFFFF;border:1px solid #E2E8F0;color:var(--mut);
+  display:inline-flex;align-items:center;gap:7px;cursor:pointer;transition:all .15s;
+}
+.ws-tab:hover{border-color:#0284C7;color:#0F172A}
+.ws-tab.act{background:#0F172A;color:#fff;border-color:#0F172A;box-shadow:0 6px 16px rgba(15,23,42,.20)}
+
+.hub-tile{cursor:pointer;transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
+.hub-tile:hover{transform:translateY(-5px);box-shadow:0 28px 66px rgba(37,99,235,.16);border-color:rgba(37,99,235,.35)}
+
+.ctl{
+  position:fixed;left:50%;bottom:calc(10px + env(safe-area-inset-bottom,0px));
+  transform:translateX(-50%);z-index:25;
+  display:flex;gap:6px;align-items:center;
+  background:rgba(255,255,255,.96);backdrop-filter:blur(18px);
+  border:1px solid rgba(15,23,42,.13);
+  padding:7px 14px;border-radius:99px;
+  box-shadow:0 16px 40px rgba(15,23,42,.15);
+  transition:opacity .4s ease,transform .4s ease;
+  max-width:98vw;
+}
+.ctl.idle{opacity:0;transform:translate(-50%,12px);pointer-events:none}
+.ctl button{
+  background:none;border:0;color:var(--ink);font-size:16px;cursor:pointer;
+  padding:6px 10px;border-radius:99px;display:inline-flex;align-items:center;justify-content:center;
+  transition:background .2s,transform .15s,color .2s;white-space:nowrap;
+}
+.ctl button:hover{background:#F1F5F9}
+.ctl-pill{
+  font-family:var(--font-mono);font-size:12.5px;font-weight:800;
+  padding:6px 12px!important;border:1px solid #E2E8F0!important;
+  background:#F8FAFC!important;color:var(--ink-2)!important;gap:5px;
+}
+.ctl-pill.loop-on{background:#ECFDF5!important;border-color:#6EE7B7!important;color:#065F46!important}
+#bmenu{
+  font-family:var(--font-head);font-size:13.5px;font-weight:700;
+  padding:6px 14px;background:#EFF6FF;color:#1D4ED8;gap:6px;
+}
+#segs{display:flex;gap:4px;width:min(24vw,350px);padding:5px 0}
+#segs i{flex:1;height:8px;border-radius:99px;background:#E2E8F0;overflow:hidden;cursor:pointer;transition:transform .15s}
+#segs i:hover{transform:scaleY(1.5)}
+#segs b{display:block;height:100%;width:0;background:linear-gradient(90deg,#0D9488,#2563EB);border-radius:99px}
+#sn{font-family:var(--font-mono);color:var(--mut);font-size:12.5px;font-weight:700;min-width:54px;text-align:center}
+
+.pop-panel{
+  position:fixed;bottom:calc(66px + env(safe-area-inset-bottom,0px));left:50%;
+  transform:translateX(-50%) translateY(10px);
+  background:rgba(255,255,255,.98);backdrop-filter:blur(22px);
+  border:1px solid rgba(15,23,42,.12);border-radius:22px;
+  padding:15px 18px;z-index:27;
+  box-shadow:0 24px 60px rgba(15,23,42,.20);
+  opacity:0;visibility:hidden;transition:opacity .2s ease,transform .2s ease;
+  display:flex;flex-direction:column;gap:10px;min-width:350px;max-width:94vw;
+}
+.pop-panel.open{opacity:1;visibility:visible;transform:translateX(-50%) translateY(0)}
+.font-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.f-btn{text-align:left;padding:10px 14px;border-radius:14px;border:1px solid #E2E8F0;background:#F8FAFC;cursor:pointer;color:var(--ink)}
+.f-btn.act{background:#0F172A;color:#fff;border-color:#0F172A}
+.f-btn b{display:block;font-size:14.5px}.f-btn small{font-size:12px;opacity:.78}
+
+#osd{
+  position:fixed;top:92px;left:50%;transform:translateX(-50%) scale(.94);
+  background:rgba(15,23,42,.90);backdrop-filter:blur(14px);
+  color:#fff;padding:12px 26px;border-radius:99px;
+  font-family:var(--font-mono);font-size:17px;font-weight:800;letter-spacing:.03em;
+  box-shadow:0 16px 40px rgba(15,23,42,.26);border:1px solid rgba(255,255,255,.16);
+  z-index:29;opacity:0;pointer-events:none;transition:opacity .22s ease,transform .22s ease;
+}
+#osd.show{opacity:1;transform:translateX(-50%) scale(1)}
+
+#end-overlay{
+  position:fixed;inset:0;z-index:24;background:rgba(248,250,252,.82);backdrop-filter:blur(12px);
+  display:none;align-items:center;justify-content:center;padding:24px;
+}
+#end-overlay.open{display:flex}
+.end-card{
+  background:#fff;border:1px solid rgba(15,23,42,.10);border-radius:32px;
+  padding:40px 48px;text-align:center;max-width:600px;width:100%;
+  box-shadow:0 32px 84px rgba(15,23,42,.18);
+}
+
+#drawer{
+  position:fixed;left:50%;bottom:calc(66px + env(safe-area-inset-bottom,0px));
+  transform:translateX(-50%) translateY(14px);
+  width:min(94vw,980px);max-height:70vh;overflow-y:auto;
+  background:rgba(255,255,255,.98);backdrop-filter:blur(22px);
+  border:1px solid rgba(15,23,42,.12);border-radius:26px;
+  padding:20px;z-index:26;
+  box-shadow:0 28px 72px rgba(15,23,42,.20);
+  opacity:0;visibility:hidden;transition:opacity .25s ease,transform .25s ease;
+}
+#drawer.open{opacity:1;visibility:visible;transform:translateX(-50%) translateY(0)}
+.act-group-title{font-family:var(--font-mono);font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--mut);text-transform:uppercase;margin:8px 0 8px 4px}
+.act-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px;margin-bottom:14px}
+.ditem{
+  text-align:left;background:#F8FAFC;border:1px solid #E2E8F0;
+  color:var(--ink-2);border-radius:14px;padding:10px 14px;cursor:pointer;
+  font-family:var(--font-body);font-size:14px;font-weight:600;display:flex;gap:10px;align-items:flex-start;
+}
+.ditem.act{background:#F0FDFA;border-color:#0D9488;color:#0F766E;font-weight:700}
+.ditem span{font-family:var(--font-mono);color:#0D9488;font-weight:800}
+
+#modal{
+  position:fixed;inset:0;z-index:28;background:rgba(15,23,42,.42);backdrop-filter:blur(10px);
+  display:none;align-items:center;justify-content:center;padding:24px;
+}
+#modal.open{display:flex}
+.modal-card{
+  background:#fff;border-radius:28px;max-width:1060px;width:100%;padding:30px 34px;
+  box-shadow:0 32px 80px rgba(15,23,42,.24);border:1px solid rgba(15,23,42,.08);
+}
+
+#start{
+  position:fixed;inset:0;z-index:30;
+  background:
+    radial-gradient(1040px 700px at 12% 16%,rgba(13,148,136,.16),transparent 62%),
+    radial-gradient(940px 660px at 88% 84%,rgba(37,99,235,.16),transparent 62%),
+    linear-gradient(135deg,#FFFFFF 0%,#F8FAFC 52%,#F0FDFA 100%);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:24px;overflow-y:auto;
+}
+.hero-threads{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.5}
+.hero-threads path{stroke-dasharray:1600;stroke-dashoffset:1600;animation:drawPath 2.6s cubic-bezier(.22,1,.36,1) forwards}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:12px;
+  background:rgba(255,255,255,.95);border:1px solid rgba(13,148,136,.28);
+  padding:10px 24px 10px 12px;border-radius:99px;
+  box-shadow:0 12px 32px rgba(15,23,42,.07);margin-bottom:14px;position:relative;z-index:1;
+}
+.hero-badge i{
+  width:44px;height:44px;border-radius:13px;
+  background:linear-gradient(135deg,#0D9488,#2563EB);
+  color:#fff;display:grid;place-items:center;font-style:normal;
+  font-family:var(--font-head);font-weight:800;font-size:20px;
+}
+.hero-badge span{font-family:var(--font-mono);font-size:13.5px;font-weight:800;color:#0F766E;letter-spacing:.05em}
+#start h1{
+  font-family:var(--font-head);
+  font-size:clamp(46px,7vw,92px);margin:0;letter-spacing:-.04em;line-height:1.03;
+  background:linear-gradient(105deg,#0F172A 10%,#0D9488 54%,#2563EB 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  position:relative;z-index:1;
+}
+#start p{
+  font-size:clamp(17px,2vw,25px);color:var(--mut);font-weight:600;
+  margin:12px 0 18px;max-width:840px;position:relative;z-index:1;
+}
+.start-opts{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px;margin-bottom:16px;position:relative;z-index:1;max-width:1160px}
+.opt-group{display:inline-flex;flex-wrap:wrap;align-items:center;gap:5px;background:rgba(255,255,255,.95);border:1px solid #E2E8F0;padding:6px 8px;border-radius:99px;box-shadow:0 8px 22px rgba(15,23,42,.05)}
+.opt-group span{font-family:var(--font-mono);font-size:11.5px;font-weight:800;color:var(--mut);padding:0 8px;text-transform:uppercase;letter-spacing:.05em}
+.opt-chip{border:0;background:transparent;border-radius:99px;padding:6px 13px;font-family:var(--font-mono);font-size:13px;font-weight:800;color:var(--ink-2);cursor:pointer}
+.opt-chip.act{background:#0F172A;color:#fff}.opt-chip.act-loop{background:#0D9488;color:#fff}
+.act-pills{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:20px;position:relative;z-index:1}
+.act-pills button{background:rgba(255,255,255,.94);border:1px solid #E2E8F0;color:var(--ink-2);border-radius:99px;padding:9px 18px;font-family:var(--font-body);font-size:14.5px;font-weight:700;cursor:pointer;box-shadow:0 6px 18px rgba(15,23,42,.05)}
+.act-pills button:hover{border-color:#2563EB;background:#EFF6FF;color:#1D4ED8}
+#go{
+  font:800 clamp(18px,2.1vw,25px) var(--font-head);
+  background:linear-gradient(135deg,#0D9488,#2563EB);
+  color:#fff;border:0;border-radius:99px;padding:17px 54px;cursor:pointer;
+  box-shadow:0 18px 44px rgba(13,148,136,.30);
+  position:relative;z-index:1;
+}
+#start small{color:var(--mut);margin-top:14px;font-size:13.5px;font-weight:600;position:relative;z-index:1}
+</style>
+</head>
+<body>
+
+<div id="start">
+  <svg class="hero-threads" viewBox="0 0 1600 900" preserveAspectRatio="none">
+    <path d="M-40,210 C380,100 720,450 1640,170" fill="none" stroke="rgba(13,148,136,.35)" stroke-width="2.5"/>
+    <path d="M-40,690 C460,820 1040,330 1640,640" fill="none" stroke="rgba(37,99,235,.30)" stroke-width="2.5" style="animation-delay:.3s"/>
+    <path d="M-40,450 C560,280 980,680 1640,410" fill="none" stroke="rgba(245,158,11,.24)" stroke-width="2" style="animation-delay:.6s"/>
+  </svg>
+  <div class="hero-badge"><i>DD</i><span>FULL HD 1080P &middot; UNIFIED GATE CONTROL, LEAVE &amp; HR ANALYTICS OS</span></div>
+  <h1>DutyDesk</h1>
+  <p>Unified Staff Gate Control, Hierarchy Approvals, Visitor Security &amp; 4-Language Operator Leave Management</p>
+
+  <div class="start-opts">
+    <div class="opt-group" id="start-mode-grp">
+      <span>Playback</span>
+      <button class="opt-chip act" data-loop="0">1x Once</button>
+      <button class="opt-chip" data-loop="1">&#8734; Loop</button>
+    </div>
+    <div class="opt-group" id="start-font-grp">
+      <span>Font</span>
+      <button class="opt-chip act" data-fnt="0">1. Outfit</button>
+      <button class="opt-chip" data-fnt="1">2. Space</button>
+      <button class="opt-chip" data-fnt="2">3. Manrope</button>
+      <button class="opt-chip" data-fnt="3">4. Poppins</button>
+    </div>
+  </div>
+
+  <div class="act-pills">
+    <button data-jump="0">&#9888; Act I: The Problem (Pages 1–3)</button>
+    <button data-jump="3">&#9889; Act II: Gate Passes &amp; Visitors (Pages 4–8)</button>
+    <button data-jump="8">&#127981; Act III: 4-Language Operator Leave (Pages 9–12)</button>
+    <button data-jump="12">&#128202; Act IV: All Staff &amp; Leave Reports (Pages 13–18)</button>
+  </div>
+  <button id="go">&#9654;&nbsp; Start 18-Page DutyDesk Presentation</button>
+  <small>Space = play / pause &nbsp;&middot;&nbsp; &larr; &rarr; = pages &nbsp;&middot;&nbsp; T = font &nbsp;&middot;&nbsp; L = loop &nbsp;&middot;&nbsp; F = full screen</small>
+</div>
+
+<div id="fit">
+  <div id="frame">
+    <div id="grid-bg"></div>
+    <div id="orb1" class="orb" style="width:700px;height:700px;left:-140px;top:-140px;background:rgba(13,148,136,.22)"></div>
+    <div id="orb2" class="orb" style="width:640px;height:640px;right:-120px;bottom:-120px;background:rgba(37,99,235,.20)"></div>
+
+    <div class="hud-left" id="hud">
+      <span class="act-pill" id="actpill">ACT I</span>
+      <span class="scene-name" id="tag"></span>
+    </div>
+    <div class="brand"><i>DD</i>DutyDesk</div>
+    <div id="scenes"></div>
+    <div id="cap">
+      <span id="cap-txt"></span>
+    </div>
+  </div>
+</div>
+
+<div id="drawer" aria-label="Story chapters"></div>
+
+<div id="font-pop" class="pop-panel" aria-label="Typography switcher">
+  <div style="display:flex;justify-content:space-between;align-items:center">
+    <span class="mono" style="font-size:12px;font-weight:800;color:var(--mut);letter-spacing:.06em;text-transform:uppercase">Live Typography Switcher (T)</span>
+    <span id="fn-tag" class="mono" style="font-size:12.5px;font-weight:800;color:#0D9488">Outfit + Inter</span>
+  </div>
+  <div class="font-grid">
+    <button class="f-btn act" data-fnt="0" style="font-family:'Outfit',sans-serif"><b>1. Outfit + Inter</b><small>Modern Executive SaaS</small></button>
+    <button class="f-btn" data-fnt="1" style="font-family:'Space Grotesk',sans-serif"><b>2. Space Grotesk + DM Sans</b><small>Tech &amp; Industrial Precision</small></button>
+    <button class="f-btn" data-fnt="2" style="font-family:'Manrope',sans-serif"><b>3. Manrope + Jakarta</b><small>Corporate Boardroom Look</small></button>
+    <button class="f-btn" data-fnt="3" style="font-family:'Poppins',sans-serif"><b>4. Poppins + Roboto</b><small>Bold High-Contrast TV</small></button>
+  </div>
+</div>
+
+<div id="osd" role="status" aria-live="polite"></div>
+
+<div id="end-overlay">
+  <div class="end-card">
+    <div style="width:76px;height:76px;border-radius:22px;background:linear-gradient(135deg,#0D9488,#2563EB);color:#fff;display:grid;place-items:center;font-family:var(--font-head);font-size:32px;font-weight:800;margin:0 auto 16px;box-shadow:0 16px 36px rgba(13,148,136,.28)">DD</div>
+    <h2 class="head" style="font-size:36px;margin:0 0 8px">DutyDesk Presentation Complete</h2>
+    <p style="color:var(--mut);font-size:18px;font-weight:600;margin:0 0 26px">All 18 pages of DutyDesk (Gate Control, Staff Reports &amp; Operator Leave Reports) completed.</p>
+    <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap">
+      <button id="btn-replay" style="font:800 18px var(--font-head);background:linear-gradient(135deg,#0D9488,#2563EB);color:#fff;border:0;border-radius:99px;padding:15px 34px;cursor:pointer;box-shadow:0 14px 32px rgba(13,148,136,.24)">&#8635; Replay Presentation</button>
+      <button id="btn-loop-start" style="font:800 18px var(--font-head);background:#F0FDFA;color:#0F766E;border:1px solid #99F6E4;border-radius:99px;padding:15px 28px;cursor:pointer">&#8734; Switch to Continuous Loop</button>
+    </div>
+  </div>
+</div>
+
+<div id="modal">
+  <div class="modal-card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+      <b id="mtitle" class="head" style="font-size:28px">DutyDesk Module &amp; Report Preview</b>
+      <button id="mclose" style="border:0;background:#F1F5F9;border-radius:99px;padding:7px 16px;font-weight:800;cursor:pointer;color:var(--ink)">&#10005; Close</button>
+    </div>
+    <div id="mbody" style="font-size:18px;color:#334155;line-height:1.5"></div>
+  </div>
+</div>
+
+<div class="ctl" id="ctl">
+  <button id="bp" aria-label="Previous page" title="Previous page">&#9198;</button>
+  <button id="bt" aria-label="Play or pause" title="Play / Pause (Space)">&#10074;&#10074;</button>
+  <button id="bn" aria-label="Next page" title="Next page">&#9197;</button>
+  <div id="segs"></div>
+  <span id="sn"></span>
+  <button id="bloop" class="ctl-pill" aria-label="Loop mode" title="Toggle Play Once / Continuous Loop (L)">1x Once</button>
+  <button id="bfont" class="ctl-pill" aria-label="Font switcher" title="Switch Typography (T)">Aa Font</button>
+  <button id="bmenu" aria-label="Story map" title="Jump to any page">&#9776; 18 Pages</button>
+  <button id="bf" aria-label="Full screen" title="Full screen (F)">&#9974;</button>
+</div>
+
+<script>
+(function(){
+const $=id=>document.getElementById(id),
+      cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),
+      fmt=n=>n.toLocaleString("en-US");
+const E=(c,s,h="")=>`<div class="${c}" style="${s}">${h}</div>`;
+const A=(an,d,du)=>`--an:${an};--d:${d}s${du?`;--du:${du}s`:""}`;
+const CNT=(to,d,t,pre="",suf="")=>`<b class="cnt" data-to="${to}" data-d="${d}" data-t="${t}" data-p="${pre}" data-s="${suf}">0</b>`;
+const BG=(a,b)=>`radial-gradient(1080px 720px at 10% 8%,${a},transparent 62%),radial-gradient(960px 680px at 92% 92%,${b},transparent 62%),linear-gradient(135deg,#FFFFFF,#F8FAFC)`;
+
+const QR_SVG=(size=170,color="#0F172A")=>`<svg viewBox="0 0 100 100" width="${size}" height="${size}" style="display:block">
+  <rect width="100" height="100" rx="8" fill="#FFFFFF"/>
+  <path d="M10,10 h26 v26 h-26 z M15,15 v16 h16 v-16 z M19,19 h8 v8 h-8 z
+           M64,10 h26 v26 h-26 z M69,15 v16 h16 v-16 z M73,19 h8 v8 h-8 z
+           M10,64 h26 v26 h-26 z M15,69 v16 h16 v-16 z M19,73 h8 v8 h-8 z
+           M42,12 h6 v6 h-6 z M52,18 h6 v12 h-6 z M42,26 h6 v10 h-6 z
+           M12,42 h12 v6 h-12 z M30,42 h14 v6 h-14 z M50,42 h8 v14 h-8 z M64,44 h10 v6 h-10 z M80,42 h10 v12 h-10 z
+           M18,52 h18 v6 h-18 z M42,54 h6 v12 h-6 z M64,56 h12 v8 h-12 z M82,60 h8 v14 h-8 z
+           M42,72 h14 v6 h-14 z M62,70 h8 v20 h-8 z M74,78 h16 v12 h-16 z M44,84 h12 v6 h-12 z" fill="${color}"/>
+</svg>`;
+
+const OPERATORS=[
+  {id:"OP1001",no:"EMP001",name:"Murugan K",grade:"A",dept:"Stitching Line 1",phone:"98431 22014",apps:8,days:14,sun:0,mon:5,tue:2,wed:1,thu:1,fri:3,sat:2,
+   history:[
+     {from:"2026-11-23",to:"2026-11-26",type:"Multi-Day",days:4,reason:"சொந்த ஊர் திருவிழா (Village festival)",voice:"0:11",status:"Applied"},
+     {from:"2026-11-16",to:"2026-11-16",type:"Single Day",days:1,reason:"மருத்துவமனை பரிசோதனை (Hospital checkup)",voice:"0:08",status:"Applied"},
+     {from:"2026-11-09",to:"2026-11-10",type:"Multi-Day",days:2,reason:"குடும்ப விசேஷம் (Family function)",voice:"0:14",status:"Applied"}
+   ]},
+  {id:"OP1014",no:"EMP014",name:"Suresh Babu",grade:"B",dept:"Cutting Floor",phone:"98432 44109",apps:6,days:11,sun:0,mon:2,tue:1,wed:1,thu:1,fri:4,sat:2,
+   history:[{from:"2026-11-20",to:"2026-11-22",type:"Multi-Day",days:3,reason:"Sister marriage function",voice:"0:12",status:"Applied"}]},
+  {id:"OP1008",no:"EMP008",name:"Ramesh",grade:"A",dept:"Production",phone:"98430 11902",apps:5,days:9,sun:0,mon:5,tue:1,wed:0,thu:1,fri:1,sat:1,
+   history:[{from:"2026-11-23",to:"2026-11-24",type:"Multi-Day",days:2,reason:"Parent hospital visit",voice:"0:10",status:"Applied"}]},
+  {id:"OP1029",no:"EMP029",name:"Deepak Das",grade:"B",dept:"Finishing & Ironing",phone:"97891 55320",apps:4,days:8,sun:0,mon:1,tue:4,wed:1,thu:0,fri:1,sat:1,
+   history:[{from:"2026-11-17",to:"2026-11-20",type:"Multi-Day",days:4,reason:"ଘର କାମ ପାଇଁ ଛୁଟି (Home repair)",voice:"0:15",status:"Applied"}]},
+  {id:"OP1042",no:"EMP042",name:"Lakshmi Devi",grade:"A",dept:"Quality Check",phone:"98435 77812",apps:4,days:7,sun:0,mon:1,tue:1,wed:1,thu:1,fri:2,sat:1,
+   history:[{from:"2026-11-18",to:"2026-11-20",type:"Multi-Day",days:3,reason:"बच्चे की स्कूल मीटिंग (School meeting)",voice:"0:11",status:"Applied"}]}
+];
+
+const STREAKS=[
+  {name:"Murugan K",id:"OP1001",grade:"A",dept:"Stitching Line 1",period:"23 Nov – 26 Nov 2026",len:4,reason:"சொந்த ஊர் திருவிழா (Village festival)"},
+  {name:"Deepak Das",id:"OP1029",grade:"B",dept:"Finishing & Ironing",period:"17 Nov – 20 Nov 2026",len:4,reason:"ଘର କାମ ପାଇଁ ଛୁଟି (Home repair)"},
+  {name:"Suresh Babu",id:"OP1014",grade:"B",dept:"Cutting Floor",period:"20 Nov – 22 Nov 2026",len:3,reason:"Sister marriage function"},
+  {name:"Lakshmi Devi",id:"OP1042",grade:"A",dept:"Quality Check",period:"18 Nov – 20 Nov 2026",len:3,reason:"बच्चे की स्कूल मीटिंग (School meeting)"}
+];
+
+const MONTHS=[
+  {m:"July 2026",apps:34,days:46,top:"Suresh Babu (4d)",pct:54},
+  {m:"August 2026",apps:41,days:58,top:"Murugan K (5d)",pct:68},
+  {m:"September 2026",apps:29,days:39,top:"Lakshmi Devi (3d)",pct:46},
+  {m:"October 2026",apps:52,days:74,top:"Murugan K (6d)",pct:87},
+  {m:"November 2026",apps:61,days:85,top:"Murugan K (7d)",pct:100}
+];
+
+function renderPatternReport(tab){
+  const tabs=[
+    ["each","&#128101; Each Operator Details"],
+    ["top","&#127942; Who Applied More Leaves"],
+    ["cont","&#128293; Continuous Leaves"],
+    ["month","&#128197; Per Month More Leaves"],
+    ["wknd","&#128338; Weekend (Fri &amp; Sat) Leaves"],
+    ["mon","&#9888; Always Mon / Always Tue"]
+  ];
+  let head=`<div style="display:flex;gap:8px;background:#fff;padding:7px;border-radius:16px;border:1.5px solid #E2E8F0;margin-bottom:14px;flex-wrap:wrap">
+    ${tabs.map(t=>`<button class="ws-tab${t[0]===tab?" act":""}" data-rtab="${t[0]}">${t[1]}</button>`).join("")}
+  </div>`;
+  if(tab==="each"){
+    const op=OPERATORS[0];
+    const dow=[["Sun",op.sun],["Mon",op.mon],["Tue",op.tue],["Wed",op.wed],["Thu",op.thu],["Fri",op.fri],["Sat",op.sat]];
+    return head+`
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:14px">
+        <div style="background:#fff;border:1px solid #E2E8F0;border-radius:16px;padding:14px 18px"><div style="font-size:12px;font-weight:800;color:#64748B">OPERATOR</div><div class="head" style="font-size:24px;font-weight:800;margin-top:4px">${op.name} (${op.id})</div></div>
+        <div style="background:#fff;border:1px solid #E2E8F0;border-radius:16px;padding:14px 18px"><div style="font-size:12px;font-weight:800;color:#64748B">TOTAL APPLICATIONS</div><div class="mono" style="font-size:28px;font-weight:800;color:#2563EB;margin-top:2px">${op.apps} Requests</div></div>
+        <div style="background:#fff;border:1px solid #E2E8F0;border-radius:16px;padding:14px 18px"><div style="font-size:12px;font-weight:800;color:#64748B">TOTAL DAYS ON LEAVE</div><div class="mono" style="font-size:28px;font-weight:800;color:#059669;margin-top:2px">${op.days} Days</div></div>
+      </div>
+      <div style="background:#fff;border:1px solid #E2E8F0;border-radius:16px;padding:14px 18px;margin-bottom:14px">
+        <div style="font-weight:800;font-size:15.5px;margin-bottom:8px">Day-of-Week Leave Breakdown</div>
+        <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:10px">
+          ${dow.map(d=>`<div style="text-align:center;padding:8px;border-radius:12px;border:1.5px solid ${d[1]>=4?"#FCA5A5":d[1]>=2?"#7DD3FC":"#E2E8F0"};background:${d[1]>=4?"#FEF2F2":d[1]>=2?"#F0F9FF":"#F8FAFC"}"><div style="font-size:13px;font-weight:700;color:#475569">${d[0]}</div><div class="mono" style="font-size:22px;font-weight:800;color:${d[1]>=4?"#DC2626":"#0F172A"}">${d[1]}d</div></div>`).join("")}
+        </div>
+      </div>
+      <table class="rt"><thead><tr><th>Leave Date</th><th>End Date</th><th>Type</th><th>Days</th><th>Reason &amp; Voice Note</th><th>Status</th></tr></thead>
+      <tbody>${op.history.map(h=>`<tr><td class="mono">${h.from}</td><td class="mono">${h.to}</td><td>${h.type}</td><td class="mono" style="font-weight:800;color:#0284C7">${h.days}d</td><td>${h.reason} <span class="pl bl">&#128266; ${h.voice}</span></td><td><span class="pl ok">&#10003; ${h.status}</span></td></tr>`).join("")}</tbody></table>`;
+  }
+  if(tab==="top"){
+    return head+`<table class="rt"><thead><tr><th>Rank</th><th>Operator</th><th>Grade &amp; Emp No</th><th>Department</th><th>Total Days</th><th>Applications</th></tr></thead>
+    <tbody>${OPERATORS.map((o,i)=>`<tr><td><span class="pl ${i===0?"sb":i===1?"lt":"bl"}">#${i+1}</span></td><td><b>${o.name}</b> <span class="mono" style="color:#2563EB">(${o.id})</span></td><td><span class="pl ok">Grade ${o.grade}</span> <span class="mono">${o.no}</span></td><td>${o.dept}</td><td class="mono" style="font-size:19px;font-weight:800;color:#0284C7">${o.days} Days</td><td class="mono">${o.apps} apps</td></tr>`).join("")}</tbody></table>`;
+  }
+  if(tab==="cont"){
+    return head+`<table class="rt"><thead><tr><th>Operator</th><th>Grade &amp; Dept</th><th>Continuous Period</th><th>Streak Length</th><th>Reason</th><th>Status</th></tr></thead>
+    <tbody>${STREAKS.map(s=>`<tr><td><b>${s.name}</b> <span class="mono" style="color:#2563EB">(${s.id})</span></td><td><span class="pl ok">Grade ${s.grade}</span> ${s.dept}</td><td class="mono">${s.period}</td><td><span class="pl ${s.len>=4?"sb":"lt"}">&#128293; ${s.len} Consecutive Days</span></td><td>${s.reason}</td><td><span class="pl ok">Recorded</span></td></tr>`).join("")}</tbody></table>`;
+  }
+  if(tab==="month"){
+    return head+`<table class="rt"><thead><tr><th>Month</th><th>Total Applications</th><th>Total Leave Days</th><th>Highest Leave Operator</th><th>Volume Trend</th></tr></thead>
+    <tbody>${MONTHS.slice().reverse().map(m=>`<tr><td><b>${m.m}</b></td><td class="mono">${m.apps}</td><td class="mono" style="font-weight:800;color:#0284C7">${m.days} Days</td><td><span class="pl bl">${m.top}</span></td><td style="width:260px"><div style="height:10px;background:#F1F5F9;border-radius:99px;overflow:hidden"><div style="height:100%;width:${m.pct}%;background:linear-gradient(90deg,#0D9488,#2563EB)"></div></div></td></tr>`).join("")}</tbody></table>`;
+  }
+  if(tab==="wknd"){
+    return head+`<table class="rt"><thead><tr><th>Operator</th><th>Grade</th><th>Department</th><th>Friday Leaves</th><th>Saturday Leaves</th><th>Total Weekend Days</th></tr></thead>
+    <tbody>${OPERATORS.map(o=>`<tr><td><b>${o.name}</b> <span class="mono">(${o.id})</span></td><td><span class="pl ok">Grade ${o.grade}</span></td><td>${o.dept}</td><td class="mono" style="color:#2563EB;font-weight:800">${o.fri}</td><td class="mono" style="color:#0D9488;font-weight:800">${o.sat}</td><td><span class="pl sb">${o.fri+o.sat} Weekend Days</span></td></tr>`).join("")}</tbody></table>`;
+  }
+  return head+`<div style="display:grid;grid-template-columns:1fr 1fr;gap:18px">
+    <div style="background:#fff;border:1.5px solid #FECACA;border-radius:18px;padding:20px 24px">
+      <div class="head" style="font-size:21px;font-weight:800;color:#991B1B;margin-bottom:12px">&#9888; "Always Monday" Habitual Leave Pattern (&gt;40%)</div>
+      <div style="padding:14px;border-radius:12px;background:#FEF2F2;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center"><div><b>Murugan K (OP1001)</b><div style="font-size:14px;color:#64748B">Stitching Line 1 &middot; 5 of 8 leaves on Monday</div></div><span class="pl sb">62.5% Mon</span></div>
+      <div style="padding:14px;border-radius:12px;background:#FEF2F2;display:flex;justify-content:space-between;align-items:center"><div><b>Ramesh (EMP008)</b><div style="font-size:14px;color:#64748B">Production &middot; 3 of 5 leaves on Monday</div></div><span class="pl sb">60.0% Mon</span></div>
+    </div>
+    <div style="background:#fff;border:1.5px solid #93C5FD;border-radius:18px;padding:20px 24px">
+      <div class="head" style="font-size:21px;font-weight:800;color:#1E40AF;margin-bottom:12px">&#9888; "Always Tuesday" Habitual Leave Pattern (&gt;40%)</div>
+      <div style="padding:14px;border-radius:12px;background:#EFF6FF;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center"><div><b>Deepak Das (OP1029)</b><div style="font-size:14px;color:#64748B">Finishing &middot; 3 of 4 leaves on Tuesday</div></div><span class="pl bl">75.0% Tue</span></div>
+      <div style="padding:14px;border-radius:12px;background:#EFF6FF;display:flex;justify-content:space-between;align-items:center"><div><b>Karthik R (OP1053)</b><div style="font-size:14px;color:#64748B">Packing &middot; 2 of 4 leaves on Tuesday</div></div><span class="pl bl">50.0% Tue</span></div>
+    </div>
+  </div>`;
+}
+
+/* =========================================================================
+   18 MERGED DUTYDESK SCENES (STAFFFLOW + OPERATOR LEAVE + ALL REPORTS)
+   ========================================================================= */
+/* ---- HOST-WISE VISITOR REPORT (Page 17): data + renderer ---- */
+const HOST_NOW="19:40";
+const HOSTS=[
+  {name:"Sathish",ini:"SA",role:"Stitching Lead",dept:"Stitching Line 1",c1:"#2563EB",c2:"#0D9488",visits:[
+    {v:"Lalith Madhavan",org:"Thread Vendor",date:"01 Dec",in:"15:28",out:"19:11",n:1},
+    {v:"Mohan S",org:"Buyer QA Representative",date:"24 Nov",in:"11:00",out:"13:50",n:2},
+    {v:"Arun Prakash",org:"Machine Service Engineer",date:"28 Nov",in:"10:05",out:"12:20",n:1},
+    {v:"Karthik Raja",org:"Trims Supplier",date:"26 Nov",in:"14:40",out:"15:25",n:1},
+    {v:"Senthil Kumar",org:"Needle Supplier",date:"19 Nov",in:"16:10",out:"16:42",n:1},
+    {v:"Divya N",org:"Job Applicant",date:"21 Nov",in:"09:30",out:"10:00",n:1}]},
+  {name:"Managing Director",ini:"MD",role:"Management",dept:"MD Boardroom",c1:"#7C3AED",c2:"#2563EB",visits:[
+    {v:"Rajesh Kumar",org:"Zara Global Sourcing",date:"01 Dec",in:"10:30",out:"13:15",n:2},
+    {v:"Anita Verma",org:"Inditex Buying Office",date:"27 Nov",in:"11:00",out:"15:30",n:3},
+    {v:"David Miller",org:"H&M Sourcing",date:"22 Nov",in:"10:15",out:"12:45",n:2},
+    {v:"Vikram Shah",org:"Bank Relationship Manager",date:"25 Nov",in:"15:00",out:"15:50",n:1},
+    {v:"Suresh Nair",org:"Fabric Mill Owner",date:"20 Nov",in:"14:00",out:"14:40",n:1}]},
+  {name:"HR & Compliance",ini:"HR",role:"HR Department",dept:"HR Office",c1:"#0D9488",c2:"#059669",visits:[
+    {v:"Priya Sharma",org:"Sedex Compliance Auditor",date:"01 Dec",in:"14:15",out:"",n:1},
+    {v:"Meera Joseph",org:"Labour Dept Inspector",date:"28 Nov",in:"11:30",out:"14:30",n:2},
+    {v:"Lavanya P",org:"Interview Candidate",date:"21 Nov",in:"10:00",out:"11:10",n:1},
+    {v:"Dr. Karthikeyan",org:"Factory Medical Officer",date:"25 Nov",in:"15:00",out:"15:35",n:1},
+    {v:"Rohit Agarwal",org:"Insurance Agent",date:"23 Nov",in:"12:00",out:"12:25",n:1}]},
+  {name:"Kavitha",ini:"KA",role:"Merchandising Head",dept:"Merchandising",c1:"#D97706",c2:"#DC2626",visits:[
+    {v:"Emily Carter",org:"Gap Inc. Buyer",date:"30 Nov",in:"10:00",out:"13:30",n:2},
+    {v:"Naveen R",org:"Sample Pattern Vendor",date:"27 Nov",in:"15:00",out:"16:05",n:1},
+    {v:"Divakar M",org:"Courier Partner",date:"29 Nov",in:"12:10",out:"12:25",n:1},
+    {v:"Ganesh Babu",org:"Label & Packaging Vendor",date:"24 Nov",in:"11:20",out:"12:30",n:1}]}
+];
+HOSTS[0].hist={"Lalith Madhavan":[{date:"27 Nov",in:"14:00",out:"16:10"},{date:"23 Nov",in:"10:30",out:"11:45"},{date:"18 Nov",in:"13:00",out:"16:05"}]};
+HOSTS[1].hist={"Anita Verma":[{date:"19 Nov",in:"10:00",out:"12:30"},{date:"12 Nov",in:"14:00",out:"15:20"}]};
+HOSTS[2].hist={"Priya Sharma":[{date:"27 Nov",in:"10:00",out:"13:00"},{date:"20 Nov",in:"11:00",out:"12:30"}]};
+HOSTS[3].hist={"Emily Carter":[{date:"25 Nov",in:"10:30",out:"12:30"},{date:"18 Nov",in:"11:00",out:"12:00"}]};
+const hMin=t=>{const p=t.split(":");return +p[0]*60+ +p[1]};
+const hDur=m=>{const h=Math.floor(m/60),r=m%60;return h?`${h}h ${String(r).padStart(2,"0")}m`:`${r}m`};
+const h12=t=>{let p=t.split(":").map(Number);const ap=p[0]>=12?"pm":"am";const h=p[0]%12||12;return `${String(h).padStart(2,"0")}:${String(p[1]).padStart(2,"0")} ${ap}`};
+const hCls=d=>d>=180?"sb":d>=90?"lt":"ok";
+
+function renderHostReport(idx){
+  const H=HOSTS[idx];
+  const rows=H.visits.map(x=>{const live=!x.out;return {...x,live,d:hMin(live?HOST_NOW:x.out)-hMin(x.in)}}).sort((a,b)=>b.d-a.d);
+  const tot=rows.reduce((s,r)=>s+r.d,0),ppl=rows.reduce((s,r)=>s+r.n,0),avg=Math.round(tot/rows.length);
+  const top=rows[0],low=rows[rows.length-1],max=top.d;
+  const tv=Object.values(rows.reduce((o,r)=>{const all=[{date:r.date,in:r.in,out:r.out,live:r.live,d:r.d}].concat(((H.hist&&H.hist[r.v])||[]).map(x=>({date:x.date,in:x.in,out:x.out,live:false,d:hMin(x.out)-hMin(x.in)})));o[r.v]={r,all,tot:all.reduce((q,x)=>q+x.d,0)};return o},{})).sort((a,b)=>b.tot-a.tot);
+  const star=tv[0],sv=star.all.slice(0,4),smax=Math.max(...sv.map(x=>x.d)),slong=Math.max(...star.all.map(x=>x.d));
+  const longDay=star.all.find(x=>x.d===slong).date,ot=star.all.filter(x=>x.d>=180).length;
+  const tabs=HOSTS.map((h,i)=>`<span class="ws-tab${i===idx?" act":""}" data-htab="${i}">&#129489;&#8205;&#128188; ${h.name} <b class="mono" style="font-size:12.5px;opacity:.8">${h.visits.length}</b></span>`).join("");
+  const kpi=(lb,val,sub,col,bg)=>`<div style="background:#fff;border:1px solid #E2E8F0;border-radius:20px;padding:14px 20px;border-top:6px solid ${col}">
+      <div style="font-size:12px;font-weight:800;color:#64748B;letter-spacing:.05em">${lb}</div>
+      <div class="mono" style="font-size:30px;font-weight:800;color:${col};margin-top:4px;line-height:1.1">${val}</div>
+      <div style="font-size:14px;font-weight:600;color:var(--mut);margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${sub}</div></div>`;
+  const trs=rows.map((r,i)=>`<tr>
+      <td>${i===0?`<span class="pl lt" style="padding:3px 10px">&#127942; 1</span>`:`<span class="mono" style="color:#64748B;font-weight:800">&nbsp;${i+1}</span>`}</td>
+      <td><b>${r.v}</b> <span style="color:#64748B;font-weight:600;font-size:14.5px">&middot; ${r.org}${r.n>1?` &middot; ${r.n} persons`:""}</span></td>
+      <td class="mono">${r.date}</td><td class="mono">${h12(r.in)}</td>
+      <td class="mono">${r.live?`<span class="pl ok">&#9679; Inside</span>`:h12(r.out)}</td>
+      <td><span class="pl ${hCls(r.d)} mono" style="font-size:15px">${hDur(r.d)}${r.live?" &middot; LIVE":""}</span></td></tr>`).join("");
+  const bars=rows.map((r,i)=>{
+    const w=Math.max(4,Math.round(r.d/max*100));
+    const fill=i===0?"linear-gradient(90deg,#F59E0B,#DC2626)":r.d>=90?"linear-gradient(90deg,#FCD34D,#F59E0B)":"linear-gradient(90deg,#14B8A6,#2563EB)";
+    return `<div style="display:grid;grid-template-columns:130px 1fr 80px;gap:12px;align-items:center;height:35px">
+      <div style="font-size:15.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${r.v}</div>
+      <div style="background:#F1F5F9;border-radius:99px;height:20px;overflow:hidden"><div class="a" style="width:${w}%;height:100%;border-radius:99px;background:${fill};transform-origin:left;--an:gx;--d:${(.25+i*.12).toFixed(2)}s;--du:.85s"></div></div>
+      <div class="mono" style="font-size:15.5px;font-weight:800;text-align:right;color:${i===0?"#B91C1C":"#0F172A"}">${hDur(r.d)}</div></div>`}).join("");
+  return `
+  <div class="ws-bar">
+    <div style="display:flex;align-items:center;gap:12px">
+      <b class="head" style="font-size:24px">DutyDesk Workspace &middot; Host-wise Visitor Report</b>
+      <span class="pl ok">LIVE LOG</span>
+    </div>
+    <div style="display:flex;gap:10px">
+      <span class="ch w" style="font-size:15px;padding:7px 14px">Export Excel</span>
+      <span class="ch w" style="font-size:15px;padding:7px 14px">Print / Save PDF</span>
+    </div>
+  </div>
+  <div class="ws-tabs" style="padding:12px 28px 4px">${tabs}</div>
+  <div style="padding:12px 28px 0">
+    <div style="display:grid;grid-template-columns:600px 1fr;gap:16px;height:612px">
+      <div style="display:grid;grid-template-rows:206px 1fr;gap:14px;min-height:0">
+        <div style="background:#fff;border:1px solid #E2E8F0;border-radius:20px;padding:20px 26px;display:flex;gap:26px;align-items:center;border-left:8px solid ${H.c1};overflow:hidden">
+          <div style="position:relative;flex:none">
+            <div style="width:128px;height:128px;border-radius:34px;background:linear-gradient(135deg,${H.c1},${H.c2});color:#fff;display:grid;place-items:center;font-family:var(--font-head);font-weight:800;font-size:46px;box-shadow:0 14px 30px rgba(15,23,42,.18)">${H.ini}</div>
+            <span style="position:absolute;right:-4px;bottom:-4px;width:26px;height:26px;border-radius:50%;background:#10B981;border:4px solid #fff"></span>
+          </div>
+          <div style="min-width:0">
+            <div style="font-size:12.5px;font-weight:800;color:#64748B;letter-spacing:.06em">SELECTED HOST</div>
+            <div class="head" style="font-size:32px;font-weight:800;line-height:1.1;margin-top:3px">${H.name}</div>
+            <div style="font-size:16px;color:var(--mut);font-weight:600;margin-top:5px">${H.role}</div>
+            <div style="font-size:16px;color:var(--mut);font-weight:600">${H.dept}</div>
+            <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap"><span class="pl bl">${rows.length} visitors</span><span class="pl gy">Last visit: ${H.visits[0].date}</span></div>
+          </div>
+        </div>
+        <div style="background:#fff;border:1px solid #E2E8F0;border-radius:20px;padding:13px 22px;overflow:hidden;min-height:0;border-top:6px solid #DC2626">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:9px">
+            <b class="head" style="font-size:20px">&#9200; Overtime Meeting Visitor</b>
+            <span class="pl ${slong>=180?"sb":"lt"}">${slong>=180?"OVERTIME":"LONG STAYS"}</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:14px;margin-bottom:9px">
+            <div style="width:52px;height:52px;border-radius:16px;background:linear-gradient(135deg,#F59E0B,#DC2626);color:#fff;display:grid;place-items:center;font-family:var(--font-head);font-weight:800;font-size:20px;flex:none">${star.r.v.split(" ").map(w=>w[0]).join("").slice(0,2).toUpperCase()}</div>
+            <div style="min-width:0"><div class="head" style="font-size:22px;font-weight:800;line-height:1.15">${star.r.v}</div>
+              <div style="font-size:14.5px;color:var(--mut);font-weight:600">${star.r.org} &middot; most time with ${H.name}</div></div>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:9px">
+            <div style="background:#F8FAFC;border:1px solid #E2E8F0;border-radius:12px;padding:7px 12px"><div style="font-size:11px;font-weight:800;color:#64748B;letter-spacing:.04em">TOTAL TIME</div><div class="mono" style="font-size:20px;font-weight:800;color:#0D9488">${hDur(star.tot)}</div></div>
+            <div style="background:#F8FAFC;border:1px solid #E2E8F0;border-radius:12px;padding:7px 12px"><div style="font-size:11px;font-weight:800;color:#64748B;letter-spacing:.04em">MEETINGS</div><div class="mono" style="font-size:20px;font-weight:800;color:#2563EB">${star.all.length} visits</div></div>
+            <div style="background:#FEF2F2;border:1px solid #FECACA;border-radius:12px;padding:7px 12px"><div style="font-size:11px;font-weight:800;color:#991B1B;letter-spacing:.04em">LONGEST MEETING</div><div class="mono" style="font-size:20px;font-weight:800;color:#DC2626">${hDur(slong)}</div></div>
+          </div>
+          <div style="background:linear-gradient(180deg,#FFF5F5,#FEE2E2);border:1px solid #FCA5A5;border-radius:12px;padding:7px 14px;font-size:14.5px;font-weight:700;color:#991B1B;margin-bottom:9px">&#9200; Overtime meet: ${slong>=180?`${hDur(slong)} on ${longDay}`:`longest ${hDur(slong)} on ${longDay}`}${ot?` &middot; ${ot} overtime visit${ot>1?"s":""} (3h+)`:""}</div>
+          <div style="font-size:11.5px;font-weight:800;color:#64748B;letter-spacing:.05em;margin-bottom:3px">VISIT DAYS &amp; TIME SPENT WITH ${H.name.toUpperCase()}</div>
+          ${sv.map((x,i)=>`<div style="display:grid;grid-template-columns:62px 176px 1fr 104px;gap:10px;align-items:center;height:32px">
+            <b class="mono" style="font-size:14.5px">${x.date}</b>
+            <span class="mono" style="font-size:13.5px;color:#475569;font-weight:700">${h12(x.in)}${x.live?" &rarr; now":" &ndash; "+h12(x.out)}</span>
+            <div style="background:#F1F5F9;border-radius:99px;height:12px;overflow:hidden"><div class="a" style="width:${Math.max(6,Math.round(x.d/smax*100))}%;height:100%;border-radius:99px;background:${x.d>=180?"linear-gradient(90deg,#F59E0B,#DC2626)":x.d>=90?"linear-gradient(90deg,#FCD34D,#F59E0B)":"linear-gradient(90deg,#14B8A6,#2563EB)"};transform-origin:left;--an:gx;--d:${(.25+i*.12).toFixed(2)}s;--du:.8s"></div></div>
+            <span class="pl ${hCls(x.d)} mono" style="font-size:13.5px;justify-self:end">${hDur(x.d)}${x.live?" &middot; LIVE":""}</span></div>`).join("")}
+        </div>
+      </div>
+      <div style="display:grid;grid-template-rows:112px 1fr;gap:14px;min-height:0">
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px">
+          ${kpi("VISITORS MET",rows.length,`${ppl} persons &middot; Nov &ndash; Dec 2026`,"#2563EB")}
+          ${kpi("TOTAL TIME ON CAMPUS",hDur(tot),"all visits combined","#0D9488")}
+          ${kpi("AVERAGE STAY",hDur(avg),"per visitor","#7C3AED")}
+          ${kpi("LONGEST STAY",hDur(max),top.v,"#DC2626")}
+        </div>
+        <div style="background:#fff;border:1px solid #E2E8F0;border-radius:20px;overflow:hidden;min-height:0">
+          <div style="padding:13px 20px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #EEF2F7">
+            <b class="head" style="font-size:20px">&#128101; Who came to meet ${H.name}</b>
+            <span class="pl gy">Ranked by time spent</span>
+          </div>
+          <table class="rt" style="border:0;border-radius:0">
+            <thead><tr><th>Rank</th><th>Visitor</th><th>Date</th><th>Check In</th><th>Check Out</th><th>Time on Campus</th></tr></thead>
+            <tbody>${trs}</tbody>
+          </table>
+          <div style="padding:10px 20px;display:flex;gap:10px;align-items:center;font-size:13px;font-weight:700;color:var(--mut)">
+            <span>Stay length:</span><span class="pl sb">3h+ Very long</span><span class="pl lt">1.5 &ndash; 3h Long</span><span class="pl ok">&lt; 1.5h Normal</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+
+const SC=[
+
+/* PAGE 1 (Act I): Monday morning, before DutyDesk */
+{act:1,n:"Monday morning, before DutyDesk",dur:16000,
+ bg:BG("rgba(254,215,170,.48)","rgba(254,202,202,.42)"),orb1:"rgba(251,146,60,.25)",orb2:"rgba(239,68,68,.18)",
+ caps:[
+   [0,"Managing staff gate passes, visitor logs, and multilingual operator leaves on paper and WhatsApp creates daily chaos."],
+   [7500,"Every morning, HR, supervisors, and security lose hours chasing approvals and discovering absentees after the shift bell."]
+ ],
+ h:()=>
+   E("x cd a","left:80px;top:110px;width:540px;height:735px;padding:30px 32px;border-top:10px solid #DC2626;background:linear-gradient(180deg,#FFFFFF,#FFF8F6);"+A("fl",.2),
+     `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px">
+        <span class="ch r mono" style="font-size:15px">&#128679; GATE &amp; FLOOR CHAOS</span>
+        <span class="mono" style="font-size:15px;font-weight:800;color:#DC2626">MANUAL MODE</span>
+      </div>
+      <div style="text-align:center;margin:10px 0 18px">
+        <svg viewBox="0 0 180 180" width="165" height="165" style="display:block;margin:0 auto">
+          <circle cx="90" cy="90" r="80" fill="#FFF" stroke="#0F172A" stroke-width="8"/>
+          <line x1="90" y1="90" x2="90" y2="38" stroke="#0F172A" stroke-width="6" stroke-linecap="round"/>
+          <line x1="90" y1="90" x2="132" y2="90" stroke="#DC2626" stroke-width="5" stroke-linecap="round" class="sp" style="transform-origin:90px 90px"/>
+          <circle cx="90" cy="90" r="7" fill="#DC2626"/>
+        </svg>
+        <div class="head" style="font-size:27px;font-weight:800;margin-top:8px">2+ Hours Lost Every Morning</div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:11px;margin-top:12px">
+        ${[
+          ["WhatsApp &middot; Arun","\"Sir, I need 2 hrs permission now\""],
+          ["Phone &middot; Murugan (தமிழ்)","\"Tell line master I won't come today\""],
+          ["Main Gate 01","\"Visitor inside — no host sign-off!\""]
+        ].map((q,i)=>
+          E("a",`background:#DCF8C6;border:1px solid #86EFAC;border-radius:16px;padding:12px 16px;${A("pop",.9+i*1.1)}`,
+            `<div class="mono" style="font-size:12.5px;font-weight:800;color:#065F46">${q[0]}</div>
+             <div style="font-size:18.5px;font-weight:700;color:#0F172A;margin-top:2px">${q[1]}</div>`
+          )
+        ).join("")}
+      </div>`
+   )
+   +E("x cd a","left:660px;top:110px;width:1180px;height:735px;padding:30px 38px;background:#FFFDF8;border:2px solid #CBD5E1;position:relative;overflow:hidden;"+A("fr",.7),
+     `<div style="display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #E2E8F0;padding-bottom:16px;margin-bottom:18px">
+        <div>
+          <div class="mono" style="font-size:14px;font-weight:800;color:#B45309">UNIFIED WORKFORCE BLIND SPOT</div>
+          <div class="head" style="font-size:32px;font-weight:800">Unverified Gate Exits &amp; Unlogged Operator Leaves</div>
+        </div>
+        <span class="ch r" style="font-size:19px">Zero Live Visibility</span>
+      </div>
+      <table class="rt" style="font-size:18.5px">
+        <thead><tr><th>Record</th><th>Person</th><th>Department</th><th>Type</th><th>Approval</th><th>Status</th></tr></thead>
+        <tbody>
+          ${[
+            ["#401","Arun Kumar","Stitching","2h Permission","\"Verbal OK\"","RETURN MISSING"],
+            ["#402","Murugan K (OP1001)","Stitching Line 1","4-Day Leave","Co-worker Call","LINE IDLE AT 8 AM"],
+            ["#403","Deepak Das (OP1029)","Finishing","Odia Leave Note","Unrecorded","STREAK UNDETECTED"],
+            ["#404","Lalith Madhavan","Vendor Visitor","Premises Entry","No Host Sign","UNLOGGED EXIT"],
+            ["#405","Sathis K.","Stitching Lead","On-Duty Trip","Phone Call","NO TIME TRACK"]
+          ].map((r,i)=>
+            `<tr class="a" style="${A("fu",1.4+i*.45)}">
+               <td class="mono">${r[0]}</td><td><b>${r[1]}</b></td><td>${r[2]}</td><td>${r[3]}</td>
+               <td style="color:#B45309;font-style:italic">${r[4]}</td>
+               <td style="background:#FEE2E2;color:#DC2626;font-family:var(--font-mono);font-weight:800" class="bl">${r[5]}</td>
+             </tr>`
+          ).join("")}
+        </tbody>
+      </table>
+      <div class="st a" style="--d:4.4s;position:absolute;right:70px;bottom:48px;border:5px solid #DC2626;color:#DC2626;background:rgba(255,255,255,.95);padding:12px 26px;border-radius:16px;font-family:var(--font-head);font-size:28px;font-weight:800">
+        FRAGMENTED RECORDS
+      </div>`
+   )
+},
+
+/* PAGE 2 (Act I): Zero visibility across 5 workforce channels */
+{act:1,n:"Zero visibility across 5 workforce channels",dur:17000,
+ bg:BG("rgba(233,213,255,.45)","rgba(254,202,202,.42)"),orb1:"rgba(124,58,237,.20)",orb2:"rgba(239,68,68,.20)",
+ caps:[
+   [0,"Every day, hundreds of gate permissions, on-duty trips, visitor entries, and operator leaves happen simultaneously."],
+   [8000,"Without one connected system, HR discovers late returns and absenteeism streaks only at month-end."]
+ ],
+ h:()=>
+   E("x cd a","left:90px;top:110px;width:760px;height:740px;padding:28px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;"+A("fl",.3),
+     `<div style="width:100%;display:flex;justify-content:space-between;align-items:center">
+        <span class="head" style="font-size:26px;font-weight:800">Factory Floor &amp; Gate Radar</span>
+        <span class="ch r mono" style="font-size:15px">5 BLIND SPOTS</span>
+      </div>
+      <div style="position:relative;width:480px;height:480px;display:grid;place-items:center">
+        <svg viewBox="0 0 480 480" width="480" height="480">
+          <circle cx="240" cy="240" r="220" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/>
+          <circle cx="240" cy="240" r="150" fill="none" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="6 6"/>
+          <circle cx="240" cy="240" r="85" fill="none" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="6 6"/>
+          <path d="M240,240 L240,20 A220,220 0 0,1 430,130 Z" fill="rgba(239,68,68,.12)" class="sp-slow" style="transform-origin:240px 240px"/>
+          <circle cx="240" cy="240" r="46" fill="#0F172A"/>
+          <text x="240" y="236" text-anchor="middle" font-family="JetBrains Mono" font-size="13" font-weight="800" fill="#FFF">DUTY</text>
+          <text x="240" y="254" text-anchor="middle" font-family="JetBrains Mono" font-size="13" font-weight="800" fill="#5EEAD4">DESK</text>
+        </svg>
+        ${[
+          [85,105,"Late Gate Return"],
+          [320,105,"4-Language Leave"],
+          [335,320,"Visitor Unlogged"],
+          [85,330,"Monday Habit >60%"]
+        ].map((b,i)=>
+          E("x a",`left:${b[0]}px;top:${b[1]}px;display:flex;align-items:center;gap:8px;${A("pop",1.2+i*.5)}`,
+            `<div style="position:relative;width:20px;height:20px">
+               <span class="pring" style="position:absolute;inset:-6px;border-radius:50%;background:#EF4444"></span>
+               <span style="position:relative;display:block;width:20px;height:20px;border-radius:50%;background:#DC2626;border:3px solid #fff"></span>
+             </div>
+             <span class="mono" style="background:#FEF2F2;border:1px solid #FCA5A5;color:#991B1B;font-size:13px;font-weight:800;padding:3px 9px;border-radius:8px;white-space:nowrap">${b[2]}</span>`
+          )
+        ).join("")}
+      </div>
+      <div style="font-size:18.5px;font-weight:700;color:var(--mut)">1,240+ Operators &amp; Staff &mdash; scattered across registers &amp; calls</div>`
+   )
+   +E("x a","left:890px;top:110px;width:940px;"+A("fr",1.6),
+     `<div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:20px">`+
+     [
+       ["&#9201;&#65039;","Permission (3h)","Short mid-shift personal exits","28 / day","#2563EB"],
+       ["&#128188;","On-Duty &amp; Visitors","Client trips &amp; Aadhar gate entries","38 / day","#0D9488"],
+       ["&#127897;&#65039;","4-Language Leave","Tamil, Hindi, Odia &amp; English self-service","1,240 Staff","#D97706"],
+       ["&#128293;","Absenteeism Patterns","Streaks, Fri/Sat &amp; Mon/Tue habits","6 Reports","#7C3AED"]
+     ].map((m,i)=>
+       E("cd a",`padding:22px 26px;border-left:9px solid ${m[4]};${A("pop",2.0+i*.35)}`,
+         `<div style="display:flex;justify-content:space-between;align-items:center">
+            <span style="font-size:40px">${m[0]}</span>
+            <span class="mono" style="font-size:22px;font-weight:800;color:${m[4]}">${m[3]}</span>
+          </div>
+          <div class="head" style="font-size:26px;font-weight:800;margin-top:6px">${m[1]}</div>
+          <div style="font-size:17.5px;color:var(--mut);font-weight:600;margin-top:4px">${m[2]}</div>`
+       )
+     ).join("")+
+     `</div>
+     <div class="cd a" style="padding:28px 32px;border-top:8px solid #0D9488;background:#F0FDFA;${A("fu",4.0)}">
+       <div class="big" style="font-size:44px">One Unified Solution: DutyDesk</div>
+       <div style="font-size:21px;color:var(--ink-2);font-weight:600;margin-top:8px;line-height:1.4">
+         Merging <b>StaffFlow Gate Control</b> and <b>Multilingual Operator Leave Management</b> into a single real-time platform.
+       </div>
+     </div>`
+   )
+},
+
+/* PAGE 3 (Act I): Meet DutyDesk — Unified Workforce OS (Heading #4 = "4. HR Analytics") */
+{act:1,n:"Meet DutyDesk – Unified Workforce OS",dur:16000,
+ bg:BG("rgba(153,246,228,.48)","rgba(191,219,254,.44)"),orb1:"rgba(13,148,136,.25)",orb2:"rgba(37,99,235,.22)",
+ caps:[
+   [0,"Meet DutyDesk — one unified operating system for staff gate passes, approvals, visitors, and operator leave."],
+   [7500,"Everything connects in real time from the shop floor to the main gate and HR analytics console."]
+ ],
+ h:()=>
+   E("x a","left:80px;top:115px;width:820px;"+A("fl",.2),
+     `<div style="display:inline-flex;align-items:center;gap:16px;margin-bottom:14px">
+        <div style="width:86px;height:86px;border-radius:26px;background:linear-gradient(135deg,#0D9488,#2563EB);color:#fff;display:grid;place-items:center;font-family:var(--font-head);font-size:40px;font-weight:800;box-shadow:0 18px 42px rgba(13,148,136,.32)">DD</div>
+        <div class="big" style="font-size:84px">DutyDesk</div>
+      </div>
+      <div style="font-size:30px;font-weight:700;color:var(--ink-2);line-height:1.3;margin-bottom:22px">
+        Staff Gate Passes, Dynamic Approvals, Visitors &amp; 4-Language Operator Leave in One Platform.
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:10px">`+
+      [
+        "Permission (3h)","On-Duty","Visitor Kiosk","QR Gate Scanner",
+        "Hierarchy Matrix","Live Gate Monitor","4-Language Leave","Voice-Note Recorder",
+        "Single-Date Roster","Bulk Excel Import","6 Pattern Reports","CSV & Excel Export"
+      ].map((m,i)=>
+        E("a ch"+(i%3==0?"":i%3==1?" g":" a"),`font-size:18px;padding:9px 15px;${A("pop",1.2+i*.2)}`,m)
+      ).join("")+
+      `</div>`
+   )
+   +E("x a","left:950px;top:115px;width:890px;height:735px;"+A("fr",.6),
+     `<div style="display:grid;grid-template-columns:1fr 1fr;gap:22px;height:100%">`+
+     [
+       ["&#128241;","1. Staff Gate Passes","2-tap requests for Permission (3h), On-Duty &amp; Visitors with live countdowns.","#2563EB",1.0],
+       ["&#128256;","2. Dynamic Hierarchy","Auto-routes Junior &rarr; Lead &rarr; HOD &rarr; Admin with 1-tap mobile &amp; WhatsApp sign-off.","#0D9488",1.6],
+       ["&#127897;&#65039;","3. 4-Language Operator Leave","Direct self-service leave in English, தமிழ், हिन्दी &amp; ଓଡ଼ିଆ with voice memos.","#D97706",2.2],
+       ["&#128202;","4. HR Analytics","Live gate monitor, overdue return flags, visitor history &amp; 6 operator leave pattern reports.","#7C3AED",2.8]
+     ].map(p=>
+       E("cd a",`padding:30px 28px;border-top:9px solid ${p[3]};display:flex;flex-direction:column;justify-content:space-between;${A("pop",p[4])}`,
+         `<div>
+            <div style="font-size:56px;margin-bottom:10px">${p[0]}</div>
+            <div class="head" style="font-size:27px;font-weight:800;margin-bottom:10px">${p[1]}</div>
+            <div style="font-size:18.5px;color:var(--mut);font-weight:600;line-height:1.42">${p[2]}</div>
+          </div>
+          <div class="mono" style="font-size:14px;font-weight:800;color:${p[3]}">&#10003; UNIFIED IN DUTYDESK</div>`
+       )
+     ).join("")+
+     `</div>`
+   )
+},
+
+/* PAGE 4 (Act II): Gate Pass Request Born on Mobile */
+{act:2,n:"Gate Pass Request Born on Mobile",dur:19000,
+ bg:BG("rgba(191,219,254,.48)","rgba(153,246,228,.42)"),orb1:"rgba(37,99,235,.22)",orb2:"rgba(13,148,136,.22)",
+ caps:[
+   [0,"Staff open DutyDesk Mobile and tap Permission (3h), On-Duty, Leave, Visitor, or Operators."],
+   [8500,"Duration, reason, and expected return time are validated and submitted in 4 seconds."]
+ ],
+ h:()=>
+   E("x a","left:140px;top:105px;"+A("fl",.3),
+     E("cd","width:470px;height:750px;border:12px solid #0F172A;border-radius:52px;overflow:hidden;background:#F8FAFC",
+       `<div style="background:linear-gradient(135deg,#0F172A,#1E3A8A);color:#fff;padding:26px">
+          <span class="mono" style="font-size:13px;background:rgba(255,255,255,.15);padding:4px 10px;border-radius:99px">DUTYDESK MOBILE</span>
+          <div class="head" style="font-size:28px;font-weight:800;margin-top:12px">Hello, Arun Kumar</div>
+          <div class="mono" style="font-size:15px;opacity:.85;margin-top:4px">Stitching &middot; EMP 1042</div>
+        </div>
+        <div style="padding:22px">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+            ${[
+              ["&#9201;&#65039;","Permission","Max 3 hrs","#EFF6FF","#2563EB",1],
+              ["&#128188;","On-Duty","Client / Bank","#F0FDFA","#0D9488",0],
+              ["&#128197;","Apply Leave","4 Languages","#FEF3C7","#D97706",0],
+              ["&#129489;&#8205;&#128188;","Visitors","Pre-register","#F3E8FF","#7C3AED",0],
+              ["&#128119;","Operators","Floor Staff &middot; ID Login","#FFF1F2","#E11D48",0,1]
+            ].map((s,i)=>
+              `<div class="a" style="background:${s[5]?"#DBEAFE":"#fff"};border:${s[5]?"3px solid #2563EB":"1px solid #E2E8F0"};border-radius:22px;padding:20px 16px;text-align:center;${s[6]?"grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:20px;":""}${A("pop",1.2+i*.25)}">
+                <div style="font-size:44px;margin-bottom:${s[6]?0:6}px">${s[0]}</div>
+                <div><div class="head" style="font-size:21px;font-weight:800;color:${s[4]}">${s[1]}</div>
+                <div style="font-size:14px;color:var(--mut);font-weight:600;margin-top:2px">${s[2]}</div></div>
+              </div>`
+            ).join("")}
+          </div>
+          <div class="a ch" style="width:100%;justify-content:center;margin-top:20px;font-size:18px;${A("pop",3.2)}">&#128070; Selected: Permission (3h)</div>
+        </div>`
+     )
+   )
+   +E("x a","left:645px;top:445px;font-size:58px;color:#2563EB;font-weight:800;"+A("fd",3.8),"&rarr;")
+   +E("x a","left:735px;top:105px;"+A("fu",4.2),
+     E("cd","width:500px;height:750px;border:12px solid #0F172A;border-radius:52px;overflow:hidden;background:#FFFFFF;padding:28px",
+       `<div class="head" style="font-size:28px;font-weight:800;margin-bottom:6px">&#9201;&#65039; New Permission Request</div>
+        <div style="color:var(--mut);font-size:16px;font-weight:600;margin-bottom:18px">Auto-routed to Reporting Lead</div>
+        ${[
+          ["Request Type","Personal Permission (2 hrs)",27],
+          ["Out Time & Return","2:10 PM  →  4:10 PM",19],
+          ["Reason","Hospital checkup & pharmacy",27]
+        ].map((f,i)=>
+          `<div style="font-size:16px;font-weight:700;color:var(--mut);margin-top:16px">${f[0]}</div>
+           <div style="border:2px solid #CBD5E1;background:#F8FAFC;border-radius:14px;padding:12px 16px;font-family:var(--font-mono);font-size:20px;font-weight:700;height:54px;margin-top:6px">
+             <span class="ty" style="--w:${f[2]+1}ch;--n:${f[2]};--t:1.1s;--d:${5.2+i*1.4}s">${f[1]}</span>
+           </div>`
+        ).join("")}
+        <div class="a" style="margin-top:34px;background:linear-gradient(135deg,#2563EB,#0D9488);color:#fff;border-radius:18px;padding:18px;text-align:center;font-family:var(--font-head);font-size:24px;font-weight:800;${A("pop",10.2)}">
+          &#10003; Submitted in 4 Seconds
+        </div>`
+     )
+   )
+   +E("x a","left:1300px;top:190px;width:520px;"+A("fr",11),
+     E("cd","padding:32px;border-left:10px solid #0D9488",
+       `<div style="font-size:56px;margin-bottom:10px">&#128242;</div>
+        <div class="big" style="font-size:48px">Zero Paper Slips</div>
+        <div style="font-size:22px;color:var(--mut);font-weight:600;margin-top:12px;line-height:1.4">
+          Every pass request is validated automatically &mdash; duration caps, shift hours, and exact return deadline.
+        </div>`
+     )
+   )
+},
+
+/* PAGE 5 (Act II): Dynamic Hierarchy Routing */
+{act:2,n:"Dynamic Hierarchy Routing",dur:20000,
+ bg:BG("rgba(153,246,228,.46)","rgba(224,242,254,.46)"),orb1:"rgba(13,148,136,.24)",orb2:"rgba(37,99,235,.22)",
+ caps:[
+   [0,"DutyDesk routes every pass request to the exact reporting supervisor automatically."],
+   [9500,"Junior requests go to their Team Lead; Lead requests go to the HOD. One tap on mobile approves it."]
+ ],
+ h:()=>
+   [
+     ["JUNIOR STAFF","Arun Kumar","Stitching &middot; EMP 1042","#3B82F6",110,130,.3],
+     ["TEAM LEAD","Sathis K.","Stitching Lead &middot; Approver","#0D9488",110,335,.8],
+     ["HEAD OF DEPT (HOD)","Aravind R.","Production HOD &middot; Approver","#7C3AED",110,540,1.3],
+     ["ADMIN / HR","Shree","Operations Admin &middot; EMP-1000","#0F172A",110,745,1.8]
+   ].map(n=>
+     E("x cd a",`left:${n[4]}px;top:${n[5]}px;width:540px;height:132px;padding:18px 26px;display:flex;align-items:center;gap:18px;border-left:10px solid ${n[3]};${A("fl",n[6])}`,
+       `<div style="width:66px;height:66px;border-radius:20px;background:${n[3]};color:#fff;display:grid;place-items:center;font-family:var(--font-head);font-weight:800;font-size:26px;flex:none">${n[1].split(" ").map(w=>w[0]).join("")}</div>
+        <div>
+          <div class="mono" style="font-size:13px;font-weight:800;color:${n[3]};letter-spacing:.06em">${n[0]}</div>
+          <div class="head" style="font-size:26px;font-weight:800">${n[1]}</div>
+          <div style="font-size:17px;color:var(--mut);font-weight:600">${n[2]}</div>
+        </div>`
+     )
+   ).join("")
+   +`<svg class="x a" style="left:650px;top:120px;width:480px;height:760px;pointer-events:none;${A("fd",2.2)}" viewBox="0 0 480 760">
+      <path d="M 0,75 C 190,75 190,275 390,220" fill="none" stroke="#0D9488" stroke-width="5" stroke-dasharray="10 8"/>
+      <circle cx="390" cy="220" r="9" fill="#0D9488"/>
+      <path d="M 0,280 C 190,280 190,485 390,540" fill="none" stroke="#7C3AED" stroke-width="5" stroke-dasharray="10 8"/>
+      <circle cx="390" cy="540" r="9" fill="#7C3AED"/>
+    </svg>`
+   +E("x cd a","left:1040px;top:125px;width:780px;height:330px;padding:24px 32px;border-top:8px solid #0D9488;"+A("fr",3.2),
+     `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+        <span class="head" style="font-size:25px;font-weight:800">&#128229; Sathis's Approvals Inbox (Team Lead)</span>
+        <span class="ch g mono" style="font-size:15px">RULE: JUNIOR &rarr; LEAD</span>
+      </div>
+      <div style="background:#F8FAFC;border:1px solid #E2E8F0;border-radius:18px;padding:18px 22px;display:flex;justify-content:space-between;align-items:center">
+        <div>
+          <div style="font-size:22px;font-weight:800">Arun Kumar &middot; Permission (2 hrs)</div>
+          <div style="font-size:17px;color:var(--mut);font-weight:600;margin-top:4px">2:10 PM &rarr; 4:10 PM &middot; Hospital checkup</div>
+        </div>
+        <div class="a" style="background:linear-gradient(135deg,#059669,#10B981);color:#fff;font-family:var(--font-head);font-weight:800;font-size:21px;padding:14px 26px;border-radius:14px;${A("pop",6.5)}">
+          &#10003; Approved (1-Tap)
+        </div>
+      </div>
+      <div class="a" style="margin-top:14px;font-size:17px;font-weight:700;color:#059669;${A("fd",7.5)}">&#9889; Instant Push Alert sent to Arun + Main Gate 01</div>`
+   )
+   +E("x cd a","left:1040px;top:505px;width:780px;height:330px;padding:24px 32px;border-top:8px solid #7C3AED;"+A("fr",9.5),
+     `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+        <span class="head" style="font-size:25px;font-weight:800">&#128229; Aravind's Approvals Inbox (HOD)</span>
+        <span class="ch mono" style="font-size:15px;background:#F3E8FF;border-color:#D8B4FE;color:#6B21A8">RULE: LEAD &rarr; HOD</span>
+      </div>
+      <div style="background:#F8FAFC;border:1px solid #E2E8F0;border-radius:18px;padding:18px 22px;display:flex;justify-content:space-between;align-items:center">
+        <div>
+          <div style="font-size:22px;font-weight:800">Sathis K. (Lead) &middot; On-Duty Request</div>
+          <div style="font-size:17px;color:var(--mut);font-weight:600;margin-top:4px">Vendor fabric inspection &middot; 3:00 PM &ndash; 6:00 PM</div>
+        </div>
+        <div class="a" style="background:linear-gradient(135deg,#7C3AED,#4F46E5);color:#fff;font-family:var(--font-head);font-weight:800;font-size:21px;padding:14px 26px;border-radius:14px;${A("pop",12.5)}">
+          &#10003; Approved by HOD
+        </div>
+      </div>`
+   )
+},
+
+/* PAGE 6 (Act II): Instant QR Gate Pass & Countdown */
+{act:2,n:"Instant QR Gate Pass & Countdown",dur:18000,
+ bg:BG("rgba(167,243,208,.48)","rgba(191,219,254,.44)"),orb1:"rgba(16,185,129,.25)",orb2:"rgba(37,99,235,.22)",
+ caps:[
+   [0,"Once approved, the staff member receives a cryptographically signed QR Gate Pass with a live return countdown."],
+   [8500,"No digital pass, no exit. Security scans the exact token at the gate."]
+ ],
+ h:()=>
+   E("x a","left:170px;top:110px;"+A("fl",.3),
+     E("cd","width:480px;height:740px;border:12px solid #0F172A;border-radius:52px;overflow:hidden;background:#F8FAFC;padding:24px",
+       `<div style="font-size:15px;font-weight:800;color:var(--mut);margin-bottom:12px">DUTYDESK PASS WALLET</div>
+        <div class="a" style="background:linear-gradient(135deg,#059669,#0D9488);color:#fff;border-radius:24px;padding:22px;${A("pop",1)}">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <span class="mono" style="font-size:13px;font-weight:800;background:rgba(255,255,255,.2);padding:4px 10px;border-radius:99px">&#9679; ACTIVE PERMISSION</span>
+            <span class="mono" style="font-size:14px;font-weight:700">#DD-8492</span>
+          </div>
+          <div class="head" style="font-size:28px;font-weight:800;margin-top:12px">Return by 4:10 PM</div>
+          <div class="mono bl" style="font-size:36px;font-weight:800;margin:6px 0 14px;color:#FEF08A">1h 12m left</div>
+          <div style="background:#fff;color:#0F172A;border-radius:14px;padding:12px;text-align:center;font-family:var(--font-head);font-weight:800;font-size:20px">
+            &#128241; Show QR Gate Pass
+          </div>
+        </div>
+        <div style="margin-top:22px;background:#fff;border:1px solid #E2E8F0;border-radius:20px;padding:18px">
+          <div style="font-size:15px;font-weight:700;color:var(--mut)">Approved By</div>
+          <div style="font-size:20px;font-weight:800;margin-top:2px">Sathis K. (Stitching Lead)</div>
+          <div class="mono" style="font-size:14px;color:#059669;margin-top:4px">&#10003; Digitally signed at 2:04 PM</div>
+        </div>`
+     )
+   )
+   +E("x cd a","left:740px;top:110px;width:1040px;height:740px;padding:38px 46px;display:flex;gap:42px;align-items:center;border-top:10px solid #059669;"+A("fr",2.2),
+     `<div style="flex:1">
+        <div class="ch g mono" style="font-size:16px;margin-bottom:14px">&#128274; CRYPTOGRAPHICALLY VERIFIED PASS</div>
+        <div class="big" style="font-size:52px">QR Pass Wallet</div>
+        <div style="margin-top:22px;display:grid;grid-template-columns:1fr 1fr;gap:18px">
+          <div style="background:#F8FAFC;padding:16px;border-radius:16px;border:1px solid #E2E8F0"><div style="font-size:15px;color:var(--mut);font-weight:600">Employee</div><div style="font-size:22px;font-weight:800">Arun Kumar</div><div class="mono" style="font-size:15px;color:#2563EB">EMP 1042 &middot; Stitching</div></div>
+          <div style="background:#F8FAFC;padding:16px;border-radius:16px;border:1px solid #E2E8F0"><div style="font-size:15px;color:var(--mut);font-weight:600">Pass Window</div><div class="mono" style="font-size:22px;font-weight:800">2:10 &ndash; 4:10 PM</div><div style="font-size:15px;color:#059669;font-weight:700">2 Hours Approved</div></div>
+        </div>
+        <div style="margin-top:24px;display:flex;gap:12px;flex-wrap:wrap">
+          <span class="ch r" style="font-size:20px">&#128683; No pass, no exit</span>
+          <span class="ch" style="font-size:20px">&#9201;&#65039; Live countdown timer</span>
+        </div>
+      </div>
+      <div class="a" style="width:360px;background:#0F172A;border-radius:32px;padding:28px;text-align:center;color:#fff;${A("pop",3.8)}">
+        <div class="mono" style="font-size:14px;color:#5EEAD4;font-weight:800;letter-spacing:.08em;margin-bottom:14px">SCAN AT MAIN GATE</div>
+        <div style="background:#fff;padding:18px;border-radius:22px;display:inline-block">${QR_SVG(240,"#0F172A")}</div>
+        <div class="mono" style="font-size:22px;font-weight:800;margin-top:16px;letter-spacing:.08em">#DD-8492</div>
+      </div>`
+   )
+},
+
+/* PAGE 7 (Act II): Main Gate Security Scanner & Auto Late-Return Flag */
+{act:2,n:"Main Gate Security Scanner",dur:20000,
+ bg:BG("rgba(191,219,254,.50)","rgba(167,243,208,.44)"),orb1:"rgba(37,99,235,.24)",orb2:"rgba(16,185,129,.22)",
+ caps:[
+   [0,"At Main Gate 01, security scans the QR pass to log exact departure and inward return times."],
+   [9500,"If an employee scans in after their deadline, a Late Return Flag alerts HR and the Team Lead immediately."]
+ ],
+ h:()=>
+   E("x cd a","left:110px;top:115px;width:620px;height:730px;padding:28px;background:#0F172A;color:#fff;border:6px solid #334155;"+A("fl",.3),
+     `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px">
+        <span class="mono" style="font-size:15px;font-weight:800;color:#38BDF8">&#128737;&#65039; MAIN GATE 01 &middot; SECURITY SCANNER</span>
+        <span class="mono" style="font-size:14px;background:#065F46;color:#6EE7B7;padding:4px 12px;border-radius:99px">ONLINE</span>
+      </div>
+      <div style="position:relative;width:320px;height:270px;margin:22px auto;border:3px solid #38BDF8;border-radius:24px;display:grid;place-items:center;background:rgba(30,41,59,.8);overflow:hidden">
+        ${QR_SVG(200,"#0F172A")}
+        <div class="laser" style="position:absolute;left:14px;right:14px;height:4px;background:#10B981;box-shadow:0 0 18px 4px #10B981;border-radius:4px"></div>
+      </div>
+      <div style="text-align:center;margin-top:18px">
+        <div class="head" style="font-size:26px;font-weight:800">Arun Kumar &middot; EMP 1042</div>
+        <div class="mono" style="font-size:17px;color:#94A3B8;margin-top:4px">Pass #DD-8492 &middot; Approved by Sathis K.</div>
+      </div>
+      <div class="a" style="margin-top:26px;background:rgba(16,185,129,.16);border:2px solid #10B981;border-radius:18px;padding:16px;text-align:center;${A("pop",2.5)}">
+        <div class="mono" style="font-size:18px;font-weight:800;color:#6EE7B7">&#10003; OPTICAL QR VERIFIED</div>
+      </div>`
+   )
+   +E("x cd a","left:790px;top:115px;width:1020px;padding:26px 34px;border-left:10px solid #2563EB;"+A("fr",3.2),
+     `<div style="display:flex;justify-content:space-between;align-items:center">
+        <div>
+          <span class="ch mono" style="font-size:15px">STEP 1 &middot; OUTWARD SCAN</span>
+          <div class="head" style="font-size:32px;font-weight:800;margin-top:8px;color:#1D4ED8">VERIFIED &middot; DEPARTURE RECORDED 2:10 PM</div>
+          <div style="font-size:19px;color:var(--mut);font-weight:600;margin-top:4px">Gate Guard: Murugan G. (EMP-1006) &middot; Expected Return: 4:10 PM</div>
+        </div>
+        <div style="font-size:56px">&#128694;</div>
+      </div>`
+   )
+   +E("x cd a","left:790px;top:375px;width:1020px;padding:26px 34px;border-left:10px solid #059669;"+A("fr",9.8),
+     `<div style="display:flex;justify-content:space-between;align-items:center">
+        <div>
+          <span class="ch g mono" style="font-size:15px">STEP 2 &middot; INWARD RETURN SCAN</span>
+          <div class="head" style="font-size:32px;font-weight:800;margin-top:8px;color:#059669">RETURN RECORDED 3:55 PM &middot; ON TIME</div>
+          <div style="font-size:19px;color:var(--mut);font-weight:600;margin-top:4px">15 minutes early &middot; Pass #DD-8492 closed automatically</div>
+        </div>
+        <div class="ch g" style="font-size:26px;padding:12px 22px">ON TIME &#10003;</div>
+      </div>`
+   )
+   +E("x cd a","left:790px;top:635px;width:1020px;padding:24px 34px;border-left:10px solid #DC2626;background:#FFFBFB;"+A("fr",13.5),
+     `<div style="display:flex;justify-content:space-between;align-items:center">
+        <div>
+          <span class="ch r mono" style="font-size:15px">AUTO-EXCEPTION ENGINE</span>
+          <div class="head" style="font-size:27px;font-weight:800;margin-top:6px;color:#B91C1C">If scanned after 4:10 PM &rarr; Late Return Flag triggers instantly</div>
+          <div style="font-size:18px;color:var(--mut);font-weight:600;margin-top:4px">Notifies Team Lead, HOD &amp; HR Live Gate Monitor in real time</div>
+        </div>
+        <span class="pl sb mono" style="font-size:17px;padding:8px 16px">&#9888; LATE RETURN FLAG</span>
+      </div>`
+   )
+},
+
+/* PAGE 8 (Act II): Visitors Tracked From Entry to Exit + Live Visitor History Report */
+{act:2,n:"Visitors & Visitor History Report",dur:24000,
+ bg:BG("rgba(224,242,254,.50)","rgba(233,213,255,.42)"),orb1:"rgba(14,165,233,.22)",orb2:"rgba(124,58,237,.20)",
+ caps:[
+   [0,"Every factory visitor is checked in digitally with Aadhar verification and instant host alerts."],
+   [11500,"In DutyDesk Visitor History Report, every visit, Aadhar ID, host, check-in, and check-out time is logged and exportable."]
+ ],
+ h:()=>
+   E("x cd a","left:110px;top:115px;width:840px;height:730px;padding:30px 38px;border-top:10px solid #2563EB;"+A("fl",.3),
+     `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">
+        <span class="head" style="font-size:30px;font-weight:800">&#129489;&#8205;&#128188; Visitor Entry Kiosk</span>
+        <span class="mono" style="background:#EFF6FF;color:#1D4ED8;padding:5px 14px;border-radius:99px;font-weight:800;font-size:15px">/visitor-entry</span>
+      </div>
+      <div style="display:flex;gap:24px;align-items:center;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:22px;padding:20px;margin-bottom:20px">
+        <div style="width:116px;height:116px;border-radius:24px;background:linear-gradient(135deg,#DBEAFE,#BFDBFE);display:grid;place-items:center;font-size:56px;flex:none;border:3px solid #2563EB">&#128248;</div>
+        <div style="flex:1">
+          <div style="font-size:14px;font-weight:800;color:#2563EB;text-transform:uppercase">Visitor Photo &amp; Aadhar Captured</div>
+          <div class="head" style="font-size:28px;font-weight:800;margin-top:2px">Lalith Madhavan</div>
+          <div class="mono" style="font-size:17px;color:var(--mut);font-weight:600">7708799859 &middot; Aadhar: 912963695308</div>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+        <div style="background:#F8FAFC;padding:16px;border-radius:16px;border:1px solid #E2E8F0"><div style="font-size:14px;color:var(--mut);font-weight:700">Host to Meet</div><div style="font-size:21px;font-weight:800;margin-top:4px">Sathish (Stitching Lead)</div></div>
+        <div style="background:#F8FAFC;padding:16px;border-radius:16px;border:1px solid #E2E8F0"><div style="font-size:14px;color:var(--mut);font-weight:700">Persons &amp; Purpose</div><div style="font-size:21px;font-weight:800;margin-top:4px">1 Single &middot; Official Meet</div></div>
+      </div>
+      <div class="a" style="margin-top:24px;background:#ECFDF5;border:1px solid #6EE7B7;border-radius:18px;padding:16px 20px;display:flex;align-items:center;justify-content:space-between;${A("pop",3.2)}">
+        <span style="font-size:20px;font-weight:800;color:#065F46">&#128276; Instant Alert sent to Host Sathish</span>
+        <span class="mono" style="font-size:16px;font-weight:800;color:#059669">03:28 PM</span>
+      </div>`
+   )
+   +E("x cd a","left:1010px;top:115px;width:800px;height:350px;padding:28px 36px;border-left:10px solid #7C3AED;display:flex;align-items:center;justify-content:space-between;"+A("fr",5.2),
+     `<div>
+        <span class="ch mono" style="font-size:15px;background:#F3E8FF;border-color:#D8B4FE;color:#6B21A8">VISITOR PASS ISSUED</span>
+        <div class="head" style="font-size:32px;font-weight:800;margin-top:10px">Badge #visitor-01</div>
+        <div style="font-size:20px;color:var(--mut);font-weight:600;margin-top:6px">Lalith Madhavan &rarr; Host: Sathish</div>
+        <div class="mono" style="font-size:18px;color:#059669;font-weight:800;margin-top:14px">&#9679; Checked In: 03:28 PM</div>
+      </div>
+      <div style="background:#F8FAFC;padding:16px;border-radius:20px;border:2px dashed #CBD5E1">${QR_SVG(165,"#4F46E5")}</div>`
+   )
+   +E("x cd a","left:1010px;top:505px;width:800px;height:340px;padding:28px 36px;border-left:10px solid #059669;"+A("fr",8.5),
+     `<span class="ch g mono" style="font-size:15px">PREMISES EXIT LOGGED</span>
+      <div class="head" style="font-size:32px;font-weight:800;margin-top:12px">Checked Out at 07:11 PM</div>
+      <div style="font-size:20px;color:var(--mut);font-weight:600;margin-top:6px">Status automatically updated to <b style="color:#0F172A">Checked Out</b></div>
+      <div style="margin-top:22px;display:flex;gap:12px">
+        <span class="ch g" style="font-size:19px">&#10003; Live Visitor Headcount Updated</span>
+        <span class="ch" style="font-size:19px">&#10003; Zero Unescorted Overstays</span>
+      </div>`
+   )
+   +E("x a","left:42px;top:92px;width:1836px;height:780px;border-radius:26px;overflow:hidden;box-shadow:0 36px 96px rgba(15,23,42,.26);border:1px solid #CBD5E1;background:#F8FAFC;z-index:6;"+A("fu",11.5,1),
+     `<div class="ws-bar">
+        <div style="display:flex;align-items:center;gap:12px">
+          <b class="head" style="font-size:23px">DutyDesk Workspace &middot; Visitor History Report</b>
+          <span class="pl ok">LIVE LOG</span>
+        </div>
+        <div style="display:flex;gap:10px">
+          <span class="ch w" style="font-size:15px;padding:7px 14px">Export Excel</span>
+          <span class="ch w" style="font-size:15px;padding:7px 14px">Print / Save PDF</span>
+        </div>
+      </div>
+      <div style="padding:20px 30px">
+        <table class="rt">
+          <thead><tr><th>#</th><th>Visitor ID</th><th>Visitor Details</th><th>Persons</th><th>To Meet</th><th>Check In</th><th>Check Out</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td class="mono" style="color:#2563EB;font-weight:800">visitor-01</td><td><b>Lalith Madhavan</b> (Aadhar: 912963695308)</td><td>1 Single</td><td><b>Sathish</b> (Stitching Lead)</td><td class="mono">03:28 pm</td><td class="mono">07:11 pm</td><td><span class="pl gy">&#8617; Checked Out</span></td></tr>
+            <tr><td>2</td><td class="mono" style="color:#2563EB;font-weight:800">visitor-02</td><td><b>Rajesh Kumar</b> (Zara Global Sourcing)</td><td>2 Group</td><td><b>Managing Director</b></td><td class="mono">10:30 am</td><td class="mono">01:15 pm</td><td><span class="pl gy">&#8617; Checked Out</span></td></tr>
+            <tr><td>3</td><td class="mono" style="color:#2563EB;font-weight:800">visitor-03</td><td><b>Priya Sharma</b> (Sedex Compliance Auditor)</td><td>1 Single</td><td><b>HR &amp; Compliance</b></td><td class="mono">02:15 pm</td><td class="mono">In Progress</td><td><span class="pl ok">&#9679; Inside Premises</span></td></tr>
+          </tbody>
+        </table>
+      </div>`
+   )
+},
+
+/* PAGE 9 (Act III): 4-Language Operator Leave Self-Service */
+{act:3,n:"4-Language Operator Leave Self-Service",dur:17000,
+ bg:BG("rgba(254,243,199,.48)","rgba(153,246,228,.44)"),orb1:"rgba(217,119,6,.22)",orb2:"rgba(13,148,136,.22)",
+ caps:[
+   [0,"On the shop floor, operators select Tamil, Hindi, Odia, or English and log in with their Employee ID."],
+   [8500,"No passwords to forget — one tap verifies their profile and opens native-language leave self-service."]
+ ],
+ h:()=>
+   E("x a","left:90px;top:115px;width:820px;height:740px;background:#0F172A;border-radius:38px;padding:18px;box-shadow:0 32px 80px rgba(15,23,42,.26);"+A("fl",.2),
+     `<div style="background:#FFFDF9;height:100%;border-radius:26px;padding:28px 34px;display:flex;flex-direction:column;justify-content:space-between">
+       <div>
+         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px">
+           <span class="ch a" style="font-size:16px">DutyDesk &middot; Operator Leave Portal</span>
+           <span class="pl ok">4 Languages Ready</span>
+         </div>
+         <div style="font-size:14px;font-weight:800;color:var(--mut);margin-bottom:8px">1. SELECT YOUR LANGUAGE / மொழி / भाषा / ଭାଷା</div>
+         <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:22px">
+           ${[["A","English",0],["&#2949;","தமிழ்",1],["&#2309;","हिन्दी",0],["&#2821;","ଓଡ଼ିଆ",0]].map(l=>`
+             <div style="padding:12px 8px;border-radius:14px;text-align:center;border:2px solid ${l[2]?"#0D9488":"#E2E8F0"};background:${l[2]?"#F0FDFA":"#fff"}">
+               <div style="font-size:24px;font-weight:800;color:${l[2]?"#0D9488":"#0F172A"}">${l[0]}</div>
+               <div style="font-size:15px;font-weight:700;margin-top:2px">${l[1]}</div>
+             </div>`).join("")}
+         </div>
+         <div style="background:#F0FDFA;border:1.5px solid #99F6E4;border-radius:16px;padding:14px 18px;margin-bottom:20px">
+           <div style="font-weight:800;font-size:17px;color:#0F766E">“உங்கள் பணியாளர் எண்ணை உள்ளிடவும்”</div>
+           <div style="font-size:14px;color:var(--mut);margin-top:3px">Native-language instructions for Tamil, Hindi, Odia &amp; English operators</div>
+         </div>
+         <div style="font-size:14px;font-weight:800;color:var(--mut);margin-bottom:8px">2. ENTER EMPLOYEE ID / EMP NO</div>
+         <div style="border:2.5px solid #0D9488;border-radius:16px;padding:16px 20px;background:#fff;display:flex;justify-content:space-between;align-items:center">
+           <span class="mono" style="font-size:32px;font-weight:800;color:var(--ink)">OP1001</span>
+           <span class="pl bl">Murugan K &middot; Stitching Line 1</span>
+         </div>
+       </div>
+       <div class="a" style="background:linear-gradient(135deg,#0D9488,#2563EB);color:#fff;padding:18px;border-radius:16px;text-align:center;font-family:var(--font-head);font-size:24px;font-weight:800;${A("pop",1.4)}">
+         &#10003; Operator Verified &rarr; Opening Apply Leave
+       </div>
+     </div>`
+   )
+   +E("x a","left:970px;top:135px;width:860px;"+A("fr",.5),
+     `<div class="ch a" style="margin-bottom:14px">SHOP-FLOOR ACCESSIBILITY</div>
+      <div class="big" style="font-size:52px;margin-bottom:16px">Built for 1,240+ Multi-State Operators</div>
+      <p style="font-size:21px;line-height:1.5;color:var(--mut);margin-bottom:24px">Operators from Tamil Nadu, Odisha, and North India apply for leave in their mother tongue without depending on co-workers.</p>
+      ${[
+        ["&#127760;","4-Language Native UI","Instant switching between English, தமிழ், हिन्दी, and ଓଡ଼ିଆ across kiosks and phones.","0.9"],
+        ["&#128179;","Employee ID &amp; Emp No Lookup","No complex passwords — typing OP1001 or EMP001 pulls up their profile immediately.","1.4"],
+        ["&#128241;","Kiosk &amp; Smartphone Ready","Runs smoothly on shared factory floor kiosks and personal operator phones.","1.9"]
+      ].map(c=>E("cd a",`padding:20px 24px;margin-bottom:16px;display:flex;gap:18px;align-items:center;${A("fu",c[3])}`,
+        `<div style="width:58px;height:58px;border-radius:16px;background:#F0FDFA;display:grid;place-items:center;font-size:30px;flex:none">${c[0]}</div>
+         <div><b style="font-size:21px;color:var(--ink)">${c[1]}</b><div style="font-size:16.5px;color:var(--mut);margin-top:3px">${c[2]}</div></div>`
+      )).join("")}`
+   )
+},
+
+/* PAGE 10 (Act III): Direct Applied Leave & Voice-Note Recorder */
+{act:3,n:"Direct Applied Leave & Voice-Note Recorder",dur:19000,
+ bg:BG("rgba(153,246,228,.46)","rgba(254,243,199,.44)"),orb1:"rgba(13,148,136,.22)",orb2:"rgba(217,119,6,.20)",
+ caps:[
+   [0,"Operators choose single or multi-day dates, tap a native preset reason, and record a voice memo explaining their leave."],
+   [9500,"Leave records directly into DutyDesk with zero approval bottleneck, syncing immediately to My Applied Leaves."]
+ ],
+ h:()=>
+   E("x cd a","left:72px;top:112px;width:960px;height:755px;padding:26px 32px;"+A("fl",.2),
+     `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+       <div>
+         <span class="ch g" style="font-size:15px">Direct Applied Leave Self-Service</span>
+         <div class="head" style="font-size:30px;font-weight:800;margin-top:6px">Murugan K <span class="mono" style="font-size:18px;color:var(--teal)">(OP1001 &middot; Stitching Line 1)</span></div>
+       </div>
+       <span class="pl ok">Zero Approval Delay</span>
+     </div>
+     <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px">
+       <div style="background:#F8FAFC;border:1.5px solid #E2E8F0;border-radius:14px;padding:12px 16px"><div style="font-size:12.5px;font-weight:800;color:var(--mut)">START DATE</div><div class="mono" style="font-size:22px;font-weight:800;margin-top:3px">2026-11-23 (Mon)</div></div>
+       <div style="background:#F8FAFC;border:1.5px solid #E2E8F0;border-radius:14px;padding:12px 16px"><div style="font-size:12.5px;font-weight:800;color:var(--mut)">END DATE (MULTI-DAY)</div><div class="mono" style="font-size:22px;font-weight:800;color:var(--teal);margin-top:3px">2026-11-26 (4 Days)</div></div>
+     </div>
+     <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px">
+       <span class="ch" style="background:#0D9488;color:#fff;border-color:#0D9488;font-size:16px">&#10003; சொந்த ஊர் திருவிழா (Festival)</span>
+       <span class="ch w" style="font-size:16px">மருத்துவமனை (Medical)</span>
+       <span class="ch w" style="font-size:16px">குடும்ப விசேஷம் (Family)</span>
+     </div>
+     <div class="a" style="background:linear-gradient(135deg,#0F172A,#1E3A8A);color:#fff;border-radius:20px;padding:18px 22px;margin-bottom:16px;${A("pop",2.2)}">
+       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+         <b style="font-size:17px">&#127897;&#65039; In-App Voice Note Recorded</b>
+         <span class="mono" style="color:#5EEAD4;font-weight:700">00:11 &middot; Tamil Voice Memo</span>
+       </div>
+       <div style="display:flex;align-items:center;gap:5px;height:42px">
+         ${Array.from({length:40},(_,i)=>`<div style="flex:1;height:${14+(i*19)%26}px;border-radius:4px;background:${i%2===0?"#38BDF8":"#34D399"};animation:wavePulse ${.6+(i%5)*.14}s ease-in-out ${(i%7)*.08}s infinite"></div>`).join("")}
+       </div>
+     </div>
+     <div class="a" style="background:#059669;color:#fff;padding:15px;border-radius:14px;text-align:center;font-family:var(--font-head);font-size:22px;font-weight:800;${A("pop",4.8)}">
+       &#10003; Applied Directly — Synced to HR Roster
+     </div>`
+   )
+   +E("x cd a","left:1076px;top:112px;width:772px;height:755px;padding:26px 30px;background:#F8FAFC;"+A("fr",6.0),
+     `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+       <div class="head" style="font-size:28px;font-weight:800">My Applied Leaves (Live)</div>
+       <span class="pl bl">Instant Sync</span>
+     </div>
+     ${OPERATORS[0].history.map((h,i)=>E("a",`padding:16px 18px;border-radius:16px;background:#fff;border:1.5px solid #E2E8F0;margin-bottom:12px;${A("fu",6.8+i*.7)}`,
+       `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+          <span class="mono" style="font-weight:800;font-size:16px">${h.from} &rarr; ${h.to}</span>
+          <span class="pl ok">&#10003; ${h.status} (${h.days}d)</span>
+        </div>
+        <div style="font-size:16px;font-weight:600;color:var(--mut);margin-bottom:8px">${h.reason}</div>
+        <div style="font-size:14px;font-weight:700;color:#1D4ED8">&#9654; Voice Note (${h.voice}) Attached</div>`
+     )).join("")}`
+   )
+},
+
+/* PAGE 11 (Act III): Single-Date Leave Roster & 7-Day Absence Trend */
+{act:3,n:"Single-Date Leave Roster & 7-Day Trend",dur:19000,
+ bg:BG("rgba(191,219,254,.48)","rgba(153,246,228,.44)"),orb1:"rgba(37,99,235,.22)",orb2:"rgba(13,148,136,.22)",
+ caps:[
+   [0,"HR and production supervisors filter any single date to see every operator on leave before the morning shift starts."],
+   [9500,"A live 7-day leave trend curve highlights Monday and Friday spikes across stitching, cutting, and finishing lines."]
+ ],
+ h:()=>
+   E("x cd a","left:72px;top:106px;width:1776px;height:774px;padding:24px 30px;"+A("fu",.2),
+     `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px">
+       <div>
+         <span class="ch mono" style="font-size:15px">OPERATOR LEAVE DASHBOARD</span>
+         <div class="head" style="font-size:34px;font-weight:800;margin-top:4px">Live Single-Date Leave Roster &amp; 7-Day Trend</div>
+       </div>
+       <div style="display:flex;align-items:center;gap:12px;background:#EFF6FF;border:2px solid #3B82F6;padding:10px 18px;border-radius:16px">
+         <span style="font-size:15px;font-weight:800;color:#1E40AF">&#128197; Selected Date:</span>
+         <span class="mono" style="font-size:20px;font-weight:800;background:#fff;padding:4px 14px;border-radius:10px">2026-11-23 (Mon)</span>
+       </div>
+     </div>
+     <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-bottom:20px">
+       ${[
+         ["TOTAL OPERATORS",1240,"","Active master roster","#1D4ED8","#DBEAFE",1],
+         ["TODAY'S ON LEAVE",28,"","Filtered date: 23 Nov","#0D9488","#CCFBF1",1.4],
+         ["TOTAL APPLIED LEAVES",217,"","Self-service entries","#D97706","#FEF3C7",1.8],
+         ["TOTAL LEAVE DAYS",302," d","Cumulative shift days","#059669","#D1FAE5",2.2]
+       ].map(k=>E("a",`background:${k[5]};border:1.5px solid ${k[4]}33;border-radius:20px;padding:16px 22px;${A("pop",k[6])}`,
+         `<div style="font-size:13px;font-weight:800;color:${k[4]};letter-spacing:.05em">${k[0]}</div>
+          <div class="mono" style="font-size:42px;font-weight:800;margin:4px 0">${CNT(k[1],k[6]+.2,1.5,"",k[2])}</div>
+          <div style="font-size:14.5px;font-weight:600;color:var(--mut)">${k[3]}</div>`
+       )).join("")}
+     </div>
+     <div style="display:grid;grid-template-columns:1.15fr .85fr;gap:22px">
+       <div style="background:#fff;border:1.5px solid #E2E8F0;border-radius:20px;overflow:hidden">
+         <div style="padding:14px 20px;background:#F8FAFC;border-bottom:1px solid #E2E8F0;display:flex;justify-content:space-between;align-items:center">
+           <b style="font-size:18px">Operators On Leave — Monday, 23 Nov 2026</b>
+           <span class="pl bl">Exact Date Match</span>
+         </div>
+         <table class="rt"><thead><tr><th>EMP ID</th><th>Operator</th><th>Department</th><th>Period</th><th>Reason</th></tr></thead>
+         <tbody>${[
+           ["OP1001","Murugan K","Stitching Line 1","23 Nov – 26 Nov (4d)","Village festival"],
+           ["EMP008","Ramesh","Production","23 Nov – 24 Nov (2d)","Parent hospital visit"],
+           ["OP1061","Anitha S","Overlock Line 3","23 Nov (1d)","Personal bank work"],
+           ["OP1074","Biju Naik","Finishing","23 Nov – 25 Nov (3d)","Family emergency"],
+           ["OP1088","Selvam P","Cutting Floor","23 Nov (1d)","Fever &amp; rest"]
+         ].map((r,i)=>`<tr class="a" style="${A("fu",3+i*.4)}"><td class="mono" style="color:#2563EB;font-weight:800">${r[0]}</td><td><b>${r[1]}</b></td><td>${r[2]}</td><td class="mono">${r[3]}</td><td>${r[4]}</td></tr>`).join("")}</tbody></table>
+       </div>
+       <div style="background:#fff;border:1.5px solid #E2E8F0;border-radius:20px;padding:20px 24px">
+         <div style="font-weight:800;font-size:18px;margin-bottom:4px">7-Day Leave Trend Curve</div>
+         <div style="font-size:14px;color:var(--mut);margin-bottom:14px">Highlights Monday &amp; Friday spikes across lines</div>
+         <svg viewBox="0 0 540 250" width="100%" height="250">
+           <line x1="40" y1="205" x2="510" y2="205" stroke="#CBD5E1" stroke-width="2"/>
+           <path d="M55 72 L130 140 L205 162 L280 155 L355 96 L430 118 L500 190" fill="none" stroke="#0D9488" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" style="stroke-dasharray:620;stroke-dashoffset:620;animation:drawPath 2.2s 4.5s forwards"/>
+           ${[["Mon",55,72,28],["Tue",130,140,16],["Wed",205,162,12],["Thu",280,155,14],["Fri",355,96,24],["Sat",430,118,20],["Sun",500,190,4]].map(p=>`
+             <circle cx="${p[1]}" cy="${p[2]}" r="7" fill="#0F172A"/>
+             <text x="${p[1]}" y="${p[2]-14}" text-anchor="middle" font-size="14" font-weight="800" fill="#0D9488">${p[3]}</text>
+             <text x="${p[1]}" y="232" text-anchor="middle" font-size="14" font-weight="700" fill="#64748B">${p[0]}</text>
+           `).join("")}
+         </svg>
+       </div>
+     </div>`
+   )
+},
+
+/* PAGE 12 (Act III): Operators Master, Bulk Excel Import & Leave Calendar */
+{act:3,n:"Operators Master, Bulk Import & Leave Calendar",dur:19000,
+ bg:BG("rgba(153,246,228,.48)","rgba(191,219,254,.44)"),orb1:"rgba(13,148,136,.22)",orb2:"rgba(37,99,235,.22)",
+ caps:[
+   [0,"HR onboards 1,000+ operators in one click via Excel bulk import with automatic duplicate detection."],
+   [9500,"The interactive Leave Calendar displays day-count badges and plays any operator's voice memo right inside the browser."]
+ ],
+ h:()=>
+   E("x cd a","left:72px;top:112px;width:860px;height:758px;padding:24px 28px;"+A("fl",.2),
+     `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+       <div>
+         <span class="ch g" style="font-size:14.5px">Applied Leaves &middot; Calendar View</span>
+         <div class="head" style="font-size:28px;font-weight:800;margin-top:4px">November 2026 Leave Calendar</div>
+       </div>
+       <span class="pl bl">Click Day &rarr; Roster</span>
+     </div>
+     <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:8px;text-align:center;font-size:13px;font-weight:800;color:var(--mut);margin-bottom:8px">
+       <div>SUN</div><div>MON</div><div>TUE</div><div>WED</div><div>THU</div><div>FRI</div><div>SAT</div>
+     </div>
+     <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:8px">
+       ${Array.from({length:30},(_,i)=>{
+         const day=i+1;
+         const cnt=[0,9,4,3,2,7,5,0,11,5,3,4,8,6,0,12,6,4,3,9,7,0,28,14,9,8,11,6,0,10][i];
+         const hi=day===23;
+         return `<div style="height:86px;border-radius:14px;padding:8px;border:${hi?"2.5px solid #0D9488":"1.5px solid #E2E8F0"};background:${hi?"#F0FDFA":cnt>=10?"#EFF6FF":"#fff"};display:flex;flex-direction:column;justify-content:space-between">
+           <div class="mono" style="font-size:15px;font-weight:800;color:${hi?"#0D9488":"#334155"}">${day}</div>
+           ${cnt>0?`<span class="pl ${cnt>=12?"sb":cnt>=7?"lt":"bl"}" style="justify-content:center;font-size:11.5px;padding:2px 6px">${cnt} leave</span>`:`<span style="font-size:11px;color:#CBD5E1">&mdash;</span>`}
+         </div>`;
+       }).join("")}
+     </div>`
+   )
+   +E("x cd a","left:970px;top:112px;width:878px;height:758px;padding:24px 28px;background:#F8FAFC;"+A("fr",2.0),
+     `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+       <div class="head" style="font-size:28px;font-weight:800">Operators Master &amp; Bulk Import</div>
+       <span class="pl ok">&#10003; 1,240 Validated &middot; 0 Duplicates</span>
+     </div>
+     <div style="display:flex;gap:10px;margin-bottom:16px">
+       <span class="ch w" style="font-size:14.5px;padding:7px 14px">&#11015; Sample Template (.xlsx)</span>
+       <span class="ch" style="background:#0D9488;color:#fff;font-size:14.5px;padding:7px 14px">&#11014; Bulk Import CSV / Excel</span>
+     </div>
+     <div style="background:#fff;border:1.5px solid #E2E8F0;border-radius:16px;overflow:hidden;margin-bottom:16px">
+       <table class="rt"><thead><tr><th>Emp No</th><th>Employee ID</th><th>Grade</th><th>Operator</th><th>Department</th></tr></thead>
+       <tbody>${OPERATORS.map(o=>`<tr><td class="mono">${o.no}</td><td class="mono" style="color:#2563EB;font-weight:800">${o.id}</td><td><span class="pl ok">Grade ${o.grade}</span></td><td><b>${o.name}</b></td><td>${o.dept}</td></tr>`).join("")}</tbody></table>
+     </div>
+     <div style="background:linear-gradient(135deg,#0F172A,#1E3A8A);color:#fff;border-radius:16px;padding:16px 20px;display:flex;justify-content:space-between;align-items:center">
+       <div><b style="font-size:16.5px">&#9654; Voice Note Player: Murugan K (OP1001)</b><div style="font-size:13px;color:#BAE6FD">“சொந்த ஊர் திருவிழா — 23 Nov to 26 Nov (4 Days)”</div></div>
+       <span class="mono" style="background:rgba(255,255,255,.15);padding:5px 12px;border-radius:99px;font-size:13px">0:11 Tamil Memo</span>
+     </div>`
+   )
+},
+
+/* PAGE 13 (Act IV): DutyDesk Admin & HR Command Console */
+{act:4,n:"DutyDesk Admin & HR Command Console",dur:20000,
+ bg:BG("rgba(191,219,254,.52)","rgba(153,246,228,.44)"),orb1:"rgba(37,99,235,.24)",orb2:"rgba(13,148,136,.22)",
+ caps:[
+   [0,"Admin and HR open one unified DutyDesk console to see live gate movements and shop-floor leave rosters together."],
+   [9500,"Active staff, outside gate passes, late returns, visitors inside, and today's operator leaves update in real time."]
+ ],
+ h:()=>
+   E("x cd a","left:70px;top:95px;width:1780px;height:760px;padding:28px 36px;background:#F8FAFC;"+A("fu",.3),
+     `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px">
+       <div style="display:flex;align-items:center;gap:14px">
+         <span class="head" style="font-size:32px;font-weight:800">DutyDesk Command Console &middot; Unified HR &amp; Gate View</span>
+         <span class="mono" style="background:#DBEAFE;color:#1D4ED8;padding:5px 14px;border-radius:99px;font-weight:800;font-size:15px">/admin</span>
+       </div>
+       <span class="ch g mono" style="font-size:16px">&#9679; LIVE SYNC &middot; ALL 11 DEPARTMENTS</span>
+     </div>
+     <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:18px;margin-bottom:24px">`+
+     [
+       ["Active Workforce",1240,"#2563EB","Operators + Staff"],
+       ["Operators On Leave",28,"#0D9488","Today's live roster"],
+       ["Outside Main Gate",14,"#4338CA","Valid QR passes"],
+       ["Late Gate Returns",2,"#DC2626","Overdue alert active"],
+       ["Visitors Inside",2,"#7C3AED","Aadhar verified"]
+     ].map((k,i)=>
+       `<div class="a" style="background:#fff;border:1px solid #E2E8F0;border-top:7px solid ${k[2]};border-radius:20px;padding:18px 22px;box-shadow:0 10px 26px rgba(15,23,42,.05);${A("pop",1+i*.35)}">
+          <div style="font-size:16px;font-weight:700;color:var(--mut)">${k[0]}</div>
+          <div class="mono" style="font-size:46px;font-weight:800;color:var(--ink);margin:4px 0">${CNT(k[1],1.2+i*.35,1.5)}</div>
+          <div style="font-size:14px;font-weight:600;color:${k[2]}">${k[3]}</div>
+        </div>`
+     ).join("")+
+     `</div>
+     <div style="display:grid;grid-template-columns:480px 1fr;gap:24px;height:430px">
+       <div style="background:#fff;border:1px solid #E2E8F0;border-radius:22px;padding:22px 26px">
+         <div class="head" style="font-size:23px;font-weight:800;margin-bottom:6px">Live Movement &amp; Leave Split</div>
+         <svg viewBox="0 0 200 200" width="275" height="275" style="display:block;margin:0 auto">
+           <g transform="rotate(-90 100 100)" fill="none" stroke-width="28">
+             <circle cx="100" cy="100" r="70" stroke="#E2E8F0"/>
+             <circle class="dr" cx="100" cy="100" r="70" stroke="#0D9488" style="stroke-dasharray:230 440;stroke-dashoffset:230;animation:dr 1.2s 4.5s forwards"/>
+             <circle cx="100" cy="100" r="70" stroke="#2563EB" style="stroke-dasharray:115 440;stroke-dashoffset:-230;opacity:0;animation:fd .01s 5.7s forwards"/>
+             <circle cx="100" cy="100" r="70" stroke="#7C3AED" style="stroke-dasharray:55 440;stroke-dashoffset:-345;opacity:0;animation:fd .01s 6.2s forwards"/>
+             <circle cx="100" cy="100" r="70" stroke="#DC2626" style="stroke-dasharray:40 440;stroke-dashoffset:-400;opacity:0;animation:fd .01s 6.6s forwards"/>
+           </g>
+           <text x="100" y="106" text-anchor="middle" font-family="JetBrains Mono" font-size="30" font-weight="800" fill="#0F172A">46</text>
+           <text x="100" y="126" text-anchor="middle" font-family="Inter" font-size="11" font-weight="700" fill="#64748B">TOTAL AWAY</text>
+         </svg>
+         <div style="text-align:center;font-size:15.5px;font-weight:700;color:var(--ink-2)">28 Operator Leave &middot; 14 Gate Pass &middot; 2 Visitors &middot; 2 Late</div>
+       </div>
+       <div style="background:#fff;border:1px solid #E2E8F0;border-radius:22px;padding:22px 30px;display:flex;flex-direction:column;justify-content:space-between">
+         <div style="display:flex;justify-content:space-between;align-items:center">
+           <div class="head" style="font-size:23px;font-weight:800">Shift Readiness &amp; Return Compliance</div>
+           <span class="ch g mono" style="font-size:16px">97.4% ON-TIME</span>
+         </div>
+         <svg viewBox="0 0 860 250" width="100%" height="250">
+           <line x1="30" x2="830" y1="50" y2="50" stroke="#E2E8F0" stroke-dasharray="6 6"/>
+           <line x1="30" x2="830" y1="125" y2="125" stroke="#E2E8F0" stroke-dasharray="6 6"/>
+           <line x1="30" x2="830" y1="200" y2="200" stroke="#CBD5E1"/>
+           <path d="M 40,190 L 170,150 L 300,115 L 430,72 L 560,96 L 690,64 L 820,58" fill="none" stroke="#2563EB" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" class="dr" style="stroke-dasharray:920;stroke-dashoffset:920;animation:dr 2.8s 7.5s forwards"/>
+           <path d="M 40,198 L 170,162 L 300,126 L 430,82 L 560,104 L 690,70 L 820,62" fill="none" stroke="#10B981" stroke-width="5" stroke-dasharray="10 8" stroke-linecap="round" class="dr" style="stroke-dasharray:920;stroke-dashoffset:920;animation:dr 2.8s 8.2s forwards"/>
+         </svg>
+         <div style="display:flex;justify-content:space-between;align-items:center">
+           <span style="font-size:17px;font-weight:700;color:var(--mut)"><b style="color:#2563EB">&#9473; Gate &amp; Leave Logged</b> &nbsp;&nbsp; <b style="color:#10B981">&#9477; Verified Returns</b></span>
+           <span class="ch" style="font-size:18px">Complete workforce visibility in 10 seconds</span>
+         </div>
+       </div>
+     </div>`
+   )
+},
+
+/* PAGE 14 (Act IV): DutyDesk Live Gate Monitor & Hierarchy Matrix */
+{act:4,n:"Live Gate Monitor & Hierarchy Matrix",dur:20000,
+ bg:BG("rgba(254,202,202,.44)","rgba(191,219,254,.48)"),orb1:"rgba(239,68,68,.20)",orb2:"rgba(37,99,235,.22)",
+ caps:[
+   [0,"DutyDesk's Live Gate Monitor flags overdue returns in real time with exact out and due-back timestamps."],
+   [9500,"The Hierarchy Matrix lets HR reassign department approval routes across all 11 departments in seconds."]
+ ],
+ h:()=>
+   E("x cd a","left:56px;top:102px;width:1808px;height:762px;padding:24px 32px;background:#F8FAFC;"+A("fu",.3),
+     `<div style="display:grid;grid-template-columns:1060px 1fr;gap:22px;height:100%">
+       <div style="background:#fff;border:1px solid #E2E8F0;border-radius:22px;padding:22px 26px">
+         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+           <div><div class="head" style="font-size:27px;font-weight:800">&#128680; Live Gate Monitor Report</div><div class="mono" style="font-size:14px;color:#2563EB;font-weight:700">/admin/gate-monitor</div></div>
+           <span class="ch r mono" style="font-size:15px">2 LATE RETURNS FLAGGED</span>
+         </div>
+         <table class="rt">
+           <thead><tr><th>Staff</th><th>Dept</th><th>Pass</th><th>Out</th><th>Due Back</th><th>Status</th></tr></thead>
+           <tbody>
+             ${[
+               ["MADHAVAN (3453)","PRODUCTION","Permission","1:30 PM","3:30 PM",'<span class="pl sb">&#9888; LATE RETURN (+28m)</span>'],
+               ["Ramraj (51529)","IT","Permission","2:00 PM","3:45 PM",'<span class="pl sb">&#9888; LATE RETURN (+13m)</span>'],
+               ["Arun Kumar (1042)","Stitching","Permission","2:10 PM","4:10 PM",'<span class="pl ok">&#10003; RETURNED 3:55 PM</span>'],
+               ["Sathis K.","Stitching","On-Duty","3:00 PM","6:00 PM",'<span class="pl bl">&#9679; OUTSIDE GATE</span>'],
+               ["KAVIYARASAN A","ADMIN","On-Duty","2:45 PM","5:30 PM",'<span class="pl bl">&#9679; OUTSIDE GATE</span>'],
+               ["Rameshkumar R","Management","Permission","3:15 PM","4:45 PM",'<span class="pl lt">&#9201; 47m REMAINING</span>']
+             ].map((r,i)=>`<tr class="a" style="${A("fu",0.8+i*.3)}"><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td><td class="mono">${r[3]}</td><td class="mono">${r[4]}</td><td>${r[5]}</td></tr>`).join("")}
+           </tbody>
+         </table>
+       </div>
+       <div style="background:#fff;border:1px solid #E2E8F0;border-top:8px solid #0D9488;border-radius:22px;padding:22px 26px">
+         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+           <div><div class="head" style="font-size:27px;font-weight:800">&#128256; Hierarchy Matrix</div><div class="mono" style="font-size:14px;color:#0D9488;font-weight:700">/admin/hierarchy</div></div>
+           <span class="ch g" style="font-size:15px">1-Click Routing</span>
+         </div>
+         ${[
+           ["Stitching Floor","Junior &rarr; Sathis K. (Lead) &rarr; Aravind R. (HOD)","#2563EB"],
+           ["Cutting Dept","Junior &rarr; Manoj P. (Lead) &rarr; Aravind R. (HOD)","#0D9488"],
+           ["Finishing &amp; Admin","Junior &rarr; Rameshkumar R (HR) &rarr; Shree (Admin)","#7C3AED"]
+         ].map(d=>`<div style="background:#F8FAFC;border:1px solid #E2E8F0;border-left:7px solid ${d[2]};border-radius:16px;padding:18px 20px;margin-bottom:16px"><div style="display:flex;justify-content:space-between;align-items:center"><b class="head" style="font-size:21px">${d[0]}</b><span class="pl ok">ACTIVE</span></div><div style="font-size:17px;font-weight:700;color:var(--ink-2);margin-top:8px">${d[1]}</div></div>`).join("")}
+         <div class="ch" style="width:100%;justify-content:center;margin-top:10px;font-size:17.5px">&#9889; Reassign approvers across 11 departments in seconds</div>
+       </div>
+     </div>`
+   )
+},
+
+/* PAGE 15 (Act IV): StaffFlow HR Staff & Monthly Attendance Reports */
+{act:4,n:"StaffFlow HR Staff & Attendance Reports",dur:22000,
+ bg:BG("rgba(191,219,254,.48)","rgba(224,242,254,.48)"),orb1:"rgba(37,99,235,.22)",orb2:"rgba(13,148,136,.22)",
+ caps:[
+   [0,"DutyDesk's HR Staff Report tracks monthly leaves, permission hours, late minutes, and late returns per employee."],
+   [10500,"Switch to Monthly Attendance & Overdue Reports for full-shift attendance totals and 1-click CSV or Excel export."]
+ ],
+ h:()=>
+   E("x cd a","left:56px;top:102px;width:1808px;height:762px;padding:0;overflow:hidden;background:#F8FAFC;"+A("fu",.3),
+     `<div class="ws-bar">
+       <div style="display:flex;align-items:center;gap:12px">
+         <b class="head" style="font-size:24px">DutyDesk Workspace &middot; StaffFlow Reports</b>
+         <span class="pl bl">Audit Ready</span>
+       </div>
+       <div style="display:flex;gap:10px">
+         <span class="ch w" style="font-size:15px;padding:7px 14px">&#128424;&#65039; Print / PDF</span>
+         <span class="ch" style="background:linear-gradient(135deg,#0284C7,#2563EB);color:#fff;font-size:15px;padding:7px 16px">&#11015; Export CSV / Excel</span>
+       </div>
+     </div>
+     <div class="ws-tabs" style="padding-bottom:12px;border-bottom:1px solid #E2E8F0">
+       <button class="ws-tab act" data-p15s="0">&#128196; HR Staff Report (Monthly Totals)</button>
+       <button class="ws-tab" data-p15s="1">&#128197; Monthly Attendance &amp; Overdue Report</button>
+     </div>
+     <div id="p15s-v0" style="padding:20px 30px">
+       <div style="display:flex;gap:12px;margin-bottom:14px">
+         <span class="ch w" style="font-size:15px;padding:7px 14px">Month: November 2026</span>
+         <span class="ch w" style="font-size:15px;padding:7px 14px">Department: All Departments (11)</span>
+         <span class="ch w" style="font-size:15px;padding:7px 14px">Report Type: All Staff</span>
+       </div>
+       <table class="rt">
+         <thead><tr><th>EMP ID</th><th>Employee Name</th><th>Department</th><th>Total Leave</th><th>Total Permission</th><th>Total Late Mins</th><th>Total Late Return</th><th>History</th></tr></thead>
+         <tbody>
+           ${[
+             ["EMP-1000","Shree (General Operations Manager)","Management / Admin","0","1 (1h)","0m","0"],
+             ["EMP-1006","Murugan G. (Gate Security Officer)","Security &amp; Gate","0","0 (0h)","0m","0"],
+             ["51040","Rameshkumar R (Manager HR &amp; ESG)","Management / Admin","0","0 (0h)","0m","0"],
+             ["51190","KAVIYARASAN A (Compliance Assistant)","ADMIN","0","0 (0h)","0m","0"],
+             ["51529","Ramraj (Junior Executive)","IT","3","0 (0h)","13m","1"],
+             ["3453","MADHAVAN (Line Supervisor)","PRODUCTION","0","1 (2h)","28m","1"]
+           ].map(r=>`<tr><td class="mono">${r[0]}</td><td><b>${r[1]}</b></td><td><span class="pl gy">${r[2]}</span></td><td class="mono">${r[3]}</td><td class="mono" style="color:#2563EB">${r[4]}</td><td class="mono" style="color:${r[5]!=='0m'?'#DC2626':'#475569'};font-weight:800">${r[5]}</td><td class="mono">${r[6]}</td><td><span class="pl bl">&#128337; History &rarr;</span></td></tr>`).join("")}
+         </tbody>
+       </table>
+     </div>
+     <div id="p15s-v1" style="display:none;padding:20px 30px">
+       <div style="display:flex;gap:12px;margin-bottom:14px">
+         <span class="ch w" style="font-size:15px;padding:7px 14px">Date Range: 01-11-2026 to 30-11-2026</span>
+         <span class="ch g" style="font-size:15px;padding:7px 14px">98.4% Shift Punctuality</span>
+       </div>
+       <table class="rt">
+         <thead><tr><th>Employee</th><th>Dept</th><th>Days Present</th><th>Total Leave</th><th>Total Permissions</th><th>Late Gate Returns</th><th>Action</th></tr></thead>
+         <tbody>
+           ${[
+             ["Shree &middot; EMP-1000","Management / Admin","26 / 26","0","1 (1h)","0"],
+             ["Murugan G. &middot; EMP-1006","Security &amp; Gate","26 / 26","0","0 (0h)","0"],
+             ["Rameshkumar R &middot; 51040","Management / Admin","26 / 26","0","0 (0h)","0"],
+             ["KAVIYARASAN A &middot; 51190","ADMIN","26 / 26","0","0 (0h)","0"],
+             ["Ramraj &middot; 51529","IT","23 / 26","3","0 (0h)","1 (+13m)"],
+             ["MADHAVAN &middot; 3453","PRODUCTION","26 / 26","0","1 (2h)","1 (+28m)"]
+           ].map(r=>`<tr><td><b>${r[0]}</b></td><td><span class="pl gy">${r[1]}</span></td><td class="mono" style="color:#059669;font-weight:800">${r[2]}</td><td class="mono">${r[3]}</td><td class="mono" style="color:#2563EB">${r[4]}</td><td class="mono" style="color:${r[5]!=='0'?'#DC2626':'#475569'};font-weight:800">${r[5]}</td><td><span class="pl bl">&#128337; Audit Log</span></td></tr>`).join("")}
+         </tbody>
+       </table>
+     </div>`
+   )
+},
+
+/* PAGE 16 (Act IV): Operator Leave Management — 6 Behavioral Pattern Reports */
+{act:4,n:"Operator Leave: 6 Pattern Reports",dur:24000,
+ bg:BG("rgba(233,213,255,.46)","rgba(191,219,254,.44)"),orb1:"rgba(124,58,237,.22)",orb2:"rgba(37,99,235,.22)",
+ caps:[
+   [0,"DutyDesk's Operator Leave Reports uncover hidden absenteeism trends across six specialized HR intelligence tabs."],
+   [8000,"Inspect Each Operator Details, Top Leave Takers, Continuous Multi-Day Streaks, and Monthly Leave Peaks."],
+   [16000,"Automatically detects Weekend (Fri & Sat) extensions and Always Monday / Always Tuesday habitual patterns above 40%."]
+ ],
+ h:()=>
+   E("x cd a","left:56px;top:98px;width:1808px;height:785px;padding:22px 30px;background:#F8FAFC;border:2px solid #BAE6FD;"+A("fu",.2),
+     `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+       <div>
+         <div class="head" style="font-size:30px;font-weight:800">DutyDesk &middot; Operator Leave Behavioral &amp; Pattern Reports</div>
+         <div style="color:var(--mut);font-size:15.5px">Click any tab below to inspect operator leave streaks, weekend extensions, and Monday/Tuesday habits</div>
+       </div>
+       <span class="pl ok mono">6 OPERATOR LEAVE REPORTS</span>
+     </div>
+     <div id="p16-report-host">${renderPatternReport("each")}</div>`
+   )
+},
+
+/* PAGE 17 (Act IV): Host-wise Visitor Report — who met each host, who stayed longest, time inside campus */
+{act:4,n:"Host-wise Visitor Report & Campus Stay Time",dur:24000,
+ bg:BG("rgba(224,242,254,.50)","rgba(204,251,241,.46)"),orb1:"rgba(14,165,233,.22)",orb2:"rgba(13,148,136,.22)",
+ caps:[
+   [0,"Pick any host in DutyDesk's Host-wise Visitor Report to see exactly who came to meet them."],
+   [8000,"Visitors are ranked by time spent, so you instantly see who took the most of the host's time."],
+   [16000,"Check-in to check-out duration shows how long each visitor stayed inside the campus, with live timers for visitors still inside."]
+ ],
+ h:()=>
+   E("x cd a","left:56px;top:96px;width:1808px;height:782px;padding:0;overflow:hidden;background:#F8FAFC;border:2px solid #BAE6FD;"+A("fu",.2),
+     `<div id="p17-report-host">${renderHostReport(0)}</div>`
+   )
+},
+
+/* PAGE 18 (Act IV): DutyDesk All-in-One Command & Reports Hub */
+{act:4,n:"DutyDesk: All Reports & Modules Hub",dur:28000,
+ bg:BG("rgba(153,246,228,.48)","rgba(191,219,254,.46)"),orb1:"rgba(13,148,136,.24)",orb2:"rgba(37,99,235,.22)",
+ caps:[
+   [0,"One unified DutyDesk workspace brings all StaffFlow Gate Reports and Operator Leave Reports together."],
+   [11000,"Click any module or report tile to inspect live workforce data and export to Excel or PDF."]
+ ],
+ h:()=>
+   E("x a","left:64px;top:86px;"+A("fl",.2),`<div class="big" style="font-size:46px">DutyDesk &middot; All StaffFlow &amp; Operator Leave Reports Hub</div>`)
+   +E("x a","left:1280px;top:96px;"+A("fr",.5),`<span class="ch g" style="font-size:18px">&#128070; Click any tile to inspect</span>`)
+   +[
+     [64,165,"HR Staff &amp; Attendance Reports","StaffFlow Module","#2563EB",
+      `<div style="font-size:15.5px;color:var(--mut);font-weight:600;margin-bottom:8px">Monthly employee leaves, permission hours, late mins &amp; attendance</div>
+       <div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid #EEF2F7;font-size:15.5px"><b>EMP-1000 &middot; Shree</b><span class="mono" style="color:#059669;font-weight:800">26 / 26 Days</span></div>
+       <div style="display:flex;justify-content:space-between;padding:5px 0;font-size:15.5px"><b>51040 &middot; Rameshkumar R</b><span class="mono" style="color:#059669;font-weight:800">26 / 26 Days</span></div>`,
+      .8],
+     [672,165,"Live Gate Monitor &amp; Hierarchy","StaffFlow Module","#0D9488",
+      `<div style="font-size:15.5px;color:var(--mut);font-weight:600;margin-bottom:8px">Real-time outside gate tracking, overdue flags &amp; 11-dept routing</div>
+       <div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid #EEF2F7;font-size:15.5px"><b>MADHAVAN (3453)</b><span class="pl sb" style="font-size:12px">LATE RETURN (+28m)</span></div>
+       <div style="display:flex;justify-content:space-between;padding:5px 0;font-size:15.5px"><b>Arun Kumar (1042)</b><span class="pl ok" style="font-size:12px">RETURNED ON TIME</span></div>`,
+      1.2],
+     [1280,165,"Visitor Management &amp; History","StaffFlow Module","#7C3AED",
+      `<div style="font-size:15.5px;color:var(--mut);font-weight:600;margin-bottom:8px">Aadhar-verified check-in/out, host alerts &amp; exportable history</div>
+       <div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid #EEF2F7;font-size:15.5px"><b>visitor-01 &middot; Lalith Madhavan</b><span class="mono" style="color:#2563EB">Host: Sathish</span></div>
+       <div style="display:flex;justify-content:space-between;padding:5px 0;font-size:15.5px"><b>visitor-02 &middot; Rajesh Kumar</b><span class="mono" style="color:#059669">MD Boardroom</span></div>
+       <div style="display:flex;justify-content:space-between;padding:5px 0;border-top:1px solid #EEF2F7;font-size:15.5px"><b>Host-wise Visitor Report</b><span class="pl bl" style="font-size:12px">Stay time per visitor</span></div>`,
+      1.6],
+     [64,462,"4-Language Leave &amp; Voice Notes","Operator Leave Module","#D97706",
+      `<div style="font-size:15.5px;color:var(--mut);font-weight:600;margin-bottom:8px">Tamil, Hindi, Odia &amp; English self-service + in-browser voice playback</div>
+       <div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid #EEF2F7;font-size:15.5px"><b>OP1001 &middot; Murugan K</b><span class="pl bl" style="font-size:12px">&#9654; 0:11 Tamil Memo</span></div>
+       <div style="display:flex;justify-content:space-between;padding:5px 0;font-size:15.5px"><b>OP1029 &middot; Deepak Das</b><span class="pl bl" style="font-size:12px">&#9654; 0:15 Odia Memo</span></div>`,
+      2.0],
+     [672,462,"Single-Date Roster &amp; Calendar","Operator Leave Module","#059669",
+      `<div style="font-size:15.5px;color:var(--mut);font-weight:600;margin-bottom:8px">Exact date leave filter, day-badge calendar &amp; 7-day trend curve</div>
+       <div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid #EEF2F7;font-size:15.5px"><b>Mon, 23 Nov 2026</b><span class="mono" style="color:#0D9488;font-weight:800">28 Operators On Leave</span></div>
+       <div style="display:flex;justify-content:space-between;padding:5px 0;font-size:15.5px"><b>Bulk Excel Onboarding</b><span class="mono" style="color:#059669">1,240 Validated</span></div>`,
+      2.4],
+     [1280,462,"6 Behavioral Pattern Reports","Operator Leave Module","#DC2626",
+      `<div style="font-size:15.5px;color:var(--mut);font-weight:600;margin-bottom:8px">Top leave takers, 2d/3d/4d+ streaks, Fri/Sat &amp; Always Mon/Tue</div>
+       <div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid #EEF2F7;font-size:15.5px"><b>Always Monday Flag</b><span class="pl sb" style="font-size:12px">Murugan K (62.5%)</span></div>
+       <div style="display:flex;justify-content:space-between;padding:5px 0;font-size:15.5px"><b>Always Tuesday Flag</b><span class="pl bl" style="font-size:12px">Deepak Das (75.0%)</span></div>`,
+      2.8]
+   ].map(t=>
+     E("x cd hub-tile a",`left:${t[0]}px;top:${t[1]}px;width:576px;height:272px;padding:20px 24px;border-top:7px solid ${t[4]};${A("pop",t[6])}`,
+       `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+          <b class="head" style="font-size:21.5px">${t[2]}</b>
+          <span class="mono" style="background:#EFF6FF;color:#1D4ED8;border-radius:99px;padding:3px 11px;font-weight:800;font-size:12.5px">${t[3]}</span>
+        </div>
+        ${t[5]}`
+     )
+   ).join("")
+   +E("x a","left:64px;top:760px;width:1792px;text-align:center;"+A("fu",4.0),
+     `<div style="background:linear-gradient(135deg,#0F172A,#1E293B);color:#fff;border-radius:20px;padding:15px 28px;font-size:22px;font-weight:600;box-shadow:0 14px 36px rgba(15,23,42,.18)">
+        <b style="color:#5EEAD4">DutyDesk</b> &nbsp;&middot;&nbsp; Unified Staff Gate Control, Hierarchy Approvals, Visitor Security &amp; 4-Language Operator Leave Management
+      </div>`
+   )
+}
+];
+
+/* Engine */
+const host=$("scenes");
+SC.forEach(s=>{
+  const d=document.createElement("div");
+  d.className="scene";
+  d.innerHTML=s.h();
+  host.appendChild(d);
+});
+$("segs").innerHTML=SC.map((_,i)=>`<i data-i="${i}" title="Page ${i+1}: ${SC[i].n}"><b></b></i>`).join("");
+
+const actLabels={
+  1:"ACT I · THE PROBLEM & DUTYDESK",
+  2:"ACT II · GATE PASSES & VISITORS",
+  3:"ACT III · 4-LANGUAGE OPERATOR LEAVE",
+  4:"ACT IV · ALL REPORTS & ANALYTICS"
+};
+$("drawer").innerHTML=[1,2,3,4].map(act=>{
+  const items=SC.map((s,i)=>({...s,i})).filter(s=>s.act===act);
+  return `<div class="act-group-title">${actLabels[act]}</div><div class="act-grid">${items.map(s=>`<button class="ditem" data-i="${s.i}"><span>${String(s.i+1).padStart(2,"0")}</span><div>${s.n}</div></button>`).join("")}</div>`;
+}).join("");
+
+const scenes=[...host.children],
+      segs=[...$("segs").children],
+      ditems=[...$("drawer").querySelectorAll(".ditem")];
+
+let cur=-1,st=0,playing=false,lastCap=-1,last=0,started=false;
+let loopContinuous=false,fontIdx=0,osdTimer=null;
+let p15sManual=false,p16Manual=false,lastP16Tab="each";
+let p17Manual=false,lastHostTab=0;
+const p16Order=["each","top","cont","month","wknd","mon"];
+
+const FONTS=[
+  {name:"Outfit + Inter",head:"'Outfit','Inter',sans-serif",body:"'Inter','Noto Sans Tamil','Noto Sans Devanagari','Noto Sans Oriya',sans-serif"},
+  {name:"Space Grotesk + DM Sans",head:"'Space Grotesk','Inter',sans-serif",body:"'DM Sans','Noto Sans Tamil','Noto Sans Devanagari','Noto Sans Oriya',sans-serif"},
+  {name:"Manrope + Jakarta",head:"'Manrope','Inter',sans-serif",body:"'Plus Jakarta Sans','Noto Sans Tamil','Noto Sans Devanagari','Noto Sans Oriya',sans-serif"},
+  {name:"Poppins + Roboto",head:"'Poppins','Inter',sans-serif",body:"'Roboto','Noto Sans Tamil','Noto Sans Devanagari','Noto Sans Oriya',sans-serif"}
+];
+
+function showOSD(text){
+  const el=$("osd");
+  if(!el)return;
+  el.textContent=text;
+  el.classList.add("show");
+  clearTimeout(osdTimer);
+  osdTimer=setTimeout(()=>el.classList.remove("show"),1500);
+}
+
+function setFont(idx,announce=true){
+  fontIdx=((idx%FONTS.length)+FONTS.length)%FONTS.length;
+  const f=FONTS[fontIdx];
+  document.documentElement.style.setProperty("--font-head",f.head);
+  document.documentElement.style.setProperty("--font-body",f.body);
+  if($("fn-tag"))$("fn-tag").textContent=f.name;
+  document.querySelectorAll(".f-btn").forEach(b=>b.classList.toggle("act",+b.dataset.fnt===fontIdx));
+  document.querySelectorAll("#start-font-grp .opt-chip").forEach(b=>b.classList.toggle("act",+b.dataset.fnt===fontIdx));
+  if(announce)showOSD(`Font: ${f.name}`);
+}
+
+function syncAnimations(){
+  if(cur<0||!scenes[cur])return;
+  try{
+    if(typeof scenes[cur].getAnimations==="function"){
+      scenes[cur].getAnimations({subtree:true}).forEach(anim=>{
+        try{
+          if(playing&&anim.playState==="paused")anim.play();
+          if(!playing&&anim.playState==="running")anim.pause();
+        }catch(err){}
+      });
+    }
+  }catch(e){}
+}
+
+function setLoopMode(on,announce=true){
+  loopContinuous=!!on;
+  const btn=$("bloop");
+  if(btn){
+    btn.innerHTML=loopContinuous?"&#8734; Loop On":"1x Once";
+    btn.classList.toggle("loop-on",loopContinuous);
+  }
+  document.querySelectorAll("#start-mode-grp .opt-chip").forEach(b=>{
+    const isL=+b.dataset.loop===1;
+    b.classList.remove("act","act-loop");
+    if(isL===loopContinuous)b.classList.add(loopContinuous?"act-loop":"act");
+  });
+  if(announce)showOSD(loopContinuous?"Mode: Continuous Loop (∞)":"Mode: Play Once (1x Run)");
+}
+
+function fit(){
+  const vw=innerWidth,vh=innerHeight,k=Math.min(vw/1920,vh/1080);
+  $("frame").style.transform=`translate(${(vw-1920*k)/2}px,${(vh-1080*k)/2}px) scale(${k})`;
+}
+addEventListener("resize",fit);
+fit();
+
+function setP15sTab(idx){
+  const v0=$("p15s-v0"),v1=$("p15s-v1");
+  if(!v0||!v1)return;
+  v0.style.display=idx===0?"block":"none";
+  v1.style.display=idx===1?"block":"none";
+  document.querySelectorAll("[data-p15s]").forEach(b=>b.classList.toggle("act",+b.dataset.p15s===idx));
+}
+
+function go(i){
+  i=cl(i,0,SC.length-1);
+  if(i===cur)return;
+  $("end-overlay").classList.remove("open");
+  cur=i;st=0;lastCap=-1;
+  p15sManual=false;p16Manual=false;p17Manual=false;
+  if(i===16){lastHostTab=0;const h17=$("p17-report-host");if(h17)h17.innerHTML=renderHostReport(0);}
+  if(i===14)setP15sTab(0);
+  document.body.className=`act-${SC[i].act}`;
+  document.body.style.background=SC[i].bg;
+  $("orb1").style.background=SC[i].orb1;
+  $("orb2").style.background=SC[i].orb2;
+  scenes.forEach(e=>e.classList.remove("on"));
+  void host.offsetWidth;
+  scenes[i].classList.add("on");
+  $("actpill").textContent=actLabels[SC[i].act];
+  $("tag").textContent=`${i+1}/${SC.length} · ${SC[i].n}`;
+  $("sn").textContent=`${i+1}/${SC.length}`;
+  segs.forEach((e,k)=>e.firstChild.style.width=k<i?"100%":"0");
+  ditems.forEach(e=>e.classList.toggle("act",+e.dataset.i===i));
+  requestAnimationFrame(syncAnimations);
+}
+
+function setPlay(p){
+  playing=p;
+  $("fit").classList.toggle("paused",!p);
+  $("bt").innerHTML=p?"&#10074;&#10074;":"&#9654;";
+  syncAnimations();
+}
+
+function tick(t){
+  requestAnimationFrame(tick);
+  if(!last)last=t;
+  const dt=Math.min(100,Math.max(0,t-last));
+  last=t;
+  if(!started||cur<0)return;
+  if(playing){
+    st+=dt;
+    if(st>=SC[cur].dur){
+      if(cur<SC.length-1){
+        go(cur+1);
+      }else if(loopContinuous){
+        cur=-1;
+        go(0);
+      }else{
+        st=SC[cur].dur;
+        setPlay(false);
+        $("end-overlay").classList.add("open");
+      }
+    }
+  }
+  const s=SC[cur];
+  segs[cur].firstChild.style.width=cl(st/s.dur)*100+"%";
+
+  if(cur===14&&!p15sManual){
+    setP15sTab(st>=10500?1:0);
+  }
+  if(cur===15&&!p16Manual){
+    const idx=Math.min(5,Math.floor(st/(s.dur/6)));
+    const tab=p16Order[idx];
+    if(tab!==lastP16Tab){
+      lastP16Tab=tab;
+      const h16=$("p16-report-host");
+      if(h16)h16.innerHTML=renderPatternReport(tab);
+    }
+  }
+
+  if(cur===16&&!p17Manual){
+    const hi=Math.min(HOSTS.length-1,Math.floor(st/(s.dur/HOSTS.length)));
+    if(hi!==lastHostTab){
+      lastHostTab=hi;
+      const h17=$("p17-report-host");
+      if(h17)h17.innerHTML=renderHostReport(hi);
+    }
+  }
+
+  let ci=0;
+  s.caps.forEach((c,k)=>{if(st>=c[0])ci=k});
+  if(ci!==lastCap){
+    lastCap=ci;
+    const text=s.caps[ci][1];
+    const c=$("cap"),ct=$("cap-txt");
+    c.classList.add("h");
+    setTimeout(()=>{
+      ct.textContent=text;
+      c.classList.remove("h");
+    },180);
+  }
+  scenes[cur].querySelectorAll(".cnt").forEach(e=>{
+    const d=+e.dataset.d*1000,du=+e.dataset.t*1000,k=cl((st-d)/du),v=Math.round(+e.dataset.to*(1-Math.pow(1-k,3)));
+    e.textContent=(e.dataset.p||"")+fmt(v)+(e.dataset.s||"");
+  });
+}
+requestAnimationFrame(tick);
+
+function startAt(idx=0){
+  try{document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}
+  $("start").style.display="none";
+  started=true;
+  cur=-1;
+  go(idx);
+  setPlay(true);
+}
+
+$("start-mode-grp").onclick=e=>{
+  const b=e.target.closest(".opt-chip");
+  if(b)setLoopMode(+b.dataset.loop===1,false);
+};
+$("start-font-grp").onclick=e=>{
+  const b=e.target.closest(".opt-chip");
+  if(b)setFont(+b.dataset.fnt,false);
+};
+
+$("go").onclick=()=>startAt(0);
+document.querySelectorAll(".act-pills button").forEach(b=>{
+  b.onclick=()=>startAt(+b.dataset.jump);
+});
+
+$("bt").onclick=()=>{
+  $("end-overlay").classList.remove("open");
+  if(!playing&&st>=SC[cur].dur-50){const c=cur;cur=-1;go(c)}
+  setPlay(!playing);
+};
+$("bn").onclick=()=>{
+  if(cur===SC.length-1&&loopContinuous){cur=-1;go(0);}
+  else go(cur+1);
+};
+$("bp").onclick=()=>{st>2500?(()=>{const c=cur;cur=-1;go(c)})():go(cur-1)};
+$("segs").onclick=e=>{
+  const i=e.target.closest("i");
+  if(i){const k=+i.dataset.i;cur=-1;go(k)}
+};
+
+function closePanels(){
+  $("drawer").classList.remove("open");
+  $("font-pop").classList.remove("open");
+}
+$("bfont").onclick=e=>{
+  e.stopPropagation();
+  const wasOpen=$("font-pop").classList.contains("open");
+  closePanels();
+  if(!wasOpen)$("font-pop").classList.add("open");
+};
+$("font-pop").onclick=e=>{
+  const b=e.target.closest(".f-btn");
+  if(b){setFont(+b.dataset.fnt,true);closePanels();}
+};
+$("bloop").onclick=()=>setLoopMode(!loopContinuous,true);
+
+$("btn-replay").onclick=()=>{
+  $("end-overlay").classList.remove("open");
+  cur=-1;go(0);setPlay(true);
+};
+$("btn-loop-start").onclick=()=>{
+  setLoopMode(true,true);
+  $("end-overlay").classList.remove("open");
+  cur=-1;go(0);setPlay(true);
+};
+
+$("bmenu").onclick=e=>{
+  e.stopPropagation();
+  const wasOpen=$("drawer").classList.contains("open");
+  closePanels();
+  if(!wasOpen)$("drawer").classList.add("open");
+};
+$("drawer").onclick=e=>{
+  const b=e.target.closest(".ditem");
+  if(b){const k=+b.dataset.i;cur=-1;go(k);closePanels();}
+};
+
+document.addEventListener("click",e=>{
+  if(!e.target.closest("#drawer")&&!e.target.closest("#bmenu")&&
+     !e.target.closest("#font-pop")&&!e.target.closest("#bfont")){
+    closePanels();
+  }
+  const p15sBtn=e.target.closest("[data-p15s]");
+  if(p15sBtn){
+    p15sManual=true;
+    setP15sTab(+p15sBtn.dataset.p15s);
+  }
+  const rtab=e.target.closest("[data-rtab]");
+  if(rtab){
+    const tab=rtab.dataset.rtab;
+    p16Manual=true;lastP16Tab=tab;
+    const h16=$("p16-report-host");
+    if(h16)h16.innerHTML=renderPatternReport(tab);
+  }
+  const htab=e.target.closest("[data-htab]");
+  if(htab){
+    p17Manual=true;lastHostTab=+htab.dataset.htab;
+    const h17=$("p17-report-host");
+    if(h17)h17.innerHTML=renderHostReport(lastHostTab);
+  }
+  const tile=e.target.closest(".hub-tile");
+  if(tile){
+    const title=tile.querySelector("b").textContent;
+    $("mtitle").textContent=title;
+    $("mbody").innerHTML=tile.innerHTML;
+    $("modal").classList.add("open");
+  }
+});
+$("mclose").onclick=()=>$("modal").classList.remove("open");
+$("modal").onclick=e=>{if(e.target===$("modal"))$("modal").classList.remove("open")};
+
+$("bf").onclick=fs;
+function fs(){
+  try{
+    document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();
+  }catch(e){}
+}
+
+addEventListener("keydown",e=>{
+  if(!started)return;
+  if(e.key===" "){e.preventDefault();$("bt").click()}
+  else if(e.key==="ArrowRight"||e.key==="PageDown")$("bn").click();
+  else if(e.key==="ArrowLeft"||e.key==="PageUp")$("bp").click();
+  else if(e.key==="t"||e.key==="T")setFont(fontIdx+1,true);
+  else if(e.key==="l"||e.key==="L")setLoopMode(!loopContinuous,true);
+  else if(e.key==="f"||e.key==="F")fs();
+  else if(e.key==="Escape"){closePanels();$("modal").classList.remove("open");}
+});
+
+let idle;
+function wake(){
+  $("ctl").classList.remove("idle");
+  clearTimeout(idle);
+  idle=setTimeout(()=>{
+    if(!$("drawer").classList.contains("open")&&
+       !$("font-pop").classList.contains("open")){
+      $("ctl").classList.add("idle");
+    }
+  },3600);
+}
+addEventListener("mousemove",wake);
+addEventListener("touchstart",wake);
+addEventListener("keydown",wake);
+wake();
+})();
+</script>
+</body>
+</html>

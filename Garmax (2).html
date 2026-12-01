@@ -1,0 +1,1220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GarmaX – A day in your garment factory (15 Pages + HD T&amp;A Tracker)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light;
+  --ink:#0F172A;
+  --ink-2:#1E293B;
+  --mut:#475569;
+  --mut-soft:#64748B;
+  --line:#E2E8F0;
+  --blue:#2563EB;
+  --blue-soft:#EFF6FF;
+  --teal:#059669;
+  --emerald:#10B981;
+  --amber:#D97706;
+  --red:#DC2626;
+  --violet:#7C3AED;
+  --font-head:'Plus Jakarta Sans','Inter',system-ui,sans-serif;
+  --font-body:'Inter',system-ui,-apple-system,"Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif;
+  --font-mono:'JetBrains Mono',monospace;
+  box-sizing:border-box;
+}
+*{box-sizing:border-box;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:geometricPrecision}
+html,body{
+  height:100%;width:100%;margin:0;padding:0;overflow:hidden;
+  background:#F8FAFC;
+  font-family:var(--font-body);
+  color:var(--ink);
+  transition:background .85s cubic-bezier(.22,1,.36,1);
+}
+.head{font-family:var(--font-head);letter-spacing:-.028em}
+.mono{font-family:var(--font-mono);font-variant-numeric:tabular-nums}
+
+#fit{position:fixed;inset:0;overflow:hidden;z-index:1}
+#frame{
+  position:absolute;left:0;top:0;width:1920px;height:1080px;
+  transform-origin:0 0;overflow:hidden;
+  shape-rendering:geometricPrecision;
+}
+
+#grid-bg{
+  position:absolute;inset:0;pointer-events:none;z-index:0;opacity:.65;
+  background-image:radial-gradient(circle at 1px 1px,rgba(37,99,235,.13) 1.25px,transparent 0);
+  background-size:32px 32px;
+}
+.orb{
+  position:absolute;border-radius:50%;filter:blur(75px);pointer-events:none;z-index:0;opacity:.55;
+  transition:all .9s ease;
+}
+
+.scene{
+  position:absolute;inset:0;opacity:0;visibility:hidden;
+  transform:translateY(10px) scale(.992);
+  transition:opacity .55s cubic-bezier(.22,1,.36,1),transform .6s cubic-bezier(.22,1,.36,1);
+  z-index:1;
+}
+.scene.on{opacity:1;visibility:visible;transform:none}
+.x{position:absolute}
+.a{opacity:0}
+.on .a{animation:var(--an,fu) var(--du,.65s) cubic-bezier(.16,1,.3,1) var(--d,0s) both}
+.paused *{animation-play-state:paused!important}
+
+@keyframes fu{from{opacity:0;transform:translateY(42px)}to{opacity:1;transform:none}}
+@keyframes fl{from{opacity:0;transform:translateX(-90px)}to{opacity:1;transform:none}}
+@keyframes fr{from{opacity:0;transform:translateX(90px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{opacity:0;transform:scale(.35)}72%{opacity:1;transform:scale(1.07)}100%{opacity:1;transform:scale(1)}}
+@keyframes fd{from{opacity:0}to{opacity:1}}
+@keyframes drop{from{opacity:0;transform:translateY(-240px)}to{opacity:1;transform:none}}
+@keyframes grow{from{opacity:1;transform:scaleY(0)}to{opacity:1;transform:scaleY(1)}}
+@keyframes gx{from{opacity:1;transform:scaleX(0)}to{opacity:1;transform:scaleX(1)}}
+@keyframes ty{from{opacity:1;width:0}to{opacity:1;width:var(--w)}}
+@keyframes dr{to{stroke-dashoffset:0}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@keyframes shk{0%,100%{transform:rotate(0)}20%{transform:rotate(-2.5deg)}40%{transform:rotate(2.5deg)}60%{transform:rotate(-1.8deg)}80%{transform:rotate(1.8deg)}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.28}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes fly{from{transform:translateX(-320px)}to{transform:translateX(2020px)}}
+@keyframes sail{from{transform:translateX(-80px)}to{transform:translateX(860px)}}
+@keyframes tip{to{transform:rotate(6deg) translateY(10px);background:#FEF2F2;border-color:#EF4444}}
+@keyframes stamp{0%{opacity:0;transform:scale(2.8) rotate(-18deg)}60%{opacity:1;transform:scale(.92) rotate(-7deg)}100%{opacity:1;transform:scale(1) rotate(-7deg)}}
+@keyframes redn{to{background:#EF4444;border-color:#EF4444}}
+@keyframes mv{to{transform:translateX(var(--mx,140px))}}
+@keyframes fade2{to{opacity:0;transform:translateY(-55px) rotate(-5deg)}}
+@keyframes cf{0%{transform:translateY(-20px) rotate(0);opacity:0}20%{opacity:1}100%{transform:translateY(620px) rotate(540deg);opacity:0}}
+@keyframes drawPath{to{stroke-dashoffset:0}}
+
+.on .loop{animation:bob 2.2s ease-in-out infinite}
+.on .shk{animation:shk 1.15s ease-in-out infinite}
+.on .bl{animation:blink 1.1s infinite}
+.on .sp{animation:spin 6s linear infinite}
+.on .dom{animation:tip .6s var(--d) forwards}
+.on .ty{animation:ty var(--t,1s) steps(var(--n,12)) var(--d) both}
+.ty{overflow:hidden;white-space:nowrap;width:0;display:block}
+.on .fly{animation:fly 8.5s linear var(--d) infinite}
+.on .sail{animation:sail 8s ease-in-out var(--d) both}
+.on .gone{animation:fade2 1s var(--d) forwards}
+.on .redn{animation:redn .4s var(--d) forwards}
+.on .mv{animation:mv 1s var(--d) forwards}
+.on .st{animation:stamp .5s var(--d) both}
+
+/* T&A Stage Tracker Horizontal Auto-Sweep Animation */
+@keyframes taSweep{
+  0%,8%{transform:translateX(0)}
+  82%,94%{transform:translateX(-8420px)}
+  100%{transform:translateX(0)}
+}
+.on .ta-track-strip{animation:taSweep 17s cubic-bezier(.25,.1,.25,1) 1.8s infinite}
+.ta-scroll-box:hover .ta-track-strip{animation-play-state:paused}
+.ta-scroll-box::-webkit-scrollbar{height:10px}
+.ta-scroll-box::-webkit-scrollbar-track{background:#E2E8F0;border-radius:99px}
+.ta-scroll-box::-webkit-scrollbar-thumb{background:linear-gradient(90deg,#10B981,#2563EB);border-radius:99px}
+.ta-card{
+  width:274px;flex:none;position:relative;z-index:2;
+  border-radius:18px;padding:15px 16px;
+  transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease;
+}
+.ta-card:hover{transform:translateY(-5px);box-shadow:0 16px 34px rgba(15,23,42,.11)!important;border-color:#2563EB!important}
+.ta-node-ok{
+  width:50px;height:50px;border-radius:50%;border:2.5px solid #10B981;background:#ECFDF5;
+  color:#059669;display:grid;place-items:center;font-size:21px;font-weight:800;
+  box-shadow:0 0 0 6px #FFFFFF,0 6px 16px rgba(16,185,129,.20);position:relative;z-index:2;
+}
+.ta-node-pend{
+  width:50px;height:50px;border-radius:50%;border:2.5px solid #F59E0B;background:#FFFBEB;
+  color:#D97706;display:grid;place-items:center;font-size:19px;font-weight:800;
+  box-shadow:0 0 0 6px #FFFFFF,0 6px 16px rgba(245,158,11,.22);position:relative;z-index:2;
+}
+.ta-btn-undo{
+  display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:8px;
+  background:#EEF2FF;border:1px solid #C7D2FE;color:#4338CA;font-size:12px;font-weight:700;
+}
+.ta-btn-flag{
+  display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:8px;
+  background:#FFF7ED;border:1px solid #FED7AA;color:#C2410C;font-size:12px;font-weight:700;
+}
+.ta-btn-delay{
+  display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:8px;
+  background:#FEF2F2;border:1px solid #FECACA;color:#DC2626;font-size:12px;font-weight:700;
+}
+.ta-nav-btn{
+  border:1px solid #CBD5E1;background:#FFFFFF;color:#0F172A;
+  width:36px;height:36px;border-radius:10px;font-weight:800;font-size:15px;
+  cursor:pointer;display:grid;place-items:center;transition:all .15s;
+}
+.ta-nav-btn:hover{background:#EFF6FF;border-color:#2563EB;color:#1D4ED8}
+
+.cd{
+  background:rgba(255,255,255,.97);
+  border:1px solid rgba(15,23,42,.10);
+  border-radius:28px;
+  box-shadow:0 24px 60px rgba(15,23,42,.08),0 2px 8px rgba(15,23,42,.03);
+}
+.pp{position:absolute;width:110px;text-align:center}
+.pp .h{width:54px;height:54px;border-radius:50%;background:#F5C9A0;margin:0 auto;position:relative;z-index:2;box-shadow:0 4px 10px rgba(0,0,0,.08)}
+.pp .h:before{content:"";position:absolute;left:0;right:0;top:-3px;height:25px;border-radius:50% 50% 0 0;background:#1E293B}
+.pp .b{width:92px;height:102px;border-radius:36px 36px 16px 16px;background:var(--c);margin:-9px auto 0;box-shadow:0 10px 22px rgba(0,0,0,.10)}
+.pp small{display:block;font-weight:700;font-size:18px;margin-top:8px;color:var(--ink)}
+
+.bub{
+  background:#fff;border-radius:20px;padding:14px 22px;font-weight:700;font-size:24px;
+  border:1px solid rgba(15,23,42,.08);
+  box-shadow:0 14px 34px rgba(15,23,42,.10);color:var(--ink);
+}
+.wa{
+  background:#DCF8C6;border-radius:16px 16px 16px 4px;padding:13px 18px;
+  font-size:22px;font-weight:600;margin:12px 0;color:#0F172A;
+  box-shadow:0 4px 12px rgba(0,0,0,.06);
+}
+.ch{
+  display:inline-flex;align-items:center;gap:6px;
+  background:linear-gradient(180deg,#F8FAFC,#EFF6FF);
+  border:1px solid rgba(37,99,235,.22);color:#1E40AF;
+  border-radius:14px;padding:10px 20px;font-weight:700;font-size:23px;
+  box-shadow:0 4px 12px rgba(37,99,235,.07);
+}
+.ch.r{background:linear-gradient(180deg,#FFF5F5,#FEE2E2);border-color:#FCA5A5;color:#991B1B;box-shadow:0 4px 12px rgba(220,38,38,.08)}
+.ch.g{background:linear-gradient(180deg,#F0FDF4,#DCFCE7);border-color:#86EFAC;color:#065F46;box-shadow:0 4px 12px rgba(5,150,105,.08)}
+.ch.a{background:linear-gradient(180deg,#FFFBEB,#FEF3C7);border-color:#FCD34D;color:#92400E;box-shadow:0 4px 12px rgba(217,119,6,.08)}
+.ch.w{background:#fff;border-color:#E2E8F0;color:#1E293B;box-shadow:none}
+
+.big{
+  font-family:var(--font-head);font-size:68px;font-weight:800;letter-spacing:-.03em;line-height:1.06;
+  background:linear-gradient(100deg,#0F172A 12%,#2563EB 64%,#059669 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.mid{font-family:var(--font-head);font-size:36px;font-weight:700;letter-spacing:-.02em;color:var(--ink)}
+.kp{
+  background:linear-gradient(180deg,#FFFFFF,#F8FAFC);
+  border:1px solid #E2E8F0;border-radius:20px;border-top:6px solid var(--blue);
+  padding:14px 24px;box-shadow:0 14px 32px rgba(15,23,42,.08);
+}
+.kp small{display:block;color:var(--mut);font-size:18px;font-weight:600;margin-bottom:4px}
+.kp b{font-family:var(--font-mono);font-size:44px;font-weight:800;color:var(--ink)}
+
+.dot{
+  width:28px;height:28px;border-radius:50%;background:var(--blue);
+  border:5px solid #fff;box-shadow:0 0 0 3px var(--blue),0 8px 20px rgba(37,99,235,.32);
+}
+
+.hud-left{
+  position:absolute;left:36px;top:24px;z-index:7;
+  display:flex;align-items:center;gap:12px;
+  background:rgba(255,255,255,.94);backdrop-filter:blur(12px);
+  border:1px solid rgba(15,23,42,.09);
+  padding:9px 22px 9px 10px;border-radius:99px;
+  box-shadow:0 10px 28px rgba(15,23,42,.07);
+}
+.act-pill{
+  font-family:var(--font-mono);font-size:13px;font-weight:800;letter-spacing:.06em;
+  padding:5px 13px;border-radius:99px;text-transform:uppercase;
+}
+.act-1 .act-pill{background:#FEF2F2;color:#B91C1C;border:1px solid #FECACA}
+.act-2 .act-pill{background:#ECFDF5;color:#047857;border:1px solid #A7F3D0}
+.act-3 .act-pill{background:#EFF6FF;color:#1D4ED8;border:1px solid #BFDBFE}
+.scene-name{font-weight:700;font-size:20px;color:var(--ink)}
+
+.brand{
+  position:absolute;right:36px;top:22px;display:flex;gap:11px;align-items:center;
+  font-family:var(--font-head);font-weight:800;font-size:25px;z-index:7;
+  background:rgba(255,255,255,.94);backdrop-filter:blur(12px);
+  border:1px solid rgba(15,23,42,.09);
+  padding:7px 22px 7px 9px;border-radius:99px;
+  box-shadow:0 10px 28px rgba(15,23,42,.07);color:var(--ink);
+}
+.brand i{
+  width:38px;height:38px;border-radius:11px;
+  background:linear-gradient(135deg,#10B981,#059669);
+  color:#fff;display:grid;place-items:center;font-style:normal;font-size:22px;
+}
+
+#cap{
+  position:absolute;left:160px;right:160px;bottom:68px;min-height:106px;
+  display:flex;align-items:center;justify-content:center;text-align:center;gap:18px;
+  font-size:38px;font-weight:600;line-height:1.34;color:var(--ink);
+  background:rgba(255,255,255,.96);backdrop-filter:blur(16px);
+  border:1px solid rgba(15,23,42,.09);
+  border-radius:26px;padding:18px 38px;
+  box-shadow:0 18px 46px rgba(15,23,42,.12);
+  z-index:8;transition:opacity .28s ease,transform .28s ease;
+}
+#cap.h{opacity:0;transform:translateY(6px)}
+
+/* Enterprise Report Tables & Sidebar (100% Full-Width Fit — Zero Right-Side Cutoff) */
+.rt{width:100%;border-collapse:collapse;font-size:15.5px;background:#fff;border-radius:16px;overflow:hidden;border:1px solid #E2E8F0;table-layout:auto}
+.rt th{text-align:left;padding:11px 9px;color:#334155;font-size:12px;letter-spacing:.03em;background:#F1F5F9;border-bottom:1px solid #E2E8F0;font-weight:800;text-transform:uppercase;white-space:nowrap}
+.rt td{padding:10px 9px;border-bottom:1px solid #EEF2F7;font-weight:600;white-space:nowrap;color:var(--ink-2)}
+.rt tr:nth-child(even) td{background:#F8FAFC}
+.pl{padding:3px 10px;border-radius:99px;font-size:13px;font-weight:800;display:inline-block}
+.pl.ok{background:#DCFCE7;color:#166534}.pl.lt{background:#FEF3C7;color:#92400E}.pl.sb{background:#FEE2E2;color:#991B1B}
+.nv{padding:7px 12px;border-radius:10px;font-size:15.5px;font-weight:600;color:#CBD5E1}.nv.on2{background:#0B1534;color:#fff}
+.nh{font-size:12px;letter-spacing:.1em;color:#94A3B8;font-weight:800;margin:12px 12px 4px}
+
+.hub-tile{cursor:pointer;transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
+.hub-tile:hover{transform:translateY(-4px);box-shadow:0 28px 66px rgba(37,99,235,.16);border-color:rgba(37,99,235,.32)}
+
+.ctl{
+  position:fixed;left:50%;bottom:calc(10px + env(safe-area-inset-bottom,0px));
+  transform:translateX(-50%);z-index:25;
+  display:flex;gap:6px;align-items:center;
+  background:rgba(255,255,255,.96);backdrop-filter:blur(18px);
+  border:1px solid rgba(15,23,42,.13);
+  padding:7px 14px;border-radius:99px;
+  box-shadow:0 16px 40px rgba(15,23,42,.15);
+  transition:opacity .4s ease,transform .4s ease;
+  max-width:97vw;
+}
+.ctl.idle{opacity:0;transform:translate(-50%,12px);pointer-events:none}
+.ctl button{
+  background:none;border:0;color:var(--ink);font-size:17px;cursor:pointer;
+  padding:6px 10px;border-radius:99px;display:inline-flex;align-items:center;justify-content:center;
+  transition:background .2s,transform .15s,color .2s;white-space:nowrap;
+}
+.ctl button:hover{background:#F1F5F9}
+.ctl button:active{transform:scale(.95)}
+.ctl-pill{
+  font-family:var(--font-mono);font-size:13px;font-weight:800;
+  padding:6px 13px!important;border:1px solid #E2E8F0!important;
+  background:#F8FAFC!important;color:var(--ink-2)!important;gap:5px;
+}
+.ctl-pill:hover{background:#EFF6FF!important;border-color:#93C5FD!important;color:#1D4ED8!important}
+.ctl-pill.loop-on{background:#ECFDF5!important;border-color:#6EE7B7!important;color:#065F46!important}
+#bmenu{
+  font-family:var(--font-head);font-size:13.5px;font-weight:700;
+  padding:6px 14px;background:#EFF6FF;color:#1D4ED8;gap:6px;
+}
+#bmenu:hover{background:#DBEAFE}
+#segs{display:flex;gap:4px;width:min(28vw,420px);padding:5px 0}
+#segs i{
+  flex:1;height:8px;border-radius:99px;background:#E2E8F0;
+  overflow:hidden;cursor:pointer;transition:transform .15s,background .2s;
+}
+#segs i:hover{transform:scaleY(1.5);background:#CBD5E1}
+#segs b{display:block;height:100%;width:0;background:linear-gradient(90deg,#10B981,#2563EB);border-radius:99px}
+#sn{font-family:var(--font-mono);color:var(--mut);font-size:13px;font-weight:700;min-width:54px;text-align:center}
+
+#osd{
+  position:fixed;top:92px;left:50%;transform:translateX(-50%) scale(.94);
+  background:rgba(15,23,42,.88);backdrop-filter:blur(14px);
+  color:#fff;padding:12px 26px;border-radius:99px;
+  font-family:var(--font-mono);font-size:18px;font-weight:800;letter-spacing:.03em;
+  box-shadow:0 16px 40px rgba(15,23,42,.26);border:1px solid rgba(255,255,255,.16);
+  z-index:29;opacity:0;pointer-events:none;
+  transition:opacity .22s ease,transform .22s ease;
+  display:flex;align-items:center;gap:10px;
+}
+#osd.show{opacity:1;transform:translateX(-50%) scale(1)}
+
+#end-overlay{
+  position:fixed;inset:0;z-index:24;
+  background:rgba(248,250,252,.78);backdrop-filter:blur(12px);
+  display:none;align-items:center;justify-content:center;padding:24px;
+}
+#end-overlay.open{display:flex}
+.end-card{
+  background:#fff;border:1px solid rgba(15,23,42,.10);border-radius:32px;
+  padding:40px 48px;text-align:center;max-width:580px;width:100%;
+  box-shadow:0 32px 84px rgba(15,23,42,.18);
+}
+
+#drawer{
+  position:fixed;left:50%;bottom:calc(66px + env(safe-area-inset-bottom,0px));
+  transform:translateX(-50%) translateY(14px);
+  width:min(94vw,880px);max-height:68vh;overflow-y:auto;
+  background:rgba(255,255,255,.98);backdrop-filter:blur(22px);
+  border:1px solid rgba(15,23,42,.12);border-radius:26px;
+  padding:20px;z-index:26;
+  box-shadow:0 28px 72px rgba(15,23,42,.20);
+  opacity:0;visibility:hidden;transition:opacity .25s ease,transform .25s ease;
+}
+#drawer.open{opacity:1;visibility:visible;transform:translateX(-50%) translateY(0)}
+.act-group-title{
+  font-family:var(--font-mono);font-size:12px;font-weight:800;letter-spacing:.08em;
+  color:var(--mut);text-transform:uppercase;margin:8px 0 8px 4px;
+}
+.act-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(245px,1fr));gap:8px;margin-bottom:14px}
+.ditem{
+  text-align:left;background:#F8FAFC;border:1px solid #E2E8F0;
+  color:var(--ink-2);border-radius:14px;padding:10px 14px;cursor:pointer;
+  font-family:var(--font-body);font-size:14px;font-weight:600;display:flex;gap:10px;align-items:flex-start;
+  transition:background .2s,border-color .2s,transform .15s;
+}
+.ditem:hover{background:#EFF6FF;border-color:#93C5FD;transform:translateY(-1px)}
+.ditem.act{background:#ECFDF5;border-color:#10B981;color:#065F46;font-weight:700}
+.ditem span{font-family:var(--font-mono);color:#059669;font-weight:800}
+
+#modal{
+  position:fixed;inset:0;z-index:28;background:rgba(15,23,42,.42);backdrop-filter:blur(10px);
+  display:none;align-items:center;justify-content:center;padding:24px;
+}
+#modal.open{display:flex}
+.modal-card{
+  background:#fff;border-radius:28px;max-width:720px;width:100%;padding:30px 34px;
+  box-shadow:0 32px 80px rgba(15,23,42,.24);border:1px solid rgba(15,23,42,.08);
+}
+
+#start{
+  position:fixed;inset:0;z-index:30;
+  background:
+    radial-gradient(1000px 680px at 12% 16%,rgba(16,185,129,.16),transparent 62%),
+    radial-gradient(920px 640px at 88% 84%,rgba(37,99,235,.15),transparent 62%),
+    linear-gradient(135deg,#FFFFFF 0%,#F8FAFC 52%,#ECFDF5 100%);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:24px;overflow-y:auto;
+}
+.hero-threads{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.5}
+.hero-threads path{stroke-dasharray:1600;stroke-dashoffset:1600;animation:drawPath 2.6s cubic-bezier(.22,1,.36,1) forwards}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:12px;
+  background:rgba(255,255,255,.95);border:1px solid rgba(16,185,129,.28);
+  padding:10px 24px 10px 12px;border-radius:99px;
+  box-shadow:0 12px 32px rgba(15,23,42,.07);margin-bottom:14px;position:relative;z-index:1;
+}
+.hero-badge i{
+  width:44px;height:44px;border-radius:13px;
+  background:linear-gradient(135deg,#10B981,#059669);
+  color:#fff;display:grid;place-items:center;font-style:normal;
+  font-family:var(--font-head);font-weight:800;font-size:25px;
+}
+.hero-badge span{font-family:var(--font-mono);font-size:13.5px;font-weight:800;color:#047857;letter-spacing:.05em}
+#start h1{
+  font-family:var(--font-head);
+  font-size:clamp(46px,7vw,92px);margin:0;letter-spacing:-.04em;line-height:1.02;
+  background:linear-gradient(105deg,#0F172A 10%,#1D4ED8 58%,#059669 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  position:relative;z-index:1;
+}
+#start p{
+  font-size:clamp(17px,2.1vw,26px);color:var(--mut);font-weight:600;
+  margin:12px 0 20px;max-width:740px;position:relative;z-index:1;
+}
+.start-opts{
+  display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px;
+  margin-bottom:18px;position:relative;z-index:1;
+}
+.opt-group{
+  display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px;
+  background:rgba(255,255,255,.95);border:1px solid #E2E8F0;
+  padding:6px 8px;border-radius:99px;box-shadow:0 8px 22px rgba(15,23,42,.05);
+}
+.opt-group span{
+  font-family:var(--font-mono);font-size:12px;font-weight:800;color:var(--mut);
+  padding:0 8px;text-transform:uppercase;letter-spacing:.05em;
+}
+.opt-chip{
+  border:0;background:transparent;border-radius:99px;padding:7px 14px;
+  font-family:var(--font-mono);font-size:13.5px;font-weight:800;color:var(--ink-2);
+  cursor:pointer;transition:all .16s;
+}
+.opt-chip:hover{background:#F1F5F9}
+.opt-chip.act{background:#0F172A;color:#fff;box-shadow:0 4px 12px rgba(15,23,42,.18)}
+.opt-chip.act-loop{background:#059669;color:#fff;box-shadow:0 4px 12px rgba(5,150,105,.25)}
+.act-pills{
+  display:flex;flex-wrap:wrap;justify-content:center;gap:10px;
+  margin-bottom:22px;position:relative;z-index:1;
+}
+.act-pills button{
+  background:rgba(255,255,255,.94);border:1px solid #E2E8F0;
+  color:var(--ink-2);border-radius:99px;padding:9px 18px;
+  font-family:var(--font-body);font-size:14.5px;font-weight:700;cursor:pointer;
+  box-shadow:0 6px 18px rgba(15,23,42,.05);
+  transition:transform .2s,border-color .2s,background .2s;
+}
+.act-pills button:hover{transform:translateY(-2px);border-color:#2563EB;background:#EFF6FF;color:#1D4ED8}
+#go{
+  font:800 clamp(18px,2.1vw,25px) var(--font-head);
+  background:linear-gradient(135deg,#0F172A,#1E3A8A);
+  color:#fff;border:0;border-radius:99px;padding:17px 52px;cursor:pointer;
+  box-shadow:0 18px 44px rgba(15,23,42,.24);
+  transition:transform .2s,box-shadow .2s;position:relative;z-index:1;
+}
+#go:hover{transform:translateY(-2px) scale(1.02);box-shadow:0 24px 54px rgba(37,99,235,.32)}
+#start small{color:var(--mut);margin-top:16px;font-size:14px;font-weight:600;position:relative;z-index:1}
+
+@media(prefers-reduced-motion:reduce){.on .loop,.on .shk,.on .bl,.on .sp,.on .fly{animation:none}}
+</style>
+</head>
+<body>
+
+<div id="start">
+  <svg class="hero-threads" viewBox="0 0 1600 900" preserveAspectRatio="none">
+    <path d="M-40,220 C360,110 680,440 1640,180" fill="none" stroke="rgba(16,185,129,.35)" stroke-width="2.5"/>
+    <path d="M-40,680 C440,810 1060,340 1640,630" fill="none" stroke="rgba(37,99,235,.3)" stroke-width="2.5" style="animation-delay:.3s"/>
+    <path d="M-40,460 C560,290 980,690 1640,420" fill="none" stroke="rgba(245,158,11,.25)" stroke-width="2" style="animation-delay:.6s"/>
+  </svg>
+  <div class="hero-badge"><i>G</i><span>FULL HD 1080P &middot; 15 PAGES + HD 35-STAGE T&amp;A TRACKER</span></div>
+  <h1>GarmaX</h1>
+  <p>A day in your garment factory, before and after &mdash; full-width reports &amp; end-to-end T&amp;A tracker</p>
+  <div class="start-opts" id="start-opts">
+    <div class="opt-group" id="start-mode-grp">
+      <span>Playback</span>
+      <button class="opt-chip act" data-loop="0">1x Play Once</button>
+      <button class="opt-chip" data-loop="1">&#8734; Continuous Loop</button>
+    </div>
+  </div>
+  <div class="act-pills">
+    <button data-jump="0">&#9888; Act I: Before GarmaX (Pages 1–3)</button>
+    <button data-jump="3">&#9889; Act II: The Shift &amp; T&amp;A Tracker (Pages 4–11)</button>
+    <button data-jump="11">&#128202; Act III: Command &amp; Control (Pages 12–15)</button>
+  </div>
+  <button id="go">&#9654;&nbsp; Start 15-Page Presentation</button>
+  <small>Space = play / pause &nbsp;&middot;&nbsp; &larr; &rarr; = pages &nbsp;&middot;&nbsp; L = loop &nbsp;&middot;&nbsp; F = full screen</small>
+</div>
+
+<div id="fit">
+  <div id="frame">
+    <div id="grid-bg"></div>
+    <div id="orb1" class="orb" style="width:680px;height:680px;left:-140px;top:-140px;background:rgba(251,146,60,.25)"></div>
+    <div id="orb2" class="orb" style="width:620px;height:620px;right:-120px;bottom:-120px;background:rgba(37,99,235,.18)"></div>
+
+    <div class="hud-left" id="hud">
+      <span class="act-pill" id="actpill">ACT I</span>
+      <span class="scene-name" id="tag"></span>
+    </div>
+    <div class="brand"><i>G</i>GarmaX</div>
+    <div id="scenes"></div>
+    <div id="cap">
+      <span id="cap-txt"></span>
+    </div>
+  </div>
+</div>
+
+<div id="drawer" aria-label="Story chapters"></div>
+
+<div id="osd" role="status" aria-live="polite"></div>
+
+<div id="end-overlay">
+  <div class="end-card">
+    <div style="width:76px;height:76px;border-radius:22px;background:linear-gradient(135deg,#10B981,#059669);color:#fff;display:grid;place-items:center;font-family:var(--font-head);font-size:44px;font-weight:800;margin:0 auto 16px;box-shadow:0 16px 36px rgba(16,185,129,.28)">G</div>
+    <h2 class="head" style="font-size:36px;margin:0 0 8px">Presentation Complete</h2>
+    <p style="color:var(--mut);font-size:18px;font-weight:600;margin:0 0 26px">All 15 pages completed in Play Once mode.</p>
+    <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap">
+      <button id="btn-replay" style="font:800 18px var(--font-head);background:linear-gradient(135deg,#0F172A,#1E3A8A);color:#fff;border:0;border-radius:99px;padding:15px 34px;cursor:pointer;box-shadow:0 14px 32px rgba(15,23,42,.22)">&#8635; Replay Presentation</button>
+      <button id="btn-loop-start" style="font:800 18px var(--font-head);background:#ECFDF5;color:#065F46;border:1px solid #6EE7B7;border-radius:99px;padding:15px 28px;cursor:pointer">&#8734; Switch to Continuous Loop</button>
+    </div>
+  </div>
+</div>
+
+<div id="modal">
+  <div class="modal-card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+      <b id="mtitle" class="head" style="font-size:28px">Report Preview</b>
+      <button id="mclose" style="border:0;background:#F1F5F9;border-radius:99px;padding:7px 16px;font-weight:800;cursor:pointer;color:var(--ink)">&#10005; Close</button>
+    </div>
+    <div id="mbody" style="font-size:18px;color:#334155;line-height:1.5"></div>
+  </div>
+</div>
+
+<div class="ctl" id="ctl">
+  <button id="bp" aria-label="Previous page" title="Previous page">&#9198;</button>
+  <button id="bt" aria-label="Play or pause" title="Play / Pause (Space)">&#10074;&#10074;</button>
+  <button id="bn" aria-label="Next page" title="Next page">&#9197;</button>
+  <div id="segs"></div>
+  <span id="sn"></span>
+  <button id="bloop" class="ctl-pill" aria-label="Loop mode" title="Toggle Play Once / Continuous Loop (L)">1x Once</button>
+  <button id="bmenu" aria-label="Story map" title="Jump to any page">&#9776; Pages</button>
+  <button id="bf" aria-label="Full screen" title="Full screen (F)">&#9974;</button>
+</div>
+
+<script>
+(function(){
+const $=id=>document.getElementById(id),
+      cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),
+      fmt=n=>n.toLocaleString("en-US");
+const E=(c,s,h="")=>`<div class="${c}" style="${s}">${h}</div>`;
+const A=(an,d,du)=>`--an:${an};--d:${d}s${du?`;--du:${du}s`:""}`;
+const P=(x,y,c,l,d,an="fu")=>E("pp a",`left:${x}px;top:${y}px;--c:${c};${A(an,d)}`,`<div class="h"></div><div class="b"></div><small>${l}</small>`);
+const CNT=(to,d,t,pre="",suf="")=>`<b class="cnt" data-to="${to}" data-d="${d}" data-t="${t}" data-p="${pre}" data-s="${suf}">0</b>`;
+const BG=(a,b)=>`radial-gradient(1080px 720px at 10% 8%,${a},transparent 62%),radial-gradient(960px 680px at 92% 92%,${b},transparent 62%),linear-gradient(135deg,#FFFFFF,#F8FAFC)`;
+
+/* Complete 35-Stage T&A Workflow Dataset from Order Confirmation & Enquiry to EX-FTY */
+const TA_STAGES=[
+  ["Order Confirmation &amp; Enquiry","2-3 Oct","","Program","","Done - 3 Oct, 04:22 pm","by Tamil","",1],
+  ["Yarn/Fabric Booking","2-3 Oct","","Purchase &ndash; Fabric","","Done - 3 Oct, 04:40 pm","by Tamil","",1],
+  ["Work order","2-4 Oct","","Program","","Done - 3 Oct, 04:22 pm","by Tamil","",1],
+  ["Costing","4-5 Oct","","Costing","","Done - 3 Oct, 04:45 pm","by Valli","",1],
+  ["CAD release","2-5 Oct","","CAD","","Done - 23 Oct, 11:55 am","by Managing Director","(+18d late)",1],
+  ["Program Passing","5-7 Oct","","Program","","Done - 3 Oct, 04:22 pm","by Tamil","",1],
+  ["Trims Plan","3-9 Oct","","Purchase &ndash; Trims","","Done - 3 Oct, 03:53 pm","by Agalya","",1],
+  ["Lab Dip Given","3-9 Oct","","Merchandising","","Done - 8 Oct, 05:59 pm","by Moorthi","",1],
+  ["Lab Dip Received","9-11 Oct","","Merchandising","","Done - 8 Oct, 05:59 pm","by Moorthi","",1],
+  ["Lab Dip Approval","7-12 Oct","","Merchandising","1/1 colours","Done - 8 Oct, 05:59 pm","by Moorthi","",1],
+  ["Artwork Given","3-15 Oct","","Merchandising","","Done - 8 Oct, 06:00 pm","by Moorthi","",1],
+  ["Artwork Received","16-18 Oct","","Merchandising","","Done - 8 Oct, 06:00 pm","by Moorthi","",1],
+  ["Artwork Approval","18-25 Oct","","Merchandising","1/1 colours","Done - 8 Oct, 06:00 pm","by Moorthi","",1],
+  ["Knitting","7-12 Oct","","Process","","Done - 27 Oct, 06:44 pm","by Managing Director","(+15d late)",1],
+  ["Dyeing","13-27 Oct","","Process","1/1 colours","Done - 27 Oct, 06:46 pm","by Managing Director","",1],
+  ["Finishing","28-30 Oct","","Finishing","","Done - 27 Oct, 06:45 pm","by Managing Director","",1],
+  ["Sewing Trims IH","2-22 Oct","","Purchase &ndash; Trims","","Done - 13 Oct, 06:12 pm","by Agalya","",1],
+  ["Packing Trims IH","2-27 Oct","","Purchase &ndash; Trims","","Done - 13 Oct, 06:12 pm","by Agalya","",1],
+  ["Fabric IH","2-30 Oct","","Warehouse","1/1 colours","Done - 13 Oct, 04:04 pm","by Vignesh","",1],
+  ["Fabric Inspection Report","31 Oct - 2 Nov","","Quality","","Done - 27 Oct, 06:45 pm","by Managing Director","",1],
+  ["PP Sample","27 Oct - 6 Nov","","Sample","","Done - 15 Oct, 11:20 am","by Sachin","",1],
+  ["PP Meeting","1-4 Nov","","Planning","","Done - 24 Oct, 02:59 pm","by Sekar","",1],
+  ["PP Approval","6-18 Nov","","Merchandising","","Done - 15 Oct, 05:07 pm","by Moorthi","",1],
+  ["Shrinkage closure","4-6 Nov","","Quality","1/1 colours","Done - 27 Oct, 06:46 pm","by Managing Director","",1],
+  ["Size Set Sample","6-9 Nov","","Sample","","Done - 15 Oct, 11:20 am","by Sachin","",1],
+  ["Size Set approval","9-11 Nov","","Sample","","Done - 24 Oct, 02:35 pm","by Admin","",1],
+  ["Cutting","8-13 Nov","&rarr; 26 Nov - 1 Dec","Cutting","0/1 colours","by Assigned","&middot; New: 26 Nov - 1 Dec (+18d)","",0],
+  ["TOP Sample Sent","21-26 Nov","&rarr; 9 Dec - 14 Dec","Sample","","by Assigned","&middot; New: 9 Dec - 14 Dec (+18d)","",0],
+  ["Shipment Booking","6-11 Dec","&rarr; 24 Dec - 29 Dec","Logistics &amp; Doc","","by Assigned","&middot; New: 24 Dec - 29 Dec (+18d)","",0],
+  ["Testing","21-26 Nov","&rarr; 9 Dec - 14 Dec","Testing 1","0/1 colours","by Assigned","&middot; New: 9 Dec - 14 Dec (+18d)","",0],
+  ["TOP Sample Approval","2 Oct - 13 Dec","","Merchandising","","Done - 11 Nov, 09:47 am","by Moorthi","",1],
+  ["Production","4-19 Dec","","Production","1/1 colours","Done - 11 Nov, 11:31 am","by Logesh","",1],
+  ["CIP Start","19-26 Dec","&rarr; 6 Jan - 13 Jan","Quality","0/1 colours","by Assigned","&middot; New: 6 Jan - 13 Jan (+18d)","",0],
+  ["FI","2 Oct - 27 Dec","","Quality","1/1 colours","Done - 24 Oct, 03:07 pm","by Sekar","",1],
+  ["EX-FTY","2 Oct - 31 Dec","&rarr; 20 Oct - 18 Jan","Logistics &amp; Doc","0/1 colours","by Assigned","&middot; New: 20 Oct - 18 Jan (+18d)","",0]
+];
+
+/* Full HD 1920x1080 Coordinated 15 Pages */
+const SC=[
+/* 1 */{act:1,n:"Monday morning, before GarmaX",dur:16000,bg:BG("rgba(254,215,170,.48)","rgba(254,202,202,.42)"),orb1:"rgba(251,146,60,.26)",orb2:"rgba(239,68,68,.18)",
+  caps:[[0,"Running a garment export factory is not a normal business. It is high-risk coordination."],[7500,"Every morning, management spends one to two hours on WhatsApp, phone calls and Excel."]],
+  h:()=>E("x a","left:130px;top:115px;"+A("fl",.2),
+      E("cd shk","width:400px;height:710px;border:12px solid #0F172A;border-radius:48px;overflow:hidden;background:#EFEAE2",
+        `<div style="background:#075E54;color:#fff;padding:16px 22px;display:flex;align-items:center;gap:12px"><div style="width:38px;height:38px;border-radius:50%;background:#25D366;display:grid;place-items:center;font-weight:800;font-size:20px">&#128172;</div><div><div style="font-weight:800;font-size:20px">Factory Urgent Group</div><div style="font-size:13px;opacity:.85">18 participants &middot; typing...</div></div></div>`+
+        `<div style="padding:14px 20px">`+
+        ["Is the fabric in?","Cutting status??","Buyer wants an update","Which order is late?","Call me urgently!","Where is the sample?"].map((t,i)=>E("wa a",A("pop",.8+i*1.0),t)).join("")+
+        `</div>`
+      )
+    )
+    +E("x a","left:620px;top:145px;width:660px;"+A("fu",1),
+      E("cd","padding:0;overflow:hidden",
+        `<div style="background:#15803D;color:#fff;font-family:var(--font-mono);font-weight:800;font-size:21px;padding:13px 22px;display:flex;justify-content:space-between"><span>&#128202; Final_v7_FINAL(2).xlsx</span><span style="opacity:.85;font-size:16px">Unsaved changes</span></div>`+
+        `<div style="display:grid;grid-template-columns:repeat(5,1fr);font-size:19px;font-weight:600">`+
+        Array.from({length:35},(_,i)=>{
+          const err=i==8||i==17||i==26;
+          return `<div style="padding:14px 10px;border:1px solid #E2E8F0;${err?"background:#FEE2E2;color:#B91C1C;font-family:var(--font-mono);font-weight:800":""}" class="${err?"bl":""}">${err?"#REF!":["Order","Buyer","Qty","Date","Stage"][i%5]||""}</div>`;
+        }).join("")+
+        `</div>`
+      )
+    )
+    +E("x a","left:620px;top:635px;"+A("fu",2.5),`<span class="ch r">Version confusion &middot; broken formulas</span>`)
+    +E("x a","left:1370px;top:145px;text-align:center;"+A("pop",3),
+      `<div class="sp" style="width:128px;height:128px;border-radius:50%;border:9px solid #0F172A;background:#fff;margin:0 auto 14px;position:relative;box-shadow:0 12px 30px rgba(15,23,42,.1)"><i style="position:absolute;left:52px;top:14px;width:7px;height:48px;background:#DC2626;border-radius:4px"></i></div>`+
+      `<b class="head" style="font-size:30px;line-height:1.2;display:block">1&ndash;2 hours<br>every morning</b>`
+    )
+    +E("x a bub","left:1360px;top:375px;"+A("pop",4),`Where is Order <span class="mono" style="color:#DC2626">#165013</span>?`)
+    +P(1480,490,"#2563EB","MD",3.6)
+},
+
+/* 2 */{act:1,n:"One small delay",dur:17000,bg:BG("rgba(254,202,202,.52)","rgba(254,215,170,.42)"),orb1:"rgba(239,68,68,.24)",orb2:"rgba(245,158,11,.20)",
+  caps:[[0,"A small delay at the fabric mill stops cutting."],[6000,"Cutting stops, so the sewing line sits idle."],[11000,"The shipment date is missed. Now it is air-freight or a late discount."]],
+  h:()=>[["&#129525;","Fabric mill<br>small delay"],["&#9986;&#65039;","Cutting<br>stops"],["&#129697;","Sewing line<br>idle"],["&#128674;","Shipment<br>missed"],["&#128184;","Air-freight /<br>late discount"]].map((b,i)=>
+      E("x a",`left:${100+i*354}px;top:175px;${A("fu",.3+i*.2)}`,
+        E("cd dom",`width:300px;height:275px;border:3px solid #E2E8F0;text-align:center;padding-top:34px;font-family:var(--font-head);font-weight:800;font-size:29px;line-height:1.25;--d:${2+i*1.8}s`,
+          `<div style="font-size:78px;margin-bottom:8px">${b[0]}</div>${b[1]}`
+        )
+      )
+    ).join("")
+    +[0,1,2,3].map(i=>E("x a",`left:${402+i*354}px;top:290px;font-size:48px;color:#94A3B8;font-weight:800;${A("fd",.8+i*.2)}`,"&rarr;")).join("")
+    +[0,1,2,3].map(i=>P(660+i*74,495,"#94A3B8","",6+i*.3,"pop")).join("")
+    +E("x a","left:735px;top:480px;"+A("fd",7),E("loop","font-size:36px;font-weight:800;color:#475569","&#128564; Zzz"))
+    +E("x a","left:0;top:505px;width:1920px;height:130px;"+A("fd",9),`<div class="fly" style="font-size:88px;--d:9s">&#9992;&#65039;</div>`)
+    +E("x a","left:100px;top:680px;width:1720px;height:16px;border-radius:8px;background:#FEE2E2;overflow:hidden;"+A("fd",.5),E("a","height:100%;background:linear-gradient(90deg,#F59E0B,#DC2626);width:100%;transform-origin:left;"+A("gx",2,10),""))
+    +E("x a","left:100px;top:720px;"+A("fu",12),`<span class="ch r">Idle wages</span> &nbsp; <span class="ch r">Penalties</span> &nbsp; <span class="ch r">Unhappy buyer</span>`)
+},
+
+/* 3 */{act:1,n:"The real problem: it shows up too late",dur:18000,bg:BG("rgba(233,213,255,.45)","rgba(254,202,202,.42)"),orb1:"rgba(124,58,237,.22)",orb2:"rgba(239,68,68,.20)",
+  caps:[[0,"20 orders running together, each with about 10 stages."],[6000,"That is 200 places where something can go wrong."],[11500,"The problem is not the delay. The problem is that the delay is visible too late."]],
+  h:()=>E("x cd","left:110px;top:130px;width:920px;height:490px;padding:24px;display:flex;flex-wrap:wrap;gap:6px;align-content:center;justify-content:center",
+      Array.from({length:200},(_,i)=>{
+        const r=[7,19,33,41,58,66,77,90,104,118,127,139,151,163,176,188].includes(i);
+        return E("a",`width:37px;height:37px;border-radius:9px;background:${r?"transparent":"#DBEAFE"};${A("pop",(i%20)*.05+Math.floor(i/20)*.12)}`,
+          r?`<div class="bl" style="width:100%;height:100%;border-radius:9px;background:#EF4444;box-shadow:0 0 14px rgba(239,68,68,.55)"></div>`:""
+        );
+      }).join("")
+    )
+    +E("x a","left:110px;top:650px;"+A("fu",4),`<span class="ch">20 orders</span> &times; <span class="ch">10 stages</span> = <span class="ch r">200 checkpoints</span>`)
+    +E("x a","left:1100px;top:145px;"+A("fl",3),`<div class="big" style="font-size:108px">${CNT(200,3,2)}</div><div class="mid" style="color:var(--mut);margin-top:4px">places to go wrong</div>`)
+    +["Where is my order?","Who is delaying it?","Where is the buyer's comment?"].map((q,i)=>
+      E("x a bub",`left:${1100+i*42}px;top:${360+i*96}px;${A("pop",6.5+i*1.1)}`,q)
+    ).join("")
+    +E("x a","left:1100px;top:675px;"+A("fu",11.5),`<span class="ch r" style="font-size:32px;padding:12px 24px">Delay discovered at the last minute</span>`)
+},
+
+/* 4 */{act:2,n:"Meet GarmaX",dur:15000,bg:BG("rgba(167,243,208,.48)","rgba(191,219,254,.42)"),orb1:"rgba(16,185,129,.26)",orb2:"rgba(37,99,235,.20)",
+  caps:[[0,"This is why we built GarmaX."],[3500,"One platform. Complete production visibility. Zero guesswork."],[9000,"Orders, tasks, approvals, reports. Everything in one place."]],
+  h:()=>E("x a","left:845px;top:95px;width:230px;height:230px;border-radius:64px;background:linear-gradient(135deg,#10B981,#059669);color:#fff;display:grid;place-items:center;font-family:var(--font-head);font-size:138px;font-weight:800;box-shadow:0 28px 68px rgba(16,185,129,.35);"+A("pop",.2),"G")
+    +E("x a","left:0;right:0;top:345px;text-align:center;"+A("fu",.8),`<div class="big" style="font-size:108px">GarmaX</div>`)
+    +E("x a","left:0;right:0;top:470px;text-align:center;font-size:38px;font-weight:600;color:var(--mut);"+A("fu",3.5),"One Platform. Complete Production Visibility. Zero Guesswork.")
+    +["Orders","My tasks","My checklist","Timeline calendar","Approvals","Departments","Active TNAs","Certificates","Attendance & leave","Finance data","Reports","Supplier performance","Notifications","Debit notes","CAPAs"].map((m,i)=>
+      E("x a ch"+(i%3==0?"":i%3==1?" g":" a"),`left:${120+(i%5)*340}px;top:${565+Math.floor(i/5)*78}px;width:316px;justify-content:center;font-size:23px;${A("pop",8.5+i*.2)}`,m.replace("&","&amp;"))
+    ).join("")
+},
+
+/* 5 */{act:2,n:"An order is born",dur:34000,bg:BG("rgba(191,219,254,.48)","rgba(167,243,208,.40)"),orb1:"rgba(37,99,235,.22)",orb2:"rgba(16,185,129,.22)",
+  caps:[[0,"A merchandiser creates the order once: buyer, style, quantity and delivery date."],[8000,"GarmaX builds the Time and Action calendar automatically, working backward from the ship date."],[17000,"Every milestone now has a date. Nobody rebuilds Excel sheets."]],
+  h:()=>E("x cd a","left:110px;top:110px;width:760px;height:510px;padding:30px 40px;"+A("fl",.2),
+      `<div class="mid" style="margin-bottom:16px">&#10133; New order</div>`+
+      [["Buyer","Nordic Thread",13],["Style","Crew tee 180gsm",15],["Quantity","24,000 pcs",10],["Delivery date","06 Feb 2027",11]].map((f,i)=>
+        `<div style="color:var(--mut);font-size:20px;font-weight:600;margin-top:14px">${f[0]}</div>`+
+        `<div style="border:2px solid #CBD5E1;background:#F8FAFC;border-radius:14px;padding:10px 16px;font-family:var(--font-mono);font-size:28px;font-weight:700;height:56px"><span class="ty" style="--w:${f[2]+2}ch;--n:${f[2]};--t:1s;--d:${1+i*1.2}s">${f[1]}</span></div>`
+      ).join("")
+    )
+    +E("x a","left:950px;top:165px;width:850px;"+A("fr",5.5),
+      `<div style="font-size:78px">&#128197;</div><div class="big" style="font-size:60px">Time &amp; Action calendar</div><div class="mid" style="color:var(--mut);margin-top:12px">built backward from the ship date</div>`
+    )
+    +E("x","left:170px;top:745px;width:1550px;height:10px;border-radius:5px;background:#CBD5E1;overflow:hidden",
+      E("a","height:100%;background:linear-gradient(90deg,#10B981,#2563EB);transform-origin:right;"+A("gx",8.5,5),"")
+    )
+    +[["Ship",0],["Final inspection",4],["Finishing",8],["Sewing loading",24],["Cutting",28],["PP meeting",35],["Size set",50],["Fit sample",60],["Lab dip",68],["Fabric inward",75]].map((m,i)=>{
+      const x=1720-m[1]*(1510/75),up=i%2==0;
+      return E("x a",`left:${x-84}px;top:${up?652:782}px;width:168px;text-align:center;${A("pop",9+i*.7)}`,
+        (up?`<div style="font-weight:700;font-size:20px;line-height:1.15">${m[0]}<br><span class="mono" style="color:var(--mut);font-weight:700;font-size:17px">T-${m[1]}</span></div>`:"")+
+        E("dot","margin:"+(up?"10px":"0")+" auto "+(up?"0":"10px")+";"+(i==0?"background:#10B981;box-shadow:0 0 0 3px #10B981":""))+
+        (up?"":`<div style="font-weight:700;font-size:20px;line-height:1.15">${m[0]}<br><span class="mono" style="color:var(--mut);font-weight:700;font-size:17px">T-${m[1]}</span></div>`)
+      );
+    }).join("")
+},
+
+/* 6: HD Live 35-Stage T&A Stage Tracker (Order Confirmation & Enquiry -> EX-FTY) */
+{act:2,n:"Live 35-Stage T&A Stage Tracker",dur:22000,bg:BG("rgba(167,243,208,.50)","rgba(254,243,199,.45)"),orb1:"rgba(16,185,129,.22)",orb2:"rgba(245,158,11,.20)",
+  caps:[[0,"Inside every order, the T&A Stage Tracker glides from Order Confirmation & Enquiry all the way to EX-FTY."],[8000,"When CAD release or Knitting slips by 18 days, GarmaX automatically shifts downstream targets while keeping original dates visible."],[15000,"Every stage logs exact completion timestamps, owner names, colour progress, and Undo or Report False controls."]],
+  h:()=>E("x a","left:44px;top:94px;width:1832px;height:780px;border-radius:26px;overflow:hidden;box-shadow:0 28px 80px rgba(15,23,42,.16);border:1px solid #CBD5E1;background:#F8FAFC;display:flex;flex-direction:column;"+A("fu",.2),
+      `<div style="display:flex;align-items:center;gap:16px;padding:12px 26px;background:#FFFFFF;border-bottom:1px solid #E2E8F0">
+         <div style="flex:1;max-width:420px;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:12px;padding:9px 15px;color:#64748B;font-size:16px">&#128269; Search orders, styles, PO...</div>
+         <div class="mono" style="background:#F8FAFC;border:1px solid #E2E8F0;border-radius:12px;padding:9px 15px;font-size:15.5px;font-weight:700;color:#0F172A">&#128197; 01-12-2026</div>
+         <div style="margin-left:auto;display:flex;align-items:center;gap:14px">
+           <div style="position:relative;font-size:22px">&#128276;<b class="mono" style="position:absolute;left:12px;top:-6px;background:#DC2626;color:#fff;border-radius:99px;font-size:11.5px;padding:1px 6px">809</b></div>
+           <div style="border:1px solid #E2E8F0;border-radius:10px;padding:7px 14px;font-weight:700;font-size:15px;background:#fff">&#8635; Refresh</div>
+           <div style="display:flex;gap:10px;align-items:center">
+             <div style="width:38px;height:38px;border-radius:50%;background:#6366F1;color:#fff;display:grid;place-items:center;font-weight:800;font-size:14px">AD</div>
+             <div style="line-height:1.15"><b style="font-size:15px">Admin</b><br><span style="color:#64748B;font-size:12px">Administrators</span></div>
+           </div>
+         </div>
+       </div>
+       <div style="margin:18px 24px;background:#FFFFFF;border:1px solid #E2E8F0;border-radius:22px;padding:22px 28px;flex:1;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 12px 32px rgba(15,23,42,.04);overflow:hidden">
+         <div>
+           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+             <div style="display:flex;align-items:center;gap:12px">
+               <div style="width:40px;height:40px;border-radius:12px;background:#EEF2FF;color:#4F46E5;display:grid;place-items:center;font-size:21px">&#128197;</div>
+               <div class="head" style="font-size:27px;font-weight:800;color:#0F172A">T&amp;A stage tracker</div>
+               <span class="pl ok mono" style="font-size:13px">35 END-TO-END STAGES &middot; ORDER CONFIRMATION &rarr; EX-FTY</span>
+             </div>
+             <div style="background:#EEF2FF;border:1px solid #C7D2FE;color:#4338CA;padding:8px 18px;border-radius:12px;font-weight:800;font-size:15px">Align &amp; Reorder Stages</div>
+           </div>
+           <div style="font-size:14.5px;color:#64748B;line-height:1.4;margin-bottom:12px">
+             38 steps from the 90-day T&amp;A template &mdash; pick 120-day for styles with a longer delivery window. Click any stage circle or colour badge (e.g. &ldquo;1/1 colours&rdquo;) to manage color-wise pieces &amp; delays.
+           </div>
+           <div class="a" style="background:linear-gradient(90deg,#FFFBEB,#FEF3C7);border:1.5px solid #FCD34D;border-radius:14px;padding:12px 18px;display:flex;align-items:center;gap:12px;font-size:15px;color:#92400E;margin-bottom:14px;${A("pop",1.1)}">
+             <span style="font-size:22px;color:#D97706">&#9201;</span>
+             <div><b style="color:#B45309">Schedule Shifted (+18 days):</b> Previous stage completion (CAD release) was delayed. Subsequent continuous stage targets have automatically adjusted to reflect real execution dates, while keeping original planned dates visible.</div>
+           </div>
+         </div>
+         <div class="ta-scroll-box" id="ta-scroll-box" style="position:relative;overflow-x:auto;overflow-y:hidden;padding:12px 8px 16px;flex:1;display:flex;align-items:center;background:linear-gradient(180deg,#F8FAFC 0%,#FFFFFF 50%,#F8FAFC 100%);border-radius:18px;border:1px solid #E2E8F0">
+           <div class="ta-track-strip" id="ta-track-strip" style="display:flex;gap:22px;position:relative;padding:6px 14px;width:max-content">
+             <div style="position:absolute;left:26px;right:26px;top:31px;height:4px;border-radius:4px;background:linear-gradient(90deg,#10B981 74%,#F59E0B 75%,#F59E0B 100%);z-index:1"></div>
+             ${TA_STAGES.map((s,idx)=>`
+               <div class="ta-card" style="background:${s[8]?"#FFFFFF":"#FFFDF7"};border:1.5px solid ${s[8]?"#E2E8F0":"#FCD34D"};box-shadow:0 8px 22px rgba(15,23,42,.05)">
+                 <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px">
+                   <div style="display:flex;align-items:center;gap:8px">
+                     <div class="${s[8]?"ta-node-ok":"ta-node-pend"}">${s[8]?"&#10003;":"&#9201;"}</div>
+                     <span class="mono" style="font-size:11.5px;font-weight:800;color:#94A3B8">STEP ${String(idx+1).padStart(2,"0")}</span>
+                   </div>
+                   ${s[4]?`<span class="mono" style="background:${s[8]?"#DCFCE7":"#FEF3C7"};color:${s[8]?"#166534":"#92400E"};font-size:11.5px;font-weight:800;padding:3px 9px;border-radius:99px">${s[4]}</span>`:""}
+                 </div>
+                 <div style="font-weight:800;font-size:17px;color:#0F172A;margin-top:8px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis" title="${s[0]}">${s[0]}</div>
+                 <div class="mono" style="font-size:13.5px;color:#64748B;margin-top:4px">${s[1]} ${s[2]?`<b style="color:#D97706">${s[2]}</b>`:""}</div>
+                 <div style="font-size:13.5px;font-weight:700;color:#0D9488;margin-top:2px">${s[3]}</div>
+                 <div style="font-size:13.5px;font-weight:700;color:${s[8]?"#059669":"#B45309"};margin-top:5px">${s[8]?"&#9711; ":"&#183; "}${s[5]}</div>
+                 <div style="font-size:13px;color:#475569;margin-top:2px">${s[6]} ${s[7]?`<b class="mono" style="color:#DC2626">${s[7]}</b>`:""}</div>
+                 <div style="display:flex;gap:6px;margin-top:10px">
+                   ${s[8]
+                     ?`<span class="ta-btn-undo">&#8634; Undo</span><span class="ta-btn-flag">&#9888; Report False</span>`
+                     :`<span class="ta-btn-delay">&#9873; Flag delay</span>`
+                   }
+                 </div>
+               </div>
+             `).join("")}
+           </div>
+         </div>
+         <div style="display:flex;align-items:center;justify-content:space-between;padding-top:12px;border-top:1px solid #F1F5F9;font-size:14px;color:#475569">
+           <div style="display:flex;align-items:center;gap:10px">
+             <button type="button" class="ta-nav-btn" data-ta-scroll="-860" title="Scroll Left">&#9664;</button>
+             <button type="button" class="ta-nav-btn" data-ta-scroll="860" title="Scroll Right">&#9654;</button>
+             <span class="mono" style="font-weight:700">HD Timeline Glide: <b>Order Confirmation &amp; Enquiry (2-3 Oct)</b> &rarr; <b>EX-FTY (20 Oct - 18 Jan)</b></span>
+           </div>
+           <span class="ch g" style="font-size:14px;padding:5px 14px">&#128070; Hover or use arrows to inspect all 35 stages</span>
+         </div>
+       </div>`
+    )
+},
+
+/* 7 */{act:2,n:"Tasks find their owners",dur:31000,bg:BG("rgba(167,243,208,.48)","rgba(224,242,254,.44)"),orb1:"rgba(16,185,129,.24)",orb2:"rgba(6,182,212,.20)",
+  caps:[[0,"Each milestone becomes tasks, assigned to the right department and person."],[8000,"Workers open their list: Overdue, Due Today, Upcoming."],[15000,"No waiting for the manager. One click on the checkbox updates the status."]],
+  h:()=>E("x cd a","left:480px;top:105px;width:960px;height:335px;padding:24px 36px;"+A("fd",.2),
+      `<div class="mid" style="margin-bottom:14px">&#9989; My tasks</div>`+
+      `<div style="display:flex;gap:22px">`+
+      [["Overdue","r",2,"#FEE2E2"],["Due Today","a",3,"#FEF3C7"],["Upcoming","g",6,"#DCFCE7"]].map((c,i)=>
+        E("a",`flex:1;background:${c[3]};border-radius:18px;padding:16px 22px;${A("fu",8.2+i*.3)}`,
+          `<div style="font-weight:800;font-size:24px">${c[0]}</div><div class="mono" style="font-size:56px;font-weight:800">${CNT(c[2],8.5+i*.3,.8)}</div>`
+        )
+      ).join("")+
+      `</div><div class="a" style="margin-top:16px;font-size:24px;font-weight:600;${A("fd",12)}"><span class="ch g bl" style="--d:12s">&#9745; Final inspection &ndash; done</span></div>`
+    )
+    +[["Merchandising","#2563EB","Confirm PO"],["Fabric","#10B981","Fabric inward"],["Cutting","#F59E0B","Start cutting"],["Sewing","#8B5CF6","Load line"],["Quality","#EF4444","Final inspection"],["Finishing","#06B6D4","Pack & label"]].map((p,i)=>
+      P(175+i*295,535,p[1],p[0],.5+i*.3)+
+      E("x a ch",`left:${125+i*295}px;top:465px;font-size:20px;width:230px;justify-content:center;${A("drop",2+i*.7,.9)}`,p[2].replace("&","&amp;"))
+    ).join("")
+},
+
+/* 8 */{act:2,n:"The date moves. Everyone knows.",dur:19000,bg:BG("rgba(254,202,202,.48)","rgba(254,215,170,.42)"),orb1:"rgba(239,68,68,.24)",orb2:"rgba(245,158,11,.20)",
+  caps:[[0,"Fabric arrives late, so the cutting date has to move."],[5500,"A red alert instantly lists the affected orders and their new dates."],[12000,"Management knows the same day, and can plan an alternate line while there is still time."]],
+  h:()=>E("x a","left:130px;top:95px;width:1660px;background:linear-gradient(135deg,#DC2626,#991B1B);color:#fff;border-radius:22px;padding:20px 34px;font-family:var(--font-head);font-weight:800;font-size:32px;box-shadow:0 18px 46px rgba(185,28,28,.32);"+A("drop",5.5,.8),
+      `&#9888; CUTTING &amp; UPCOMING STAGE DELAY WARNING (154 ORDERS MODIFIED)<div class="mono" style="font-weight:600;font-size:21px;margin-top:6px;opacity:.95">#165013 (+11d) &nbsp;&middot;&nbsp; #165024 (+11d) &nbsp;&middot;&nbsp; #165080 (+11d) &nbsp;&middot;&nbsp; #255013 (+1d) &nbsp;&middot;&nbsp; #LGW27205-CW3 (+22d)</div>`
+    )
+    +E("x","left:240px;top:415px;width:1440px;height:10px;border-radius:5px;background:#CBD5E1")
+    +[["Fabric inward","#10B981",0,0],["Cutting","#2563EB",1,1],["Sewing","#2563EB",2,1],["Finishing","#2563EB",3,1],["Ship","#10B981",4,0]].map((m,i)=>{
+      const x=240+i*330;
+      return E("x a",`left:${x-74}px;top:358px;width:148px;text-align:center;${A("pop",.3+i*.25)}`,
+        E(m[3]&&i<3?"mv":"",`--d:${3.6+i*.4}s;--mx:${i==1?175:i==2?130:i==3?70:0}px`,
+          `<div class="dot ${m[3]&&i<3?"redn":""}" style="margin:0 auto 10px;--d:${3.6+i*.4}s"></div><div style="font-weight:700;font-size:22px">${m[0]}</div>`+
+          (i==1?`<div class="a ch r" style="margin-top:8px;font-size:20px;${A("pop",4.4)}">+11 days</div>`:"")
+        )
+      );
+    }).join("")
+    +E("x a","left:180px;top:565px;text-align:center;"+A("fl",.8),
+      `<div class="loop" style="width:170px;height:115px;margin:0 auto 6px"><svg viewBox="0 0 180 120" width="170" height="115"><rect x="10" y="24" width="104" height="66" rx="12" fill="#EF4444"/><rect x="20" y="34" width="84" height="46" rx="6" fill="#FEE2E2"/><text x="62" y="63" text-anchor="middle" font-family="Plus Jakarta Sans" font-weight="800" font-size="16" fill="#991B1B">FABRIC</text><path d="M114 44 H146 L166 66 V90 H114 Z" fill="#1E293B"/><polygon points="122,50 143,50 156,65 122,65" fill="#BAE6FD"/><circle cx="42" cy="94" r="16" fill="#0F172A"/><circle cx="42" cy="94" r="7" fill="#94A3B8"/><circle cx="142" cy="94" r="16" fill="#0F172A"/><circle cx="142" cy="94" r="7" fill="#94A3B8"/></svg></div>`+
+      `<div class="ch r" style="font-size:22px">Fabric delayed</div>`
+    )
+    +E("x a","left:900px;top:505px;"+A("pop",6.5),
+      E("shk","width:280px;height:300px;border:10px solid #0F172A;border-radius:40px;background:#fff;padding:22px 16px;font-weight:700;font-size:22px",
+        `&#128276; GarmaX<div style="background:#FEE2E2;border-radius:14px;padding:12px;margin-top:14px;color:#991B1B;font-size:20px">&#9888; 154 orders re-dated</div>`
+      )
+    )
+    +P(1310,545,"#2563EB","MD",8,"pop")
+    +E("x a bub","left:1440px;top:565px;"+A("pop",9.5),"Move this to Line 3 today")
+},
+
+/* 9 */{act:2,n:"Approvals in one place",dur:18000,bg:BG("rgba(224,242,254,.48)","rgba(167,243,208,.40)"),orb1:"rgba(14,165,233,.22)",orb2:"rgba(16,185,129,.22)",
+  caps:[[0,"Sample comments used to be lost between mail and WhatsApp."],[5000,"Now fit sample, size set, PP sample and dispatch approval live in one module."],[12000,"Who approved, and when. Always on record."]],
+  h:()=>E("x cd gone","left:90px;top:185px;width:290px;padding:26px;font-size:28px;font-weight:700;--d:4s",`&#9993;&#65039; Mail<br><span style="color:var(--mut);font-size:21px">"Which version?"</span>`)
+    +E("x cd gone","left:90px;top:430px;width:290px;padding:26px;font-size:28px;font-weight:700;--d:4.3s",`&#128172; WhatsApp<br><span style="color:var(--mut);font-size:21px">"See above..."</span>`)
+    +E("x cd a","left:440px;top:105px;width:1180px;height:690px;padding:32px 44px;"+A("fr",4.8),
+      `<div class="mid" style="margin-bottom:14px">&#9989; Approvals</div>`+
+      [["Fit sample","Merch Head","10:42"],["Size set","Technical","11:05"],["PP sample","Production Head","11:30"],["Dispatch approval","MD","15:10"]].map((r,i)=>
+        `<div style="display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid #E2E8F0;padding:26px 0;font-size:33px;font-weight:700">${r[0]}<span class="ch a a" style="${A("fd",5.5+i*.2)}">Pending</span><span class="st a" style="--d:${7+i*1.4}s;border:4px solid #10B981;color:#059669;border-radius:12px;padding:4px 18px;font-size:28px;position:absolute;right:64px;margin-top:-6px;background:#fff;box-shadow:0 8px 20px rgba(16,185,129,.18)">APPROVED<small class="mono" style="display:block;font-size:15px;font-weight:700">${r[1]} &middot; ${r[2]}</small></span></div>`
+      ).join("")
+    )
+},
+
+/* 10 */{act:2,n:"Who delayed it? The data knows.",dur:31000,bg:BG("rgba(254,215,170,.48)","rgba(254,240,138,.42)"),orb1:"rgba(245,158,11,.24)",orb2:"rgba(239,68,68,.18)",
+  caps:[[0,"When a shipment is missed, every department points at someone else."],[7000,"Now every update and every date change is logged: who, when, what."],[14000,"No blame game. The data speaks."]],
+  h:()=>[["Merchandising","#2563EB","It's Fabric's fault!",360],["Fabric","#10B981","No, it's Sourcing!",780],["Sourcing","#F59E0B","Merchandising was late!",1200]].map((p,i)=>
+      P(p[3],95,p[1],p[0],.3+i*.4)+
+      E("x a",`left:${p[3]+72}px;top:95px;${A("pop",1+i*.5)}`,E("gone",`--d:${6.5+i*.3}s`,E("bub shk","font-size:22px",p[2])))
+    ).join("")
+    +E("x cd a","left:110px;top:365px;width:930px;height:440px;padding:26px 34px;"+A("fu",7),
+      `<div class="mid" style="margin-bottom:10px">&#128221; Audit trail</div>`+
+      [["09:30","Lab dip approved","Priya, Merchandising"],["10:12","Fabric inward updated","Ravi, Fabric"],["11:47","Cutting date +11 days","Anand, Sourcing"],["14:05","Sewing loading re-planned","Kumar, Production"]].map((l,i)=>
+        E("a",`border-left:5px solid #2563EB;padding:8px 18px;margin:12px 0;font-size:24px;font-weight:600;${A("fr",8+i*1.2)}`,
+          `<b class="mono" style="color:var(--blue)">${l[0]}</b> &nbsp; ${l[1]}<div style="color:var(--mut);font-size:19px">by ${l[2]}</div>`
+        )
+      ).join("")
+    )
+    +E("x cd a","left:1110px;top:365px;width:700px;height:440px;padding:26px 34px;"+A("fu",13),
+      `<div class="mid" style="margin-bottom:14px">Delayed tasks by department</div>`+
+      [["Merchandising",450],["Quality",180],["Cutting",140],["Sample",170],["Purchase",80]].map((d,i)=>
+        `<div style="display:flex;align-items:center;gap:14px;margin:16px 0;font-size:22px;font-weight:600"><span style="width:175px">${d[0]}</span><div class="a" style="height:28px;width:${d[1]/450*360}px;border-radius:9px;background:linear-gradient(90deg,#EF4444,#DC2626);transform-origin:left;${A("gx",13.6+i*.3)}"></div></div>`
+      ).join("")
+    )
+},
+
+/* 11 */{act:2,n:"Quality, closed properly",dur:19000,bg:BG("rgba(254,215,170,.46)","rgba(167,243,208,.40)"),orb1:"rgba(249,115,22,.22)",orb2:"rgba(16,185,129,.22)",
+  caps:[[0,"A defect is found. In the past it was written on paper and forgotten."],[6500,"In GarmaX, a CAPA records the root cause, the owner and the corrective action."],[13000,"Supplier damage goes out as a debit note, tracked in the same system."]],
+  h:()=>[["&#128085;&#10060;","Defect found","Stitching issue on Line 2","r"],["&#128269;","Root cause","Wrong needle size","a"],["&#128736;&#65039;","Corrective action","Needle replaced, operator retrained","a"],["&#9989;","CAPA closed","Owner: Quality head","g"]].map((c,i)=>
+      E("x a",`left:${100+i*444}px;top:120px;${A("fu",.4+i*2)}`,
+        E("cd",`width:392px;height:315px;padding:26px;border-top:9px solid ${["#EF4444","#F59E0B","#F59E0B","#10B981"][i]}`,
+          `<div style="font-size:70px">${c[0]}</div><div class="mid" style="margin:10px 0">${c[1]}</div><div style="font-size:24px;color:var(--mut);font-weight:600">${c[2]}</div>`
+        )
+      )
+    ).join("")
+    +[0,1,2].map(i=>E("x a",`left:${498+i*444}px;top:255px;font-size:48px;color:#94A3B8;font-weight:800;${A("fd",1.8+i*2)}`,"&rarr;")).join("")
+    +E("x a","left:180px;top:545px;text-align:center;"+A("fu",13),
+      `<div class="loop" style="width:140px;height:112px;margin:0 auto 4px"><svg viewBox="0 0 140 112" width="140" height="112"><rect x="18" y="44" width="104" height="58" rx="8" fill="#334155"/><polygon points="18,44 44,26 44,44 70,26 70,44 96,26 96,44 122,44" fill="#475569"/><rect x="102" y="10" width="14" height="34" rx="4" fill="#64748B"/><rect x="30" y="58" width="18" height="16" rx="3" fill="#FDE047"/><rect x="61" y="58" width="18" height="16" rx="3" fill="#FDE047"/><rect x="92" y="58" width="18" height="16" rx="3" fill="#FDE047"/></svg></div>`+
+      `<div class="mid">Supplier</div><div class="ch r" style="margin-top:6px">Damaged trims</div>`
+    )
+    +E("x a","left:510px;top:605px;width:840px;height:7px;background:linear-gradient(90deg,#EF4444,#2563EB);border-radius:99px;"+A("gx",14))
+    +E("x a","left:680px;top:525px;font-size:88px;"+A("fr",14.8,1.6),"&#129534;")
+    +E("x a","left:1410px;top:540px;"+A("fu",15.5),
+      `<div class="cd" style="padding:28px 36px"><div class="mid">Debit note issued</div><div style="color:var(--mut);font-size:24px;font-weight:600;margin-top:4px">tracked against the order</div></div>`
+    )
+},
+
+/* 12 */{act:3,n:"The MD's morning view",dur:32000,bg:BG("rgba(191,219,254,.52)","rgba(167,243,208,.44)"),orb1:"rgba(37,99,235,.24)",orb2:"rgba(16,185,129,.22)",
+  caps:[[0,"Now the MD opens one screen with their morning coffee."],[7000,"Active, on track, at risk and delayed, plus total quantity. At a glance."],[14000,"Risk analysis and on-time performance against target. From any laptop or phone."]],
+  h:()=>E("x cd a","left:90px;top:105px;width:1480px;height:740px;padding:28px 38px;"+A("fu",.3),
+      `<div class="mid">Dashboard</div>`+
+      `<div style="display:flex;gap:18px;margin:14px 0 24px">`+
+      [["Active orders",156,"","#2563EB"],["On track",34,"","#10B981"],["At risk",115,"","#F59E0B"],["Delayed",7,"","#EF4444"],["Total qty",348527," pcs","#2563EB"]].map((k,i)=>
+        `<div class="kp a" style="flex:1;border-top-color:${k[3]};${A("pop",1+i*.35)}"><small>${k[0]}</small>${CNT(k[1],1.2+i*.35,1.6,"",k[2])}</div>`
+      ).join("")+
+      `</div><div style="display:flex;gap:36px"><div style="width:400px"><div style="font-family:var(--font-head);font-weight:800;font-size:24px">Risk analysis</div>`+
+      `<svg viewBox="0 0 200 200" width="320" height="320"><g transform="rotate(-90 100 100)" fill="none" stroke-width="30"><circle cx="100" cy="100" r="70" stroke="#E2E8F0"/><circle class="dr" cx="100" cy="100" r="70" stroke="#EF4444" style="--l:440;stroke-dasharray:164 440;stroke-dashoffset:164;animation:dr 1.2s 8s forwards"/><circle cx="100" cy="100" r="70" stroke="#F59E0B" style="stroke-dasharray:192 440;stroke-dashoffset:-164;opacity:0;animation:fd .01s 9.2s forwards"/><circle cx="100" cy="100" r="70" stroke="#10B981" style="stroke-dasharray:85 440;stroke-dashoffset:-356;opacity:0;animation:fd .01s 10s forwards"/></g><text x="100" y="109" text-anchor="middle" font-family="JetBrains Mono" font-size="34" font-weight="800" fill="#0F172A">156</text></svg>`+
+      `<div style="font-size:20px;font-weight:700;color:var(--ink-2)">High 58 &middot; Medium 68 &middot; Low 30</div></div><div style="flex:1"><div style="font-family:var(--font-head);font-weight:800;font-size:24px">Shipment performance vs target</div>`+
+      `<svg viewBox="0 0 600 260" width="760" height="310"><line x1="30" x2="590" y1="90" y2="90" stroke="#94A3B8" stroke-width="2.5" stroke-dasharray="8 8"/><path d="M30 215 L140 160 L250 158 L360 62 L470 62 L580 72" fill="none" stroke="#4F46E5" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" class="dr" style="--l:700;stroke-dasharray:700;stroke-dashoffset:700;animation:dr 3s 12s forwards"/></svg>`+
+      `<div class="ch a" style="${A("pop",16)}">58 orders carry high shipment risk, monitor closely</div></div></div>`
+    )
+    +P(1665,375,"#2563EB","MD",.8)
+    +E("x a","left:1645px;top:270px;font-size:66px;"+A("pop",1.4),"&#9749;")
+    +E("x a ch g","left:1590px;top:610px;font-size:26px;"+A("pop",17),"Factory status in 10 seconds")
+},
+
+/* 13 */{act:3,n:"Reports that answer questions",dur:30000,bg:BG("rgba(233,213,255,.46)","rgba(191,219,254,.44)"),orb1:"rgba(124,58,237,.22)",orb2:"rgba(37,99,235,.22)",
+  caps:[[0,"The Reports hub turns the same data into answers for review meetings."],[8000,"Filter by date, buyer and status. View as chart, table, or both."],[15000,"Export the KPI summary to CSV. No more building Excel for every meeting."]],
+  h:()=>E("x","left:100px;top:110px;width:710px",
+      ["Executive KPI Summary","Active T&amp;A Order Status","Stage-wise Quantity Funnel","Buyer-wise Summary","T&amp;A Milestone Tracker","Department Delay Analysis"].map((r,i)=>
+        E("cd a",`padding:19px 28px;margin-bottom:18px;font-size:28px;font-weight:700;border-left:9px solid ${["#2563EB","#10B981","#F59E0B","#8B5CF6","#06B6D4","#EF4444"][i]};${A("fl",.3+i*.45)}`,r)
+      ).join("")
+    )
+    +E("x cd a","left:880px;top:110px;width:930px;height:520px;padding:26px 34px;"+A("fu",3.2),
+      `<div class="mid">Stage-wise quantity funnel</div>`+
+      `<div style="display:flex;align-items:flex-end;gap:26px;height:350px;margin-top:22px">`+
+      [["Order",348.5,"#0284C7","348,527"],["Cutting",276.9,"#2563EB","276,916"],["Sewing",178.3,"#EF4444","178,279"],["Finishing",145.1,"#D97706","145,061"],["Packing",129.5,"#EA580C","129,452"],["Shipped",1,"#10B981","0"]].map((b,i)=>
+        `<div style="flex:1;text-align:center;font-weight:700;font-size:20px"><div class="a" style="height:${b[1]/348.5*290}px;background:${b[2]};border-radius:12px 12px 0 0;transform-origin:bottom;${A("grow",4+i*.4,.9)}"></div>${b[0]}<br><span class="mono" style="font-size:17px;color:var(--mut)">${b[3]}</span></div>`
+      ).join("")+
+      `</div>`
+    )
+    +E("x a","left:880px;top:675px;"+A("fu",9),`<span class="ch">Date range: All active</span> &nbsp; <span class="ch">All buyers (8)</span> &nbsp; <span class="ch">All statuses</span>`)
+    +E("x a","left:880px;top:745px;"+A("fu",10),`<span class="ch g">Chart</span> <span class="ch">Table</span> <span class="ch">Both</span>`)
+    +E("x a","left:1415px;top:725px;background:linear-gradient(135deg,#2563EB,#1D4ED8);color:#fff;font-family:var(--font-head);font-weight:800;font-size:28px;padding:16px 32px;border-radius:16px;box-shadow:0 12px 32px rgba(37,99,235,.32);"+A("pop",15),"&#11015; Export KPI Summary (CSV)")
+    +E("x a","left:1780px;top:700px;font-size:66px;"+A("fl",14,.8),"&#128070;")
+    +E("x a","left:1455px;top:635px;"+A("drop",16.5,.9),E("loop","font-size:66px","&#128196;"))
+},
+
+/* 14 */{act:3,n:"Shipped on time",dur:20000,bg:BG("rgba(186,230,253,.52)","rgba(167,243,208,.44)"),orb1:"rgba(14,165,233,.24)",orb2:"rgba(16,185,129,.22)",
+  caps:[[0,"The order moves through finishing and packing with approvals in place."],[7000,"Order #165013, 24,000 pieces, loaded on time."],[13500,"Shipped on the promised date. The buyer is happy."]],
+  h:()=>E("x a","left:100px;top:180px;text-align:center;"+A("fu",.3),`<div style="font-size:112px" class="loop">&#128085;</div><div class="mid">Finished</div>`)
+    +E("x a","left:450px;top:210px;"+A("pop",2.2),
+      `<div style="width:280px;height:220px;background:#C99A5B;border-radius:14px;position:relative;box-shadow:0 16px 36px rgba(15,23,42,.15)"><div style="position:absolute;left:0;right:0;top:0;height:30px;background:#E4B455;border-radius:14px 14px 0 0"></div><div class="mono" style="position:absolute;left:34px;top:74px;width:212px;background:#fff;border-radius:10px;padding:12px;font-weight:800;font-size:19px">PO 165013<br>24,000 pcs</div></div><div class="mid" style="text-align:center;margin-top:12px">Packed</div>`
+    )
+    +E("x a","left:910px;top:220px;"+A("pop",4.6),
+      `<div style="width:350px;height:190px;background:linear-gradient(135deg,#2563EB,#1D4ED8);border-radius:10px;color:#fff;font-family:var(--font-head);font-weight:800;font-size:44px;display:grid;place-items:center;box-shadow:0 16px 36px rgba(37,99,235,.25)">GARMAX</div><div class="mid" style="text-align:center;margin-top:12px">Containerised</div>`
+    )
+    +E("x","left:0;top:510px;width:1920px;height:270px;background:linear-gradient(180deg,#BAE6FD,#7DD3FC);opacity:.9")
+    +E("x a","left:80px;top:358px;width:840px;"+A("fd",7),
+      E("sail",`--d:7s;width:600px`,
+        `<div style="display:flex;gap:8px;margin-left:96px">${["#EF4444","#10B981","#F59E0B"].map(c=>`<div style="width:120px;height:72px;background:${c};border-radius:8px;box-shadow:0 4px 10px rgba(0,0,0,.12)"></div>`).join("")}<div style="width:124px;height:72px;background:#2563EB;border-radius:8px;color:#fff;font-family:var(--font-head);font-weight:800;font-size:20px;display:grid;place-items:center;box-shadow:0 4px 10px rgba(0,0,0,.12)">GARMAX</div></div>`+
+        `<svg viewBox="0 0 600 72" width="600" height="72" style="display:block;margin-top:4px"><polygon points="0,4 600,4 548,66 36,66" fill="#0F172A"/><polygon points="14,16 586,16 576,26 22,26" fill="#38BDF8"/><rect x="44" y="-18" width="54" height="22" rx="5" fill="#F8FAFC"/></svg>`
+      )
+    )
+    +E("x a","left:1500px;top:145px;text-align:center;"+A("pop",13.5),`<div style="font-size:112px" class="loop">&#128512;</div><div class="ch g" style="font-size:36px;margin-top:8px">ON TIME &#10003;</div>`)
+    +Array.from({length:28},(_,i)=>E("x a",`left:${1080+(i*41)%720}px;top:70px;width:15px;height:15px;border-radius:4px;background:${["#EF4444","#10B981","#F59E0B","#2563EB"][i%4]};${A("cf",14+i*.06,2.4)}`,"")).join("")
+    +E("x a","left:120px;top:810px;"+A("fd",.2),"")
+}
+];
+
+/* Real Enterprise Report Overlays (Full HD 1920x1080 Proportions — Full-Width Tables With Zero Cutoff) */
+const NAV=["Orders","My tasks","My checklist","Timeline / calendar","Approvals","|OPERATIONS","Departments","Active TNAs","Certificates","Attendance &amp; leave","Finance data","|INSIGHTS","Reports","Supplier performance","Notifications","Debit notes","CAPAs","Event Logger","Settings"];
+const SIDE=`<div style="width:215px;background:#14224A;padding:14px 10px;flex:none"><div style="display:flex;gap:10px;align-items:center;font-family:var(--font-head);font-weight:800;font-size:21px;color:#fff;margin:0 0 8px 8px"><i style="width:30px;height:30px;border-radius:9px;background:#10B981;display:grid;place-items:center;font-style:normal">G</i>GarmaX</div>${NAV.map(n=>n[0]=="|"?`<div class="nh">${n.slice(1)}</div>`:`<div class="nv${n=="Reports"?" on2":""}">${n}</div>`).join("")}</div>`;
+const BAR=`<div style="display:flex;align-items:center;gap:16px;padding:12px 24px;background:#fff;border-bottom:1px solid #E2E8F0"><div style="flex:1;background:#F1F5F9;border-radius:12px;padding:9px 16px;color:#64748B;font-size:17px">&#128269; Search orders, styles, PO...</div><div class="mono" style="background:#F1F5F9;border-radius:12px;padding:9px 16px;font-size:16.5px;font-weight:700">&#128197; 27-11-2026</div><div style="position:relative;font-size:24px">&#128276;<b class="mono" style="position:absolute;left:13px;top:-7px;background:#DC2626;color:#fff;border-radius:99px;font-size:12px;padding:2px 6px">808</b></div><div style="border:1px solid #E2E8F0;border-radius:10px;padding:7px 14px;font-weight:700;font-size:16px">&#8635; Refresh</div><div style="display:flex;gap:10px;align-items:center"><div style="width:38px;height:38px;border-radius:50%;background:#7C6BE8;color:#fff;display:grid;place-items:center;font-weight:800;font-size:15px">AD</div><div style="line-height:1.15"><b style="font-size:16px">Admin</b><br><span style="color:#64748B;font-size:12.5px">Administrators</span></div></div></div>`;
+const RP=(title,sub,chip,inner,delay)=>E("x a",`left:36px;top:24px;width:1848px;height:865px;border-radius:26px;overflow:hidden;box-shadow:0 36px 96px rgba(15,23,42,.28);border:1px solid rgba(15,23,42,.12);background:#F4F7FC;display:flex;z-index:6;${A("fu",delay,1)}`,SIDE+`<div style="flex:1;min-width:0;display:flex;flex-direction:column">${BAR}<div style="padding:18px 22px;flex:1;overflow:hidden"><div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:12px"><div><div class="head" style="font-size:30px;font-weight:800">${title}</div><div style="color:#64748B;font-size:17px">${sub}</div></div>${chip}</div>${inner}</div></div>`);
+const FS=`<div style="display:flex;gap:12px;align-items:center;margin-bottom:12px;font-size:16px;font-weight:600"><span class="ch w" style="font-size:15.5px;padding:7px 14px">Date Range: All Active</span><span class="ch w" style="font-size:15.5px;padding:7px 14px">All Buyers (8)</span><span class="ch w" style="font-size:15.5px;padding:7px 14px">All Statuses</span><span style="margin-left:auto;color:#64748B">Scope: <b style="color:#0F172A">156 of 156 orders</b> &middot; Generated: <b class="mono" style="color:#0F172A">27/11/2026</b></span></div>`;
+const TBL=(cols,rows,d0,st=.2)=>`<table class="rt"><thead><tr>${cols.map(c=>`<th style="${c[2]||""}">${c[0]}</th>`).join("")}</tr></thead><tbody>${rows.map((r,i)=>`<tr class="a" style="${A("fu",d0+i*st)}">${r.map((v,j)=>`<td style="${cols[j][1]||""}">${v}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+const R="text-align:right;font-family:var(--font-mono)",NB="color:#2563EB;text-align:right;font-family:var(--font-mono)",CH=n=>`<span class="ch ${n[1]||""}" style="font-size:18px">${n[0]}</span>`;
+
+const RPT=(k,d)=>{
+ if(k==2)return RP("Active T&amp;A Manufacturing Order Status","Complete manufacturing gate pipeline: Cut, Sewn, Finished, Packed, Shipped &amp; Balance pcs",CH(["156 Orders in View"]),FS+TBL([["T&amp;A No","color:#2563EB;font-weight:800;font-family:var(--font-mono)"],["Buyer"],["Style"],["PO No"],["Merch"],["Order Qty",R+";font-weight:800",R],["Ship Date","font-family:var(--font-mono)"],["Cut",NB,R],["Sewn",NB,R],["Finished",NB,R],["Packed",NB,R],["Shipped","color:#059669;"+R,R],["Balance","color:#DC2626;font-weight:800;"+R,R]],
+  [["TA-1001","Urban Weave","LGW27205-CW3",".LGW27205-CW3","Karthik","2,766","2026-11-30","2,766","2,766","1,936","1,936","0","2,766"],["TA-1002","Kova Basics","165013","165013","Suresh","651","2026-11-30","651","651","651","651","0","651"],["TA-1003","Kova Basics","165024","165024","Suresh","975","2026-11-30","975","975","683","683","0","975"],["TA-1004","Kova Basics","165080","165080","Suresh","650","2026-11-30","650","650","455","455","0","650"],["TA-1005","Kova Basics","255013","255013","Suresh","945","2026-11-30","945","945","945","945","0","945"],["TA-1006","Kova Basics","255080","255080","Suresh","650","2026-11-30","650","650","650","650","0","650"]],d+1,.35),d);
+ if(k==3){const C=[["Order Qty","348,527","100.0%","&mdash;",0],["Cutting","276,916","79.5%","71,611",0],["Sewing","178,279","51.2%","98,637",1],["Finishing","145,061","41.6%","33,218",0],["Packing","129,452","37.1%","15,609",0],["Shipped","0","0.0%","129,452",0]];
+  return RP("Manufacturing WIP Flow &amp; Bottlenecks","Visual transition of order quantities through each factory production gate",`<span class="ch r" style="font-size:18px">&#9888; Primary Production Bottleneck: Sewing</span>`,
+  `<div style="display:flex;gap:14px;margin-bottom:18px">${C.map((c,i)=>`<div class="a" style="flex:1;background:${c[4]?"#FFFBEB":"#fff"};border:${c[4]?"2px solid #F59E0B":"1px solid #E2E8F0"};border-radius:18px;padding:14px 16px;position:relative;${A("pop",d+1+i*.3)}">${c[4]?`<span style="position:absolute;right:10px;top:-11px;background:#DC2626;color:#fff;font-size:13px;font-weight:800;border-radius:7px;padding:2px 10px">Bottleneck</span>`:""}<div style="font-weight:800;font-size:15px;letter-spacing:.04em;color:${c[4]?"#B45309":"#334155"}">${c[0].toUpperCase()}</div><div class="mono" style="font-size:34px;font-weight:800;margin:5px 0">${c[1]}</div><div style="color:${c[4]?"#B45309":"#64748B"};font-size:16px">${c[2]} of total</div><div style="display:flex;justify-content:space-between;border-top:1px solid #E2E8F0;margin-top:10px;padding-top:8px;font-size:15px;color:#64748B">WIP Stuck<b class="mono" style="color:#DC2626">${c[3]}</b></div></div>`).join("")}</div><div class="head" style="font-size:22px;font-weight:800;margin:4px 0 8px">Detailed WIP Gap Metrics Table</div>`+
+  TBL([["Stage","font-weight:800"],["Qty Completed",R+";font-weight:700",R],["% of Total","color:#64748B;"+R,R],["WIP Gap Stuck Before Stage","color:#DC2626;font-weight:800;"+R,R],["Diagnostic Status","text-align:right","text-align:right"]],C.map(c=>[c[0],c[1],c[2],c[3],c[4]?`<span class="pl sb">&#9888; Critical Bottleneck</span>`:`<span style="color:#059669;font-weight:700">Normal Flow</span>`]),d+2.4,.3),d)}
+ if(k==4)return RP("Buyer Brand Portfolio Performance","Breakdown of orders, fulfillment volumes, and on-time reliability by buyer",CH(["9 Active Buyers","g"]),FS+TBL([["Buyer Brand","font-weight:800"],["Orders",R,R],["Total Volume",R+";font-weight:700",R],["Shipped Qty","color:#059669;"+R,R],["Balance Qty","color:#DC2626;font-weight:700;"+R,R],["Shipped %","color:#64748B;"+R,R],["Delayed",R,R],["At Risk",R,R],["On-Time Rate","font-weight:800;"+R,R]],
+  [["Nordic Loom","24","139,976","0","139,976","0.0%","2","12","91.7%"],["Urban Weave","69","132,933","0","132,933","0.0%","1","68","98.6%"],["Crest Apparel","7","29,648","0","29,648","0.0%","2","5","71.4%"],["Vero Studio","16","18,908","0","18,908","0.0%","1","11","93.8%"],["Kova Basics","10","7,687","0","7,687","0.0%","0","10","100.0%"],["Solis Wear","9","7,532","0","7,532","0.0%","0","9","100.0%"],["Harbor Knit","16","7,043","0","7,043","0.0%","0","0","100.0%"],["Aura Retail","4","4,800","0","4,800","0.0%","0","0","100.0%"]].map(r=>{const v=parseFloat(r[8]),ini=r[0].split(" ").map(w=>w[0]).join("").slice(0,2).toUpperCase();return r.map((x,i)=>i==0?`<span class="mono" style="background:#DBEAFE;color:#1D4ED8;border-radius:8px;padding:3px 8px;font-size:13.5px;margin-right:8px">${ini}</span>${x}`:i==6&&x!="0"?`<span class="pl sb">${x}</span>`:i==7&&x!="0"?`<span class="pl lt">${x}</span>`:i==8?`<span style="color:${v<80?"#DC2626":"#059669"}">${x}</span>`:x)}),d+1,.28),d);
+ if(k==5)return RP("Task Schedule &amp; Milestone Tracker","Task-level milestone dates with owner assignment and delay days",CH(["5431 Tracked Tasks","r"]),FS+TBL([["T&amp;A No","color:#2563EB;font-weight:700;font-family:var(--font-mono)"],["Buyer"],["Milestone Stage"],["Department"],["Owner"],["Planned Date","color:#2563EB;font-family:var(--font-mono)"],["Actual / Done","color:#059669;font-family:var(--font-mono)"],["Qty",R,R],["Delay",R,R],["Status","text-align:right","text-align:right"]],
+  [["Order Confirmation &amp; Enquiry","Program","Divya","5/10/26 - 6/10/26","2026-10-06","2,766","0",1],["Yarn/Fabric Booking","Purchase &ndash; Fabric","Divya","5/10/26 - 6/10/26","2026-10-06","2,766","0",1],["Work order","Program","Divya","5/10/26 - 7/10/26","2026-10-06","2,766","0",1],["Costing","Costing","Meera","7/10/26 - 8/10/26","2026-10-06","2,766","0",1],["CAD release","CAD","Prakash","5/10/26 - 8/10/26","2026-10-07","2,766","0",1],["Trims Plan","Purchase &ndash; Trims","Deepak","6/10/26 - 12/10/26","2026-10-09","2,766","0",1],["lab dip given","Merchandising","Karthik","6/10/26 - 12/10/26","2026-10-27","2,766","+15",0],["lab dip received","Merchandising","Karthik","12/10/26 - 14/10/26","2026-10-27","2,766","+13",0]].map(r=>["TA-1001","Urban Weave",r[0],`<span style="background:#EEF2F7;border-radius:8px;padding:3px 9px;font-size:14px">${r[1]}</span>`,r[2],`<span style="color:#2563EB">${r[3]}</span>`,`<span style="color:#059669">${r[4]}</span>`,r[5],`<b style="color:${r[7]?"#059669":"#DC2626"}">${r[6]}</b>`,r[7]?'<span class="pl ok">Done On Time</span>':'<span class="pl lt">Done Late</span>']),d+1,.28),d);
+ if(k==6)return RP("Root-Cause Department Delay Diagnostics","Ranked by total accumulated delay days across active milestone stages",CH(["Top Delay: Merchandising","r"]),FS+TBL([["Department","font-weight:800"],["Total Tasks",R,R],["Completed","color:#059669;"+R,R],["Pending / Active","color:#D97706;"+R,R],["Late Tasks","color:#DC2626;"+R,R],["Total Delay Days","font-weight:800;"+R,R],["Avg Delay",R,R],["Late %",R,R],["Delay Rank","text-align:right","text-align:right"]],
+  [["Merchandising","1346","1026","320","637","9420","14.8 d","47.3%",1,"#DC2626"],["Quality","607","237","370","260","6357","24.4 d","42.8%",2,"#F59E0B"],["Sample","561","224","337","277","5319","19.2 d","49.4%",3,"#F59E0B"],["Cutting","304","85","219","215","5160","24.0 d","70.7%",4,"#10B981"],["Process","263","140","123","158","4864","30.8 d","60.1%",5,"#10B981"],["Purchase &ndash; Trims","370","291","79","140","2012","14.4 d","37.8%",6,"#10B981"],["Warehouse","156","98","58","78","1898","24.3 d","50.0%",7,"#10B981"],["Artwork","116","57","59","53","1352","25.5 d","45.7%",8,"#10B981"]].map(r=>[`<span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:${r[9]};margin-right:8px"></span>${r[0]}`,r[1],r[2],r[3],r[4],r[5]+" days",r[6],`<span style="color:${parseFloat(r[7])>=60?"#DC2626":"#0F172A"}">${r[7]}</span>`,`<span class="pl mono ${r[8]<4?"lt":""}" style="${r[8]>=4?"background:#EEF2F7;color:#475569":""}">#${r[8]}</span>`]),d+1,.26),d);
+ return "";
+};
+
+const patch=(i,dur,k,d,cap)=>{
+  const o=SC[i].h;
+  SC[i].h=()=>o()+RPT(k,d);
+  SC[i].dur=dur;
+  SC[i].caps.push([d*1000+500,cap]);
+};
+patch(4,34000,2,24,"In Reports, every active T&amp;A order shows its pipeline: cut, sewn, finished, packed, shipped and balance pieces.");
+patch(6,31000,5,21,"The Milestone Tracker lists every task with planned date, actual date, delay days and status. 5,431 tasks tracked.");
+patch(9,31000,6,18,"Delay days are ranked by department: Merchandising 9,420 days, Quality 6,357, Sample 5,319. Root cause, not guesswork.");
+patch(11,32000,3,21,"WIP flow shows where pieces are stuck. Sewing is the primary bottleneck, with 98,637 pieces waiting.");
+patch(12,30000,4,17,"Buyer-wise performance: orders, volume, delayed, at-risk and on-time rate for every buyer.");
+SC.forEach(s=>s.caps.forEach(c=>c[1]=c[1].replace(/&amp;/g,"&")));
+
+/* Page 15: Reports & Analytics Hub (1920x1080) */
+const TL=(x,y,w,h,t,n,inner,d)=>E("x cd hub-tile a",`left:${x}px;top:${y}px;width:${w}px;height:${h}px;padding:18px 24px;overflow:hidden;${A("pop",d)}`,`<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><b class="head" style="font-size:23px">${t}</b><span class="mono" style="background:#DBEAFE;color:#1D4ED8;border-radius:99px;padding:3px 13px;font-weight:800;font-size:15px">Report ${n}</span></div>${inner}`);
+const MB=(l,pct,v,c,d)=>`<div style="display:flex;align-items:center;gap:12px;margin:7px 0;font-size:18px;font-weight:600"><span style="width:136px;white-space:nowrap">${l}</span><div style="flex:1;height:15px;background:#E2E8F0;border-radius:8px;overflow:hidden"><div class="a" style="height:100%;width:${pct}%;background:${c};border-radius:8px;transform-origin:left;${A("gx",d)}"></div></div><b class="mono" style="width:88px;text-align:right">${v}</b></div>`;
+const MR=(a,b,c)=>`<div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #EEF2F7;padding:7px 0;font-size:18px;font-weight:600"><span>${a}</span><span class="mono" style="color:#64748B">${b}</span><span>${c}</span></div>`;
+
+SC.push({act:3,n:"All your reports in one hub",dur:30000,bg:BG("rgba(191,219,254,.50)","rgba(167,243,208,.45)"),orb1:"rgba(37,99,235,.22)",orb2:"rgba(16,185,129,.22)",
+  caps:[[0,"One Reports hub brings every view together. Switch between reports with one click."],[9000,"Executive KPIs, T&A order status, stage funnel, buyer performance, milestone tracker and department delays."],[19000,"Filter, switch chart or table view, and export. GarmaX: take control of your garment business."]],
+  h:()=>E("x a","left:64px;top:92px;"+A("fl",.2),`<div class="big" style="font-size:52px">Reports &amp; Analytics Hub</div>`)
+    +E("x a","left:860px;top:102px;"+A("fr",.6),`<span class="ch w" style="font-size:19px">Date range: All Active</span> <span class="ch w" style="font-size:19px">All Buyers (8)</span> <span class="ch w" style="font-size:19px">All Statuses</span> <span class="ch g" style="font-size:19px">Chart</span> <span class="ch w" style="font-size:19px">Table</span> <span class="ch w" style="font-size:19px">Both</span> <span class="ch" style="background:linear-gradient(135deg,#2563EB,#1D4ED8);color:#fff;font-size:19px">&#11015; Export KPI (CSV)</span>`)
+    +TL(64,175,576,330,"Executive KPI Summary",1,`<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;font-size:16.5px;color:#64748B;font-weight:600"><div>Active orders<b class="mono" style="display:block;color:#0F172A;font-size:32px">156</b></div><div>Order volume<b class="mono" style="display:block;color:#0F172A;font-size:32px">348,527 pcs</b></div><div>On-time delivery<b class="mono" style="display:block;color:#059669;font-size:32px">96.0%</b></div><div>Stage bottleneck<b style="display:block;color:#D97706;font-size:32px">Sewing</b></div></div><div style="margin-top:12px"><span class="ch a" style="font-size:17px">Quality &amp; CAPAs 46.7% &middot; 2 open CAPAs</span></div>`,1)
+    +TL(672,175,576,330,"Active T&amp;A Order Status",2,MR("<b>TA No</b>","<b>Order Qty</b>","<b>Balance</b>")+MR("TA-1001 &middot; Urban Weave","2,766",'<b class="mono" style="color:#DC2626">2,766</b>')+MR("TA-1002 &middot; Kova Basics","651",'<b class="mono" style="color:#DC2626">651</b>')+MR("TA-1003 &middot; Kova Basics","975",'<b class="mono" style="color:#DC2626">975</b>')+MR("TA-1004 &middot; Kova Basics","650",'<b class="mono" style="color:#DC2626">650</b>')+`<div style="margin-top:10px"><span class="ch" style="font-size:17px">156 orders in view</span></div>`,1.5)
+    +TL(1280,175,576,330,"Stage-wise Quantity Funnel",3,MB("Order qty",100,"348,527","#0284C7",5)+MB("Cutting",79.5,"276,916","#2563EB",5.3)+MB("Sewing",51.2,"178,279","#EF4444",5.6)+MB("Finishing",41.6,"145,061","#D97706",5.9)+MB("Packing",37.1,"129,452","#EA580C",6.2)+`<div style="margin-top:8px"><span class="ch r" style="font-size:16px">&#9888; Bottleneck: Sewing</span></div>`,2)
+    +TL(64,530,576,330,"Buyer-wise Summary",4,MB("Nordic Loom",91.7,"91.7%","#10B981",8)+MB("Urban Weave",98.6,"98.6%","#10B981",8.3)+MB("Crest Apparel",71.4,"71.4%","#EF4444",8.6)+MB("Vero Studio",93.8,"93.8%","#10B981",8.9)+MB("Kova Basics",100,"100%","#10B981",9.2)+`<div style="color:#64748B;font-size:16px;margin-top:8px">On-time rate &middot; 9 active buyers</div>`,2.5)
+    +TL(672,530,576,330,"T&amp;A Milestone Tracker",5,MR("Order Confirmation","6/10/26",'<span class="pl ok">On Time</span>')+MR("Costing","8/10/26",'<span class="pl ok">On Time</span>')+MR("lab dip given","27/10/26",'<span class="pl lt">+15 Late</span>')+MR("lab dip received","27/10/26",'<span class="pl lt">+13 Late</span>')+`<div style="margin-top:10px"><span class="ch r" style="font-size:17px">5,431 tracked tasks</span></div>`,3)
+    +TL(1280,530,576,330,"Department Delay Analysis",6,MB("Merchandising",100,"9,420","#DC2626",11)+MB("Quality",67.5,"6,357","#F59E0B",11.3)+MB("Sample",56.5,"5,319","#F59E0B",11.6)+MB("Cutting",54.8,"5,160","#10B981",11.9)+MB("Process",51.6,"4,864","#10B981",12.2)+`<div style="color:#64748B;font-size:16px;margin-top:8px">Total delay days &middot; ranked</div>`,3.5)
+});
+
+/* Build Scenes, Progress Segments & Story Map Drawer */
+const host=$("scenes");
+SC.forEach(s=>{
+  const d=document.createElement("div");
+  d.className="scene";
+  d.innerHTML=s.h();
+  host.appendChild(d);
+});
+$("segs").innerHTML=SC.map((_,i)=>`<i data-i="${i}" title="Page ${i+1}: ${SC[i].n}"><b></b></i>`).join("");
+
+const actLabels={1:"ACT I · BEFORE GARMAX",2:"ACT II · THE SHIFT",3:"ACT III · COMMAND & CONTROL"};
+$("drawer").innerHTML=[1,2,3].map(act=>{
+  const items=SC.map((s,i)=>({...s,i})).filter(s=>s.act===act);
+  return `<div class="act-group-title">${actLabels[act]}</div><div class="act-grid">${items.map(s=>`<button class="ditem" data-i="${s.i}"><span>${String(s.i+1).padStart(2,"0")}</span><div>${s.n}</div></button>`).join("")}</div>`;
+}).join("");
+
+const scenes=[...host.children],
+      segs=[...$("segs").children],
+      ditems=[...$("drawer").querySelectorAll(".ditem")];
+
+let cur=-1,st=0,playing=false,lastCap=-1,last=0,started=false;
+let loopContinuous=false,osdTimer=null;
+
+function showOSD(text){
+  const el=$("osd");
+  if(!el)return;
+  el.textContent=text;
+  el.classList.add("show");
+  clearTimeout(osdTimer);
+  osdTimer=setTimeout(()=>el.classList.remove("show"),1500);
+}
+
+function syncAnimations(){
+  if(cur<0||!scenes[cur])return;
+  try{
+    if(typeof scenes[cur].getAnimations==="function"){
+      scenes[cur].getAnimations({subtree:true}).forEach(anim=>{
+        try{
+          if(playing&&anim.playState==="paused")anim.play();
+          if(!playing&&anim.playState==="running")anim.pause();
+        }catch(err){}
+      });
+    }
+  }catch(e){}
+}
+
+function setLoopMode(on,announce=true){
+  loopContinuous=!!on;
+  const btn=$("bloop");
+  if(btn){
+    btn.innerHTML=loopContinuous?"&#8734; Loop On":"1x Once";
+    btn.classList.toggle("loop-on",loopContinuous);
+  }
+  document.querySelectorAll("#start-mode-grp .opt-chip").forEach(b=>{
+    const isL=+b.dataset.loop===1;
+    b.classList.remove("act","act-loop");
+    if(isL===loopContinuous)b.classList.add(loopContinuous?"act-loop":"act");
+  });
+  if(announce)showOSD(loopContinuous?"Mode: Continuous Loop (∞)":"Mode: Play Once (1x Run)");
+}
+
+function fit(){
+  const vw=innerWidth,vh=innerHeight,k=Math.min(vw/1920,vh/1080);
+  $("frame").style.transform=`translate(${(vw-1920*k)/2}px,${(vh-1080*k)/2}px) scale(${k})`;
+}
+addEventListener("resize",fit);
+fit();
+
+function go(i){
+  i=cl(i,0,SC.length-1);
+  if(i===cur)return;
+  $("end-overlay").classList.remove("open");
+  cur=i;st=0;lastCap=-1;
+  document.body.className=`act-${SC[i].act}`;
+  document.body.style.background=SC[i].bg;
+  $("orb1").style.background=SC[i].orb1;
+  $("orb2").style.background=SC[i].orb2;
+  scenes.forEach(e=>e.classList.remove("on"));
+  void host.offsetWidth;
+  scenes[i].classList.add("on");
+  $("actpill").textContent=actLabels[SC[i].act];
+  $("tag").textContent=`${i+1}/${SC.length} · ${SC[i].n}`;
+  $("sn").textContent=`${i+1}/${SC.length}`;
+  segs.forEach((e,k)=>e.firstChild.style.width=k<i?"100%":"0");
+  ditems.forEach(e=>e.classList.toggle("act",+e.dataset.i===i));
+  requestAnimationFrame(syncAnimations);
+}
+
+function setPlay(p){
+  playing=p;
+  $("fit").classList.toggle("paused",!p);
+  $("bt").innerHTML=p?"&#10074;&#10074;":"&#9654;";
+  syncAnimations();
+}
+
+function tick(t){
+  requestAnimationFrame(tick);
+  if(!last)last=t;
+  const dt=Math.min(100,Math.max(0,t-last));
+  last=t;
+  if(!started||cur<0)return;
+  if(playing){
+    st+=dt;
+    if(st>=SC[cur].dur){
+      if(cur<SC.length-1){
+        go(cur+1);
+      }else if(loopContinuous){
+        cur=-1;
+        go(0);
+      }else{
+        st=SC[cur].dur;
+        setPlay(false);
+        $("end-overlay").classList.add("open");
+      }
+    }
+  }
+  const s=SC[cur];
+  segs[cur].firstChild.style.width=cl(st/s.dur)*100+"%";
+  let ci=0;
+  s.caps.forEach((c,k)=>{if(st>=c[0])ci=k});
+  if(ci!==lastCap){
+    lastCap=ci;
+    const text=s.caps[ci][1];
+    const c=$("cap"),ct=$("cap-txt");
+    c.classList.add("h");
+    setTimeout(()=>{
+      ct.textContent=text;
+      c.classList.remove("h");
+    },220);
+  }
+  scenes[cur].querySelectorAll(".cnt").forEach(e=>{
+    const d=+e.dataset.d*1000,du=+e.dataset.t*1000,k=cl((st-d)/du),v=Math.round(+e.dataset.to*(1-Math.pow(1-k,3)));
+    e.textContent=(e.dataset.p||"")+fmt(v)+(e.dataset.s||"");
+  });
+}
+requestAnimationFrame(tick);
+
+function startAt(idx=0){
+  try{document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}
+  $("start").style.display="none";
+  started=true;
+  cur=-1;
+  go(idx);
+  setPlay(true);
+}
+
+$("start-mode-grp").onclick=e=>{
+  const b=e.target.closest(".opt-chip");
+  if(b)setLoopMode(+b.dataset.loop===1,false);
+};
+
+$("go").onclick=()=>startAt(0);
+document.querySelectorAll(".act-pills button").forEach(b=>{
+  b.onclick=()=>startAt(+b.dataset.jump);
+});
+
+$("bt").onclick=()=>{
+  $("end-overlay").classList.remove("open");
+  if(!playing&&st>=SC[cur].dur-50){const c=cur;cur=-1;go(c)}
+  setPlay(!playing);
+};
+$("bn").onclick=()=>{
+  if(cur===SC.length-1&&loopContinuous){cur=-1;go(0);}
+  else go(cur+1);
+};
+$("bp").onclick=()=>{st>2500?(()=>{const c=cur;cur=-1;go(c)})():go(cur-1)};
+$("segs").onclick=e=>{
+  const i=e.target.closest("i");
+  if(i){const k=+i.dataset.i;cur=-1;go(k)}
+};
+
+$("bloop").onclick=()=>setLoopMode(!loopContinuous,true);
+
+$("btn-replay").onclick=()=>{
+  $("end-overlay").classList.remove("open");
+  cur=-1;go(0);setPlay(true);
+};
+$("btn-loop-start").onclick=()=>{
+  setLoopMode(true,true);
+  $("end-overlay").classList.remove("open");
+  cur=-1;go(0);setPlay(true);
+};
+
+$("bmenu").onclick=e=>{
+  e.stopPropagation();
+  $("drawer").classList.toggle("open");
+};
+$("drawer").onclick=e=>{
+  const b=e.target.closest(".ditem");
+  if(b){
+    const k=+b.dataset.i;
+    cur=-1;go(k);
+    $("drawer").classList.remove("open");
+  }
+};
+document.addEventListener("click",e=>{
+  if(!e.target.closest("#drawer")&&!e.target.closest("#bmenu")){
+    $("drawer").classList.remove("open");
+  }
+  const taBtn=e.target.closest("[data-ta-scroll]");
+  if(taBtn){
+    const box=$("ta-scroll-box"),strip=$("ta-track-strip");
+    if(strip)strip.style.animation="none";
+    if(box)box.scrollBy({left:+taBtn.dataset.taScroll,behavior:"smooth"});
+  }
+  const tile=e.target.closest(".hub-tile");
+  if(tile){
+    const title=tile.querySelector("b").textContent;
+    $("mtitle").textContent=title;
+    $("mbody").innerHTML=tile.innerHTML;
+    $("modal").classList.add("open");
+  }
+});
+$("mclose").onclick=()=>$("modal").classList.remove("open");
+$("modal").onclick=e=>{if(e.target===$("modal"))$("modal").classList.remove("open")};
+
+$("bf").onclick=fs;
+function fs(){
+  try{
+    document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();
+  }catch(e){}
+}
+
+addEventListener("keydown",e=>{
+  if(!started)return;
+  if(e.key===" "){e.preventDefault();$("bt").click()}
+  else if(e.key==="ArrowRight"||e.key==="PageDown")$("bn").click();
+  else if(e.key==="ArrowLeft"||e.key==="PageUp")$("bp").click();
+  else if(e.key==="l"||e.key==="L")setLoopMode(!loopContinuous,true);
+  else if(e.key==="f"||e.key==="F")fs();
+  else if(e.key==="Escape"){$("drawer").classList.remove("open");$("modal").classList.remove("open");}
+});
+
+let idle;
+function wake(){
+  $("ctl").classList.remove("idle");
+  clearTimeout(idle);
+  idle=setTimeout(()=>{
+    if(!$("drawer").classList.contains("open")){
+      $("ctl").classList.add("idle");
+    }
+  },3600);
+}
+addEventListener("mousemove",wake);
+addEventListener("touchstart",wake);
+addEventListener("keydown",wake);
+wake();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,940 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Gear Track — maintenance and asset operations for manufacturing teams">
+<title>Gear Track | Client Presentation (Light Theme)</title>
+<style>
+:root{
+  --bg:#F4F7FC;
+  --surface:#FFFFFF;
+  --ink:#0F172A;
+  --ink2:#334155;
+  --muted:#64748B;
+  --teal:#0D9488;
+  --teal-bg:#F0FDFA;
+  --teal-border:#99F6E4;
+  --blue:#2563EB;
+  --blue-bg:#EFF6FF;
+  --amber:#D97706;
+  --red:#DC2626;
+  --line:#E2E8F0;
+}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;font-family:Inter,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--ink)}
+button{font:inherit}
+.deck{height:100%;position:relative;background:radial-gradient(ellipse at 85% 8%,#E0F2FE 0,transparent 48%),radial-gradient(ellipse at 12% 92%,#CCFBF1 0,transparent 46%),linear-gradient(155deg,#F8FAFC,#EEF3F9)}
+
+/* Top Header (Compact for maximum data area) */
+.top{position:absolute;z-index:10;top:0;left:0;right:0;height:52px;display:flex;align-items:center;justify-content:space-between;padding:0 3.5vw;border-bottom:1px solid var(--line);background:rgba(255,255,255,.92);backdrop-filter:blur(14px)}
+.brand{font-size:14px;font-weight:800;letter-spacing:.12em;color:var(--ink);display:flex;align-items:center;gap:8px}
+.brand-mark{width:24px;height:24px;border-radius:7px;background:linear-gradient(135deg,#0D9488,#0F766E);color:#fff;display:grid;place-items:center;font-weight:900;font-size:12px;letter-spacing:0}
+.brand i{font-style:normal;color:var(--teal)}
+.top small{color:var(--muted);letter-spacing:.08em;text-transform:uppercase;font-size:10px;font-weight:700}
+.toolbar-actions{display:flex;gap:8px;align-items:center}
+.toolbtn{border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink2);padding:5px 11px;font-size:11.5px;font-weight:600;cursor:pointer;box-shadow:0 1px 3px rgba(15,23,42,.04);transition:all .15s}
+.toolbtn:hover{background:var(--blue-bg);border-color:#93C5FD;color:var(--blue)}
+
+/* Slides Container */
+.slides{height:100%;position:relative}
+.slide{position:absolute;inset:52px 0 54px;padding:1.8vh 4vw 1.5vh;display:flex;flex-direction:column;opacity:0;visibility:hidden;transform:translateX(36px) scale(.992);transition:opacity .45s,transform .55s cubic-bezier(.2,.8,.2,1),visibility .45s;overflow:auto}
+.slide.active{opacity:1;visibility:visible;transform:none}
+.slide:before{content:"";position:absolute;z-index:-1;width:34vw;height:34vw;border:1px solid rgba(13,148,136,.08);border-radius:50%;right:-12vw;bottom:-20vw;box-shadow:0 0 0 5vw rgba(37,99,235,.02),0 0 0 10vw rgba(13,148,136,.02)}
+
+/* Compact Title & Kicker Block so Data Screens Dominate */
+.slide-hdr{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:8px;border-bottom:1px solid rgba(226,232,240,.7);padding-bottom:6px}
+.slide-hdr-left{display:flex;flex-direction:column;gap:2px}
+.kicker{display:inline-flex;gap:8px;align-items:center;color:var(--teal);font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;margin:0}
+.kicker:before{content:"";width:18px;height:2px;background:var(--teal);border-radius:2px}
+h1,h2,h3,p{margin-top:0}
+h1{font-size:clamp(34px,4.5vw,64px);line-height:1.03;letter-spacing:-.045em;margin-bottom:14px;max-width:900px;color:var(--ink)}
+h2{font-size:clamp(20px,2.2vw,30px);line-height:1.12;letter-spacing:-.03em;margin:0;color:var(--ink)}
+h3{font-size:16px;margin:0 0 6px;color:var(--ink)}
+.subtitle{font-size:clamp(12.5px,1.15vw,15px);line-height:1.35;color:var(--muted);max-width:780px;margin:0}
+.content{flex:1;display:flex;flex-direction:column;justify-content:center;gap:12px;min-height:0}
+.screen-slide .content{justify-content:flex-start;gap:8px;padding-top:2px}
+
+/* Cover Slide */
+.cover{display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:4vw}
+.cover-copy .subtitle{max-width:650px;font-size:clamp(15px,1.4vw,19px);line-height:1.5;margin-bottom:10px}
+.tagline{margin-top:22px;display:inline-block;background:var(--teal-bg);border:1px solid var(--teal-border);color:#0F766E;padding:6px 14px;border-radius:99px;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.hero-art{min-height:300px;position:relative;display:grid;place-items:center}
+.orbit{position:absolute;width:min(28vw,360px);aspect-ratio:1;border:1.5px dashed rgba(13,148,136,.32);border-radius:50%;animation:spin 28s linear infinite}
+.orbit:before,.orbit:after{content:"";position:absolute;width:12px;height:12px;background:var(--blue);border-radius:50%;box-shadow:0 0 16px rgba(37,99,235,.4)}
+.orbit:before{top:17%;left:9%}.orbit:after{bottom:8%;right:20%;background:var(--teal)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.gear{width:190px;height:190px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#FFFFFF,#F0FDFA);border:2px solid var(--teal-border);box-shadow:0 24px 60px rgba(13,148,136,.16),inset 0 0 28px rgba(13,148,136,.08);font-size:68px;color:var(--teal)}
+.gear span{animation:turn 18s linear infinite}@keyframes turn{to{transform:rotate(360deg)}}
+.hero-label{position:absolute;bottom:10%;color:var(--muted);font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;background:#fff;padding:5px 12px;border-radius:99px;border:1px solid var(--line)}
+
+/* Grids & Light Cards */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.card{border:1px solid var(--line);background:#FFFFFF;border-radius:14px;padding:16px 18px;box-shadow:0 6px 20px rgba(15,23,42,.04)}
+.card .icon{font-size:20px;color:var(--teal);margin-bottom:8px}
+.card p,.card li{color:var(--ink2);line-height:1.45;font-size:13.5px;margin:0}
+.card strong{color:var(--blue)}
+.number{font-size:10.5px;color:var(--teal);letter-spacing:.11em;font-weight:800;margin-bottom:8px}
+
+/* Principle & Steps */
+.principle{display:grid;grid-template-columns:.85fr 1.15fr;gap:3vw;align-items:center}
+.photo{position:relative;overflow:hidden;border-radius:18px;min-height:310px;border:1px solid var(--line);box-shadow:0 16px 40px rgba(15,23,42,.10)}
+.photo img{position:absolute;width:100%;height:100%;inset:0;object-fit:cover}
+.photo:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,rgba(15,23,42,.85))}
+.photo-caption{position:absolute;z-index:2;bottom:16px;left:18px;right:18px;font-size:11.5px;color:#F8FAFC}
+.photo-caption b{display:block;font-size:15.5px;margin-bottom:3px;color:#fff}
+.steps{display:grid;gap:6px}
+.step{display:grid;grid-template-columns:36px 1fr;gap:12px;align-items:start;padding:9px 0;border-bottom:1px solid var(--line)}
+.step:last-child{border-bottom:0}
+.step b:first-child{width:30px;height:30px;border:1.5px solid var(--teal);background:var(--teal-bg);border-radius:50%;display:grid;place-items:center;color:#0F766E;font-size:12px;font-weight:800}
+.step h3{font-size:15px;margin:0 0 2px}
+.step p{font-size:13px;line-height:1.4;color:var(--ink2);margin:0}
+
+/* Flow Nodes */
+.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:0;position:relative;margin:10px 0}
+.flow:before{content:"";position:absolute;left:9%;right:9%;height:2px;top:24px;background:linear-gradient(90deg,var(--teal),#CBD5E1)}
+.node{text-align:center;position:relative;padding:0 10px}
+.bubble{width:48px;height:48px;margin:0 auto 10px;display:grid;place-items:center;border-radius:50%;background:#FFFFFF;border:2px solid var(--teal);color:var(--teal);font-size:18px;font-weight:800;box-shadow:0 6px 16px rgba(13,148,136,.14)}
+.node h3{font-size:14px;margin-bottom:3px}
+.node p{font-size:12px;color:var(--muted);line-height:1.35}
+.flow .node{opacity:0;transform:translateY(12px)}
+.active .node{animation:rise .5s forwards;animation-delay:calc(var(--i)*.12s)}
+@keyframes rise{to{opacity:1;transform:none}}
+
+.pill{display:inline-flex;padding:6px 12px;border:1px solid var(--line);background:#fff;border-radius:99px;color:var(--ink2);font-size:11.5px;font-weight:600;margin:3px;box-shadow:0 2px 6px rgba(15,23,42,.03)}
+.callout{padding:9px 14px;border-left:3.5px solid var(--teal);background:var(--teal-bg);color:#0F766E;font-size:12px;font-weight:600;line-height:1.4;border-radius:0 8px 8px 0}
+
+/* Agenda */
+.agenda{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-top:6px}
+.day{padding:10px 5px;border-radius:10px;background:#FFFFFF;border:1px solid var(--line);text-align:center;color:var(--muted);font-size:10.5px;font-weight:700}
+.day b{display:block;font-size:16px;margin:5px 0;color:var(--ink)}
+.day.selected{background:var(--teal-bg);border-color:var(--teal);color:#0F766E}
+.day i{display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--teal);margin:0 2px}
+.adv{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.adv i{font-style:normal;color:var(--teal);font-size:17px;font-weight:800}
+.adv p{margin:0;color:var(--ink2);font-size:12.5px;line-height:1.4}
+.adv b{color:var(--ink);display:block;margin-bottom:2px;font-size:13.5px}
+
+/* Bottom Footer with Auto-Play Controls & Next Slide Button */
+.footer{position:absolute;z-index:10;bottom:0;left:0;right:0;height:54px;padding:0 3.5vw;display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.95);backdrop-filter:blur(14px);border-top:1px solid var(--line);color:var(--muted);font-size:11.5px;font-weight:600}
+#slideTitle{color:var(--ink);font-weight:700;min-width:165px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.progress{height:6px;background:#E2E8F0;flex:1;border-radius:99px;cursor:pointer;position:relative;overflow:hidden}
+.progress i{height:100%;display:block;background:linear-gradient(90deg,var(--teal),var(--blue));border-radius:99px;transition:width .25s linear}
+.controls{display:flex;gap:7px;align-items:center}
+.controls button{border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);padding:6px 12px;font-size:12px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:5px;transition:all .15s}
+.controls button:hover{background:#F1F5F9;border-color:#CBD5E1}
+.controls button.auto-on{background:var(--teal-bg);border-color:var(--teal);color:#0F766E}
+.controls button.next-primary{background:linear-gradient(135deg,#0F172A,#1E3A8A);color:#fff;border-color:#0F172A;padding:6px 15px;box-shadow:0 4px 12px rgba(15,23,42,.16)}
+.controls button.next-primary:hover{background:linear-gradient(135deg,#1E3A8A,#2563EB)}
+.slide-count{min-width:48px;text-align:center;color:var(--ink2);font-variant-numeric:tabular-nums;font-weight:800}
+.source{font-size:10px;color:var(--muted);margin-top:4px}
+
+/* Maximized App Screen Previews for High Data Visibility */
+.screen-frame{width:100%;flex:1;display:flex;flex-direction:column;border:1px solid #CBD5E1;border-radius:12px;overflow:hidden;background:#F8FAFC;color:#0F172A;box-shadow:0 12px 32px rgba(15,23,42,.08);font:11px/1.35 "Segoe UI",Arial,sans-serif}
+.screen-browser{height:22px;background:#E2E8F0;color:#475569;padding:4px 12px;font-size:9.5px;font-weight:600;letter-spacing:.02em;display:flex;align-items:center;gap:6px;flex:none}
+.screen-browser:before{content:"● ● ●";color:#94A3B8;font-size:8px;letter-spacing:2px;margin-right:6px}
+.screen-appbar{height:34px;background:#fff;border-bottom:1px solid #E2E8F0;display:flex;align-items:center;gap:9px;padding:0 12px;color:#334155;font-size:9.5px;font-weight:600;flex:none}
+.screen-logo{font-weight:800;color:#0D9488;font-size:11.5px;letter-spacing:.04em}
+.screen-chip{border:1px solid #CBD5E1;border-radius:6px;padding:3px 8px;background:#F8FAFC;font-weight:600}
+.screen-user{margin-left:auto;color:#0F172A;font-weight:700}
+.screen-body{display:grid;grid-template-columns:124px 1fr;flex:1;min-height:0}
+.screen-nav{background:#F1F5F9;border-right:1px solid #E2E8F0;color:#475569;padding:8px 7px;font-size:9px;font-weight:600}
+.screen-nav b{display:block;color:#0F172A;font-size:8.5px;letter-spacing:.08em;margin:3px 0 8px 5px}
+.screen-nav span{display:block;padding:4px 7px;border-radius:5px;margin-bottom:1px}
+.screen-nav .sel{background:#0D9488;color:#fff;font-weight:700}
+.screen-content{padding:10px 14px;background:#F8FAFC;overflow:auto}
+.screen-content h3{font-size:14.5px;color:#0F172A;margin:0 0 2px;font-weight:800}
+.screen-note{font-size:9.5px;color:#64748B;margin-bottom:7px}
+.screen-toolbar{display:flex;align-items:center;gap:6px;margin:6px 0;padding:5px 8px;background:#fff;border:1px solid #E2E8F0;border-radius:7px;font-size:9px;flex-wrap:wrap}
+.screen-toolbar .grow{flex:1}
+.screen-action{background:#0D9488;color:#fff;padding:4px 10px;border-radius:6px;font-weight:700}
+.screen-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:6px 0}
+.screen-kpi{background:#fff;border:1px solid #E2E8F0;border-radius:8px;padding:7px 10px;box-shadow:0 1px 2px rgba(15,23,42,.03)}
+.screen-kpi small{display:block;color:#64748B;font-size:8px;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+.screen-kpi strong{display:block;font-size:18px;margin:2px 0;color:#0F172A;font-weight:800}
+.screen-kpi em{font-size:8.5px;color:#0D9488;font-style:normal;font-weight:600}
+.screen-kpi.red strong{color:#DC2626}.screen-kpi.amber strong{color:#D97706}
+.screen-panel{background:#fff;border:1px solid #E2E8F0;border-radius:8px;padding:8px 10px;margin-top:6px}
+.screen-panel-title{font-weight:800;font-size:10.5px;margin-bottom:5px;color:#0F172A}
+
+/* High-Legibility Tables */
+.screen-table{width:100%;border-collapse:collapse;background:#fff;font-size:9.5px}
+.screen-table th{background:#F1F5F9;color:#334155;text-align:left;padding:5px 7px;border:1px solid #E2E8F0;font-size:8px;font-weight:800;letter-spacing:.04em}
+.screen-table td{padding:5px 7px;border:1px solid #E2E8F0;vertical-align:middle;color:#1E293B;font-weight:500}
+.screen-table tr:nth-child(even) td{background:#FAFCFF}
+.status-ok{color:#059669;font-weight:800}.status-due{color:#D97706;font-weight:800}.status-late{color:#DC2626;font-weight:800}
+.badge-pill{display:inline-block;padding:2px 7px;border-radius:99px;font-size:8px;font-weight:800}
+.badge-ok{background:#DCFCE7;color:#166534}.badge-due{background:#FEF3C7;color:#92400E}.badge-late{background:#FEE2E2;color:#991B1B}.badge-idle{background:#F1F5F9;color:#475569}
+
+.screen-banner{background:#F0FDFA;border:1px solid #99F6E4;color:#0F766E;padding:5px 8px;border-radius:6px;font-size:8.5px;font-weight:600;margin:5px 0}
+.screen-legend{display:flex;gap:10px;align-items:center;padding:4px 0;color:#475569;font-size:8.5px;font-weight:600}
+.screen-footer{font-size:8.5px;color:#64748B;margin-top:5px}
+.screen-breakdown{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.shot-label{display:flex;justify-content:space-between;color:var(--muted);font-size:10px;margin-top:4px;font-weight:600}
+.shot-label b{color:var(--teal);letter-spacing:.06em;font-weight:800}
+
+/* Custody Cards Grid */
+.custody-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:6px 0}
+.custody-card{background:#fff;border:1px solid #E2E8F0;border-radius:7px;padding:6px 8px;display:flex;justify-content:space-between;align-items:center;font-size:9px}
+.custody-card.sel{border:1.5px solid #0D9488;background:#F0FDFA}
+.custody-avatar{width:22px;height:22px;border-radius:50%;background:#0D9488;color:#fff;display:grid;place-items:center;font-weight:800;font-size:9px;flex:none;margin-right:6px}
+
+/* Call Booking Mockup */
+.booking-box{background:#FFFFFF;border:1px solid #CBD5E1;border-radius:10px;padding:10px 14px;max-width:860px;margin:0 auto;width:100%}
+.booking-search{border:2px solid #0D9488;border-radius:8px;padding:6px 10px;font-weight:800;font-size:11.5px;color:#0F172A;background:#F0FDFA;display:flex;justify-content:space-between;margin:6px 0}
+.booking-row{display:flex;justify-content:space-between;align-items:center;padding:4px 8px;border-bottom:1px solid #F1F5F9;font-size:9.5px}
+.booking-btns{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:8px}
+.booking-btn-red{background:#DC2626;color:#fff;padding:7px;border-radius:7px;text-align:center;font-weight:800;font-size:10px}
+.booking-btn-std{background:#F8FAFC;border:1px solid #CBD5E1;color:#0F172A;padding:7px;border-radius:7px;text-align:center;font-weight:700;font-size:10px}
+
+@media(max-width:850px){
+  .top{height:48px;padding:0 12px}.slide{inset:48px 0 50px;padding:1.5vh 3vw}.cover,.principle{grid-template-columns:1fr}.hero-art{display:none}
+  .grid4,.grid3,.grid2,.custody-grid{grid-template-columns:1fr 1fr}.screen-body{grid-template-columns:80px 1fr}
+  .footer{padding:0 10px;gap:6px}.top small,#slideTitle{display:none}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="deck">
+  <header class="top">
+    <div class="brand"><span class="brand-mark">G</span>GEAR <i>TRACK</i></div>
+    <small>Maintenance &amp; Asset Operations · Light Workspace Suite (Demo Data)</small>
+    <div class="toolbar-actions">
+      <button class="toolbtn" id="overviewBtn">&#9776; All 18 Slides</button>
+      <button class="toolbtn" id="printBtn">Print / PDF</button>
+    </div>
+  </header>
+
+  <main class="slides" aria-label="Gear Track client presentation">
+
+    <!-- SLIDE 1: OVERVIEW -->
+    <section class="slide active" aria-label="Slide 1: Overview">
+      <div class="content cover">
+        <div class="cover-copy">
+          <div class="kicker">Project overview</div>
+          <h1>Maintenance,<br><span style="color:var(--teal)">in motion.</span></h1>
+          <p class="subtitle">Gear Track connects assets, maintenance teams, service call booking, lease tracking, tool custody, and live KPI visibility in one clean workspace for manufacturing.</p>
+          <div class="tagline">Know the asset · Coordinate the work · Track the outcome</div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="orbit"></div>
+          <div class="gear"><span>&#9881;</span></div>
+          <div class="hero-label">Connected Maintenance Workspace</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: PEOPLE AND PROCESS -->
+    <section class="slide" aria-label="Slide 2: People and process">
+      <div class="slide-hdr">
+        <div class="slide-hdr-left">
+          <div class="kicker">Work principle · 01</div>
+          <h2>Start with the person closest to the work.</h2>
+        </div>
+        <p class="subtitle">Floor staff and maintenance teams operate from one shared digital service record.</p>
+      </div>
+      <div class="content principle">
+        <div class="photo">
+          <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1200&q=85" alt="Maintenance professional using a tablet on the floor">
+          <div class="photo-caption"><b>One clear path from floor to repair team</b>Identify, book a call, assign, and close the loop.</div>
+        </div>
+        <div>
+          <div class="steps">
+            <div class="step"><b>01</b><div><h3>Identify</h3><p>Search any machine by Asset ID, line location, or QR sticker scan.</p></div></div>
+            <div class="step"><b>02</b><div><h3>Book Service Call</h3><p>Submit a breakdown, PPM, or relocation request with priority and fault details.</p></div></div>
+            <div class="step"><b>03</b><div><h3>Coordinate &amp; Issue Spares</h3><p>Leads assign mechanics and track checked-out tools and spare indents.</p></div></div>
+            <div class="step"><b>04</b><div><h3>Close &amp; Measure KPIs</h3><p>Record resolution and downtime to update asset history and technician scorecards.</p></div></div>
+          </div>
+          <div class="source">Illustrative operational workflow · sample figures shown as Demo Data</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: END-TO-END WORK PRINCIPLE -->
+    <section class="slide" aria-label="Slide 3: End-to-end work principle">
+      <div class="slide-hdr">
+        <div class="slide-hdr-left">
+          <div class="kicker">Work principle · 02</div>
+          <h2>One traceable journey from request to record.</h2>
+        </div>
+        <p class="subtitle">Each stage passes full context forward so zero repairs or asset moves slip through the cracks.</p>
+      </div>
+      <div class="content">
+        <div class="flow">
+          <div class="node" style="--i:0"><div class="bubble">&#8981;</div><h3>Find asset</h3><p>Search 495 machines or scan QR tag</p></div>
+          <div class="node" style="--i:1"><div class="bubble">&#9742;</div><h3>Book a call</h3><p>Log breakdown, PPM, or relocation</p></div>
+          <div class="node" style="--i:2"><div class="bubble">&#8599;</div><h3>Assign work</h3><p>Route to duty mechanic &amp; issue spares</p></div>
+          <div class="node" style="--i:3"><div class="bubble">&#10003;</div><h3>Service / inspect</h3><p>Complete repair or monthly PPM</p></div>
+          <div class="node" style="--i:4"><div class="bubble">&#9636;</div><h3>Review history</h3><p>Audit lifecycle cost, MTTR &amp; KPIs</p></div>
+        </div>
+        <div class="grid3">
+          <div class="card"><div class="number">CONNECTED CONTEXT</div><p>Machine identity, zone/line location, lease status, and repair notes stay linked.</p></div>
+          <div class="card"><div class="number">VISIBLE OWNERSHIP</div><p>Every open call, spare custody item, and relocation has a named owner.</p></div>
+          <div class="card"><div class="number">AUDIT-READY RECORDS</div><p>Completed work feeds straight into asset dossiers, T&amp;A logs, and KPI scorecards.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: CALL BOOKING PRINCIPLE -->
+    <section class="slide" aria-label="Slide 4: Call booking">
+      <div class="slide-hdr">
+        <div class="slide-hdr-left">
+          <div class="kicker">Service intake</div>
+          <h2>Call booking captures the issue at its source.</h2>
+        </div>
+        <p class="subtitle">A structured floor intake terminal routes breakdowns, PPM checks, and unit relocations in seconds.</p>
+      </div>
+      <div class="content">
+        <div class="grid2">
+          <div class="card"><div class="icon">&#9742;</div><h3>Instant Machine Lookup</h3><p>Operators search by Asset ID or model (e.g., <strong>4DORD15615 · JUKI SNLS</strong>) to verify active status before logging.</p></div>
+          <div class="card"><div class="icon">&#9678;</div><h3>Three Direct Action Paths</h3><p>Trigger a <strong>Breakdown / Line Change</strong>, schedule <strong>PPM</strong>, or submit a <strong>Unit Relocate</strong> request from one screen.</p></div>
+        </div>
+        <div class="flow">
+          <div class="node" style="--i:0"><div class="bubble">1</div><h3>Identify</h3><p>Select machine from fleet</p></div>
+          <div class="node" style="--i:1"><div class="bubble">2</div><h3>Action Type</h3><p>Breakdown, PPM, or Relocate</p></div>
+          <div class="node" style="--i:2"><div class="bubble">3</div><h3>Fault Details</h3><p>Set priority &amp; symptoms</p></div>
+          <div class="node" style="--i:3"><div class="bubble">4</div><h3>Allocate</h3><p>Assign duty mechanic</p></div>
+          <div class="node" style="--i:4"><div class="bubble">5</div><h3>Track Queue</h3><p>Monitor live open calls</p></div>
+        </div>
+        <div class="callout">Eliminates phone-call delays and missing machine IDs when floor supervisors report stoppages.</div>
+      </div>
+    </section>
+
+    <!-- SLIDE 5: SERVICE CALL BOOKING (ALIGNED FROM IMAGE 5 - DATA FOCUSED) -->
+    <section class="slide screen-slide" aria-label="Slide 5: Service call booking screen">
+      <div class="slide-hdr">
+        <div class="slide-hdr-left">
+          <div class="kicker">Service intake · Live view</div>
+          <h2>Service Call Booking</h2>
+        </div>
+        <p class="subtitle">Log a machine breakdown, schedule PPM, or request a unit relocation across 495 available assets.</p>
+      </div>
+      <div class="content">
+        <div class="screen-frame">
+          <div class="screen-browser">localhost:3000 / gear-track / call-booking</div>
+          <div class="screen-appbar">
+            <span class="screen-logo">GEAR TRACK</span>
+            <span class="screen-chip">Log a machine breakdown &amp; allocate a mechanic</span>
+            <span class="screen-user" style="background:#FEE2E2;color:#B91C1C;padding:3px 9px;border-radius:6px">OPEN CALL DESK (10)</span>
+          </div>
+          <div class="screen-content" style="display:flex;flex-direction:column;justify-content:center">
+            <div class="booking-box">
+              <div style="display:flex;gap:8px;margin-bottom:8px;align-items:center">
+                <span style="flex:1;background:#DC2626;color:#fff;padding:7px;border-radius:8px;text-align:center;font-weight:800;font-size:10.5px">&#9742; Book Call</span>
+                <span style="flex:1;background:#F8FAFC;border:1px solid #CBD5E1;padding:7px;border-radius:8px;text-align:center;font-weight:700;font-size:10.5px">&#128203; Booked Calls <span class="badge-pill badge-ok">10 open</span></span>
+                <span class="screen-chip" style="padding:7px 12px">&#9974; Full Screen</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;font-weight:800;font-size:10.5px"><span>&#128269; 1. Identify Machine</span><span style="color:#64748B">495 assets available (Demo Data)</span></div>
+              <div class="booking-search"><span>JUKI</span><span>&#128269;</span></div>
+              <div style="border:1px solid #E2E8F0;border-radius:8px;overflow:hidden">
+                <div class="booking-row"><span><b>4DORD15615</b> &middot; JUKI SNLS &middot; Line 08 &middot; UNIT - 1</span><span class="badge-pill badge-ok">ACTIVE</span></div>
+                <div class="booking-row"><span><b>ILDORGL6445</b> &middot; JUKI SNLS &middot; Line 02 &middot; UNIT - 1</span><span class="badge-pill badge-ok">ACTIVE</span></div>
+                <div class="booking-row"><span><b>4DORD11838</b> &middot; JUKI SNLS &middot; Line 02 &middot; UNIT - 1</span><span class="badge-pill badge-ok">ACTIVE</span></div>
+                <div class="booking-row"><span><b>ILDORHJ063</b> &middot; JUKI SNLS &middot; Line 08 &middot; UNIT - 1</span><span class="badge-pill badge-ok">ACTIVE</span></div>
+                <div class="booking-row"><span><b>4DOLA11510</b> &middot; JUKI SNLS &middot; Line 06 &middot; UNIT - 1</span><span class="badge-pill badge-ok">ACTIVE</span></div>
+                <div class="booking-row" style="border:0"><span><b>8MOSG01148</b> &middot; JUKI 4-Thread Overlock &middot; Line 01 &middot; UNIT - 1</span><span class="badge-pill badge-due">IN REPAIR</span></div>
+              </div>
+              <div class="booking-btns">
+                <div class="booking-btn-red">&#9888; Breakdown / Line Changes</div>
+                <div class="booking-btn-std">&#128197; PPM Schedule</div>
+                <div class="booking-btn-std">&#8644; Unit Relocate</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="shot-label"><b>CALL BOOKING TERMINAL | DEMO DATA</b><span>Instant asset search &amp; 1-tap Breakdown, PPM, or Unit Relocation intake.</span></div>
+      </div>
+    </section>
+
+    <!-- SLIDE 6: WORK ALLOCATION -->
+    <section class="slide" aria-label="Slide 6: Work allocation">
+      <div class="slide-hdr">
+        <div class="slide-hdr-left">
+          <div class="kicker">Team coordination</div>
+          <h2>Give the team a shared view of the work.</h2>
+        </div>
+        <p class="subtitle">Managers and mechanics coordinate breakdown queues, preventive schedules, and clear ownership.</p>
+      </div>
+      <div class="content">
+        <div class="grid3">
+          <div class="card"><div class="number">01 · REVIEW QUEUE</div><h3>See pending work</h3><p>Bring open breakdown tickets and scheduled PPM tasks into one prioritized floor queue.</p></div>
+          <div class="card"><div class="number">02 · ASSIGN OWNER</div><h3>Clarify accountability</h3><p>Allocate repair tickets to specialized line mechanics with live SLA timers.</p></div>
+          <div class="card"><div class="number">03 · UPDATE &amp; CLOSE</div><h3>Record resolution</h3><p>Capture action taken, spare parts consumed, and exact downtime minutes upon closure.</p></div>
+        </div>
+        <div><span class="pill">Mechanic &amp; supervisor workflows</span><span class="pill">Live SLA &amp; MTTR tracking</span><span class="pill">Repair ticket queue</span><span class="pill">Complete audit trail</span></div>
+        <div class="callout">Clear handoffs reduce triage delays and keep supervisors informed without constant phone follow-ups.</div>
+      </div>
+    </section>
+
+    <!-- SLIDE 7: PPM SCHEDULER (DATA FOCUSED) -->
+    <section class="slide screen-slide" aria-label="Slide 7: PPM checks">
+      <div class="slide-hdr">
+        <div class="slide-hdr-left">
+          <div class="kicker">Preventive maintenance</div>
+          <h2>Routine maintenance, visible month by month.</h2>
+        </div>
+        <p class="subtitle">Track monthly PPM completion, upcoming checks, and overdue tasks across all 495 machines.</p>
+      </div>
+      <div class="content">
+        <div class="screen-frame">
+          <div class="screen-browser">localhost:3000 / gear-track / dashboard / ppm-scheduler</div>
+          <div class="screen-appbar"><span class="screen-logo">GEAR TRACK</span><span class="screen-chip">All Units (495)</span><span class="screen-chip">2026</span><span class="screen-user">Admin Workspace</span></div>
+          <div class="screen-body">
+            <aside class="screen-nav"><b>MAINTAIN</b><span>Admin Dashboard</span><span>Team Overview</span><span>Unit Relocations</span><span class="sel">PPM Scheduler</span><span>T&amp;A</span><span>Asset</span><span>Lease Assets</span><span>Asset Log</span><span>Mechanic Indents</span><span>Department KPI</span></aside>
+            <div class="screen-content">
+              <h3>Preventive Maintenance Schedule</h3>
+              <div class="screen-toolbar"><span class="screen-chip">All Machines (495)</span><span class="screen-chip">All Machine Types</span><span class="screen-chip">All Zones</span><span class="grow"></span><span class="screen-action">Bulk Schedule PPM</span></div>
+              <div class="screen-banner">Demo preview active: monthly completion matrix across production lines.</div>
+              <div class="screen-legend">PPM status: <span class="status-ok">&#10003; Done</span><span class="status-due">&#10003; Coming soon</span><span class="status-late">&times; Overdue</span> | &ndash; No scheduled PPM</div>
+              <table class="screen-table">
+                <thead><tr><th>ASSET / TYPE</th><th>JAN</th><th>FEB</th><th>MAR</th><th>APR</th><th>MAY</th><th>JUN</th><th>JUL</th><th>AUG</th><th>SEP</th><th>OCT</th><th>NOV</th><th>DEC</th></tr></thead>
+                <tbody>
+                  <tr><td><b>4DORD15615</b> · SNLS / L08</td><td class="status-ok">&#10003;</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td class="status-ok">&#10003;</td><td>-</td><td class="status-late">&times;</td><td class="status-due">&#10003;</td><td class="status-due">&#10003;</td></tr>
+                  <tr><td><b>ILDORGL6445</b> · SNLS / L02</td><td>-</td><td class="status-due">&#10003;</td><td>-</td><td class="status-ok">&#10003;</td><td>-</td><td>-</td><td>-</td><td>-</td><td class="status-late">&times;</td><td class="status-late">&times;</td><td class="status-due">&#10003;</td><td>-</td></tr>
+                  <tr><td><b>4DORD11838</b> · SNLS / L02</td><td class="status-due">&#10003;</td><td>-</td><td class="status-ok">&#10003;</td><td>-</td><td class="status-due">&#10003;</td><td>-</td><td class="status-late">&times;</td><td>-</td><td>-</td><td>-</td><td class="status-due">&#10003;</td><td>-</td></tr>
+                  <tr><td><b>ILDORHJ063</b> · SNLS / L08</td><td class="status-ok">&#10003;</td><td>-</td><td>-</td><td class="status-ok">&#10003;</td><td>-</td><td>-</td><td class="status-ok">&#10003;</td><td>-</td><td>-</td><td class="status-ok">&#10003;</td><td>-</td><td class="status-due">&#10003;</td></tr>
+                  <tr><td><b>8MOSG01148</b> · Overlock / L01</td><td>-</td><td class="status-ok">&#10003;</td><td>-</td><td>-</td><td class="status-ok">&#10003;</td><td>-</td><td>-</td><td class="status-due">&#10003;</td><td>-</td><td>-</td><td class="status-late">&times;</td><td>-</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <div class="shot-label"><b>PPM SCHEDULER | 12-MONTH MATRIX</b><span>Spot overdue checks immediately and open machine-level checklists.</span></div>
+      </div>
+    </section>
+
+    <!-- SLIDE 8: PPM IN PRACTICE -->
+    <section class="slide" aria-label="Slide 8: PPM scheduling and checks">
+      <div class="slide-hdr">
+        <div class="slide-hdr-left">
+          <div class="kicker">PPM in practice</div>
+          <h2>Plan work across the maintenance calendar.</h2>
+        </div>
+        <p class="subtitle">A structured weekly agenda keeps routine lubrication, calibration, and safety checks on schedule.</p>
+      </div>
+      <div class="content">
+        <div class="agenda">
+          <div class="day">MON<b>08</b><i></i></div>
+          <div class="day selected">TUE<b>09</b><i></i><i></i></div>
+          <div class="day">WED<b>10</b><i></i></div>
+          <div class="day">THU<b>11</b></div>
+          <div class="day">FRI<b>12</b><i></i></div>
+          <div class="day">SAT<b>13</b></div>
+          <div class="day">SUN<b>14</b></div>
+        </div>
+        <div class="grid3">
+          <div class="card"><div class="icon">&#9638;</div><h3>Bulk Schedule</h3><p>Assign PPM frequencies by machine model, zone, and production line.</p></div>
+          <div class="card"><div class="icon">&#10003;</div><h3>Checklist Execution</h3><p>Technicians follow standardized inspection steps on mobile or desktop.</p></div>
+          <div class="card"><div class="icon">&#8635;</div><h3>Compliance History</h3><p>Signed-off checks update the machine dossier and compliance score automatically.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 9: ASSET SERVICE HISTORY (DATA FOCUSED) -->
+    <section class="slide screen-slide" aria-label="Slide 9: Asset service history">
+      <div class="slide-hdr">
+        <div class="slide-hdr-left">
+          <div class="kicker">Asset maintenance record</div>
+          <h2>Follow an asset across its service life.</h2>
+        </div>
+        <p class="subtitle">Complete lifecycle dossier: acquisition value, cumulative repair spend, downtime, and chronological logs.</p>
+      </div>
+      <div class="content">
+        <div class="screen-frame">
+          <div class="screen-browser">localhost:3000 / gear-track / dashboard / asset-types / history</div>
+          <div class="screen-appbar"><span class="screen-logo">ASSET MODULE</span><span class="screen-chip">All Units (495)</span><span class="screen-chip">01-12-2026</span><span class="screen-user">Head Mechanic Manager</span></div>
+          <div class="screen-content">
+            <div class="screen-panel-title" style="font-size:13px">JUKI SNLS <span class="screen-chip">4DORD15615</span> <span class="badge-pill badge-late">HIGH RISK</span> <span style="float:right;color:#059669;font-size:10px">ASSET STATUS: Serviced / Closed</span></div>
+            <div class="screen-note">Brand: JUKI | Model: SNLS | Serial No: SN-JU-415615 | Location: UNIT - 1 / Line 01 / Line 08 / Station 19</div>
+            <div class="screen-kpis" style="grid-template-columns:repeat(5,1fr)">
+              <div class="screen-kpi"><small>Lifetime services</small><strong>14</strong><em>Documented repairs</em></div>
+              <div class="screen-kpi red"><small>Total downtime</small><strong>929 min</strong><em>Production loss</em></div>
+              <div class="screen-kpi"><small>Purchase price</small><strong>INR 45,000</strong><em>Acquisition value</em></div>
+              <div class="screen-kpi"><small>Maintenance cost</small><strong>INR 2,450</strong><em>Cumulative spend</em></div>
+              <div class="screen-kpi"><small>Age / in-service</small><strong>4 yrs</strong><em>Since 2022-01-01</em></div>
+            </div>
+            <div class="screen-panel">
+              <div class="screen-toolbar" style="margin-top:0"><span class="screen-action">Complete Service &amp; Repair History (14)</span><span class="screen-chip">T&amp;A Stages Audit</span><span class="screen-chip">PPM Checklist (6)</span><span class="screen-chip">Location History (4)</span><span class="grow"></span><b style="color:#DC2626">Total cost: INR 2,450</b></div>
+              <table class="screen-table">
+                <thead><tr><th>TICKET ID &amp; DATE</th><th>CATEGORY</th><th>ISSUE REPORTED</th><th>RESOLUTION &amp; ACTION</th><th>ATTENDED BY</th><th>PARTS</th><th>DOWNTIME</th></tr></thead>
+                <tbody>
+                  <tr><td><b>WO-db65...</b> · 2026-11-28</td><td>Skipping stitches / looper timing</td><td>Reported via QR sticker scan on floor</td><td class="status-ok">Looper timing calibrated · OK</td><td>Vinod</td><td>None</td><td>5 min</td></tr>
+                  <tr><td><b>WO-10b5...</b> · 2026-11-28</td><td>Thread tension / feed dog alignment</td><td>Reported via QR sticker scan on floor</td><td class="status-ok">Machine cleaning, tension adjusted</td><td>Sabaris</td><td>Tension Spring</td><td>12 min</td></tr>
+                  <tr><td><b>WO-88a1...</b> · 2026-10-19</td><td>Motor drive belt slippage</td><td>Operator call booking alert</td><td class="status-ok">V-Belt replaced &amp; pulley aligned</td><td>JayaPrakash</td><td>V-Belt M28</td><td>25 min</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <div class="shot-label"><b>ASSET DOSSIER | JUKI SNLS (4DORD15615)</b><span>Full repair history, parts replaced, downtime, and lifecycle cost per machine.</span></div>
+      </div>
+    </section>
+
+    <!-- SLIDE 10: ADMIN DASHBOARD (DATA FOCUSED) -->
+    <section class="slide screen-slide" aria-label="Slide 10: Admin dashboard">
+      <div class="slide-hdr">
+        <div class="slide-hdr-left">
+          <div class="kicker">Admin dashboard</div>
+          <h2>Fleet status and line availability at a glance.</h2>
+        </div>
+        <p class="subtitle">Real-time operational overview across 495 machines, 2 production zones, and 17 lines.</p>
+      </div>
+      <div class="content">
+        <div class="screen-frame">
+          <div class="screen-browser">localhost:3000 / gear-track / dashboard</div>
+          <div class="screen-appbar"><span class="screen-logo">GEAR TRACK</span><span class="screen-chip">All Units (495)</span><span class="screen-chip">01-12-2026</span><span class="screen-user">BOOPATHI · Admin</span></div>
+          <div class="screen-body">
+            <aside class="screen-nav"><b>MAINTAIN</b><span class="sel">Admin Dashboard</span><span>Team Overview</span><span>Unit Relocations</span><span>PPM Scheduler</span><span>T&amp;A</span><span>Asset</span><span>Lease Assets</span><span>Asset Log</span><span>Mechanic Indents</span><span>Department KPI</span></aside>
+            <div class="screen-content">
+              <div style="background:#FEE2E2;border:1px solid #FCA5A5;color:#991B1B;padding:5px 10px;border-radius:7px;font-size:9px;font-weight:700;margin-bottom:6px">&#9888; MAINTENANCE ALERT: 23124526213 (JACK SNLS) · Line 04 · Frequent Needle Breakage — Awaiting mechanic assignment</div>
+              <div class="screen-kpis">
+                <div class="screen-kpi"><small>Total client fleet</small><strong>495</strong><em>17 production lines</em></div>
+                <div class="screen-kpi"><small>Active machines</small><strong>483</strong><em>98% running</em></div>
+                <div class="screen-kpi amber"><small>Idle / standby</small><strong>1</strong><em>Ready for activation</em></div>
+                <div class="screen-kpi red"><small>In repair / breakdown</small><strong>11</strong><em>Needs attention</em></div>
+              </div>
+              <div class="screen-panel">
+                <div class="screen-panel-title">Line-Wise Machine Availability Report <span style="color:#0D9488;font-size:8.5px">(2 zones / 17 lines)</span></div>
+                <div class="screen-breakdown">
+                  <div class="screen-kpi" style="background:#F0FDFA;border-color:#99F6E4"><small>NETHAJI ZONE</small><strong>247</strong><em>100% operational availability</em></div>
+                  <div class="screen-kpi" style="background:#EFF6FF;border-color:#BFDBFE"><small>PEACOCK ZONE</small><strong>248</strong><em>96% operational availability</em></div>
+                </div>
+                <div class="screen-panel-title" style="margin-top:8px">Full Plant Fleet Matrix</div>
+                <table class="screen-table">
+                  <thead><tr><th>ZONE</th><th>BUFFER</th><th>L01</th><th>L02</th><th>L03</th><th>L04</th><th>L05</th><th>L06</th><th>L07</th><th>L08</th><th>TOTAL</th><th>AVAIL.</th></tr></thead>
+                  <tbody>
+                    <tr><td><b>NETHAJI</b></td><td>&ndash;</td><td class="status-ok">27/27</td><td class="status-ok">25/25</td><td class="status-ok">33/33</td><td class="status-due">39/40</td><td class="status-ok">36/36</td><td class="status-ok">30/30</td><td class="status-ok">22/22</td><td class="status-ok">34/34</td><td><b>247</b></td><td class="status-ok">100%</td></tr>
+                    <tr><td><b>PEACOCK</b></td><td>0/1</td><td class="status-ok">30/30</td><td class="status-ok">34/34</td><td class="status-late">15/18</td><td class="status-late">27/32</td><td class="status-late">22/24</td><td class="status-ok">35/35</td><td class="status-ok">39/39</td><td class="status-ok">35/35</td><td><b>248</b></td><td class="status-due">96%</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="shot-label"><b>ADMIN DASHBOARD | LIVE FLEET MATRIX</b><span>495 assets · 483 active · 1 idle · 11 in repair across Nethaji &amp; Peacock zones.</span></div>
+      </div>
+    </section>
+
+    <!-- SLIDE 11: ASSET LOG & LINE AVAILABILITY (DATA FOCUSED) -->
+    <section class="slide screen-slide" aria-label="Slide 11: Asset log">
+      <div class="slide-hdr">
+        <div class="slide-hdr-left">
+          <div class="kicker">Asset management · Asset log</div>
+          <h2>Asset Status Ledger &amp; Station Tracking</h2>
+        </div>
+        <p class="subtitle">Drill down from the zone heatmap into individual station assignments, edits, and line reassignments.</p>
+      </div>
+      <div class="content">
+        <div class="screen-frame">
+          <div class="screen-browser">localhost:3000 / gear-track / dashboard / asset-log</div>
+          <div class="screen-appbar"><span class="screen-logo">GEAR TRACK</span><span class="screen-chip">All Units (495)</span><span class="screen-chip">01-12-2026</span><span class="screen-user">BOOPATHI · Admin</span></div>
+          <div class="screen-body">
+            <aside class="screen-nav"><b>MAINTAIN</b><span>Admin Dashboard</span><span>Team Overview</span><span>Unit Relocations</span><span>PPM Scheduler</span><span>T&amp;A</span><span>Asset</span><span>Lease Assets</span><span class="sel">Asset Log</span><span>Mechanic Indents</span><span>Department KPI</span></aside>
+            <div class="screen-content">
+              <div class="screen-toolbar" style="margin-top:0">
+                <span class="screen-action">Asset Status Ledger (495)</span>
+                <span class="screen-chip">Status Activity Logs (12)</span>
+                <span class="grow"></span>
+                <span class="screen-chip">All Zones</span>
+                <span class="screen-chip">All 8 Lines</span>
+                <span class="screen-chip">All Statuses</span>
+              </div>
+              <table class="screen-table">
+                <thead><tr><th>MACHINE / ASSET ID</th><th>ZONE &amp; LINE</th><th>STATION</th><th>BRAND &amp; MODEL</th><th>CURRENT STATUS</th><th>LAST UPDATED</th><th>ACTIONS</th></tr></thead>
+                <tbody>
+                  <tr><td><b>4DORD15615</b></td><td>NETHAJI · Line 08</td><td>Station 19</td><td>JUKI · SNLS</td><td><span class="badge-pill badge-ok">&#9679; ACTIVE</span></td><td>01-12-2026 14:20</td><td>Edit &nbsp;|&nbsp; <b>Move / Reassign</b></td></tr>
+                  <tr><td><b>ILDORGL6445</b></td><td>NETHAJI · Line 02</td><td>Station 02</td><td>JUKI · SNLS</td><td><span class="badge-pill badge-ok">&#9679; ACTIVE</span></td><td>01-12-2026 11:05</td><td>Edit &nbsp;|&nbsp; <b>Move / Reassign</b></td></tr>
+                  <tr><td><b>8MOSG01148</b></td><td>NETHAJI · Line 01</td><td>Station 16</td><td>JUKI · 4-Thread Overlock</td><td><span class="badge-pill badge-late">&#9679; IN REPAIR</span></td><td>01-12-2026 16:47</td><td>Edit &nbsp;|&nbsp; <b>Move / Reassign</b></td></tr>
+                  <tr><td><b>4DORD16212</b></td><td>PEACOCK · Line 03</td><td>Station 76</td><td>JUKI · SNLS (DDL-7000A)</td><td><span class="badge-pill badge-due">&#9679; ASSIGNED</span></td><td>01-12-2026 15:10</td><td>Edit &nbsp;|&nbsp; <b>Move / Reassign</b></td></tr>
+                  <tr><td><b>FLA-209441</b></td><td>PEACOCK · Line 05</td><td>Station 11</td><td>PEGASUS · Flatlock W600</td><td><span class="badge-pill badge-ok">&#9679; ACTIVE</span></td><td>30-11-2026 17:30</td><td>Edit &nbsp;|&nbsp; <b>Move / Reassign</b></td></tr>
+                  <tr><td><b>BUF-00912</b></td><td>PEACOCK · Buffer</td><td>Bay 01</td><td>BROTHER · Buttonhole</td><td><span class="badge-pill badge-idle">&#9679; IDLE / STANDBY</span></td><td>29-11-2026 09:15</td><td>Edit &nbsp;|&nbsp; <b>Move / Reassign</b></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <div class="shot-label"><b>ASSET LOG | STATION-LEVEL LEDGER</b><span>Live machine status, station coordinates, and controlled Move / Reassign actions.</span></div>
+      </div>
+    </section>
+
+    <!-- SLIDE 12: LEASE ASSETS MANAGEMENT (ALIGNED FROM IMAGE 1 - DATA FOCUSED) -->
+    <section class="slide screen-slide" aria-label="Slide 12: Lease assets">
+      <div class="slide-hdr">
+        <div class="slide-hdr-left">
+          <div class="kicker">Asset management · Lease tracking</div>
+          <h2>Lease Assets &amp; Expiry Tracking</h2>
+        </div>
+        <p class="subtitle">Monitor rented sewing machines, remaining lease days, vendor returns, and renewal deadlines.</p>
+      </div>
+      <div class="content">
+        <div class="screen-frame">
+          <div class="screen-browser">localhost:3000 / gear-track / dashboard / lease-assets</div>
+          <div class="screen-appbar"><span class="screen-logo">GEAR TRACK</span><span class="screen-chip">All Units (495)</span><span class="screen-chip">01-12-2026</span><span class="screen-user">BOOPATHI · Admin</span></div>
+          <div class="screen-body">
+            <aside class="screen-nav"><b>MAINTAIN</b><span>Admin Dashboard</span><span>Team Overview</span><span>Unit Relocations</span><span>PPM Scheduler</span><span>T&amp;A</span><span>Asset</span><span class="sel">Lease Assets</span><span>Asset Log</span><span>Mechanic Indents</span><span>Department KPI</span></aside>
+            <div class="screen-content">
+              <div class="screen-kpis" style="grid-template-columns:repeat(3,1fr)">
+                <div class="screen-kpi"><small>Leases in term</small><strong style="color:#059669">14</strong><em>Active vendor contracts</em></div>
+                <div class="screen-kpi amber"><small>Due in 30 days</small><strong>3</strong><em>Renewal or return notice</em></div>
+                <div class="screen-kpi red"><small>Overdue leases</small><strong>1</strong><em>Immediate return required</em></div>
+              </div>
+              <div class="screen-toolbar">
+                <b>Lease Records (14 Demo Assets)</b>
+                <span class="grow"></span>
+                <span class="screen-chip">&#128269; Search asset ID or name</span>
+                <span class="screen-action">+ Add Lease Asset</span>
+              </div>
+              <table class="screen-table">
+                <thead><tr><th>ASSET ID</th><th>ASSET NAME &amp; VENDOR</th><th>LEASE DATE</th><th>LEASE DUE DATE</th><th>REMAINING DAYS</th><th>DELIVERY</th><th>DELIVERY DATE</th><th>ACTIONS</th></tr></thead>
+                <tbody>
+                  <tr><td><b>LSE-4012</b></td><td>JUKI DDL-9000C · Apex Rentals</td><td>01-06-2026</td><td>15-12-2026</td><td><span class="badge-pill badge-due">14 days left</span></td><td>Delivered</td><td>01-06-2026</td><td>Extend &nbsp;|&nbsp; Return</td></tr>
+                  <tr><td><b>LSE-4019</b></td><td>BROTHER S-7300A · TexMach Lease</td><td>10-07-2026</td><td>22-12-2026</td><td><span class="badge-pill badge-due">21 days left</span></td><td>Delivered</td><td>10-07-2026</td><td>Extend &nbsp;|&nbsp; Return</td></tr>
+                  <tr><td><b>LSE-4004</b></td><td>KANSAI Special DFB · Metro Corp</td><td>15-05-2026</td><td>25-11-2026</td><td><span class="badge-pill badge-late">Overdue (6d)</span></td><td>Return Pending</td><td>15-05-2026</td><td>Close Lease</td></tr>
+                  <tr><td><b>LSE-4027</b></td><td>PEGASUS EX5214 · Apex Rentals</td><td>01-09-2026</td><td>01-03-2027</td><td><span class="badge-pill badge-ok">90 days left</span></td><td>Delivered</td><td>01-09-2026</td><td>Extend &nbsp;|&nbsp; Return</td></tr>
+                  <tr><td><b>LSE-4033</b></td><td>SIRUBA F007K · Industrial Hire</td><td>15-10-2026</td><td>15-04-2027</td><td><span class="badge-pill badge-ok">135 days left</span></td><td>Delivered</td><td>15-10-2026</td><td>Extend &nbsp;|&nbsp; Return</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <div class="shot-label"><b>LEASE ASSETS MODULE | DEMO DATA</b><span>Automatic remaining-day countdowns prevent unbilled rental overruns.</span></div>
+      </div>
+    </section>
+
+    <!-- SLIDE 13: T&A REPORT (DATA FOCUSED) -->
+    <section class="slide screen-slide" aria-label="Slide 13: T&A report">
+      <div class="slide-hdr">
+        <div class="slide-hdr-left">
+          <div class="kicker">Maintenance reporting · T&amp;A</div>
+          <h2>Turn daily work into a shareable T&amp;A report.</h2>
+        </div>
+        <p class="subtitle">Filter active and completed breakdown tickets and PPM tasks by date range, status, or technician.</p>
+      </div>
+      <div class="content">
+        <div class="screen-frame">
+          <div class="screen-browser">localhost:3000 / gear-track / dashboard / history</div>
+          <div class="screen-appbar"><span class="screen-logo">GEAR TRACK</span><span class="screen-chip">All Units (495)</span><span class="screen-chip">01-12-2026</span><span class="screen-user">T&amp;A Report</span></div>
+          <div class="screen-body">
+            <aside class="screen-nav"><b>MAINTAIN</b><span>Admin Dashboard</span><span>PPM Scheduler</span><span class="sel">T&amp;A</span><span>Asset</span><span>Lease Assets</span><span>Asset Log</span><span>Mechanic Indents</span><span>Department KPI</span></aside>
+            <div class="screen-content">
+              <div class="screen-toolbar" style="margin-top:0"><span class="screen-chip">From 01-11-2026</span><span class="screen-chip">To 31-12-2026</span><span class="screen-chip">All Actions (88 records)</span><span class="grow"></span><span class="screen-action">&#11015; Export PDF / Excel</span></div>
+              <table class="screen-table">
+                <thead><tr><th>#</th><th>REPORTED / STARTED</th><th>TICKET</th><th>TYPE</th><th>MACHINE &amp; LOCATION</th><th>ISSUE / TASK DETAILS</th><th>STATUS</th><th>TECHNICIAN</th><th>DOWNTIME</th></tr></thead>
+                <tbody>
+                  <tr><td>1</td><td>30 Nov 2026, 4:43 pm</td><td><b>WO-20ef...</b></td><td>Breakdown</td><td><b>8MOSG01148</b> · Overlock · L01/S16</td><td>Thread tension / seam puckering</td><td class="status-ok">Completed</td><td>Vinod</td><td>5m</td></tr>
+                  <tr><td>2</td><td>28 Nov 2026, 7:29 pm</td><td><b>WO-db65...</b></td><td>Breakdown</td><td><b>4DORD15615</b> · JUKI SNLS · L08/S19</td><td>Skipping stitches / looper timing</td><td class="status-ok">Completed</td><td>Vinod</td><td>45m</td></tr>
+                  <tr><td>3</td><td>28 Nov 2026, 5:22 pm</td><td><b>WO-fa3a...</b></td><td>Breakdown</td><td><b>4DORD16212</b> · JUKI SNLS · L03/S76</td><td>Frequent needle breakage</td><td class="status-due">Assigned</td><td>Sabaris</td><td>Live</td></tr>
+                  <tr><td>4</td><td>27 Nov 2026, 10:15 am</td><td><b>PPM-0912</b></td><td>PPM Check</td><td><b>ILDORHJ063</b> · JUKI SNLS · L08/S04</td><td>Monthly oil bath &amp; hook lubrication</td><td class="status-ok">Completed</td><td>JayaPrakash</td><td>15m</td></tr>
+                  <tr><td>5</td><td>26 Nov 2026, 02:30 pm</td><td><b>WO-91c2...</b></td><td>Breakdown</td><td><b>FLA-209441</b> · Flatlock · L05/S11</td><td>Looper thread cutter jam</td><td class="status-ok">Completed</td><td>Vignesh</td><td>22m</td></tr>
+                </tbody>
+              </table>
+              <div class="screen-footer">88 records · 2026-11-01 to 2026-12-31 (IST) · Export filtered rows to PDF or Excel (.xlsx).</div>
+            </div>
+          </div>
+        </div>
+        <div class="shot-label"><b>T&amp;A ACTIVITY REPORT | DEMO DATA</b><span>Unified breakdown and PPM ledger with instant PDF &amp; Excel exports.</span></div>
+      </div>
+    </section>
+
+    <!-- SLIDE 14: SPARE PARTS INVENTORY (DATA FOCUSED) -->
+    <section class="slide screen-slide" aria-label="Slide 14: Spare parts inventory">
+      <div class="slide-hdr">
+        <div class="slide-hdr-left">
+          <div class="kicker">Spare parts &amp; stores</div>
+          <h2>Know stock levels and tool crib valuation.</h2>
+        </div>
+        <p class="subtitle">Track 260 catalog SKUs, bin locations, scrap return rules, and reorder buffers in real time.</p>
+      </div>
+      <div class="content">
+        <div class="screen-frame">
+          <div class="screen-browser">localhost:3000 / gear-track / dashboard / inventory</div>
+          <div class="screen-appbar"><span class="screen-logo">STORE &amp; SPARES</span><span class="screen-chip">All Units (495)</span><span class="screen-chip">01-12-2026</span><span class="screen-user">Head Mechanic Manager</span><span class="screen-action">Export Reorder List</span></div>
+          <div class="screen-content">
+            <div class="screen-kpis">
+              <div class="screen-kpi"><small>Total catalog items</small><strong>260</strong><em>7 machine types</em></div>
+              <div class="screen-kpi red"><small>Low stock warnings</small><strong>2 items</strong><em>Below safe buffer</em></div>
+              <div class="screen-kpi amber"><small>Pending approvals</small><strong>1</strong><em>Store manager review</em></div>
+              <div class="screen-kpi"><small>Total inventory value</small><strong>INR 17,96,610</strong><em>Tool crib valuation</em></div>
+            </div>
+            <div class="screen-panel">
+              <table class="screen-table">
+                <thead><tr><th>PART SKU &amp; SPECS</th><th>SHELF LOCATION</th><th>LIVE STOCK HEALTH</th><th>SCRAP RETURN POLICY</th><th>UNIT COST</th><th>SUPPLIER / VENDOR</th></tr></thead>
+                <tbody>
+                  <tr><td><b>FLA-FOL-223</b> · Folding plate (Flatlock)</td><td>Rack P-03 / Bin 24</td><td>20 pcs | Min: 8 pcs &nbsp;<span class="badge-pill badge-ok">Healthy</span></td><td>Standard issue</td><td>INR 340 / pc</td><td>Genuine Textile Machine Spares</td></tr>
+                  <tr><td><b>FLA-JUK-030</b> · JUKI F/B needle plate</td><td>Rack P-03 / Bin 6</td><td>12 pcs | Min: 5 pcs &nbsp;<span class="badge-pill badge-ok">Healthy</span></td><td>1:1 scrap return</td><td>INR 810 / pc</td><td>Juki Genuine Spares Ltd</td></tr>
+                  <tr><td><b>SNL-ROT-088</b> · Rotary Hook Assembly</td><td>Rack H-01 / Bin 3</td><td>3 pcs | Min: 6 pcs &nbsp;<span class="badge-pill badge-late">Low Stock</span></td><td>1:1 scrap return</td><td>INR 1,450 / pc</td><td>Hirose Hooks Industrial</td></tr>
+                  <tr><td><b>SNL-1-123</b> · 1/32 pressure foot right</td><td>Rack F-04 / Bin 24</td><td>20 pcs | Min: 8 pcs &nbsp;<span class="badge-pill badge-ok">Healthy</span></td><td>Standard issue</td><td>INR 190 / pc</td><td>Genuine Textile Machine Spares</td></tr>
+                  <tr><td><b>SNL-TEN-126</b> · Tension spring (RUF)</td><td>Rack T-06 / Bin 2</td><td>50 pcs | Min: 15 pcs &nbsp;<span class="badge-pill badge-ok">Healthy</span></td><td>Standard issue</td><td>INR 35 / pc</td><td>Genuine Textile Machine Spares</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <div class="shot-label"><b>TOOL CRIB INVENTORY | DEMO DATA</b><span>260 SKUs valued at INR 17,96,610 with bin tracking and 1:1 scrap return enforcement.</span></div>
+      </div>
+    </section>
+
+    <!-- SLIDE 15: MECHANIC INDENTS & TOOL CUSTODY (ALIGNED FROM IMAGE 3 - DATA FOCUSED) -->
+    <section class="slide screen-slide" aria-label="Slide 15: Mechanic indents">
+      <div class="slide-hdr">
+        <div class="slide-hdr-left">
+          <div class="kicker">Store &amp; spares · Mechanic indents</div>
+          <h2>Mechanic Tool Custody &amp; Spare Indents</h2>
+        </div>
+        <p class="subtitle">Track parts drawn by each duty mechanic and audit checked-out tools across all 13 floor technicians.</p>
+      </div>
+      <div class="content">
+        <div class="screen-frame">
+          <div class="screen-browser">localhost:3000 / gear-track / dashboard / store-inbox</div>
+          <div class="screen-appbar"><span class="screen-logo">STORE &amp; SPARES</span><span class="screen-chip">All Units (495)</span><span class="screen-chip">13 Technicians On Duty</span><span class="screen-user">BOOPATHI · Admin</span></div>
+          <div class="screen-content">
+            <div class="screen-kpis">
+              <div class="screen-kpi amber"><small>Pending issue</small><strong>4</strong><em>Awaiting store counter</em></div>
+              <div class="screen-kpi"><small>Issued &amp; dispatched</small><strong>19</strong><em>Completed indents today</em></div>
+              <div class="screen-kpi"><small>Requesting mechanics</small><strong>6</strong><em>Active floor staff</em></div>
+              <div class="screen-kpi"><small>Crib catalog parts</small><strong>260</strong><em>SKUs in stock list</em></div>
+            </div>
+            <div class="custody-grid">
+              <div class="custody-card sel"><div style="display:flex;align-items:center"><span class="custody-avatar">S</span><div><b>Sabaris</b><div style="font-size:8px;color:#64748B">EMP-MEC-01</div></div></div><b style="color:#0D9488">8 pcs</b></div>
+              <div class="custody-card"><div style="display:flex;align-items:center"><span class="custody-avatar" style="background:#2563EB">V</span><div><b>Vinod</b><div style="font-size:8px;color:#64748B">EMP-MEC-02</div></div></div><b>2 pcs</b></div>
+              <div class="custody-card"><div style="display:flex;align-items:center"><span class="custody-avatar" style="background:#0F766E">J</span><div><b>JayaPrakash</b><div style="font-size:8px;color:#64748B">EMP-MEC-04</div></div></div><b>3 pcs</b></div>
+              <div class="custody-card"><div style="display:flex;align-items:center"><span class="custody-avatar" style="background:#7C3AED">V</span><div><b>Vignesh</b><div style="font-size:8px;color:#64748B">EMP-MEC-05</div></div></div><b>1 pc</b></div>
+              <div class="custody-card"><div style="display:flex;align-items:center"><span class="custody-avatar" style="background:#D97706">R</span><div><b>Robert</b><div style="font-size:8px;color:#64748B">EMP-MEC-06</div></div></div><b>2 pcs</b></div>
+              <div class="custody-card"><div style="display:flex;align-items:center"><span class="custody-avatar" style="background:#0284C7">P</span><div><b>Prathap</b><div style="font-size:8px;color:#64748B">EMP-MEC-07</div></div></div><b>1 pc</b></div>
+              <div class="custody-card"><div style="display:flex;align-items:center"><span class="custody-avatar" style="background:#475569">K</span><div><b>Krishnamoorthy</b><div style="font-size:8px;color:#64748B">EMP-MEC-08</div></div></div><b>0 pcs</b></div>
+              <div class="custody-card"><div style="display:flex;align-items:center"><span class="custody-avatar" style="background:#059669">A</span><div><b>Aravind</b><div style="font-size:8px;color:#64748B">EMP-MEC-11</div></div></div><b>2 pcs</b></div>
+            </div>
+            <div class="screen-panel" style="margin-top:4px">
+              <div class="screen-panel-title">Sabaris — Handled Tools &amp; Parts Register <span style="float:right;color:#0D9488">Line Sewing Mechanic · Unit 2</span></div>
+              <table class="screen-table">
+                <thead><tr><th>INDENT ID</th><th>PART / TOOL ISSUED</th><th>TARGET MACHINE</th><th>QTY</th><th>ISSUED TIME</th><th>CUSTODY STATUS</th></tr></thead>
+                <tbody>
+                  <tr><td><b>IND-884</b></td><td>SNL-TEN-126 · Tension Spring (RUF)</td><td>4DORD15615 (Line 08)</td><td>4 pcs</td><td>01-12-2026 10:15</td><td><span class="badge-pill badge-ok">Fitted &amp; Closed</span></td></tr>
+                  <tr><td><b>IND-889</b></td><td>TOOL-TMG-04 · Looper Timing Gauge Kit</td><td>4DORD16212 (Line 03)</td><td>1 set</td><td>01-12-2026 14:40</td><td><span class="badge-pill badge-due">In Field Custody</span></td></tr>
+                  <tr><td><b>IND-892</b></td><td>DBx1-14 · Organ Needles Box (100s)</td><td>8MOSG01148 (Line 01)</td><td>3 boxes</td><td>01-12-2026 16:05</td><td><span class="badge-pill badge-ok">Issued</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <div class="shot-label"><b>MECHANIC INDENTS &amp; TOOL CUSTODY | DEMO DATA</b><span>Per-technician parts accountability linked directly to work orders.</span></div>
+      </div>
+    </section>
+
+    <!-- SLIDE 16: USERS KPI SCORECARD (ALIGNED FROM IMAGE 4 - DATA FOCUSED) -->
+    <section class="slide screen-slide" aria-label="Slide 16: Users KPI scorecard">
+      <div class="slide-hdr">
+        <div class="slide-hdr-left">
+          <div class="kicker">People &amp; performance · Department KPI</div>
+          <h2>Users KPI Scorecard &amp; Technician Rankings</h2>
+        </div>
+        <p class="subtitle">Measure repair efficiency, restoration MTTR, SLA on-time rates, and craftsmanship quality scores.</p>
+      </div>
+      <div class="content">
+        <div class="screen-frame">
+          <div class="screen-browser">localhost:3000 / gear-track / dashboard / kpi</div>
+          <div class="screen-appbar"><span class="screen-logo">GEAR TRACK</span><span class="screen-chip">All Units (495)</span><span class="screen-chip">Live CMMS Sync</span><span class="screen-user">BOOPATHI · Admin</span></div>
+          <div class="screen-body">
+            <aside class="screen-nav"><b>MAINTAIN</b><span>Admin Dashboard</span><span>Team Overview</span><span>Unit Relocations</span><span>PPM Scheduler</span><span>T&amp;A</span><span>Asset</span><span>Lease Assets</span><span>Asset Log</span><span>Mechanic Indents</span><span class="sel">Department KPI</span></aside>
+            <div class="screen-content">
+              <div class="screen-kpis">
+                <div class="screen-kpi"><small>Fleet KPI standard</small><strong style="color:#059669">77%</strong><em>High Performance Index</em></div>
+                <div class="screen-kpi amber"><small>Avg restoration MTTR</small><strong>184m</strong><em>Target: &lt;45 mins (100% SLA)</em></div>
+                <div class="screen-kpi"><small>Resolved work orders</small><strong>76</strong><em>Breakdowns &amp; PPMs</em></div>
+                <div class="screen-kpi"><small>Active floor staff</small><strong>17 / 17</strong><em>All shifts staffed</em></div>
+              </div>
+              <table class="screen-table" style="margin-top:6px">
+                <thead><tr><th>RANK</th><th>TECHNICIAN PROFILE</th><th>TRADE &amp; UNIT</th><th>TASKS SOLVED</th><th>AVG MTTR</th><th>SLA ON-TIME</th><th>QUALITY</th><th>KPI SCORE</th><th>PERFORMANCE TIER</th></tr></thead>
+                <tbody>
+                  <tr><td><b>#1</b></td><td><b>Sabaris</b> · Line Sewing Mechanic</td><td>MECHANIC · UNIT-2</td><td><b>29</b> (29 Fix)</td><td>61m</td><td class="status-ok">88%</td><td>&#9733; 86%</td><td><b>87%</b></td><td><span class="badge-pill badge-ok">A Tier · High Precision</span></td></tr>
+                  <tr><td><b>#2</b></td><td><b>Vinod</b> · Mechanic Specialist</td><td>MECHANIC · UNIT-1</td><td><b>41</b> (41 Fix)</td><td>54m</td><td class="status-ok">89%</td><td>&#9733; 86%</td><td><b>87%</b></td><td><span class="badge-pill badge-ok">A Tier · High Precision</span></td></tr>
+                  <tr><td><b>#3</b></td><td><b>BOOPATHI</b> · Admin Specialist</td><td>ADMIN · All Units</td><td><b>4</b> (4 Fix)</td><td>15m</td><td class="status-ok">95%</td><td>&#9733; 86%</td><td><b>82%</b></td><td><span class="badge-pill badge-due">B Tier · Reliable</span></td></tr>
+                  <tr><td><b>#4</b></td><td><b>JayaPrakash</b> · Senior Line Tech</td><td>MECHANIC · UNIT-1</td><td><b>18</b> (14 Fix / 4 PPM)</td><td>38m</td><td class="status-ok">91%</td><td>&#9733; 84%</td><td><b>80%</b></td><td><span class="badge-pill badge-due">B Tier · Reliable</span></td></tr>
+                  <tr><td><b>#5</b></td><td><b>Revathi</b> · Tool Crib &amp; Store In-Charge</td><td>STORES · All Units</td><td><b>19</b> Indents</td><td>12m</td><td class="status-ok">94%</td><td>&#9733; 86%</td><td><b>75%</b></td><td><span class="badge-pill badge-due">B Tier · Reliable</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <div class="shot-label"><b>USERS KPI SCORECARD | DEMO DATA</b><span>Objective technician rankings based on solved tasks, MTTR, SLA compliance, and rework quality.</span></div>
+      </div>
+    </section>
+
+    <!-- SLIDE 17: MORE REPORTS & EXPORTS -->
+    <section class="slide" aria-label="Slide 17: Reports and exports">
+      <div class="slide-hdr">
+        <div class="slide-hdr-left">
+          <div class="kicker">Reports &amp; exports</div>
+          <h2>Different reports for different decisions.</h2>
+        </div>
+        <p class="subtitle">Every module in Gear Track exports clean, audit-ready records for management review meetings.</p>
+      </div>
+      <div class="content">
+        <div class="grid3">
+          <div class="card"><div class="number">ACTIVITY | T&amp;A</div><h3>Breakdown + PPM Log</h3><p>Filter 88+ records by date, status, or mechanic; export to <strong>PDF or Excel</strong>.</p></div>
+          <div class="card"><div class="number">ASSETS | HISTORY</div><h3>Lifecycle Dossier</h3><p>Export complete service history, downtime minutes, and repair costs to <strong>CSV</strong>.</p></div>
+          <div class="card"><div class="number">LEASES | CONTRACTS</div><h3>Lease Expiry Tracker</h3><p>Track remaining days on leased machines and export vendor return schedules.</p></div>
+          <div class="card"><div class="number">STORES | CUSTODY</div><h3>Indents &amp; Reorder List</h3><p>Export low-stock reorder lists and per-mechanic tool custody registers.</p></div>
+          <div class="card"><div class="number">FLEET | AVAILABILITY</div><h3>Zone &amp; Line Matrix</h3><p>Review 495-machine availability across Nethaji (100%) and Peacock (96%) zones.</p></div>
+          <div class="card"><div class="number">PEOPLE | KPI</div><h3>Technician Scorecard</h3><p>Print ranked MTTR, SLA on-time, and quality scorecards for team reviews.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 18: CLIENT VALUE & NEXT STEPS -->
+    <section class="slide" aria-label="Slide 18: Client value and next steps">
+      <div class="slide-hdr">
+        <div class="slide-hdr-left">
+          <div class="kicker">Client value</div>
+          <h2>A clearer operating picture for maintenance teams.</h2>
+        </div>
+        <p class="subtitle">Everything needed to keep every company asset visible, maintained, and ready to work.</p>
+      </div>
+      <div class="content">
+        <div class="grid3">
+          <div class="adv"><i>&#8599;</i><p><b>Fast Call Booking</b>Operators search 495 assets and log breakdowns or PPMs in seconds.</p></div>
+          <div class="adv"><i>&#9678;</i><p><b>Live Fleet Matrix</b>Spot line bottlenecks and machine availability across every zone.</p></div>
+          <div class="adv"><i>&#9638;</i><p><b>Monthly PPM Discipline</b>12-month matrix prevents missed checks and unplanned stoppages.</p></div>
+          <div class="adv"><i>&#8596;</i><p><b>Lease &amp; Spare Control</b>Track lease due dates, crib stock levels, and mechanic tool custody.</p></div>
+          <div class="adv"><i>&#9636;</i><p><b>Complete Asset History</b>Every QR scan, repair, and cost stays linked to the machine ID.</p></div>
+          <div class="adv"><i>&#9673;</i><p><b>Objective KPI Scorecards</b>Measure MTTR, SLA compliance, and resolved work orders fairly.</p></div>
+        </div>
+        <div class="callout">Gear Track — Know the asset. Coordinate the work. Track the outcome. (All figures shown are illustrative Demo Data).</div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <span id="slideTitle">Project overview</span>
+    <div class="progress" id="progressTrack" title="Click anywhere to jump">
+      <i id="progressBar" style="width:5.55%"></i>
+    </div>
+    <div class="controls">
+      <button id="prev" aria-label="Previous slide">&#8592; Prev</button>
+      <span class="slide-count" id="count">01 / 18</span>
+      <button id="autoBtn" class="auto-on" aria-label="Toggle auto slideshow">&#10074;&#10074; Auto: On</button>
+      <button id="next" class="next-primary" aria-label="Next slide">Next Slide &#8594;</button>
+    </div>
+  </footer>
+</div>
+
+<script>
+(()=>{
+  const slides=[...document.querySelectorAll('.slide')],
+        count=document.getElementById('count'),
+        bar=document.getElementById('progressBar'),
+        track=document.getElementById('progressTrack'),
+        title=document.getElementById('slideTitle'),
+        autoBtn=document.getElementById('autoBtn');
+
+  let n=0;
+  let autoPlay=true;
+  const SLIDE_DURATION=6500;
+  let elapsed=0;
+  let lastTick=0;
+
+  const names=[
+    '01 · Project Overview',
+    '02 · People & Process',
+    '03 · End-to-End Principle',
+    '04 · Service Call Intake',
+    '05 · Service Call Booking',
+    '06 · Team Coordination',
+    '07 · PPM Scheduler Matrix',
+    '08 · PPM Calendar Practice',
+    '09 · Asset Service History',
+    '10 · Admin Dashboard',
+    '11 · Asset Log & Status',
+    '12 · Lease Assets Tracker',
+    '13 · T&A Activity Report',
+    '14 · Spare Parts Inventory',
+    '15 · Mechanic Tool Custody',
+    '16 · Users KPI Scorecard',
+    '17 · Reports & Exports',
+    '18 · Client Value Summary'
+  ];
+
+  function show(i, resetTimer=true){
+    n=(i+slides.length)%slides.length;
+    if(resetTimer) elapsed=0;
+    slides.forEach((s,j)=>{
+      s.classList.toggle('active',j===n);
+      s.setAttribute('aria-hidden',j===n?'false':'true');
+    });
+    count.textContent=String(n+1).padStart(2,'0')+' / '+slides.length;
+    title.textContent=names[n];
+    updateBar();
+    history.replaceState(null,'','#slide-'+(n+1));
+  }
+
+  function updateBar(){
+    const base=(n/slides.length)*100;
+    const step=(1/slides.length)*100;
+    const frac=autoPlay ? Math.min(1, elapsed/SLIDE_DURATION) : 1;
+    bar.style.width=(base + step*frac)+'%';
+  }
+
+  function setAuto(state){
+    autoPlay=state;
+    autoBtn.innerHTML=autoPlay?'&#10074;&#10074; Auto: On':'&#9654; Auto: Off';
+    autoBtn.classList.toggle('auto-on',autoPlay);
+    updateBar();
+  }
+
+  function loop(now){
+    requestAnimationFrame(loop);
+    if(!lastTick) lastTick=now;
+    const dt=Math.min(100, now-lastTick);
+    lastTick=now;
+    if(autoPlay){
+      elapsed+=dt;
+      updateBar();
+      if(elapsed>=SLIDE_DURATION){
+        show(n+1,true);
+      }
+    }
+  }
+  requestAnimationFrame(loop);
+
+  document.getElementById('prev').onclick=()=>show(n-1,true);
+  document.getElementById('next').onclick=()=>show(n+1,true);
+  autoBtn.onclick=()=>setAuto(!autoPlay);
+
+  track.onclick=e=>{
+    const rect=track.getBoundingClientRect();
+    const ratio=Math.max(0,Math.min(0.999,(e.clientX-rect.left)/rect.width));
+    show(Math.floor(ratio*slides.length),true);
+  };
+
+  document.getElementById('printBtn').onclick=()=>{setAuto(false);window.print();};
+  document.getElementById('overviewBtn').onclick=()=>{
+    setAuto(false);
+    const choice=prompt('GEAR TRACK · 18 SLIDES (Enter slide number 1–18):\n\n'+names.join('\n'), String(n+1));
+    const idx=parseInt(choice,10);
+    if(idx>=1 && idx<=slides.length) show(idx-1,true);
+  };
+
+  window.addEventListener('keydown',e=>{
+    if(['ArrowRight','PageDown'].includes(e.key)){e.preventDefault();show(n+1,true);}
+    else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();show(n-1,true);}
+    else if(e.key===' '){e.preventDefault();setAuto(!autoPlay);}
+    else if(e.key==='Home') show(0,true);
+    else if(e.key==='End') show(slides.length-1,true);
+  });
+
+  let startX=0;
+  document.addEventListener('touchstart',e=>startX=e.changedTouches[0].screenX,{passive:true});
+  document.addEventListener('touchend',e=>{
+    let d=e.changedTouches[0].screenX-startX;
+    if(Math.abs(d)>70) show(n+(d<0?1:-1),true);
+  },{passive:true});
+
+  let initial=location.hash.match(/slide-(\d+)/);
+  show(initial?Number(initial[1])-1:0,true);
+})();
+</script>
+</body>
+</html>
