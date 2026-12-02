@@ -2160,24 +2160,6 @@
           accent: "#6366F1",
           file: "Q-Pulse.html"
         },
-
-        {
-          id: "sample-story",
-          iconKey: "sample-story",
-          name: "Sample Story",
-          subtitle: "Buyer & Sample Workflow",
-          accent: "#F97316",
-          file: "SampleStory.html"
-        },
-
-        {
-          id: "garmax",
-          iconKey: "garmax",
-          name: "Garmax",
-          subtitle: "15-Page Executive Brief & T&A",
-          accent: "#10B981",
-          file: "Garmax (2).html"
-        },
         {
           id: "geartrack",
           iconKey: "geartrack",
@@ -2217,6 +2199,22 @@
           subtitle: "Workforce Gate Control, Leave & HR Analytics",
           accent: "#0EA5E9",
           file: "Dutydesk.html"
+        },
+        {
+          id: "garmax",
+          iconKey: "garmax",
+          name: "Garmax",
+          subtitle: "15-Page Executive Brief & T&A",
+          accent: "#10B981",
+          file: "Garmax (2).html"
+        },
+        {
+          id: "sample-story",
+          iconKey: "sample-story",
+          name: "Sample Story",
+          subtitle: "Buyer & Sample Workflow",
+          accent: "#F97316",
+          file: "SampleStory.html"
         },
       ];
 
@@ -2515,10 +2513,9 @@
         scrollingToProjects = true;
         closeSidebarNow();
         hideUpNext();
+        loadProject(project.id);
         if (location.hash !== `#/${project.id}`) {
           location.hash = `#/${project.id}`;
-        } else {
-          loadProject(project.id);
         }
         const fsP = requestFs ? enterShellFullscreen() : Promise.resolve();
         fsP.then(() => {
