@@ -954,12 +954,12 @@
 
     /* ================= COMMON UNIFIED BOTTOM NAVIGATION BAR (WHITE GLASS UI) ================= */
     #common-nav {
-      position: fixed;
+      position: absolute;
       left: 50%;
       bottom: 12px;
       transform: translateX(-50%);
       z-index: 39;
-      display: none;
+      display: flex;
       opacity: 1;
       visibility: visible;
       pointer-events: auto;
@@ -976,10 +976,6 @@
       box-shadow: 0 10px 28px rgba(15, 23, 42, .12), inset 0 1px 0 rgba(255, 255, 255, .75);
       color: #0F172A;
       user-select: none;
-    }
-
-    body.tp-in-projects #common-nav {
-      display: flex;
     }
 
     .cn-btn {
@@ -2232,8 +2228,8 @@
 
       function syncCommonNavWake() {
         const rect = projectsSection.getBoundingClientRect();
-        const inView = scrollingToProjects || Boolean(document.fullscreenElement) || rect.top <= window.innerHeight * 0.55;
-        document.body.classList.toggle("tp-in-projects", inView);
+        const strictlyInProjects = rect.top <= 40 && rect.bottom >= window.innerHeight * 0.6;
+        document.body.classList.toggle("tp-in-projects", strictlyInProjects);
       }
       window.addEventListener("scroll", syncCommonNavWake, { passive: true });
       window.addEventListener("resize", syncCommonNavWake, { passive: true });
@@ -2346,6 +2342,11 @@
       });
 
       $("#back-hero-btn").addEventListener("click", () => {
+        scrollingToProjects = false;
+        document.body.classList.remove("tp-in-projects");
+        if (document.fullscreenElement) {
+          try { document.exitFullscreen().catch(() => { }); } catch (_) { }
+        }
         heroSection.scrollIntoView({ behavior: "smooth", block: "start" });
         location.hash = "#/";
         document.title = "Texplus Technologies";
@@ -2513,14 +2514,12 @@
 
       const observer = new IntersectionObserver(entries => {
         if (entries[0].isIntersecting) {
-          document.body.classList.add("tp-in-projects");
           if (!activeId) {
             const hashId = resolveId((location.hash || "").replace(/^#\/?/, ""));
             loadProject(byId[hashId] ? hashId : PROJECTS[0].id);
           }
-        } else {
-          syncCommonNavWake();
         }
+        syncCommonNavWake();
       }, { threshold: 0.35 });
       observer.observe(projectsSection);
 
