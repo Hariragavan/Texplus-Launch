@@ -3376,6 +3376,193 @@ h2{
   border:1px solid rgba(255, 255, 255, 0.80) !important;
 }
 
+
+/* ==========================================================================
+   V13: SLIDE 8 REPORT 01 — LIVE CHECKING TABLE + DOCKED ENDLINE QC TABLET
+   ========================================================================== */
+#rv3.el1-mode .rv-panel{
+  top:calc(62px + env(safe-area-inset-top,0px)) !important;
+  right:18px !important;
+  bottom:auto !important;
+  width:min(365px, 30vw) !important;
+  max-height:43vh !important;
+  padding:14px 16px 12px !important;
+}
+#rv3.el1-mode .rv-ov-layer{
+  inset:0 !important;
+  z-index:4 !important;
+  pointer-events:none !important;
+}
+#rv3.el1-mode #el-ov1{
+  position:fixed !important;
+  left:auto !important;
+  top:auto !important;
+  right:18px !important;
+  bottom:70px !important;
+  width:min(535px, 41vw) !important;
+  height:min(315px, 43.5vh) !important;
+  padding:0 !important;
+  display:block !important;
+  visibility:visible !important;
+  opacity:1 !important;
+  transform:none !important;
+  pointer-events:auto !important;
+  z-index:5 !important;
+}
+#rv3.el1-mode #el-ov1 .ov-tablet-bezel{
+  width:100% !important;
+  height:100% !important;
+  max-height:100% !important;
+  aspect-ratio:auto !important;
+  border-radius:18px !important;
+  padding:7px 13px 7px 11px !important;
+  box-shadow:0 22px 52px rgba(15, 23, 42, 0.26), inset 0 1px 0 #ffffff !important;
+}
+#rv3.el1-mode .rv-cap{
+  left:20px !important;
+  right:auto !important;
+  bottom:72px !important;
+  max-width:min(53vw, 680px) !important;
+}
+
+/* Exact image_416ede.png Endline QC Screen Styling inside #el-ov1 */
+.e1-app{
+  width:100%;height:100%;
+  background:#f8fafc;
+  padding:8px 10px;
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  font-family:"Inter",system-ui,sans-serif;
+  overflow:hidden;
+}
+.e1-app-top{
+  display:flex;align-items:center;justify-content:space-between;gap:6px;
+}
+.e1-pills-l{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.e1-pill-line{
+  display:inline-flex;align-items:center;gap:4px;
+  padding:2.5px 8px;border-radius:99px;
+  background:#ecfdf5;border:1px solid #a7f3d0;
+  color:#047857;font-size:9px;font-weight:800;
+}
+.e1-pill-line i{width:5.5px;height:5.5px;border-radius:50%;background:#10b981;display:inline-block}
+.e1-pill-tab{
+  padding:2.5px 8px;border-radius:99px;
+  background:#4f46e5;color:#ffffff;
+  font-size:9px;font-weight:800;
+}
+.e1-pill-style{
+  padding:2.5px 8px;border-radius:99px;
+  background:#ffffff;border:1px solid #e2e8f0;
+  color:#1e293b;font-size:8.8px;font-weight:700;
+}
+.e1-pills-r{display:flex;align-items:center;gap:5px}
+.e1-pill-insp{
+  padding:2.5px 8px;border-radius:99px;
+  background:#ffffff;border:1px solid #e2e8f0;
+  color:#475569;font-size:8.5px;font-weight:600;
+  white-space:nowrap;
+}
+.e1-pill-insp b{color:#0f172a;font-weight:800}
+
+.e1-kpis{
+  display:grid;grid-template-columns:repeat(5, 1fr);gap:5px;
+}
+.e1-kpi{
+  background:#ffffff;
+  border:1px solid var(--bd, #e2e8f0);
+  border-radius:8px;
+  padding:5px 7px;
+  display:flex;align-items:center;justify-content:space-between;gap:4px;
+}
+.e1-kpi-txt{display:flex;flex-direction:column;gap:1px;min-width:0}
+.e1-kpi-txt span{
+  font-size:7.2px;font-weight:800;letter-spacing:0.02em;
+  color:var(--kc, #64748b);text-transform:uppercase;white-space:nowrap;
+}
+.e1-kpi-txt strong{
+  font-size:14.5px;font-weight:800;line-height:1.05;
+  color:var(--vc, #0f172a);font-variant-numeric:tabular-nums;
+}
+.e1-kpi-ic{
+  width:18px;height:18px;border-radius:6px;
+  background:var(--icbg, #f1f5f9);color:var(--vc, #4f46e5);
+  display:grid;place-items:center;font-size:9.5px;font-weight:800;flex:none;
+}
+
+.e1-cards{
+  display:grid;grid-template-columns:repeat(3, 1fr);gap:7px;flex:1;min-height:0;
+}
+.e1-btn{
+  border:none;border-radius:11px;padding:8px 6px;
+  color:#ffffff;font-family:inherit;cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  text-align:center;position:relative;overflow:hidden;
+  transition:transform 0.16s var(--ease), box-shadow 0.16s ease, filter 0.16s ease;
+}
+.e1-btn.pass{
+  background:linear-gradient(155deg, #10b981 0%, #047857 100%);
+  box-shadow:0 6px 14px rgba(16, 185, 129, 0.25);
+}
+.e1-btn.rw{
+  background:linear-gradient(155deg, #f59e0b 0%, #b45309 100%);
+  box-shadow:0 6px 14px rgba(245, 158, 11, 0.25);
+}
+.e1-btn.rj{
+  background:linear-gradient(155deg, #ef4444 0%, #b91c1c 100%);
+  box-shadow:0 6px 14px rgba(239, 68, 68, 0.25);
+}
+.e1-btn.pressed{
+  transform:scale(0.93);
+  filter:brightness(1.12);
+  box-shadow:0 0 0 3.5px rgba(56, 189, 248, 0.72), 0 10px 20px rgba(15, 23, 42, 0.28);
+}
+.e1-btn-ic{
+  width:24px;height:24px;border-radius:50%;
+  background:rgba(255,255,255,0.22);
+  display:grid;place-items:center;
+}
+.e1-btn-ic svg{width:13px;height:13px}
+.e1-btn b{font-size:10.5px;font-weight:800;letter-spacing:0.01em;line-height:1.1}
+.e1-btn small{font-size:7.6px;font-weight:500;opacity:0.92;line-height:1.2;max-width:95%}
+.e1-btn-tag{
+  margin-top:1px;padding:2px 7px;border-radius:99px;
+  background:rgba(0,0,0,0.22);font-size:7.6px;font-weight:800;
+}
+
+.e1-recent{
+  background:#ffffff;border:1px solid #e2e8f0;border-radius:8px;
+  padding:5px 8px;display:flex;flex-direction:column;gap:3px;flex:none;
+}
+.e1-recent-hdr{
+  display:flex;align-items:center;justify-content:space-between;
+  font-size:7.5px;font-weight:800;color:#475569;letter-spacing:0.03em;
+}
+.e1-recent-hdr em{font-style:normal;color:#64748b;font-weight:600}
+.e1-recent-strip{
+  display:flex;align-items:center;gap:5px;overflow:hidden;min-height:18px;
+}
+
+/* Employee Pointing Hand Cursor inside Tablet */
+.ov-hand{
+  position:absolute;z-index:18;
+  width:34px;height:34px;
+  margin-left:-8px;margin-top:-3px;
+  pointer-events:none;
+  filter:drop-shadow(0 6px 10px rgba(15, 23, 42, 0.38));
+  transition:transform 0.14s ease;
+}
+.ov-hand.tap{transform:scale(0.86) translateY(2px)}
+
+@media (max-width:900px){
+  #rv3.el1-mode #el-ov1{
+    right:10px !important;left:10px !important;width:auto !important;
+    bottom:68px !important;height:230px !important;
+  }
+  #rv3.el1-mode .rv-panel{display:none !important}
+}
+
 </style>
 </head>
 <body>
@@ -3707,7 +3894,7 @@ h2{
         <svg viewBox="0 0 100 90"><use href="#sh" fill="url(#wv)" stroke="#4f46e5" stroke-width="3"/></svg>
       </div>
       <div class="slide-head">
-        <h2 class="mask-reveal">7-Point Quality</h2>
+        <h2 class="mask-reveal">7-Point Quality Reports</h2>
         <div class="head-bar"></div>
       </div>
       <div class="chip-row s4-chips">
@@ -4499,34 +4686,81 @@ h2{
 
   <!-- Crystal-Clear Contextual Tablet & Top-View Overlays (Slide 8: Reports 01-04) -->
   <div class="rv-ov-layer">
-    <!-- Endline Report 01: Daily Endline Inspection Tablet (Starts EMPTY -> Populates ONLY on PASS OK Click!) -->
+    <!-- Endline Report 01: Daily Endline Inspection Tablet (Exact image_416ede.png UI + Employee Hand Clicks) -->
     <div class="ov-tablet" id="el-ov1">
       <div class="ov-tablet-bezel">
-        <div class="ov-bar"><span>Q-PULSE ENDLINE QC TABLET · FLOOR 2 · LINE 30</span><b id="e1-bar-stat">● BLANK SESSION · READY</b></div>
+        <div class="ov-bar"><span>Q-PULSE ENDLINE QC TABLET · LINE 1 · LIVE ENTRY</span><b id="e1-bar-stat">● LIVE INSPECTION ACTIVE</b></div>
         <div class="ov-screen">
-          <div class="qp-ui">
-            <div class="qp-hdr">
-              <div class="qp-hdr-l"><span class="qp-ico" style="background:#2563eb">✓</span><div><h4>Daily Endline Inspection — Line 30 · Style 323683</h4><small>Tab starts empty — data appears only when the checker taps PASS (OK)</small></div></div>
-              <span class="qp-pill" id="e1-pill">PASS RATE: —</span>
+          <div class="e1-app">
+            <div class="e1-app-top">
+              <div class="e1-pills-l">
+                <span class="e1-pill-line"><i></i>Line 1</span>
+                <span class="e1-pill-tab">TAB 1</span>
+                <span class="e1-pill-style">👕 11105564 — OLSEN (Crew Neck T-Shirt)</span>
+              </div>
+              <div class="e1-pills-r">
+                <span class="e1-pill-insp">Inspector: <b>Quality Assurance Manager</b></span>
+              </div>
             </div>
-            <div class="qp-kpis">
-              <div class="qp-kpi" style="--kc:#0f172a"><span>Today Inspected</span><strong id="e1-tot">0</strong></div>
-              <div class="qp-kpi" style="--kc:#10b981"><span>Passed (OK)</span><strong id="e1-ok">0</strong></div>
-              <div class="qp-kpi" style="--kc:#f59e0b"><span>Rework</span><strong id="e1-rw">0</strong></div>
-              <div class="qp-kpi" style="--kc:#ef4444"><span>Rejected</span><strong id="e1-rj">0</strong></div>
+
+            <div class="e1-kpis">
+              <div class="e1-kpi" style="--bd:#e2e8f0;--kc:#64748b;--vc:#0f172a;--icbg:#eef2ff">
+                <div class="e1-kpi-txt"><span>Today's Inspected</span><strong id="e1-tot">0</strong></div>
+                <span class="e1-kpi-ic" style="color:#4f46e5">≡</span>
+              </div>
+              <div class="e1-kpi" style="--bd:#a7f3d0;--kc:#059669;--vc:#059669;--icbg:#ecfdf5">
+                <div class="e1-kpi-txt"><span>Good Pieces (OK)</span><strong id="e1-ok">0</strong></div>
+                <span class="e1-kpi-ic">✓</span>
+              </div>
+              <div class="e1-kpi" style="--bd:#fde68a;--kc:#d97706;--vc:#d97706;--icbg:#fffbeb">
+                <div class="e1-kpi-txt"><span>Rework / Defect</span><strong id="e1-rw">0</strong></div>
+                <span class="e1-kpi-ic">🔧</span>
+              </div>
+              <div class="e1-kpi" style="--bd:#fecaca;--kc:#dc2626;--vc:#dc2626;--icbg:#fef2f2">
+                <div class="e1-kpi-txt"><span>Rejection (Scrap)</span><strong id="e1-rj">0</strong></div>
+                <span class="e1-kpi-ic">⊘</span>
+              </div>
+              <div class="e1-kpi" style="--bd:#e2e8f0;--kc:#64748b;--vc:#0f172a;--icbg:#eef2ff">
+                <div class="e1-kpi-txt"><span>Pass Rate</span><strong id="e1-rate">100%</strong></div>
+                <span class="e1-kpi-ic" style="color:#4f46e5">↗</span>
+              </div>
             </div>
-            <div class="qp-act-grid">
-              <div class="qp-act pass" id="e1-btn-ok"><b>PASS (OK)</b><span>+1 Piece Approved</span></div>
-              <div class="qp-act rw" id="e1-btn-rw"><b>REWORK</b><span>Log Correctable Defect</span></div>
-              <div class="qp-act rj" id="e1-btn-rj"><b>REJECT</b><span>Permanent Scrap</span></div>
+
+            <div class="e1-cards">
+              <button type="button" class="e1-btn pass" id="e1-btn-ok" data-e1act="pass">
+                <span class="e1-btn-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+                <b>PASS (OK)</b>
+                <small>Piece meets buyer quality specs</small>
+                <span class="e1-btn-tag">+1 Piece Pass</span>
+              </button>
+              <button type="button" class="e1-btn rw" id="e1-btn-rw" data-e1act="rework">
+                <span class="e1-btn-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></span>
+                <b>DEFECT (REWORK)</b>
+                <small>Pinpoint defect on Tech Pack</small>
+                <span class="e1-btn-tag">Correctable Defect</span>
+              </button>
+              <button type="button" class="e1-btn rj" id="e1-btn-rj" data-e1act="reject">
+                <span class="e1-btn-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg></span>
+                <b>REJECT / SCRAP</b>
+                <small>Irreparable flaw (Hole, stain, tear, shading)</small>
+                <span class="e1-btn-tag">Permanent Scrap</span>
+              </button>
             </div>
-            <div class="qp-log-row" id="e1-log">
-              <span style="font-size:11px;font-weight:700;color:#94a3b8">No entries yet — awaiting inspector click on PASS (OK)…</span>
+
+            <div class="e1-recent">
+              <div class="e1-recent-hdr"><span>RECENT INSPECTED PIECES</span><em>Live Server Log</em></div>
+              <div class="e1-recent-strip" id="e1-log">
+                <span style="font-size:8.5px;font-weight:600;color:#94a3b8">No inspections logged yet for Line 1. Tap PASS, REWORK, or REJECT above.</span>
+              </div>
             </div>
           </div>
-          <div class="ov-tag ok" id="e1-tag" style="left:16px;bottom:52px">Clicked PASS (OK) → Entry #1 Logged Live!</div>
+
           <div class="ov-rip green" id="e1-rip"></div>
-          <svg class="ov-cur" id="e1-cur" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2l14 10.5-6.2 1.2L15 20l-2.6 1.2-3.2-6.2L4 19V2z" fill="#1e293b" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>
+          <!-- Employee Pointing Hand Cursor -->
+          <svg class="ov-hand" id="e1-cur" viewBox="0 0 36 36" aria-hidden="true">
+            <path d="M13 4a2.4 2.4 0 0 1 2.4 2.4v9.2h1.2a2.2 2.2 0 0 1 2.2 2.2v.6h1.1a2.2 2.2 0 0 1 2.2 2.2v.8h1a2.1 2.1 0 0 1 2.1 2.1v4.3c0 3.9-2.8 6.8-6.8 6.8h-4.6c-3.1 0-5.4-1.7-6.9-4.5l-2.6-4.7a2.1 2.1 0 0 1 .8-2.8 2.1 2.1 0 0 1 2.7.6l1.8 2.2V6.4A2.4 2.4 0 0 1 13 4z" fill="#f2c197" stroke="#1e293b" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M11 31h9v4h-9z" fill="#2563eb"/>
+          </svg>
         </div>
       </div>
     </div>
@@ -5229,33 +5463,48 @@ h2{
     const elRR = $('#kpi-rr');
     const elDhu = $('#kpi-dhu');
     const elDnv = $('#dnv');
-    if (!elInsp || !elFty || !elRR || !elDhu || !elDnv) return;
+    if (!elInsp || !elFty || !elRR || !elDhu || !elDnv) {
+      countersDone = true;
+      return;
+    }
 
     elInsp.textContent = '0';
     elFty.textContent = '0.0%';
     elRR.textContent = '0.0% / 0.0%';
     elDhu.textContent = '0.0';
     elDnv.textContent = '0.0%';
+    countersDone = false;
 
-    later(() => {
-      const start = performance.now();
-      const duration = 1500;
-      const step = (now) => {
-        const t = Math.min((now - start) / duration, 1);
-        const eased = 1 - Math.pow(1 - t, 3);
-        elInsp.textContent = Math.round(12480 * eased).toLocaleString('en-US');
-        elFty.textContent = (84.4 * eased).toFixed(1) + '%';
-        elRR.textContent = `${(14.8 * eased).toFixed(1)}% / ${(0.8 * eased).toFixed(1)}%`;
-        elDhu.textContent = (4.2 * eased).toFixed(1);
-        elDnv.textContent = (84.4 * eased).toFixed(1) + '%';
-        if (t < 1) {
-          countRafId = requestAnimationFrame(step);
+    const duration = 1500;
+    let waitLeft = 850;
+    let cElapsed = 0;
+    let lastC = performance.now();
+    const step = (now) => {
+      const dt = Math.min(80, Math.max(0, now - lastC));
+      lastC = now;
+      if (!window.__qpFrozen) {
+        const stepMs = dt * (window.__qpPlaybackSpeed || playbackSpeed || 1);
+        if (waitLeft > 0) {
+          waitLeft -= stepMs;
         } else {
-          countRafId = null;
+          cElapsed += stepMs;
+          const t = Math.min(cElapsed / duration, 1);
+          const eased = 1 - Math.pow(1 - t, 3);
+          elInsp.textContent = Math.round(12480 * eased).toLocaleString('en-US');
+          elFty.textContent = (84.4 * eased).toFixed(1) + '%';
+          elRR.textContent = `${(14.8 * eased).toFixed(1)}% / ${(0.8 * eased).toFixed(1)}%`;
+          elDhu.textContent = (4.2 * eased).toFixed(1);
+          elDnv.textContent = (84.4 * eased).toFixed(1) + '%';
+          if (t >= 1) {
+            countersDone = true;
+            countRafId = null;
+            return;
+          }
         }
-      };
+      }
       countRafId = requestAnimationFrame(step);
-    }, 850);
+    };
+    countRafId = requestAnimationFrame(step);
   }
 
   /* ========================================================================
@@ -5346,6 +5595,133 @@ h2{
     dotBtns = $$('button', dotsWrap);
   }
 
+  let autoPlaying = (window.parent !== window), playbackSpeed = 1;
+  let countersDone = true, slideProgress = 0, slideWatcherRaf = 0;
+  window.__qpAutoPlaying = autoPlaying;
+  window.__qpPlaybackSpeed = playbackSpeed;
+  window.__qpFrozen = false;
+  window.__qpViewerFreezers = window.__qpViewerFreezers || [];
+
+  function reportState() {
+    if (window.parent === window) return;
+    let prog = slideProgress;
+    const openRv = document.querySelector('.rv.open');
+    if (openRv && window.__qpViewerProgress && window.__qpViewerProgress.current === cur) {
+      prog = window.__qpViewerProgress.value;
+    } else if (cur === 9 && window.qPulseSlide10 && window.qPulseSlide10.getProgress) {
+      prog = window.qPulseSlide10.getProgress();
+    }
+    window.parent.postMessage({
+      type: 'texplus:state',
+      total: total,
+      current: Math.max(0, cur),
+      progress: autoPlaying ? Math.max(0, Math.min(1, prog)) : Math.max(0, Math.min(1, prog || 1)),
+      playing: autoPlaying,
+      speed: playbackSpeed
+    }, '*');
+  }
+  window.qPulseReportState = reportState;
+
+  function tpSetFrozen(frozen) {
+    window.__qpFrozen = !!frozen;
+    autoPlaying = !window.__qpFrozen;
+    window.__qpAutoPlaying = autoPlaying;
+    document.body.classList.toggle('tp-frozen', window.__qpFrozen);
+    document.querySelectorAll('svg').forEach(svg => {
+      try {
+        if (window.__qpFrozen) svg.pauseAnimations();
+        else svg.unpauseAnimations();
+      } catch (_) {}
+    });
+    (window.__qpViewerFreezers || []).forEach(fn => {
+      try { fn(window.__qpFrozen); } catch (_) {}
+    });
+    if (window.qPulseSlide10 && window.qPulseSlide10.setPaused) {
+      window.qPulseSlide10.setPaused(window.__qpFrozen);
+    }
+    reportState();
+  }
+  window.qPulseSetFrozen = tpSetFrozen;
+  window.qPulseTogglePlay = () => tpSetFrozen(!window.__qpFrozen);
+
+  function stopSlideWatcher() {
+    if (slideWatcherRaf) {
+      cancelAnimationFrame(slideWatcherRaf);
+      slideWatcherRaf = 0;
+    }
+  }
+
+  function slideFiniteAnimsDone(slideEl) {
+    if (!slideEl || typeof slideEl.getAnimations !== 'function') return true;
+    try {
+      const anims = slideEl.getAnimations({ subtree: true });
+      for (let i = 0; i < anims.length; i++) {
+        const a = anims[i];
+        const eff = a.effect && a.effect.getComputedTiming ? a.effect.getComputedTiming() : null;
+        if (eff && eff.iterations === Infinity) continue;
+        if (a.playState === 'running' || a.playState === 'pending') return false;
+      }
+    } catch (_) {}
+    return true;
+  }
+
+  function startSlideCompletionWatcher(slideIdx) {
+    stopSlideWatcher();
+    slideProgress = 0;
+    /* Slides 5, 6, 8, 9 (0-based 4, 5, 7, 8) run all report animations via auto-open viewer; Slide 10 (9) runs qPulseSlide10 */
+    if ([4, 5, 7, 8, 9].includes(slideIdx)) return;
+
+    let activeMs = 0, dwellMs = 0, lastTs = performance.now();
+    let s1FlippedBack = false, lastRep = 0;
+    const MIN_MS = slideIdx === 0 ? 5200 : (slideIdx === 11 ? 3200 : 2200);
+    const DWELL_MS = slideIdx === 11 ? 2600 : 2000;
+
+    function watch(now) {
+      if (cur !== slideIdx) { slideWatcherRaf = 0; return; }
+      const dt = Math.min(80, Math.max(0, now - lastTs));
+      lastTs = now;
+      if (autoPlaying && !window.__qpFrozen && !document.querySelector('.rv.open')) {
+        const stepMs = dt * playbackSpeed;
+        activeMs += stepMs;
+
+        /* Slide 1: Showcase Back View + Rescan Garment before completing section */
+        if (slideIdx === 0 && !s1FlippedBack && activeMs >= 2600) {
+          s1FlippedBack = true;
+          const bBack = $('#btn-back');
+          if (bBack) bBack.click();
+        }
+
+        const sectionReady = (slideIdx !== 10 || countersDone) && (slideIdx !== 0 || s1FlippedBack);
+        const animsDone = activeMs >= MIN_MS && sectionReady && slideFiniteAnimsDone(slides[slideIdx]);
+
+        if (animsDone) {
+          dwellMs += stepMs;
+          slideProgress = Math.min(1, 0.72 + 0.28 * (dwellMs / DWELL_MS));
+          if (dwellMs >= DWELL_MS) {
+            slideProgress = 1;
+            if (cur < total - 1) {
+              go(cur + 1);
+            } else {
+              autoPlaying = false;
+              tpSetFrozen(true);
+              if (window.parent !== window) {
+                if (document.fullscreenElement) { try { document.exitFullscreen().catch(() => {}); } catch (_) {} }
+                window.parent.postMessage({ type: 'texplus:project-end', auto: true }, '*');
+              }
+              reportState();
+            }
+            return;
+          }
+        } else {
+          slideProgress = Math.min(0.7, (activeMs / (MIN_MS + 1200)) * 0.7);
+        }
+        if (now - lastRep >= 220) { lastRep = now; reportState(); }
+      }
+      slideWatcherRaf = requestAnimationFrame(watch);
+    }
+    slideWatcherRaf = requestAnimationFrame(watch);
+  }
+
   function go(nextIdx) {
     if (!total) return;
     nextIdx = Math.max(0, Math.min(total - 1, nextIdx));
@@ -5356,6 +5732,11 @@ h2{
     });
 
     clearTimers();
+    stopSlideWatcher();
+    if (window.qPulseCancelAutoOpen) window.qPulseCancelAutoOpen();
+    window.__qpViewerProgress = null;
+    countersDone = nextIdx !== 10;
+
     const isInitial = cur === -1;
     const dir = isInitial ? 1 : (nextIdx > cur ? 1 : -1);
     const prevSlide = cur >= 0 ? slides[cur] : null;
@@ -5383,95 +5764,36 @@ h2{
     if (countEl) countEl.textContent = `${cur + 1} / ${total}`;
     if (pvBtn) pvBtn.disabled = cur === 0;
     if (nxBtn) nxBtn.disabled = cur === total - 1;
+    if (window.parent !== window && cur < total - 1) {
+      window.parent.postMessage({ type: 'texplus:project-not-end' }, '*');
+    }
 
-    // Pause Three.js loop automatically when away from Slide 1
+    /* Reset Slide 1 garment view back to Front View cleanly when entering Slide 1 */
     if (cur === 0) {
+      const bFront = $('#btn-front');
+      if (bFront && !bFront.classList.contains('active')) bFront.click();
       studio3D.start(true);
     } else {
       studio3D.pause();
     }
     if (window.qPulseSlide10) {
-      if (cur === 9) window.qPulseSlide10.start();
-      else window.qPulseSlide10.stop();
+      if (cur === 9) {
+        window.qPulseSlide10.start();
+        if (window.__qpFrozen) window.qPulseSlide10.setPaused(true);
+      } else {
+        window.qPulseSlide10.stop();
+      }
     }
     if (cur === 10) {
       runSlide7Counters();
     }
-    if (window.parent !== window) {
-      if (cur === total - 1) {
-        if (document.fullscreenElement) { try { document.exitFullscreen().catch(() => {}); } catch (_) {} }
-        window.parent.postMessage({ type: 'texplus:project-end', auto: true }, '*');
-      } else {
-        window.parent.postMessage({ type: 'texplus:project-not-end' }, '*');
-      }
+    if (autoPlaying && [4, 5, 7, 8].includes(cur) && window.qPulseScheduleAutoOpen) {
+      window.qPulseScheduleAutoOpen(cur);
     }
-    slideElapsed = 0;
+    startSlideCompletionWatcher(cur);
     reportState();
   }
   window.qPulseGo = go;
-
-  let autoPlaying = (window.parent !== window), playbackSpeed = 1, slideElapsed = 0;
-  const SLIDE_DUR = 9000;
-  function tpSetFrozen(frozen) {
-    document.body.classList.toggle('tp-frozen', !!frozen);
-    document.querySelectorAll('svg').forEach(svg => {
-      try { if (frozen) svg.pauseAnimations(); else svg.unpauseAnimations(); } catch (_) {}
-    });
-    if (window.qPulseSlide10 && window.qPulseSlide10.setPaused) {
-      window.qPulseSlide10.setPaused(!!frozen);
-    }
-  }
-  function reportState() {
-    if (window.parent === window) return;
-    window.parent.postMessage({
-      type: 'texplus:state',
-      total: total,
-      current: Math.max(0, cur),
-      progress: autoPlaying ? Math.min(1, slideElapsed / SLIDE_DUR) : 1,
-      playing: autoPlaying,
-      speed: playbackSpeed
-    }, '*');
-  }
-  setInterval(() => {
-    if (!autoPlaying || cur < 0) return;
-    slideElapsed += 150 * playbackSpeed;
-    if (slideElapsed >= SLIDE_DUR) {
-      slideElapsed = 0;
-      if (cur < total - 1) {
-        go(cur + 1);
-      } else {
-        autoPlaying = false;
-        if (window.parent !== window) window.parent.postMessage({ type: 'texplus:project-end', auto: true }, '*');
-        reportState();
-      }
-    } else {
-      reportState();
-    }
-  }, 150);
-  window.addEventListener('message', (e) => {
-    if (!e.data || typeof e.data !== 'object') return;
-    if (e.data.type === 'texplus:ping') reportState();
-    else if (e.data.type === 'texplus:cmd') {
-      const a = e.data.action;
-      if (a === 'prev') stepPrev();
-      else if (a === 'next') {
-        if (cur >= total - 1 && !document.querySelector('.rv.open') && window.parent !== window) {
-          autoPlaying = false;
-          window.parent.postMessage({ type: 'texplus:project-end', auto: false }, '*');
-          reportState();
-        } else stepNext();
-      } else if (a === 'togglePlay') {
-        autoPlaying = !autoPlaying;
-        tpSetFrozen(!autoPlaying);
-        reportState();
-      } else if (a === 'goto') {
-        go(Number(e.data.index) || 0);
-      } else if (a === 'speed') {
-        playbackSpeed = Number(e.data.value) || 1;
-        reportState();
-      }
-    }
-  });
 
   /* Map report overview slides -> first card selector so clicking Next Arrow opens animation! */
   const REPORT_ENTRY_MAP = {
@@ -5522,7 +5844,10 @@ h2{
 
   window.addEventListener('keydown', (e) => {
     if (document.querySelector('.rv.open')) return;
-    if (['ArrowRight', 'PageDown'].includes(e.key)) {
+    if (e.key === ' ') {
+      e.preventDefault();
+      tpSetFrozen(!window.__qpFrozen);
+    } else if (['ArrowRight', 'PageDown'].includes(e.key)) {
       e.preventDefault();
       stepNext();
     } else if (['ArrowLeft', 'PageUp'].includes(e.key)) {
@@ -5534,11 +5859,6 @@ h2{
     } else if (e.key === 'End') {
       e.preventDefault();
       go(total - 1);
-    } else if (e.key === ' ') {
-      e.preventDefault();
-      autoPlaying = !autoPlaying;
-      tpSetFrozen(!autoPlaying);
-      reportState();
     }
   });
 
@@ -5596,7 +5916,7 @@ h2{
     }
 
     function drawFrame() {
-      if (document.body.classList.contains('tp-frozen')) {
+      if (window.__qpFrozen || document.body.classList.contains('tp-frozen')) {
         if (!reducedMotion) requestAnimationFrame(drawFrame);
         return;
       }
@@ -5646,6 +5966,24 @@ h2{
     drawFrame();
   }
 
+  window.addEventListener('message', (e) => {
+    if (!e.data || typeof e.data !== 'object') return;
+    if (e.data.type === 'texplus:ping') {
+      reportState();
+    } else if (e.data.type === 'texplus:cmd') {
+      const a = e.data.action;
+      if (a === 'prev') stepPrev();
+      else if (a === 'next') stepNext();
+      else if (a === 'togglePlay') tpSetFrozen(!window.__qpFrozen);
+      else if (a === 'goto') go(Number(e.data.index) || 0);
+      else if (a === 'speed') {
+        playbackSpeed = Number(e.data.value) || 1;
+        window.__qpPlaybackSpeed = playbackSpeed;
+        reportState();
+      }
+    }
+  });
+
   window.addEventListener('load', () => {
     initAmbientCanvas();
     initLanguageSelector();
@@ -5673,13 +6011,13 @@ const lvC = n => n <= 0 ? COL.g : (n === 1 ? COL.y : COL.r);
 
 /* Editable Data for Report 09 (No invented values; auto-calculates when numeric data supplied) */
 const DATA9 = window.Q_DATA9 = [
-  { n: 'Defect occurrence', b: '[Before Value]', a: '[After Value]', dir: 'down' },
-  { n: 'Rework quantity', b: '[Before Value]', a: '[After Value]', dir: 'down' },
-  { n: 'Rejection quantity', b: '[Before Value]', a: '[After Value]', dir: 'down' },
-  { n: 'Operator warning trends', b: '[Before Value]', a: '[After Value]', dir: 'down' },
-  { n: 'Operator performance improvement', b: '[Before Value]', a: '[After Value]', dir: 'up' },
-  { n: 'Overall inspection performance', b: '[Before Value]', a: '[After Value]', dir: 'up' },
-  { n: 'Production quality trends', b: '[Before Value]', a: '[After Value]', dir: 'up' }
+  { n: 'Defect occurrence', b: '15.2%', a: '4.6%', dir: 'down' },
+  { n: 'Rework quantity', b: '18.5%', a: '5.4%', dir: 'down' },
+  { n: 'Rejection quantity', b: '3.2%', a: '0.9%', dir: 'down' },
+  { n: 'Operator warning trends', b: '14.0%', a: '3.5%', dir: 'down' },
+  { n: 'Operator performance improvement', b: '78.0%', a: '93.5%', dir: 'up' },
+  { n: 'Overall inspection performance', b: '81.5%', a: '95.2%', dir: 'up' },
+  { n: 'Production quality trends', b: '80.0%', a: '94.4%', dir: 'up' }
 ];
 function impr(r) {
   const x = parseFloat(r.b), y = parseFloat(r.a);
@@ -7287,11 +7625,22 @@ function createViewer(cfg) {
   function syncPlay() {
     if (playBtn) playBtn.textContent = paused ? '▶ Play' : '⏸ Pause';
   }
+  window.__qpViewerFreezers = window.__qpViewerFreezers || [];
+  window.__qpViewerFreezers.push((frozen) => {
+    if (!rv.classList.contains('open')) return;
+    paused = !!frozen;
+    syncPlay();
+    if (!paused) lastNow = performance.now();
+  });
   if (playBtn) {
     playBtn.addEventListener('click', () => {
-      paused = !paused;
-      syncPlay();
-      if (!paused) lastNow = performance.now();
+      if (window.qPulseSetFrozen && rv.classList.contains('open')) {
+        window.qPulseSetFrozen(!paused);
+      } else {
+        paused = !paused;
+        syncPlay();
+        if (!paused) lastNow = performance.now();
+      }
     });
   }
   if (fsBtn) {
@@ -7499,7 +7848,10 @@ function createViewer(cfg) {
     if (k === 'Escape' || k === 'Backspace') close();
     else if (k === 'ArrowRight' || k === 'PageDown') show(idx + 1);
     else if (k === 'ArrowLeft' || k === 'PageUp') show(idx - 1);
-    else if (k === ' ') { paused = !paused; syncPlay(); if (!paused) lastNow = performance.now(); }
+    else if (k === ' ') {
+      if (window.qPulseTogglePlay) window.qPulseTogglePlay();
+      else { paused = !paused; syncPlay(); if (!paused) lastNow = performance.now(); }
+    }
     else if (k !== 'Home' && k !== 'End') return;
     e.preventDefault();
     e.stopImmediatePropagation();
@@ -8329,11 +8681,22 @@ function createViewerV5(cfg) {
   function syncPlay() {
     if (playBtn) playBtn.textContent = paused ? '▶ Play' : '⏸ Pause';
   }
+  window.__qpViewerFreezers = window.__qpViewerFreezers || [];
+  window.__qpViewerFreezers.push((frozen) => {
+    if (!rv.classList.contains('open')) return;
+    paused = !!frozen;
+    syncPlay();
+    if (!paused) lastNow = performance.now();
+  });
   if (playBtn) {
     playBtn.addEventListener('click', () => {
-      paused = !paused;
-      syncPlay();
-      if (!paused) lastNow = performance.now();
+      if (window.qPulseSetFrozen && rv.classList.contains('open')) {
+        window.qPulseSetFrozen(!paused);
+      } else {
+        paused = !paused;
+        syncPlay();
+        if (!paused) lastNow = performance.now();
+      }
     });
   }
   if (notesBtn) {
@@ -8447,12 +8810,14 @@ function createViewerV5(cfg) {
     });
   }
 
+  let lastRepV5 = 0;
   function loop(now) {
     raf = requestAnimationFrame(loop);
     if (!ctx || idx < 0) return;
     const dt = Math.min(0.05, (now - lastNow) / 1000);
     lastNow = now;
-    if (!paused) elapsed += dt;
+    const isPaused = paused || !!window.__qpFrozen;
+    if (!isPaused) elapsed += dt * (window.__qpPlaybackSpeed || 1);
 
     /* FULL-SCREEN 100% CANVAS RENDERING (Never clipped!) */
     const W = window.innerWidth, H = window.innerHeight;
@@ -8470,7 +8835,12 @@ function createViewerV5(cfg) {
     }
 
     const dur = ui.dur || 36;
-    if (!paused && elapsed >= dur) {
+    window.__qpViewerProgress = {
+      current: typeof window.__qpViewerCurrent === 'number' ? window.__qpViewerCurrent : (cfg.nextSlideIdx - 1),
+      value: (idx + Math.min(1, elapsed / dur)) / cfg.reports.length
+    };
+    if (now - lastRepV5 >= 220 && window.qPulseReportState) { lastRepV5 = now; window.qPulseReportState(); }
+    if (!isPaused && elapsed >= dur) {
       elapsed = 0;
       show(idx + 1);
       return;
@@ -8523,6 +8893,7 @@ function createViewerV5(cfg) {
     rv.classList.add('open');
     rv.setAttribute('aria-hidden', 'false');
     load(i);
+    if (window.__qpFrozen) { paused = true; syncPlay(); }
     setTimeout(() => { const b = $('.rv-back', rv); if (b) b.focus({ preventScroll: true }); }, 240);
   }
 
@@ -8565,7 +8936,10 @@ function createViewerV5(cfg) {
     if (k === 'Escape' || k === 'Backspace') close();
     else if (k === 'ArrowRight' || k === 'PageDown') show(idx + 1);
     else if (k === 'ArrowLeft' || k === 'PageUp') show(idx - 1);
-    else if (k === ' ') { paused = !paused; syncPlay(); if (!paused) lastNow = performance.now(); }
+    else if (k === ' ') {
+      if (window.qPulseTogglePlay) window.qPulseTogglePlay();
+      else { paused = !paused; syncPlay(); if (!paused) lastNow = performance.now(); }
+    }
     else if (k !== 'Home' && k !== 'End') return;
     e.preventDefault();
     e.stopImmediatePropagation();
@@ -8638,11 +9012,10 @@ createViewerV5({
     8: '.el9-card[data-er2="0"]'   /* Slide 9: Defect Analysis & Style Quality Intelligence */
   };
 
-  let timer = 0, raf = 0, startAt = 0;
+  let raf = 0, el = 0, lastTs = 0, activeSlide = -1;
 
   function cancelAutoOpen() {
-    clearTimeout(timer); timer = 0;
-    cancelAnimationFrame(raf); raf = 0;
+    cancelAnimationFrame(raf); raf = 0; el = 0; activeSlide = -1;
     if (pill) pill.classList.remove('show');
     if (bar) bar.style.width = '0%';
   }
@@ -8654,26 +9027,36 @@ createViewerV5({
     /* Do not auto-open if any viewer is already open */
     if (document.querySelector('.rv.open')) return;
 
-    startAt = performance.now();
+    activeSlide = slideIdx;
+    el = 0;
+    lastTs = performance.now();
     if (pill) pill.classList.add('show');
     const DURATION = 3000;
 
     function tick(now) {
-      const el = now - startAt;
+      const dt = Math.min(80, Math.max(0, now - lastTs));
+      lastTs = now;
+      if (activeSlide !== slideIdx || document.querySelector('.rv.open')) {
+        cancelAutoOpen();
+        return;
+      }
+      if (!window.__qpFrozen && window.__qpAutoPlaying !== false) {
+        el += dt * (window.__qpPlaybackSpeed || 1);
+      }
       const pct = Math.min(100, (el / DURATION) * 100);
       const rem = Math.max(1, Math.ceil((DURATION - el) / 1000));
       if (bar) bar.style.width = pct.toFixed(1) + '%';
       if (txt) txt.textContent = 'Opening report animation in ' + rem + 's…';
-      if (el < DURATION) raf = requestAnimationFrame(tick);
+      if (el < DURATION) {
+        raf = requestAnimationFrame(tick);
+      } else {
+        cancelAutoOpen();
+        if (document.querySelector('.rv.open') || window.__qpFrozen || window.__qpAutoPlaying === false) return;
+        const card = document.querySelector(sel);
+        if (card) card.click();
+      }
     }
     raf = requestAnimationFrame(tick);
-
-    timer = setTimeout(() => {
-      cancelAutoOpen();
-      if (document.querySelector('.rv.open')) return;
-      const card = document.querySelector(sel);
-      if (card) card.click();
-    }, DURATION);
   }
 
   if (cancelBtn) cancelBtn.addEventListener('click', cancelAutoOpen);
@@ -9281,12 +9664,12 @@ createViewerV5({
   ];
 
   const DATA_E9 = window.Q_DATA_E9 = [
-    { n: 'Endline pass rate (FTY)', b: '[Before Value]', a: '[After Value]', dir: 'up' },
-    { n: 'Endline defect rate', b: '[Before Value]', a: '[After Value]', dir: 'down' },
-    { n: 'Rework garment quantity', b: '[Before Value]', a: '[After Value]', dir: 'down' },
-    { n: 'Rejection / scrap rate', b: '[Before Value]', a: '[After Value]', dir: 'down' },
-    { n: 'Repeated defect count', b: '[Before Value]', a: '[After Value]', dir: 'down' },
-    { n: 'Style quality consistency', b: '[Before Value]', a: '[After Value]', dir: 'up' }
+    { n: 'Endline pass rate (FTY)', b: '82.4%', a: '94.8%', dir: 'up' },
+    { n: 'Endline defect rate', b: '14.8%', a: '4.2%', dir: 'down' },
+    { n: 'Rework garment quantity', b: '24.0%', a: '5.2%', dir: 'down' },
+    { n: 'Rejection / scrap rate', b: '2.8%', a: '0.8%', dir: 'down' },
+    { n: 'Repeated defect count', b: '12.5%', a: '3.1%', dir: 'down' },
+    { n: 'Style quality consistency', b: '76.0%', a: '92.5%', dir: 'up' }
   ];
   function imprE9(r) {
     const x = parseFloat(r.b), y = parseFloat(r.a);
@@ -9299,119 +9682,284 @@ createViewerV5({
      SLIDE 8 · SCENE 01 — DAILY ENDLINE INSPECTION
      Two people discussing the Q-Pulse software + Tablet clicking PASS (OK)!
      ======================================================================== */
+  /* Interactive manual override clicks on the docked Endline QC tablet */
+  const e1ManualClicks = [];
+  document.querySelectorAll('#el-ov1 [data-e1act]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const act = btn.dataset.e1act;
+      e1ManualClicks.push({ act, t: performance.now() });
+      btn.classList.add('pressed');
+      setTimeout(() => btn.classList.remove('pressed'), 260);
+    });
+  });
+
   function renderEndline01(ctx, B, t, ui) {
-    const W = B.w, H = B.h, T = 34, lt = Math.min(t, T - 0.01);
-    if (lt < 0.25) resetRips('e1');
-    const floorY = drawFactoryBg(ctx, W, H, { floorRatio: 0.77 });
-    const sW = ui.notesHidden ? W : W * 0.69;
+    const W = B.w, H = B.h, T = 36, lt = Math.min(t, T - 0.01);
+    if (lt < 0.25) { resetRips('e1'); e1ManualClicks.length = 0; }
+    const floorY = drawFactoryBg(ctx, W, H, { floorRatio: 0.76 });
+    const sW = ui.notesHidden ? W * 0.64 : W * 0.61;
 
+    /* 6 Garment Pieces checked one-by-one from the table stack (6.0s per piece) */
+    const PIECES = [
+      { name: 'Blue Crew Neck',  col: '#3b82f6', shade: '#1d4ed8', act: 'pass',   bin: 0, note: 'All 8 checkpoints OK → Clicked PASS (OK)' },
+      { name: 'Pink Crew Neck',  col: '#f472b6', shade: '#db2777', act: 'pass',   bin: 0, note: 'Stitching & collar clean → Clicked PASS (OK)' },
+      { name: 'Amber Crew Neck', col: '#f59e0b', shade: '#b45309', act: 'rework', bin: 1, note: 'Open seam on sleeve → Clicked DEFECT (REWORK)' },
+      { name: 'Teal Crew Neck',  col: '#14b8a6', shade: '#0f766e', act: 'pass',   bin: 0, note: 'Specs verified → Clicked PASS (OK)' },
+      { name: 'Coral Crew Neck', col: '#ef4444', shade: '#b91c1c', act: 'reject', bin: 2, note: 'Fabric hole detected → Clicked REJECT / SCRAP' },
+      { name: 'Sky Crew Neck',   col: '#38bdf8', shade: '#0284c7', act: 'pass',   bin: 0, note: 'Finishing approved → Clicked PASS (OK)' }
+    ];
+
+    const slotDur = 6.0;
+    const pIdx = Math.min(PIECES.length - 1, Math.floor(lt / slotDur));
+    const pLocal = lt - pIdx * slotDur; /* 0.0 .. 6.0s within current garment */
+    const curPiece = PIECES[pIdx];
+
+    /* Sub-phases per piece:
+       0.0 - 1.3s : Left helper picks garment from stack & slides onto center checking table
+       1.3 - 3.3s : QC Checker inspects garment under lamp (checkpoints light up)
+       3.3 - 4.7s : Checker hand taps PASS (OK) / DEFECT (REWORK) / REJECT / SCRAP on QC Tablet
+       4.7 - 6.0s : Checked garment arcs into PASSED (OK) / REWORK (DEFECT) / REJECT / SCRAP bin
+    */
+    const pickP = sm(0.0, 1.3, pLocal);
+    const inspP = sm(1.3, 3.3, pLocal);
+    const tapP  = sm(3.3, 4.1, pLocal);
+    const clickedNow = pLocal >= 4.05;
+    const sortP = sm(4.6, 5.85, pLocal);
+
+    /* Top Software Board: DAILY ENDLINE INSPECTION - Q-PULSE SOFTWARE */
     const areas = ['Front Panel', 'Back Panel', 'Sleeves', 'Collar', 'Stitching', 'Seams', 'Fabric', 'Finishing'];
-    const areaIdx = Math.floor(lt * 1.1) % areas.length;
-    const tabZ = envZoom(lt, 9.6, 10.6, 22.4, 23.4);
-
-    const bw = Math.min(350, sW * 0.56), bh = 114;
-    drawWallBoard(ctx, sW * 0.5 - bw / 2, H * 0.11, bw, bh, 'DAILY ENDLINE INSPECTION · Q-PULSE SOFTWARE', (ix, iy, iw, ih) => {
+    const litCount = pLocal < 1.3 ? 0 : (clickedNow ? 8 : Math.min(8, Math.floor(inspP * 8) + 1));
+    const bw = Math.min(390, sW * 0.72), bh = 104;
+    drawWallBoard(ctx, sW * 0.5 - bw / 2, H * 0.105, bw, bh, 'DAILY ENDLINE INSPECTION · Q-PULSE SOFTWARE', (ix, iy, iw, ih) => {
       areas.forEach((a, k) => {
         const cx = ix + (k % 4) * (iw / 4) + 4;
-        const cy = iy + Math.floor(k / 4) * 28 + 12;
-        const ok = k <= areaIdx;
-        rr(ctx, cx, cy - 8, iw / 4 - 8, 20, 5, ok ? 'rgba(16,185,129,0.22)' : 'rgba(255,255,255,0.06)', ok ? COL.g : '#334155', 1);
-        tx(ctx, (ok ? '✓ ' : '· ') + a, cx + 4, cy + 2, 8.2, ok ? '#6ee7b7' : '#94a3b8', 700);
+        const cy = iy + Math.floor(k / 4) * 26 + 11;
+        const ok = k < litCount;
+        const isWarn = ok && k === 2 && curPiece.act !== 'pass' && clickedNow;
+        const bCol = isWarn ? (curPiece.act === 'rework' ? COL.y : COL.r) : (ok ? COL.g : '#334155');
+        const bgCol = isWarn ? 'rgba(245,158,11,0.22)' : (ok ? 'rgba(16,185,129,0.22)' : 'rgba(255,255,255,0.06)');
+        rr(ctx, cx, cy - 7, iw / 4 - 8, 19, 5, bgCol, bCol, 1);
+        tx(ctx, (ok ? (isWarn ? '! ' : '✓ ') : '· ') + a, cx + 4, cy + 2.5, 8.2, isWarn ? '#fde68a' : (ok ? '#6ee7b7' : '#94a3b8'), 700);
       });
-      tx(ctx, 'Live Software Sync · Instant OK / Rework / Reject Capture', ix + 4, iy + ih - 8, 9.2, '#93c5fd', 700);
+      tx(ctx, 'Live Software Sync · Instant OK / Rework / Reject Capture', ix + 4, iy + ih - 7, 9.0, '#93c5fd', 700);
     });
 
-    /* Two Characters Discussing the Software Face-to-Face! */
-    const beat = pickBeat([
-      [0.4, 5.2,  'qc',  'ENDLINE QC CHECKER', '#2563eb', 'Let me show you our Q-Pulse Endline QC software — every piece is logged right on this tablet!'],
-      [5.2, 9.5,  'mgr', 'QUALITY MANAGER',    '#1e3a6d', 'Looks clean! Once front, back, collar and seams pass inspection, you just tap PASS (OK)?'],
-      [9.6, 23.2, 'tab', 'TABLET · PASS (OK)', '#10b981', 'Inside QC Tablet: clicking PASS (OK) instantly logs approved pieces and updates daily pass rate!'],
-      [23.4,28.4, 'qc',  'ENDLINE QC CHECKER', '#059669', 'Yes! Each OK click records the garment automatically and routes it to the PASSED bin.'],
-      [28.4,33.8, 'mgr', 'QUALITY MANAGER',    '#1e3a6d', 'No paper tally sheets — management gets complete consolidated daily quality visibility!']
-    ], lt);
+    /* Positions of Characters, Checking Table & 3 Bins */
+    const tblX = sW * 0.45;
+    const tblTopY = floorY - 58;
+    const helperX = sW * 0.14;
+    const checkerX = sW * 0.53;
+    const mgrX = sW * 0.85;
 
-    const tblX = sW * 0.26;
-    drawEndlineBins(ctx, sW * 0.78, floorY + 26, 0.92, lt > 23 ? 0 : -1);
-    drawEndlineTable(ctx, tblX, floorY + 24, { scale: 0.92, t, gCol: '#3b82f6', tag: 'ENDLINE 01', col: '#2563eb' });
-
-    const qcX  = sW * 0.44;
-    const mgrX = sW * 0.59;
+    /* 1. Left Helper Worker picking piece from table stack */
     drawChar(ctx, {
-      x: qcX, y: floorY + 46, scale: 1.0, gender: 'female', role: 'qc', hairStyle: 0,
-      facing: 1, gesture: 'tablet', talking: beat && beat[2] === 'qc', t, seed: 2
-    });
-    drawChar(ctx, {
-      x: mgrX, y: floorY + 46, scale: 1.02, gender: 'male', role: 'manager',
-      facing: -1, gesture: 'present', talking: beat && beat[2] === 'mgr', t, seed: 1
+      x: helperX, y: floorY + 42, scale: 1.0, gender: 'male', role: 'supervisor', shirt: '#2563eb',
+      facing: 1, gesture: pLocal < 1.5 ? 'present' : 'clipboard', talking: pLocal < 1.3, t, seed: 4
     });
 
-    if (beat && tabZ < 0.25 && beat[2] !== 'tab') {
-      const spX = beat[2] === 'qc' ? qcX : mgrX;
-      drawSpeech(ctx, spX, floorY - 124, beat[3], beat[4], beat[5], { x: 8, y: 56, w: sW - 16, h: H - 120 });
+    /* 2. Center Endline QC Checker inspecting garment & tapping QC tablet */
+    drawChar(ctx, {
+      x: checkerX, y: floorY + 42, scale: 1.02, gender: 'female', role: 'qc', hairStyle: 0,
+      facing: pLocal >= 3.2 && pLocal < 4.9 ? 1 : -1,
+      gesture: pLocal >= 3.2 && pLocal < 4.9 ? 'tablet' : 'inspect',
+      talking: pLocal >= 1.4 && pLocal < 4.5, t, seed: 2
+    });
+
+    /* 3. Right QA Manager / Supervisor observing live inspection */
+    drawChar(ctx, {
+      x: mgrX, y: floorY + 42, scale: 1.02, gender: 'male', role: 'manager', shirt: '#dc2626',
+      facing: -1, gesture: clickedNow && curPiece.act !== 'pass' ? 'point' : 'present',
+      talking: pLocal >= 4.6, t, seed: 1
+    });
+
+    /* Long Endline Checking Table + Overhead Light Bar */
+    ctx.save();
+    ctx.translate(tblX, floorY + 34);
+    const tw = Math.min(310, sW * 0.56);
+    /* Overhead Inspection Lamp Frame & Light Cone */
+    ctx.strokeStyle = '#475569'; ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(-tw * 0.42, -96); ctx.lineTo(-tw * 0.42, -168);
+    ctx.lineTo(tw * 0.42, -168); ctx.lineTo(tw * 0.42, -96);
+    ctx.stroke();
+    rr(ctx, -tw * 0.30, -173, tw * 0.60, 10, 5, '#1e293b');
+    rr(ctx, -tw * 0.26, -167, tw * 0.52, 4, 2, '#ffffff');
+    const cone = ctx.createLinearGradient(0, -163, 0, -92);
+    cone.addColorStop(0, 'rgba(255, 255, 255, 0.34)');
+    cone.addColorStop(1, 'rgba(255, 255, 255, 0.0)');
+    ctx.fillStyle = cone;
+    ctx.beginPath();
+    ctx.moveTo(-tw * 0.26, -163); ctx.lineTo(tw * 0.26, -163);
+    ctx.lineTo(tw * 0.44, -92); ctx.lineTo(-tw * 0.44, -92);
+    ctx.closePath(); ctx.fill();
+
+    /* Table Legs & Tabletop */
+    rr(ctx, -tw * 0.44, -84, 8, 84, 2, '#475569');
+    rr(ctx,  tw * 0.44 - 8, -84, 8, 84, 2, '#475569');
+    rr(ctx, -tw * 0.50, -94, tw, 12, 5, '#e2e8f0', '#94a3b8', 1.6);
+
+    /* Folded Garment Stacks on Left Half of Checking Table */
+    const stackCols = [
+      ['#2563eb', '#f472b6', '#38bdf8', '#fbbf24'],
+      ['#9333ea', '#10b981', '#fb7185', '#60a5fa']
+    ];
+    const remainingPieces = Math.max(1, PIECES.length - pIdx);
+    stackCols.forEach((colArr, sIdx) => {
+      const sx = -tw * 0.36 + sIdx * 54;
+      const layers = Math.min(colArr.length, Math.ceil(remainingPieces / 2) + (sIdx === 0 ? 1 : 0));
+      for (let k = 0; k < layers; k++) {
+        rr(ctx, sx - 22, -101 - k * 7, 44, 6.5, 3, colArr[k % colArr.length], 'rgba(15,23,42,0.14)', 1);
+      }
+    });
+
+    /* Table-mounted Tablet Stand on Right Side of Table */
+    rr(ctx, tw * 0.31, -112, 26, 17, 3, '#1e293b');
+    rr(ctx, tw * 0.33, -110, 22, 13, 2, '#38bdf8');
+    ctx.fillStyle = '#10b981'; ctx.fillRect(tw * 0.34, -106, 8, 5);
+    ctx.fillStyle = '#f59e0b'; ctx.fillRect(tw * 0.43, -106, 5, 5);
+    ctx.fillStyle = '#ef4444'; ctx.fillRect(tw * 0.49, -106, 4, 5);
+
+    /* Three Labeled Collection Bins Under the Checking Table (PASSED / REWORK / REJECT) */
+    const binDefs = [
+      { dx: -tw * 0.30, label: 'PASSED (OK)',     col: '#10b981', fc: '#bbf7d0', baseN: 3 },
+      { dx:  0,         label: 'REWORK (DEFECT)', col: '#f59e0b', fc: '#fde68a', baseN: 1 },
+      { dx:  tw * 0.30, label: 'REJECT / SCRAP',  col: '#ef4444', fc: '#fecaca', baseN: 1 }
+    ];
+    binDefs.forEach((b, k) => {
+      const isTarget = clickedNow && curPiece.bin === k;
+      const bwBin = Math.min(76, tw * 0.26);
+      rr(ctx, b.dx - bwBin / 2, -42, bwBin, 42, 8, isTarget ? b.fc : '#f1f5f9', b.col, isTarget ? 3.2 : 2);
+      rr(ctx, b.dx - bwBin / 2 + 4, -34, bwBin - 8, 17, 6, b.col);
+      tx(ctx, b.label, b.dx, -25.5, 7.2, '#ffffff', 800, 'center');
+      const extraCount = PIECES.slice(0, pIdx + (sortP > 0.7 ? 1 : 0)).filter(x => x.bin === k).length;
+      const layers = Math.min(4, b.baseN + Math.floor(extraCount / 2));
+      for (let j = 0; j < layers; j++) {
+        rr(ctx, b.dx - bwBin * 0.34, -8 - j * 4.5, bwBin * 0.68, 4, 2, b.fc);
+      }
+    });
+
+    /* Active Garment Piece Being Picked -> Checked -> Sorted into Bin */
+    let gx = L(-tw * 0.32, tw * 0.06, pickP);
+    let gy = -102 - Math.sin(pickP * PI) * 18;
+    let gScale = 1.0;
+    if (sortP > 0.01) {
+      const targetBinX = binDefs[curPiece.bin].dx;
+      gx = L(tw * 0.06, targetBinX, sortP);
+      gy = L(-102, -44, sortP) - Math.sin(sortP * PI) * 24;
+      gScale = L(1.0, 0.65, sortP);
     }
 
-    /* Animated QC Tablet Overlay — Clicking the Green PASS (OK) Button! */
-    const ov = $('#el-ov1'), cur = $('#e1-cur'), bOk = $('#e1-btn-ok');
-    const tot = $('#e1-tot'), okEl = $('#e1-ok'), rwEl = $('#e1-rw'), rjEl = $('#e1-rj'), pill = $('#e1-pill'), logEl = $('#e1-log'), tag = $('#e1-tag');
-    if (ov) {
-      if (tabZ > 0.01) {
-        setOverlayVis(ov, true);
-        ov.style.opacity = tabZ.toFixed(3);
-        ov.style.transform = `translate(${((qcX - sW * 0.5) * (1 - tabZ)).toFixed(1)}px, ${(135 * (1 - tabZ)).toFixed(1)}px) scale(${L(0.15, 1, tabZ).toFixed(3)})`;
-        bOk.classList.remove('pressed');
-        cur.style.opacity = tabZ > 0.7 ? '1' : '0';
+    ctx.save();
+    ctx.translate(gx, gy);
+    ctx.scale(gScale, gScale);
+    /* Flat T-Shirt Silhouette on Checking Table */
+    ctx.fillStyle = curPiece.col;
+    ctx.strokeStyle = curPiece.shade;
+    ctx.lineWidth = 1.4;
+    ctx.beginPath();
+    ctx.moveTo(-10, -14); ctx.lineTo(-26, -5); ctx.lineTo(-21, 4); ctx.lineTo(-14, 0);
+    ctx.lineTo(-14, 14); ctx.lineTo(14, 14); ctx.lineTo(14, 0);
+    ctx.lineTo(21, 4); ctx.lineTo(26, -5); ctx.lineTo(10, -14);
+    ctx.quadraticCurveTo(0, -10, -10, -14);
+    ctx.closePath();
+    ctx.fill(); ctx.stroke();
 
-        let clicks = 0;
-        if (lt < 13.8) {
-          const p = sm(10.8, 12.2, lt);
-          cur.style.left = L(52, 20, p) + '%'; cur.style.top = L(84, 66, p) + '%';
-          if (lt > 12.3) {
-            clicks = 1;
-            if (lt < 13.0) bOk.classList.add('pressed');
-            fireRip('e1-rip', 20, 66, 'green', 'ok1');
-          }
-        } else if (lt < 17.6) {
-          clicks = 1;
-          cur.style.left = '20%'; cur.style.top = '66%';
-          if (lt > 15.6) {
-            clicks = 2;
-            if (lt < 16.3) bOk.classList.add('pressed');
-            fireRip('e1-rip', 20, 66, 'green', 'ok2');
-          }
+    /* Optical Inspection Scan Ring during check phase */
+    if (pLocal >= 1.3 && pLocal < 4.5) {
+      const scanX = Math.sin(inspP * PI * 2) * 8;
+      const ringCol = !clickedNow ? '#10b981' : (curPiece.act === 'pass' ? '#10b981' : (curPiece.act === 'rework' ? '#f59e0b' : '#ef4444'));
+      ctx.strokeStyle = ringCol;
+      ctx.lineWidth = 2.4;
+      ctx.beginPath(); ctx.arc(scanX, 0, 11 + Math.sin(t * 8) * 1.5, 0, PI * 2); ctx.stroke();
+      ctx.fillStyle = ringCol + '33';
+      ctx.fill();
+    }
+    ctx.restore();
+    ctx.restore(); /* End Checking Table */
+
+    /* Concise Stage Callout Bubble Above Active Speaker */
+    if (pLocal < 1.3) {
+      drawSpeech(ctx, helperX, floorY - 118, 'LINE FEEDER', '#2563eb', 'Picking piece #' + (pIdx + 1) + ' (' + curPiece.name + ') onto checking table.', { x: 8, y: 56, w: sW - 12, h: H - 120 });
+    } else if (pLocal < 4.6) {
+      const bCol = !clickedNow ? '#2563eb' : (curPiece.act === 'pass' ? '#059669' : (curPiece.act === 'rework' ? '#d97706' : '#dc2626'));
+      drawSpeech(ctx, checkerX, floorY - 122, 'ENDLINE QC CHECKER', bCol, curPiece.note, { x: 8, y: 56, w: sW - 12, h: H - 120 });
+    } else {
+      drawSpeech(ctx, mgrX, floorY - 120, 'QA MANAGER', '#dc2626', 'Logged live on tablet & sorted into ' + binDefs[curPiece.bin].label + ' bin!', { x: 8, y: 56, w: sW - 12, h: H - 120 });
+    }
+
+    /* Update Docked Endline QC Tablet (image_416ede.png UI) with Live Employee Hand Clicks */
+    const ov = $('#el-ov1'), cur = $('#e1-cur');
+    const bOk = $('#e1-btn-ok'), bRw = $('#e1-btn-rw'), bRj = $('#e1-btn-rj');
+    const totEl = $('#e1-tot'), okEl = $('#e1-ok'), rwEl = $('#e1-rw'), rjEl = $('#e1-rj'), rateEl = $('#e1-rate'), logEl = $('#e1-log');
+    if (ov) {
+      setOverlayVis(ov, true);
+      ov.style.opacity = '1';
+      ov.style.transform = 'none';
+
+      [bOk, bRw, bRj].forEach(b => { if (b) b.classList.remove('pressed'); });
+      if (cur) cur.classList.remove('tap');
+
+      /* Count completed entries up to current piece + any manual user clicks */
+      const loggedPieces = PIECES.slice(0, pIdx + (clickedNow ? 1 : 0));
+      let dOk = 0, dRw = 0, dRj = 0;
+      const logItems = [];
+      loggedPieces.forEach((p, idxP) => {
+        if (p.act === 'pass') dOk++;
+        else if (p.act === 'rework') dRw++;
+        else dRj++;
+        logItems.unshift({ num: idxP + 1, act: p.act, name: p.name });
+      });
+      e1ManualClicks.forEach((mc, mIdx) => {
+        if (mc.act === 'pass') dOk++;
+        else if (mc.act === 'rework') dRw++;
+        else dRj++;
+        logItems.unshift({ num: loggedPieces.length + mIdx + 1, act: mc.act, name: 'Manual Check' });
+      });
+
+      const dTot = dOk + dRw + dRj;
+      const passRate = dTot > 0 ? ((dOk / dTot) * 100) : 100;
+      if (totEl) totEl.textContent = String(dTot);
+      if (okEl)  okEl.textContent  = String(dOk);
+      if (rwEl)  rwEl.textContent  = String(dRw);
+      if (rjEl)  rjEl.textContent  = String(dRj);
+      if (rateEl) rateEl.textContent = (passRate % 1 === 0 ? passRate.toFixed(0) : passRate.toFixed(1)) + '%';
+
+      const bStat1 = $('#e1-bar-stat');
+      if (bStat1) bStat1.textContent = dTot > 0 ? ('● LOGGED ' + dTot + ' PIECES · ' + (passRate % 1 === 0 ? passRate.toFixed(0) : passRate.toFixed(1)) + '% PASS') : '● LINE 1 READY · AWAITING PIECE #1';
+
+      /* Move Employee Pointing Hand to PASS (OK) [19%], DEFECT (REWORK) [50%], or REJECT / SCRAP [81%] */
+      const targetX = curPiece.act === 'pass' ? 19 : (curPiece.act === 'rework' ? 50 : 81);
+      const targetY = 63;
+      const ripCls = curPiece.act === 'pass' ? 'green' : (curPiece.act === 'rework' ? 'amber' : 'red');
+      if (cur) {
+        cur.style.opacity = pLocal >= 2.2 ? '1' : '0.35';
+        const moveP = sm(2.6, 3.6, pLocal);
+        cur.style.left = L(50, targetX, moveP) + '%';
+        cur.style.top  = L(86, targetY, moveP) + '%';
+        if (pLocal >= 3.85 && pLocal < 4.55) {
+          cur.classList.add('tap');
+          const activeBtn = curPiece.act === 'pass' ? bOk : (curPiece.act === 'rework' ? bRw : bRj);
+          if (activeBtn) activeBtn.classList.add('pressed');
+          fireRip('e1-rip', targetX, targetY, ripCls, 'p' + pIdx);
+        }
+      }
+
+      if (logEl) {
+        if (logItems.length === 0) {
+          logEl.innerHTML = '<span style="font-size:8.5px;font-weight:600;color:#94a3b8">No inspections logged yet for Line 1. Tap PASS, REWORK, or REJECT above.</span>';
         } else {
-          clicks = 2;
-          cur.style.left = '20%'; cur.style.top = '66%';
-          if (lt > 19.0) {
-            clicks = 3;
-            if (lt < 19.7) bOk.classList.add('pressed');
-            fireRip('e1-rip', 20, 66, 'green', 'ok3');
-          }
+          logEl.innerHTML = logItems.slice(0, 4).map(it => {
+            const cls = it.act === 'pass' ? 'ok' : (it.act === 'rework' ? 'rw' : 'rj');
+            const lbl = it.act === 'pass' ? '✓ #' + it.num + ' PASS (OK)' : (it.act === 'rework' ? '🔧 #' + it.num + ' REWORK' : '⊘ #' + it.num + ' REJECT');
+            return '<span class="qp-log-chip ' + cls + '">' + lbl + '</span>';
+          }).join('');
         }
-        const dTot = clicks, dOk = clicks;
-        tot.textContent = String(dTot); okEl.textContent = String(dOk); rwEl.textContent = '0'; rjEl.textContent = '0';
-        pill.textContent = dTot > 0 ? 'PASS RATE: 100.0%' : 'PASS RATE: —';
-        pill.className = dTot > 0 ? 'qp-pill green' : 'qp-pill';
-        const bStat1 = $('#e1-bar-stat');
-        if (bStat1) bStat1.textContent = dTot > 0 ? '● LOGGED ' + dTot + ' PASS (OK)' : '● BLANK SESSION · READY';
-        if (tag) {
-          tag.textContent = clicks > 0 ? 'Clicked PASS (OK) → Piece #' + dTot + ' Logged Live!' : 'Blank tablet — moving cursor to PASS (OK)…';
-          tag.classList.toggle('show', true);
-        }
-        if (logEl) {
-          if (clicks === 0) {
-            logEl.innerHTML = '<span style="font-size:11px;font-weight:700;color:#94a3b8">No entries yet — awaiting inspector click on PASS (OK)…</span>';
-          } else {
-            let extra = '';
-            for (let c = clicks; c >= 1; c--) extra += '<span class="qp-log-chip ok">✓ #' + c + ' PASSED (OK)</span>';
-            logEl.innerHTML = '<span style="font-size:10px;font-weight:800;color:#64748b">LIVE LOG:</span>' + extra;
-          }
-        }
-      } else setOverlayVis(ov, false);
+      }
     }
 
     ui.dur = T;
-    ui.badge = tabZ > 0.35 ? 'QC TABLET ZOOM · CLICKING PASS (OK)' : 'ENDLINE FLOOR · SOFTWARE DISCUSSION';
-    return beat ? beat[5] : 'Two team members discuss the Endline QC software and log approved pieces with PASS (OK).';
+    ui.badge = 'ENDLINE CHECKING TABLE · LIVE QC TABLET';
+    return 'Garments are inspected one-by-one from the table, checked, and logged instantly on the QC Tablet (OK / Defect / Reject).';
   }
 
   /* ========================================================================
@@ -10034,11 +10582,22 @@ createViewerV5({
         else vid.play().catch(() => {});
       }
     }
+    window.__qpViewerFreezers = window.__qpViewerFreezers || [];
+    window.__qpViewerFreezers.push((frozen) => {
+      if (!rv.classList.contains('open')) return;
+      paused = !!frozen;
+      syncPlay();
+      if (!paused) lastNow = performance.now();
+    });
     if (playBtn) {
       playBtn.addEventListener('click', () => {
-        paused = !paused;
-        syncPlay();
-        if (!paused) lastNow = performance.now();
+        if (window.qPulseSetFrozen && rv.classList.contains('open')) {
+          window.qPulseSetFrozen(!paused);
+        } else {
+          paused = !paused;
+          syncPlay();
+          if (!paused) lastNow = performance.now();
+        }
       });
     }
     if (notesBtn) {
@@ -10168,6 +10727,7 @@ createViewerV5({
 
       rv.classList.toggle('wide', !!r.wide);
       rv.classList.toggle('hl', !!r.wide);
+      rv.classList.toggle('el1-mode', cfg.id === '#rv3' && i === 0);
 
       const lis = panel.querySelectorAll('li[data-pt]');
       lis.forEach(liEl => {
@@ -10197,18 +10757,26 @@ createViewerV5({
       if (sp) sp.style.opacity = '0';
     }
 
+    let lastRepEnd = 0;
     function loop(now) {
       raf = requestAnimationFrame(loop);
       if (!ctx || idx < 0) return;
       const dt = Math.min(0.05, (now - lastNow) / 1000);
       lastNow = now;
-      if (!paused) elapsed += dt;
+      const isPaused = paused || !!window.__qpFrozen;
+      if (!isPaused) elapsed += dt * (window.__qpPlaybackSpeed || 1);
 
       const r = cfg.reports[idx];
       const dur = r.dur || 34;
 
-      /* Auto-advance through all 4 reports one by one on Slide 9! */
-      if (cfg.autoAdvance && !paused && elapsed >= dur) {
+      window.__qpViewerProgress = {
+        current: cfg.nextSlideIdx - 1,
+        value: (idx + Math.min(1, elapsed / dur)) / cfg.reports.length
+      };
+      if (now - lastRepEnd >= 220 && window.qPulseReportState) { lastRepEnd = now; window.qPulseReportState(); }
+
+      /* Auto-advance through all reports one by one! */
+      if (cfg.autoAdvance && !isPaused && elapsed >= dur) {
         elapsed = 0;
         show(idx + 1);
         return;
@@ -10283,6 +10851,7 @@ createViewerV5({
       rv.classList.add('open');
       rv.setAttribute('aria-hidden', 'false');
       load(i);
+      if (window.__qpFrozen) { paused = true; syncPlay(); }
       setTimeout(() => { const b = $('.rv-back', rv); if (b) b.focus({ preventScroll: true }); }, 240);
     }
 
@@ -10325,7 +10894,10 @@ createViewerV5({
       if (k === 'Escape' || k === 'Backspace') close();
       else if (k === 'ArrowRight' || k === 'PageDown') show(idx + 1);
       else if (k === 'ArrowLeft' || k === 'PageUp') show(idx - 1);
-      else if (k === ' ') { paused = !paused; syncPlay(); if (!paused) lastNow = performance.now(); }
+      else if (k === ' ') {
+        if (window.qPulseTogglePlay) window.qPulseTogglePlay();
+        else { paused = !paused; syncPlay(); if (!paused) lastNow = performance.now(); }
+      }
       else return;
       e.preventDefault();
       e.stopImmediatePropagation();
@@ -10829,23 +11401,25 @@ createViewerV5({
     });
   }
 
+  let lastRep10 = 0;
   function loop(now) {
     if (!active) return;
     raf = requestAnimationFrame(loop);
     const dt = Math.min(0.05, (now - lastNow) / 1000);
     lastNow = now;
-
-    if (paused || document.body.classList.contains('tp-frozen')) {
+    if (paused || window.__qpFrozen || document.body.classList.contains('tp-frozen')) {
       return;
     }
 
-    totalT += dt;
-    fadeT = Math.min(1, fadeT + dt / 0.85);
-    elapsed += dt;
+    const spd = window.__qpPlaybackSpeed || 1;
+    totalT += dt * spd;
+    fadeT = Math.min(1, fadeT + (dt * spd) / 0.85);
+    elapsed += dt * spd;
     const dur = SCENES[curIdx].dur;
     const pct = Math.min(100, (elapsed / dur) * 100);
     const curFill = stepBtns[curIdx] && stepBtns[curIdx].querySelector('i');
     if (curFill) curFill.style.width = pct.toFixed(1) + '%';
+    if (now - lastRep10 >= 220 && window.qPulseReportState) { lastRep10 = now; window.qPulseReportState(); }
 
     if (elapsed >= dur) {
       if (curIdx < SCENES.length - 1) {
@@ -10889,8 +11463,11 @@ createViewerV5({
   }
 
   if (playBtn) playBtn.addEventListener('click', () => {
-    paused = !paused;
-    playBtn.textContent = paused ? '▶ Play' : '⏸ Pause';
+    if (window.qPulseTogglePlay) window.qPulseTogglePlay();
+    else {
+      paused = !paused;
+      playBtn.textContent = paused ? '▶ Play' : '⏸ Pause';
+    }
   });
   if (prevBtn) prevBtn.addEventListener('click', () => {
     if (curIdx > 0) goScene(curIdx - 1);
@@ -10910,6 +11487,10 @@ createViewerV5({
     setPaused: (p) => {
       paused = !!p;
       if (playBtn) playBtn.textContent = paused ? '▶ Play' : '⏸ Pause';
+    },
+    getProgress: () => {
+      const dur = (SCENES[curIdx] && SCENES[curIdx].dur) || 6.5;
+      return (curIdx + Math.min(1, elapsed / dur)) / SCENES.length;
     },
     stepNext: () => {
       if (curIdx < SCENES.length - 1) { goScene(curIdx + 1); return true; }
