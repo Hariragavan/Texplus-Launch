@@ -173,10 +173,14 @@ h2 em{font-style:normal;color:var(--sky)}
 .dr-close:hover{background:var(--soft)}
 
 .dr-sub{background:#fff;padding:8px 16px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;flex-shrink:0}
-.dr-meta{display:flex;gap:18px;align-items:center}
+.dr-meta{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
 .dr-meta-item small{display:block;font-size:9px;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.06em}
 .dr-meta-item b{display:block;font-family:'Space Grotesk',sans-serif;font-size:13px;color:var(--navy)}
+.dr-meta-item.rounds-item b{font-size:17px;line-height:1.1;color:var(--navy)}
 .dr-meta-item span{display:block;font-size:10px;color:var(--mute);font-weight:600}
+.dr-meta-item span.sider-pair{font-family:'Space Grotesk',sans-serif;font-size:12px;font-weight:700;color:var(--navy)}
+.dr-adj{cursor:pointer}
+.dr-nav-ico{cursor:pointer}
 .dr-run-badge{display:inline-flex;align-items:center;gap:10px;padding:6px 12px;border-radius:12px;background:#ECFDF5;border:1px solid rgba(5,150,105,.28)}
 .dr-spindles{display:flex;align-items:flex-end;gap:4px;height:22px}
 .dr-spindles i{width:4px;height:18px;border-radius:2px;background:linear-gradient(180deg,var(--green),#047857);display:block;animation:spinbob .7s ease-in-out infinite alternate}
@@ -483,16 +487,16 @@ h2 em{font-style:normal;color:var(--sky)}
           <div class="dr-head">
             <div class="dr-head-l">
               <span class="dr-title">
-                <span class="dr-nav-ico">‹</span>
+                <span class="dr-nav-ico" id="drPrevArrow" title="Previous machine">‹</span>
                 <span id="drMachId">RF44</span>
-                <span class="dr-nav-ico">›</span>
+                <span class="dr-nav-ico" id="drNextArrow" title="Next machine">›</span>
               </span>
               <span class="dr-pill blue" id="drCount">Count 40s cv</span>
               <span class="dr-pill indigo">⏱ Shift 1 · Live (8h)</span>
             </div>
             <div class="dr-head-r">
-              <span class="dr-adj">‹ RF43</span>
-              <span class="dr-adj">RF45 ›</span>
+              <span class="dr-adj" id="drPrevChip">‹ RF43</span>
+              <span class="dr-adj" id="drNextChip">RF45 ›</span>
               <button class="dr-close" id="drClose" type="button" title="Close detail">✕</button>
             </div>
           </div>
@@ -509,10 +513,15 @@ h2 em{font-style:normal;color:var(--sky)}
                 <b id="drClock">2026-12-01 20:07:50</b>
                 <span>Telemetry Sync</span>
               </div>
-              <div class="dr-meta-item">
+              <div class="dr-meta-item rounds-item">
                 <small>TOTAL ROUNDS</small>
                 <b id="drRoundsTotal">52</b>
                 <span>Left: 26 · Right: 26 Rounds</span>
+              </div>
+              <div class="dr-meta-item">
+                <small>SIDER NAME</small>
+                <b id="drSiderPrimary">Kavitha S (LH, RH)</b>
+                <span id="drSiderSecondary">Full Frame Sider</span>
               </div>
             </div>
             <div class="dr-run-badge">
@@ -1324,9 +1333,21 @@ $('#hrLegend').innerHTML = HOURLY_PROD.map(h =>
 ).join('');
 
 /* Drawer Open / Close Logic */
-let mdJitterTimer = null, mdClockTimer = null;
+const SIDER_NAMES = [
+  'Kavitha S', 'Selvi R', 'Arun K', 'Murugan P', 'Deepa M', 'Karthik V',
+  'Lakshmi N', 'Prakash T', 'Meena G', 'Ramesh B', 'Anitha D', 'Suresh K',
+  'Priya V', 'Vignesh R', 'Divya M', 'Senthil N', 'Revathi S', 'Bala M'
+];
+let mdJitterTimer = null, mdClockTimer = null, currentMachIdx = 13;
 function openMachineDetail(rfId = 'RF44') {
-  const f = FRAMES.find(x => x.id === rfId) || FRAMES[13];
+  const fIdx = FRAMES.findIndex(x => x.id === rfId);
+  currentMachIdx = fIdx >= 0 ? fIdx : 13;
+  const f = FRAMES[currentMachIdx];
+  const prevF = FRAMES[(currentMachIdx - 1 + FRAMES.length) % FRAMES.length];
+  const nextF = FRAMES[(currentMachIdx + 1) % FRAMES.length];
+  if ($('#drPrevChip')) $('#drPrevChip').textContent = `‹ ${prevF.id}`;
+  if ($('#drNextChip')) $('#drNextChip').textContent = `${nextF.id} ›`;
+
   $('#drMachId').textContent = f.id;
   $('#drCount').textContent = 'Count ' + f.count;
   $('#drKeyTitle').textContent = `Key figures (${f.id})`;
@@ -1337,6 +1358,26 @@ function openMachineDetail(rfId = 'RF44') {
   $('#drRunRpm').textContent = f.id === 'RF44' ? '18,642 RPM' : `${f.rpm.toLocaleString()} RPM`;
   $('#drRunState').textContent = f.status.toUpperCase();
   $('#drProd').textContent = f.id === 'RF44' ? '119.33 kg' : `${f.prod} kg`;
+
+  /* Random Sider Name per machine: single (LH, RH) for even machines, two operators (LH) & (RH) for odd machines */
+  const machNum = parseInt(String(f.id).replace(/\D+/g, ''), 10) || 0;
+  const i1 = Math.floor(Math.random() * SIDER_NAMES.length);
+  const n1 = SIDER_NAMES[i1];
+  const priEl = $('#drSiderPrimary');
+  const secEl = $('#drSiderSecondary');
+  if (priEl && secEl) {
+    if (machNum % 2 === 1) {
+      const i2 = (i1 + 1 + Math.floor(Math.random() * (SIDER_NAMES.length - 1))) % SIDER_NAMES.length;
+      const n2 = SIDER_NAMES[i2];
+      priEl.textContent = `${n1} (LH)`;
+      secEl.textContent = `${n2} (RH)`;
+      secEl.classList.add('sider-pair');
+    } else {
+      priEl.textContent = `${n1} (LH, RH)`;
+      secEl.textContent = 'Full Frame Sider';
+      secEl.classList.remove('sider-pair');
+    }
+  }
 
   $('#mdStage').classList.add('detail-open');
   const pill = $('#mdStepPill');
@@ -1373,6 +1414,11 @@ $('#rfGrid').addEventListener('click', e => {
 });
 $('#drClose').addEventListener('click', closeMachineDetail);
 $('#mdDim').addEventListener('click', closeMachineDetail);
+const stepDrawerMach = d => openMachineDetail(FRAMES[(currentMachIdx + d + FRAMES.length) % FRAMES.length].id);
+$('#drPrevArrow')?.addEventListener('click', () => stepDrawerMach(-1));
+$('#drNextArrow')?.addEventListener('click', () => stepDrawerMach(1));
+$('#drPrevChip')?.addEventListener('click', () => stepDrawerMach(-1));
+$('#drNextChip')?.addEventListener('click', () => stepDrawerMach(1));
 
 /* Count-up helpers */
 function countUp(el, to, ms = 2200, delay = 500) {
