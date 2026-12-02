@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Texplus — Innovation Without Limits</title>
+
+  <!-- Google Fonts: Montserrat for crisp geometric tagline typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* Full-viewport clean reset */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #ffffff;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Full-bleed viewport stage */
+    #stage {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      background: linear-gradient(180deg, #ffffff 0%, #ffffff 74%, #f8fbff 100%);
+    }
+
+    /* High-DPI 60fps Silk Wave & Shimmer Particle Canvas */
+    #waveCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      z-index: 1;
+    }
+
+    /* Subtle radial white clarity halo behind the centered logo */
+    #logoClarityHalo {
+      position: absolute;
+      left: 50%;
+      top: 47%;
+      transform: translate(-50%, -50%);
+      width: min(82vw, 880px);
+      height: min(44vh, 360px);
+      background: radial-gradient(
+        ellipse at center,
+        rgba(255, 255, 255, 0.72) 0%,
+        rgba(255, 255, 255, 0.42) 45%,
+        rgba(255, 255, 255, 0) 76%
+      );
+      pointer-events: none;
+      z-index: 2;
+      opacity: 0;
+      will-change: opacity;
+    }
+
+    /* Centered Texplus Company Logo Container */
+    #brandLockup {
+      position: absolute;
+      left: 50%;
+      top: 47%;
+      transform: translate(-50%, -50%) scale(0.965);
+      width: min(60vw, 720px);
+      z-index: 3;
+      pointer-events: none;
+      user-select: none;
+      opacity: 0;
+      filter: blur(5px);
+      will-change: opacity, transform, filter;
+    }
+
+    @media (max-height: 700px) {
+      #logoClarityHalo,
+      #brandLockup {
+        top: 39%;
+      }
+      #brandLockup {
+        width: min(56vw, 660px);
+      }
+    }
+
+    /* Responsive scaling for tablets & mobile screens */
+    @media (max-width: 1024px) {
+      #brandLockup {
+        width: min(76vw, 620px);
+      }
+    }
+
+    @media (max-width: 640px) {
+      #brandLockup {
+        width: 88vw;
+      }
+    }
+
+    /* Continuous right-to-left rolling project logos & names positioned above the Start button */
+    .fp-marquee {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: clamp(118px, 18vh, 152px);
+      width: 100vw;
+      padding: 8px 0;
+      overflow: hidden;
+      z-index: 3;
+      pointer-events: auto;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity .8s ease, transform .8s ease;
+      -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 5%, #000 95%, transparent 100%);
+      mask-image: linear-gradient(90deg, transparent 0%, #000 5%, #000 95%, transparent 100%);
+    }
+
+    .fp-marquee.ready {
+      opacity: 1;
+      transform: none;
+    }
+
+    .fp-marquee-track {
+      display: flex;
+      align-items: center;
+      width: max-content;
+      will-change: transform;
+      animation: fpMarqueeRoll 64s linear infinite;
+    }
+
+    .fp-marquee:hover .fp-marquee-track {
+      animation-play-state: paused;
+    }
+
+    .fp-marquee-group {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      padding-right: 18px;
+      flex-shrink: 0;
+    }
+
+    .fp-proj-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 22px 10px 11px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.95);
+      border: 1.5px solid color-mix(in srgb, var(--accent, #0095FF) 24%, rgba(0, 43, 127, 0.10));
+      box-shadow: 0 12px 28px rgba(0, 74, 173, 0.11), inset 0 1px 0 #ffffff;
+      backdrop-filter: blur(14px);
+      font-family: 'Montserrat', 'Segoe UI', Arial, sans-serif;
+      white-space: nowrap;
+      flex-shrink: 0;
+      cursor: pointer;
+      transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease;
+    }
+
+    .fp-proj-chip:hover {
+      transform: translateY(-3px) scale(1.02);
+      border-color: var(--accent, #0095FF);
+      box-shadow: 0 18px 36px rgba(0, 74, 173, 0.16);
+    }
+
+    .fp-proj-ico {
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      background: color-mix(in srgb, var(--accent, #0095FF) 15%, #ffffff);
+      border: 1.5px solid color-mix(in srgb, var(--accent, #0095FF) 28%, transparent);
+    }
+
+    .fp-proj-ico svg {
+      width: 28px;
+      height: 28px;
+      display: block;
+    }
+
+    .fp-proj-name {
+      font-size: clamp(14.5px, 1.15vw, 17px);
+      font-weight: 700;
+      color: #0f172a;
+      letter-spacing: -0.01em;
+    }
+
+    @keyframes fpMarqueeRoll {
+      0% { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(-50%, 0, 0); }
+    }
+
+    #texplusSvg {
+      width: 100%;
+      height: auto;
+      display: block;
+      overflow: visible;
+    }
+
+    /* Tagline smooth staggered arrival inside SVG */
+    #svgTagline {
+      font-family: 'Montserrat', 'Segoe UI', Arial, sans-serif;
+      font-weight: 500;
+      font-size: 30px;
+      fill: #111111;
+      opacity: 0;
+      will-change: opacity, transform;
+    }
+
+    /* Angled (~16 deg) Translucent Icy-Blue Diagonal Light Beam Sweep */
+    #lightBeamContainer {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    #lightBeamTint,
+    #lightBeam {
+      position: absolute;
+      top: -28%;
+      left: 0;
+      height: 156%;
+      transform-origin: center center;
+      transform: translate3d(-45vw, 0, 0) rotate(16deg);
+      opacity: 0;
+      will-change: transform, opacity;
+    }
+
+    #lightBeamTint {
+      width: clamp(140px, 14vw, 240px);
+      background: linear-gradient(
+        90deg,
+        rgba(130, 198, 255, 0) 0%,
+        rgba(148, 210, 255, 0.11) 28%,
+        rgba(182, 226, 255, 0.24) 50%,
+        rgba(148, 210, 255, 0.11) 72%,
+        rgba(130, 198, 255, 0) 100%
+      );
+      filter: blur(22px);
+    }
+
+    #lightBeam {
+      width: clamp(170px, 17vw, 290px);
+      background: linear-gradient(
+        90deg,
+        rgba(205, 234, 255, 0) 0%,
+        rgba(180, 224, 255, 0.16) 24%,
+        rgba(226, 245, 255, 0.48) 47%,
+        rgba(255, 255, 255, 0.64) 52%,
+        rgba(186, 229, 255, 0.34) 70%,
+        rgba(205, 234, 255, 0) 100%
+      );
+      filter: blur(18px);
+      mix-blend-mode: screen;
+    }
+  </style>
+</head>
+<body>
+  <main id="stage" aria-label="Texplus — Innovation Without Limits">
+    <!-- 60fps High-DPI Silk Wave & Shimmer Particle Canvas -->
+    <canvas id="waveCanvas"></canvas>
+
+    <!-- Soft Radial White Clarity Halo -->
+    <div id="logoClarityHalo" aria-hidden="true"></div>
+
+    <!-- Centered Exact Vector Texplus Logo -->
+    <div id="brandLockup">
+      <svg
+        id="texplusSvg"
+        viewBox="0 0 1000 265"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        role="img"
+        aria-label="Texplus — Innovation Without Limits"
+      >
+        <defs>
+          <!-- Periodic Glossy Light Shimmer Gradient swept across the wordmark -->
+          <linearGradient id="wordmarkShimmerGrad" x1="0%" y1="0%" x2="100%" y2="18%">
+            <stop offset="0%" stop-color="#ffffff" stop-opacity="0" />
+            <stop offset="34%" stop-color="#d8f2ff" stop-opacity="0.14" />
+            <stop offset="50%" stop-color="#ffffff" stop-opacity="0.68" />
+            <stop offset="66%" stop-color="#d8f2ff" stop-opacity="0.14" />
+            <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+          </linearGradient>
+
+          <!-- Unified Clip Path of all Texplus Wordmark Letters for Glossy Shimmer -->
+          <clipPath id="texplusWordmarkClip">
+            <!-- T -->
+            <path d="M 29 40 H 80 A 10 10 0 0 1 90 50 V 58 C 90 61 93 62 99.5 62 C 106 62 109 61 109 58 L 124 40 H 184 V 52 A 10 10 0 0 1 174 62 H 111 V 153 A 9 9 0 0 1 102 162 H 97 A 9 9 0 0 1 88 153 V 62 H 14 Z" />
+            <!-- e -->
+            <path d="M 185 77 H 196 L 211 55 H 285 A 24 24 0 0 1 309 79 V 98 A 22 22 0 0 1 287 120 H 208 V 107 A 8 8 0 0 1 216 99 H 281 A 7 7 0 0 0 288 92 V 84 A 7 7 0 0 0 281 77 H 202 C 199 77 198 79 198 83 V 131 A 9 9 0 0 0 207 140 H 314 L 299 162 H 200 A 24 24 0 0 1 176 138 V 86 A 9 9 0 0 1 185 77 Z" />
+            <!-- x -->
+            <path d="M 332 55 H 344 A 8 8 0 0 1 350.5 58.3 L 377 96 H 417 L 443.5 58.3 A 8 8 0 0 1 450 55 H 462 A 9 9 0 0 1 469.3 69.3 L 435 107.5 L 469.3 147.7 A 9 9 0 0 1 462 162 H 450 A 8 8 0 0 1 443.5 158.7 L 416 119 H 378 L 350.5 158.7 A 8 8 0 0 1 344 162 H 332 A 9 9 0 0 1 324.7 147.7 L 359 107.5 L 324.7 69.3 A 9 9 0 0 1 332 55 Z" />
+            <!-- p -->
+            <path d="M 494 70 H 505 L 521 48 H 605 A 25 25 0 0 1 630 73 V 125 A 9 9 0 0 1 621 134 H 608 L 593 155 H 518 V 142 A 8 8 0 0 1 526 134 H 600 A 8 8 0 0 0 608 126 V 78 A 8 8 0 0 0 600 70 H 511 C 508 70 507 72 507 76 V 193 A 9 9 0 0 1 498 202 H 494 A 9 9 0 0 1 485 193 V 79 A 9 9 0 0 1 494 70 Z" />
+            <!-- l -->
+            <rect x="646" y="10" width="23" height="152" rx="9" />
+            <!-- u -->
+            <path d="M 697 55 H 701 A 9 9 0 0 1 710 64 V 131 A 9 9 0 0 0 719 140 H 812 V 64 A 9 9 0 0 1 821 55 H 825 A 9 9 0 0 1 834 64 V 131 A 9 9 0 0 1 825 140 H 812 L 797 162 H 712 A 24 24 0 0 1 688 138 V 64 A 9 9 0 0 1 697 55 Z" />
+            <!-- s -->
+            <path d="M 886 55 H 984 V 66 A 10 10 0 0 1 974 76 H 870 V 120 H 857 A 9 9 0 0 1 848 111 V 85 A 9 9 0 0 1 857 76 H 870 Z M 886 99 H 964 A 21 21 0 0 1 985 120 V 140 A 22 22 0 0 1 963 162 H 845 L 860 140 H 956 A 7 7 0 0 0 963 133 V 127 A 7 7 0 0 0 956 120 H 870 Z" />
+          </clipPath>
+        </defs>
+
+        <!-- Letter "T" in vivid cyan-blue (#0095FF) -->
+        <path
+          fill="#0095FF"
+          d="M 29 40 H 80 A 10 10 0 0 1 90 50 V 58 C 90 61 93 62 99.5 62 C 106 62 109 61 109 58 L 124 40 H 184 V 52 A 10 10 0 0 1 174 62 H 111 V 153 A 9 9 0 0 1 102 162 H 97 A 9 9 0 0 1 88 153 V 62 H 14 Z"
+        />
+
+        <!-- Letters "explus" in deep corporate royal navy (#002B7F) -->
+        <g fill="#002B7F">
+          <!-- e -->
+          <path d="M 185 77 H 196 L 211 55 H 285 A 24 24 0 0 1 309 79 V 98 A 22 22 0 0 1 287 120 H 208 V 107 A 8 8 0 0 1 216 99 H 281 A 7 7 0 0 0 288 92 V 84 A 7 7 0 0 0 281 77 H 202 C 199 77 198 79 198 83 V 131 A 9 9 0 0 0 207 140 H 314 L 299 162 H 200 A 24 24 0 0 1 176 138 V 86 A 9 9 0 0 1 185 77 Z" />
+          <!-- x -->
+          <path d="M 332 55 H 344 A 8 8 0 0 1 350.5 58.3 L 377 96 H 417 L 443.5 58.3 A 8 8 0 0 1 450 55 H 462 A 9 9 0 0 1 469.3 69.3 L 435 107.5 L 469.3 147.7 A 9 9 0 0 1 462 162 H 450 A 8 8 0 0 1 443.5 158.7 L 416 119 H 378 L 350.5 158.7 A 8 8 0 0 1 344 162 H 332 A 9 9 0 0 1 324.7 147.7 L 359 107.5 L 324.7 69.3 A 9 9 0 0 1 332 55 Z" />
+          <!-- p -->
+          <path d="M 494 70 H 505 L 521 48 H 605 A 25 25 0 0 1 630 73 V 125 A 9 9 0 0 1 621 134 H 608 L 593 155 H 518 V 142 A 8 8 0 0 1 526 134 H 600 A 8 8 0 0 0 608 126 V 78 A 8 8 0 0 0 600 70 H 511 C 508 70 507 72 507 76 V 193 A 9 9 0 0 1 498 202 H 494 A 9 9 0 0 1 485 193 V 79 A 9 9 0 0 1 494 70 Z" />
+          <!-- l -->
+          <rect x="646" y="10" width="23" height="152" rx="9" />
+          <!-- u -->
+          <path d="M 697 55 H 701 A 9 9 0 0 1 710 64 V 131 A 9 9 0 0 0 719 140 H 812 V 64 A 9 9 0 0 1 821 55 H 825 A 9 9 0 0 1 834 64 V 131 A 9 9 0 0 1 825 140 H 812 L 797 162 H 712 A 24 24 0 0 1 688 138 V 64 A 9 9 0 0 1 697 55 Z" />
+          <!-- s -->
+          <path d="M 886 55 H 984 V 66 A 10 10 0 0 1 974 76 H 870 V 120 H 857 A 9 9 0 0 1 848 111 V 85 A 9 9 0 0 1 857 76 H 870 Z M 886 99 H 964 A 21 21 0 0 1 985 120 V 140 A 22 22 0 0 1 963 162 H 845 L 860 140 H 956 A 7 7 0 0 0 963 133 V 127 A 7 7 0 0 0 956 120 H 870 Z" />
+        </g>
+
+        <!-- Synchronized Glossy Light Shimmer Clipped to the Wordmark -->
+        <g clip-path="url(#texplusWordmarkClip)">
+          <rect
+            id="logoShimmerRect"
+            x="-320"
+            y="-20"
+            width="240"
+            height="245"
+            fill="url(#wordmarkShimmerGrad)"
+            transform="skewX(-16)"
+          />
+        </g>
+
+        <!-- Integrated Tagline spanning flush from left edge of "T" to right edge of "s" -->
+        <text
+          id="svgTagline"
+          x="15"
+          y="248"
+          textLength="970"
+          lengthAdjust="spacing"
+        >INNOVATION WITHOUT LIMITS</text>
+      </svg>
+    </div>
+
+    <!-- Continuous Right-to-Left Rolling Project Logos & Names Above Start Button -->
+    <div class="fp-marquee" id="fpMarquee" aria-label="Texplus Modules">
+      <div class="fp-marquee-track" id="fpMarqueeTrack"></div>
+    </div>
+
+    <!-- Diagonal Translucent Icy-Blue Light Beam Sweep -->
+    <div id="lightBeamContainer" aria-hidden="true">
+      <div id="lightBeamTint"></div>
+      <div id="lightBeam"></div>
+    </div>
+  </main>
+
+  <script>
+    /**
+     * Texplus — "INNOVATION WITHOUT LIMITS"
+     * Self-Contained 60fps Infinite-Loop Motion Graphics Engine
+     *
+     * Behavior:
+     * - 0.00s - 0.45s: Pure flowing blue silk wave ribbons & shimmer micro-particles.
+     * - 0.45s - 2.10s: Texplus logo arrives ONCE smoothly (opacity, scale, micro-blur),
+     *                  with the tagline settling in 0.25s after the wordmark.
+     * - 2.10s -> ∞   : Logo stays permanently visible at 100% crisp opacity forever.
+     *                  Silk ribbons, shimmer particles, and the ~7.5s diagonal icy-blue
+     *                  light sweep continue seamlessly forever at 60fps.
+     */
+    (function () {
+      'use strict';
+
+      // DOM References
+      const canvas = document.getElementById('waveCanvas');
+      const ctx = canvas.getContext('2d', { alpha: false });
+      const brandLockup = document.getElementById('brandLockup');
+      const svgTagline = document.getElementById('svgTagline');
+      const logoClarityHalo = document.getElementById('logoClarityHalo');
+      const lightBeam = document.getElementById('lightBeam');
+      const lightBeamTint = document.getElementById('lightBeamTint');
+      const logoShimmerRect = document.getElementById('logoShimmerRect');
+      const fpMarquee = document.getElementById('fpMarquee');
+      const fpMarqueeTrack = document.getElementById('fpMarqueeTrack');
+
+      const FP_PROJECTS = [
+        { id: 'sewing-iot', name: 'Sewing IOT', accent: '#0095FF', svg: '<svg viewBox="0 0 64 64" fill="none"><path d="M10 47C10 44.8 11.8 43 14 43H50C52.2 43 54 44.8 54 47V50C54 51.7 52.7 53 51 53H13C11.3 53 10 51.7 10 50V47Z" fill="#0EA5E9"/><path d="M16 43V27C16 21.5 20.5 17 26 17H48C51.3 17 54 19.7 54 23V28C54 30.2 52.2 32 50 32H34C30.7 32 28 34.7 28 38V43H16Z" fill="#38BDF8"/><circle cx="22.5" cy="24.5" r="3" fill="#0F172A"/><path d="M46 32V40" stroke="#F8FAFC" stroke-width="2.6" stroke-linecap="round"/><path d="M19 13C22 10 26 10 29 13" stroke="#22D3EE" stroke-width="2.5" stroke-linecap="round"/></svg>' },
+        { id: 'sewing-report', name: 'Sewing IOT · Reports', accent: '#2563EB', svg: '<svg viewBox="0 0 64 64" fill="none"><rect x="10" y="12" width="44" height="36" rx="8" fill="#2563EB"/><rect x="18" y="32" width="6" height="10" rx="2" fill="#93C5FD"/><rect x="29" y="24" width="6" height="18" rx="2" fill="#38BDF8"/><rect x="40" y="18" width="6" height="24" rx="2" fill="#34D399"/></svg>' },
+        { id: 'quality', name: 'Q-Pulse Quality', accent: '#6366F1', svg: '<svg viewBox="0 0 64 64" fill="none"><path d="M32 8L51 15.5V30.5C51 42.5 42.7 51.6 32 55.5C21.3 51.6 13 42.5 13 30.5V15.5L32 8Z" fill="#6366F1"/><path d="M24 32L30 38L41 25" stroke="#ECFDF5" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg>' },
+        { id: 'sample-story', name: 'Sample Story', accent: '#F97316', svg: '<svg viewBox="0 0 64 64" fill="none"><rect x="12" y="14" width="24" height="38" rx="6" transform="rotate(-12 12 14)" fill="#F97316"/><rect x="24" y="12" width="24" height="38" rx="6" fill="#EC4899"/><circle cx="36" cy="24" r="3" fill="#FFF"/></svg>' },
+        { id: 'garmax', name: 'Garmax', accent: '#10B981', svg: '<svg viewBox="0 0 64 64" fill="none"><path d="M21 14L27 12C29 16 35 16 37 12L43 14L53 23L47 32L42 29V50C42 52.2 40.2 54 38 54H26C23.8 54 22 52.2 22 50V29L17 32L11 23L21 14Z" fill="#10B981"/><path d="M27 38L32 33L37 36L40 31" stroke="#ECFDF5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>' },
+        { id: 'spintrack', name: 'SpinTrack', accent: '#0093FF', svg: '<svg viewBox="0 0 64 64" fill="none"><path d="M25 14H39L43 48H21L25 14Z" fill="#0284C7"/><ellipse cx="32" cy="34" rx="22" ry="7" stroke="#22D3EE" stroke-width="2.6"/><circle cx="32" cy="14" r="4" fill="#FDE047"/></svg>' },
+        { id: 'geartrack', name: 'GearTrack', accent: '#F59E0B', svg: '<svg viewBox="0 0 64 64" fill="none"><circle cx="28" cy="34" r="14" stroke="#F59E0B" stroke-width="5" stroke-dasharray="6 4"/><circle cx="28" cy="34" r="6" fill="#EA580C"/><circle cx="44" cy="20" r="8" fill="#FBBF24"/></svg>' },
+        { id: 'auditshield', name: 'AuditShield', accent: '#8B5CF6', svg: '<svg viewBox="0 0 64 64" fill="none"><path d="M32 8L52 15.5V31C52 43.2 43.2 52.6 32 56C20.8 52.6 12 43.2 12 31V15.5L32 8Z" fill="#8B5CF6"/><path d="M24 32L30 38L41 26" stroke="#FAF5FF" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>' },
+        { id: 'dutydesk', name: 'DutyDesk', accent: '#0EA5E9', svg: '<svg viewBox="0 0 64 64" fill="none"><rect x="10" y="14" width="38" height="38" rx="9" fill="#0EA5E9"/><circle cx="29" cy="26" r="6" fill="#FFF"/><path d="M18 44C19.5 38 23.8 35 29 35C34.2 35 38.5 38 40 44" fill="#E0F2FE"/><circle cx="46" cy="41" r="10" fill="#EC4899"/></svg>' },
+        { id: 'suvayum', name: 'Suvayum', accent: '#EA580C', svg: '<svg viewBox="0 0 64 64" fill="none"><path d="M14 40C14 30.1 22.1 22 32 22C41.9 22 50 30.1 50 40H14Z" fill="#F97316"/><rect x="10" y="40" width="44" height="7" rx="3.5" fill="#EF4444"/><path d="M25 18V12M32 16V9M39 18V12" stroke="#FBBF24" stroke-width="2.5" stroke-linecap="round"/></svg>' }
+      ];
+
+      if (fpMarqueeTrack) {
+        const buildSet = () => '<div class="fp-marquee-group">' + FP_PROJECTS.map(p =>
+          `<button type="button" class="fp-proj-chip" data-project="${p.id}" style="--accent:${p.accent}">` +
+            `<span class="fp-proj-ico">${p.svg}</span>` +
+            `<span class="fp-proj-name">${p.name}</span>` +
+          `</button>`
+        ).join('') + '</div>';
+        fpMarqueeTrack.innerHTML = buildSet() + buildSet();
+        fpMarqueeTrack.addEventListener('click', (e) => {
+          const chip = e.target.closest('.fp-proj-chip');
+          if (chip && window.parent !== window) {
+            window.parent.postMessage({ type: 'texplus:open-project', id: chip.dataset.project }, '*');
+          }
+        });
+      }
+
+      // Viewport Dimensions
+      let width = window.innerWidth;
+      let height = window.innerHeight;
+      let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      // Animation Clocks
+      let lastTimestamp = null;
+      let elapsedTime = 0;       // Continuous seconds since page load
+      let logoSettled = false;   // Locks logo permanently once entrance finishes
+
+      // Light Sweep Cycle (~7.5 seconds, smooth left-to-right pass)
+      const SWEEP_PERIOD = 7.5;
+      const SWEEP_DURATION = 4.6;
+      const SWEEP_INITIAL_DELAY = 1.65;
+
+      // Easing Helpers
+      function clamp(value, min, max) {
+        return Math.max(min, Math.min(max, value));
+      }
+
+      function easeOutCubic(t) {
+        return 1 - Math.pow(1 - t, 3);
+      }
+
+      function easeInOutSine(t) {
+        return -(Math.cos(Math.PI * t) - 1) / 2;
+      }
+
+      /**
+       * 4 Overlapping Bundles of Delicate Hairline Flowing Blue Silk Strands
+       * (14 to 18 parallel ultra-fine curved lines per bundle, 0.55px to 1.3px)
+       */
+      const RIBBONS = [
+        {
+          // Upper gentle ribbon (y ≈ 28% - 40%)
+          strands: 14,
+          yBase: 0.34,
+          amp1: 0.036,
+          amp2: 0.018,
+          freq1: 1.5,
+          freq2: 2.85,
+          speed1: 0.36,
+          speed2: -0.22,
+          phase: 0.45,
+          ribbonHalfWidth: 0.048,
+          twistFreq: 1.8,
+          twistSpeed: 0.38,
+          twistPhase: 0.85,
+          colors: ['rgba(74, 168, 250, 1)', 'rgba(34, 142, 240, 1)', 'rgba(112, 188, 252, 1)'],
+          minAlpha: 0.06,
+          maxAlpha: 0.16,
+          minWidth: 0.55,
+          maxWidth: 0.85
+        },
+        {
+          // Richer intertwining primary silk bundle centered behind Texplus logo
+          strands: 18,
+          yBase: 0.455,
+          amp1: 0.088,
+          amp2: 0.038,
+          freq1: 1.32,
+          freq2: 2.42,
+          speed1: 0.46,
+          speed2: 0.29,
+          phase: 1.15,
+          ribbonHalfWidth: 0.086,
+          twistFreq: 2.3,
+          twistSpeed: 0.48,
+          twistPhase: 0.25,
+          colors: ['rgba(12, 99, 196, 1)', 'rgba(0, 74, 173, 1)', 'rgba(26, 134, 232, 1)', 'rgba(16, 88, 186, 1)'],
+          minAlpha: 0.11,
+          maxAlpha: 0.36,
+          minWidth: 0.62,
+          maxWidth: 1.3
+        },
+        {
+          // Richer counter-phase intertwining silk bundle centered behind Texplus logo
+          strands: 17,
+          yBase: 0.495,
+          amp1: 0.082,
+          amp2: 0.035,
+          freq1: 1.44,
+          freq2: 2.72,
+          speed1: -0.39,
+          speed2: 0.26,
+          phase: 3.35,
+          ribbonHalfWidth: 0.08,
+          twistFreq: 2.1,
+          twistSpeed: -0.44,
+          twistPhase: 2.25,
+          colors: ['rgba(26, 134, 232, 1)', 'rgba(12, 99, 196, 1)', 'rgba(72, 165, 248, 1)', 'rgba(8, 72, 165, 1)'],
+          minAlpha: 0.09,
+          maxAlpha: 0.3,
+          minWidth: 0.58,
+          maxWidth: 1.15
+        },
+        {
+          // Softer lower accent ribbon
+          strands: 14,
+          yBase: 0.62,
+          amp1: 0.03,
+          amp2: 0.015,
+          freq1: 1.24,
+          freq2: 2.28,
+          speed1: 0.31,
+          speed2: -0.19,
+          phase: 5.05,
+          ribbonHalfWidth: 0.04,
+          twistFreq: 1.72,
+          twistSpeed: 0.34,
+          twistPhase: 4.0,
+          colors: ['rgba(18, 106, 204, 1)', 'rgba(72, 165, 248, 1)', 'rgba(34, 142, 240, 1)'],
+          minAlpha: 0.06,
+          maxAlpha: 0.2,
+          minWidth: 0.55,
+          maxWidth: 0.9
+        }
+      ];
+
+      // Pre-compute per-strand metadata to avoid per-frame allocations
+      RIBBONS.forEach((ribbon) => {
+        ribbon.strandMeta = [];
+        for (let i = 0; i < ribbon.strands; i++) {
+          const norm = ribbon.strands > 1 ? i / (ribbon.strands - 1) : 0.5;
+          const u = (norm - 0.5) * 2; // -1..1
+          const centerWeight = 1 - Math.abs(u) * 0.62;
+          const alpha =
+            ribbon.minAlpha +
+            (ribbon.maxAlpha - ribbon.minAlpha) * centerWeight * (0.8 + 0.2 * Math.sin(i * 1.73));
+          const lineWidth = ribbon.minWidth + (ribbon.maxWidth - ribbon.minWidth) * centerWeight;
+          const color = ribbon.colors[i % ribbon.colors.length];
+
+          ribbon.strandMeta.push({
+            u,
+            alpha,
+            lineWidth,
+            color,
+            phaseJitter: Math.sin(i * 2.27) * 0.13
+          });
+        }
+      });
+
+      /**
+       * ~45 Delicate Translucent Blue/Cyan Shimmer Micro-Particles
+       */
+      const PARTICLE_COUNT = 45;
+      const particles = [];
+
+      function initParticles() {
+        particles.length = 0;
+        for (let i = 0; i < PARTICLE_COUNT; i++) {
+          const ribbonIndex = i % RIBBONS.length;
+          const coreRadius = 1.2 + Math.random() * 2.3; // 1.2px to 3.5px
+          particles.push({
+            xNorm: Math.random(),
+            yOffset: (Math.random() - 0.5) * 0.15,
+            ribbonIndex,
+            speedX: 0.009 + Math.random() * 0.015,
+            coreRadius,
+            haloRadius: coreRadius * (2.6 + Math.random() * 1.6),
+            breathSpeed: 0.75 + Math.random() * 1.05,
+            breathPhase: Math.random() * Math.PI * 2,
+            baseAlpha: 0.24 + Math.random() * 0.4,
+            isCyan: i % 3 === 0
+          });
+        }
+      }
+
+      /**
+       * Evaluate a ribbon's smooth multi-harmonic centerline Y (0..1)
+       */
+      function getRibbonCenterY(ribbon, xNorm, t) {
+        const w1 = Math.sin(xNorm * Math.PI * ribbon.freq1 - t * ribbon.speed1 + ribbon.phase);
+        const w2 = Math.cos(xNorm * Math.PI * ribbon.freq2 - t * ribbon.speed2 + ribbon.phase * 1.3);
+        return ribbon.yBase + w1 * ribbon.amp1 + w2 * ribbon.amp2;
+      }
+
+      /**
+       * Crisp High-DPI Canvas Resize Handler (no flicker or memory leaks)
+       */
+      let bgGradient = null;
+
+      function handleResize() {
+        width = window.innerWidth;
+        height = window.innerHeight;
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        canvas.style.width = width + 'px';
+        canvas.style.height = height + 'px';
+
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        // Cache subtle white-to-cool-white background gradient
+        bgGradient = ctx.createLinearGradient(0, 0, 0, height);
+        bgGradient.addColorStop(0, '#ffffff');
+        bgGradient.addColorStop(0.75, '#ffffff');
+        bgGradient.addColorStop(1, '#f8fbff');
+      }
+
+      /**
+       * Render 4 Overlapping 3D-Twisting Silk Ribbon Bundles
+       */
+      function drawRibbons(t) {
+        const segments = width < 768 ? 72 : 108;
+        const stepX = width / segments;
+
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+
+        for (let rIdx = 0; rIdx < RIBBONS.length; rIdx++) {
+          const r = RIBBONS[rIdx];
+
+          for (let sIdx = 0; sIdx < r.strands; sIdx++) {
+            const meta = r.strandMeta[sIdx];
+            const u = meta.u;
+
+            ctx.beginPath();
+            ctx.strokeStyle = meta.color;
+            ctx.globalAlpha = meta.alpha;
+            ctx.lineWidth = meta.lineWidth;
+
+            for (let i = 0; i <= segments; i++) {
+              const x = i * stepX;
+              const xNorm = i / segments;
+
+              const centerY = getRibbonCenterY(r, xNorm, t);
+              const twistAngle = xNorm * Math.PI * r.twistFreq - t * r.twistSpeed + r.twistPhase;
+              const twistFactor = Math.cos(twistAngle + u * 0.26 + meta.phaseJitter);
+              const spreadBreath = 0.84 + 0.16 * Math.sin(xNorm * Math.PI * 1.55 + t * 0.34 + r.phase);
+
+              const y = (centerY + u * r.ribbonHalfWidth * twistFactor * spreadBreath) * height;
+
+              if (i === 0) {
+                ctx.moveTo(x, y);
+              } else {
+                ctx.lineTo(x, y);
+              }
+            }
+            ctx.stroke();
+          }
+        }
+        ctx.globalAlpha = 1;
+      }
+
+      /**
+       * Render ~45 Drifting Translucent Blue/Cyan Shimmer Micro-Particles
+       */
+      function drawParticles(t, dt) {
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+
+          // Seamless rightward wrap
+          p.xNorm = (p.xNorm + p.speedX * dt) % 1.0;
+
+          const ribbon = RIBBONS[p.ribbonIndex];
+          const baseCenterY = getRibbonCenterY(ribbon, p.xNorm, t);
+          const verticalDrift = Math.sin(t * 0.78 + p.breathPhase) * 0.011;
+
+          const px = p.xNorm * width;
+          const py = (baseCenterY + p.yOffset + verticalDrift) * height;
+
+          const edgeFade = Math.min(p.xNorm * 14, (1 - p.xNorm) * 14, 1);
+          const breath = 0.55 + 0.45 * Math.sin(t * p.breathSpeed + p.breathPhase);
+          const alpha = p.baseAlpha * breath * edgeFade;
+
+          if (alpha <= 0.01) continue;
+
+          // Soft radial glow halo
+          const grad = ctx.createRadialGradient(px, py, 0, px, py, p.haloRadius);
+          if (p.isCyan) {
+            grad.addColorStop(0, `rgba(0, 149, 255, ${alpha * 0.85})`);
+            grad.addColorStop(0.4, `rgba(92, 194, 255, ${alpha * 0.38})`);
+            grad.addColorStop(1, 'rgba(92, 194, 255, 0)');
+          } else {
+            grad.addColorStop(0, `rgba(26, 134, 232, ${alpha * 0.8})`);
+            grad.addColorStop(0.4, `rgba(88, 174, 248, ${alpha * 0.36})`);
+            grad.addColorStop(1, 'rgba(88, 174, 248, 0)');
+          }
+
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(px, py, p.haloRadius, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Tiny crisp core
+          ctx.fillStyle = p.isCyan
+            ? `rgba(0, 149, 255, ${Math.min(alpha * 1.15, 0.9)})`
+            : `rgba(12, 99, 196, ${Math.min(alpha * 1.1, 0.88)})`;
+          ctx.beginPath();
+          ctx.arc(px, py, p.coreRadius * 0.52, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      /**
+       * One-Time Silky-Smooth Logo Entrance (0.45s -> 2.10s)
+       * Permanently locks at 100% crisp visibility once complete.
+       */
+      function updateLogoEntrance(t) {
+        if (logoSettled) return;
+
+        // Wordmark entrance: 0.45s -> 1.85s
+        const wordmarkRaw = clamp((t - 0.45) / 1.4, 0, 1);
+        const wordmarkEase = easeOutCubic(wordmarkRaw);
+
+        // Tagline entrance: staggered 0.25s after wordmark (0.70s -> 2.10s)
+        const taglineRaw = clamp((t - 0.70) / 1.4, 0, 1);
+        const taglineEase = easeOutCubic(taglineRaw);
+
+        const scale = 0.965 + 0.035 * wordmarkEase;
+        const blurPx = 5 * (1 - wordmarkEase);
+
+        brandLockup.style.opacity = wordmarkEase.toFixed(4);
+        brandLockup.style.transform = `translate(-50%, -50%) scale(${scale.toFixed(4)})`;
+        brandLockup.style.filter = blurPx > 0.04 ? `blur(${blurPx.toFixed(2)}px)` : 'none';
+
+        logoClarityHalo.style.opacity = wordmarkEase.toFixed(4);
+        if (fpMarquee && wordmarkRaw > 0.45 && !fpMarquee.classList.contains('ready')) {
+          fpMarquee.classList.add('ready');
+        }
+
+        svgTagline.style.opacity = taglineEase.toFixed(4);
+        const tagYOffset = (1 - taglineEase) * 6;
+        svgTagline.setAttribute('transform', `translate(0, ${tagYOffset.toFixed(2)})`);
+
+        if (wordmarkRaw >= 1 && taglineRaw >= 1) {
+          brandLockup.style.opacity = '1';
+          brandLockup.style.transform = 'translate(-50%, -50%) scale(1)';
+          brandLockup.style.filter = 'none';
+          logoClarityHalo.style.opacity = '1';
+          if (fpMarquee) fpMarquee.classList.add('ready');
+          svgTagline.style.opacity = '1';
+          svgTagline.removeAttribute('transform');
+          logoSettled = true;
+        }
+      }
+
+      /**
+       * Infinite Periodic Diagonal Icy-Blue Light Beam Sweep (~7.5s cycle)
+       * Synchronized with subtle glossy shimmer across the Texplus wordmark.
+       */
+      function updateLightSweep(t) {
+        if (t < SWEEP_INITIAL_DELAY) {
+          lightBeam.style.opacity = '0';
+          lightBeamTint.style.opacity = '0';
+          logoShimmerRect.setAttribute('x', '-320');
+          return;
+        }
+
+        const localCycle = (t - SWEEP_INITIAL_DELAY) % SWEEP_PERIOD;
+
+        if (localCycle <= SWEEP_DURATION) {
+          const progress = easeInOutSine(localCycle / SWEEP_DURATION);
+          const xVw = -35 + progress * 170;
+          const beamAlpha = Math.sin(progress * Math.PI);
+          const transformStr = `translate3d(${xVw.toFixed(2)}vw, 0, 0) rotate(16deg)`;
+
+          lightBeam.style.transform = transformStr;
+          lightBeam.style.opacity = (beamAlpha * 0.92).toFixed(4);
+
+          lightBeamTint.style.transform = transformStr;
+          lightBeamTint.style.opacity = (beamAlpha * 0.84).toFixed(4);
+
+          // Synchronized glossy shimmer across SVG wordmark (x: -320 -> 1180)
+          const shimmerNorm = clamp((progress - 0.24) / 0.52, 0, 1);
+          const shimmerX = -320 + shimmerNorm * 1500;
+          logoShimmerRect.setAttribute('x', shimmerX.toFixed(1));
+        } else {
+          lightBeam.style.opacity = '0';
+          lightBeamTint.style.opacity = '0';
+          logoShimmerRect.setAttribute('x', '-320');
+        }
+      }
+
+      /**
+       * Main 60fps Animation Loop
+       */
+      function animate(timestamp) {
+        if (lastTimestamp === null) {
+          lastTimestamp = timestamp;
+        }
+
+        // Clamp delta-time to max 50ms so tab switches never cause jumps
+        const dt = Math.min((timestamp - lastTimestamp) / 1000, 0.05);
+        lastTimestamp = timestamp;
+        elapsedTime += dt;
+
+        // Clear canvas with pure white -> subtle cool-white bottom gradient
+        ctx.fillStyle = bgGradient || '#ffffff';
+        ctx.fillRect(0, 0, width, height);
+
+        // Draw continuous 60fps silk wave ribbons & shimmer micro-particles
+        drawRibbons(elapsedTime);
+        drawParticles(elapsedTime, dt);
+
+        // Update one-time logo arrival & infinite periodic diagonal light sweep
+        updateLogoEntrance(elapsedTime);
+        updateLightSweep(elapsedTime);
+
+        requestAnimationFrame(animate);
+      }
+
+      window.addEventListener('resize', handleResize, { passive: true });
+
+      // Initialize & Start immediately (works regardless of load event timing)
+      function startEngine() {
+        handleResize();
+        initParticles();
+        requestAnimationFrame(animate);
+      }
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', startEngine, { once: true });
+      } else {
+        startEngine();
+      }
+    })();
+  </script>
+</body>
+</html>

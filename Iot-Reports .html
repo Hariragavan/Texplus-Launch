@@ -2094,7 +2094,6 @@
           <div class="report-title-group">
             <span class="brand-inline-tag">Sewing IOT</span>
             <h1 class="report-title">Hourly Production Report</h1>
-            <span class="anim-style-badge">Waterfall + Conditional Mint/Coral Bloom</span>
           </div>
           <div class="meta-badges">
             <span class="meta-chip">Unit: <strong>${meta.unit}</strong></span>
@@ -2158,12 +2157,10 @@
           <div class="report-title-group">
             <span class="brand-inline-tag">Sewing IOT</span>
             <h1 class="report-title">Floor Wise Report</h1>
-            <span class="anim-style-badge">Alternating Elastic Slide + Hour-by-Hour Matrix</span>
           </div>
           <div class="meta-badges">
             <span class="meta-chip"><strong>${meta.unit}</strong></span>
             <span class="meta-chip highlight"><strong>${meta.floor}</strong></span>
-            <span class="meta-chip highlight">Garment SAM: <strong>${meta.garmentSam}</strong></span>
           </div>
         </div>
         <div class="table-responsive">
@@ -2231,12 +2228,10 @@
           <div class="report-title-group">
             <span class="brand-inline-tag">Sewing IOT</span>
             <h1 class="report-title">Factory Wise Report</h1>
-            <span class="anim-style-badge">3D Flip-Unfold + KPI Roll-Up</span>
           </div>
           <div class="meta-badges">
             <span class="meta-chip highlight"><strong>${meta.unit}</strong></span>
             <span class="meta-chip"><strong>${meta.scope}</strong></span>
-            <span class="meta-chip highlight">Garment SAM: <strong>${meta.garmentSam}</strong></span>
           </div>
         </div>
 
@@ -2429,12 +2424,10 @@
           <div class="report-title-group">
             <span class="brand-inline-tag">Sewing IOT</span>
             <h1 class="report-title">Motion Analysis</h1>
-            <span class="anim-style-badge">Clockwise Radial Sweep + Cycle Simulator</span>
           </div>
           <div class="meta-badges">
             <span class="meta-chip"><strong>${meta.unit}</strong></span>
             <span class="meta-chip">Line: <strong>${meta.line}</strong></span>
-            <span class="meta-chip highlight">Garment SAM: <strong>${meta.garmentSam}</strong></span>
             <span class="meta-chip">Scope: <strong>${meta.operation}</strong></span>
           </div>
         </div>
@@ -2647,7 +2640,6 @@
           <div class="report-title-group">
             <span class="brand-inline-tag">Sewing IOT</span>
             <h1 class="report-title">Capacity Study &amp; Pitch Diagram</h1>
-            <span class="anim-style-badge">Table of Capacity + Pitch Diagram</span>
           </div>
           <div class="meta-badges">
             <span class="meta-chip highlight" id="slide5ScrollStatus">1/2 • Viewing Capacity Table</span>
@@ -2880,7 +2872,6 @@
             <div class="report-title-group">
               <span class="brand-inline-tag">Sewing IOT</span>
               <h1 class="report-title">Operator Skill Matrix</h1>
-              <span class="anim-style-badge">Auto-Cycling ID Selector + Skill Matrix</span>
             </div>
 
             <div class="skill-toolbar" style="margin-bottom:0;">
@@ -3013,12 +3004,10 @@
           <div class="report-title-group">
             <span class="brand-inline-tag">Sewing IOT</span>
             <h1 class="report-title">Floor Wise Downtime Report</h1>
-            <span class="anim-style-badge">Elastic Matrix + Peak Downtime Highlight</span>
           </div>
           <div class="meta-badges">
             <span class="meta-chip"><strong>${meta.unit}</strong></span>
             <span class="meta-chip highlight"><strong>${meta.floor}</strong></span>
-            <span class="meta-chip highlight">Garment SAM: <strong>${meta.garmentSam}</strong></span>
           </div>
         </div>
         <div class="table-responsive">
@@ -3089,12 +3078,10 @@
           <div class="report-title-group">
             <span class="brand-inline-tag">Sewing IOT</span>
             <h1 class="report-title">Factory Wise Downtime Report</h1>
-            <span class="anim-style-badge">3D Flip-Unfold + Factory Downtime Matrix</span>
           </div>
           <div class="meta-badges">
             <span class="meta-chip highlight"><strong>${meta.unit}</strong></span>
             <span class="meta-chip"><strong>${meta.scope}</strong></span>
-            <span class="meta-chip highlight">Garment SAM: <strong>${meta.garmentSam}</strong></span>
           </div>
         </div>
 
@@ -4031,6 +4018,9 @@
         tabs.forEach((tab, i) => {
           tab.classList.toggle('active', i === currentIndex);
         });
+
+        const brandRight = document.querySelector('.top-brand-bar .brand-right');
+        if (brandRight) brandRight.style.display = currentIndex === 0 ? '' : 'none';
 
         slides.forEach((s, i) => {
           s.classList.remove('active', 'trans-slide-glide', 'trans-flip-reveal', 'trans-curtain-unfold', 'trans-zoom-cascade');

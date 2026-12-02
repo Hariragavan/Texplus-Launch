@@ -1231,11 +1231,6 @@ let idle;
 function wake(){
   $("ctl").classList.remove("idle");
   clearTimeout(idle);
-  idle=setTimeout(()=>{
-    if(!$("drawer").classList.contains("open")){
-      $("ctl").classList.add("idle");
-    }
-  },3600);
 }
 addEventListener("mousemove",wake);
 addEventListener("touchstart",wake);
