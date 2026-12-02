@@ -2533,6 +2533,7 @@
           stopLifecycleTimer();
           return;
         }
+        if (!isPlaying) return;
         lifecycleProgress += (TICK / LIFECYCLE_DURATION) * 100;
         const barEl = document.getElementById("lifecycle-bar");
         if (barEl) {
@@ -2593,7 +2594,7 @@
           stopReportScroll();
           return;
         }
-        if (lastTime !== null && !isReportPaused && !isReportHovered) {
+        if (lastTime !== null && isPlaying && !isReportPaused && !isReportHovered) {
           const dt = (ts - lastTime) / 1000;
           vp.scrollTop += SPEED * dt;
           const half = tr.scrollHeight / 2;
@@ -2740,8 +2741,16 @@
       if (!isPlaying) togglePlayPause();
     }
 
+    function tpSetFrozen(frozen) {
+      document.body.classList.toggle("tp-frozen", !!frozen);
+      document.querySelectorAll("svg").forEach((svg) => {
+        try { if (frozen) svg.pauseAnimations(); else svg.unpauseAnimations(); } catch (_) {}
+      });
+    }
+
     function togglePlayPause() {
       isPlaying = !isPlaying;
+      tpSetFrozen(!isPlaying);
       const btn = document.getElementById("btn-play");
       const icon = document.getElementById("play-icon");
       const text = document.getElementById("play-text");
@@ -2905,7 +2914,7 @@
     });
     reportState();
   </script>
-  <style>.bottom-navbar{display:none!important}.app-shell{padding-bottom:54px!important}</style>
+  <style>.bottom-navbar{display:none!important}.app-shell{padding-bottom:54px!important}body.tp-frozen *,body.tp-frozen *::before,body.tp-frozen *::after{animation-play-state:paused!important}</style>
   <script>
   (function(){
     if(window.parent===window)return;

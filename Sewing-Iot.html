@@ -1334,6 +1334,9 @@
       background: var(--ac);
     }
 
+    body.scr-paused *,
+    body.scr-paused *::before,
+    body.scr-paused *::after,
     body.scr-paused .ph,
     body.scr-paused .trail,
     body.scr-paused .trail2,
@@ -5298,7 +5301,7 @@
         }
         applyStep(1);
         if (paused) renderPausedFrame();
-        if (window.parent !== window && i < 9) {
+        if (window.parent !== window && page < 9) {
           window.parent.postMessage({ type: 'texplus:project-not-end' }, '*');
         }
       }
@@ -5382,18 +5385,18 @@
         psBtn.classList.toggle('paused', paused);
         psBtn.textContent = paused ? '▶ Play' : '⏸ Pause';
         document.body.classList.toggle('scr-paused', paused);
+        reportState();
         document.querySelectorAll('#pg svg').forEach((svg) => {
           if (paused && svg.pauseAnimations) svg.pauseAnimations();
           else if (!paused && svg.unpauseAnimations) svg.unpauseAnimations();
         });
         if (paused) {
           clearTimeout(autoT);
-          renderPausedFrame();
+          try { renderPausedFrame(); } catch (_) {}
         } else {
           last = performance.now();
           sched();
         }
-        reportState();
       };
 
       $('#fs').onclick = () => {
@@ -5435,7 +5438,7 @@
         R.setSize(innerWidth, innerHeight);
         layout();
         if (paused) renderPausedFrame();
-        if (window.parent !== window && i < 9) {
+        if (window.parent !== window && page < 9) {
           window.parent.postMessage({ type: 'texplus:project-not-end' }, '*');
         }
       });

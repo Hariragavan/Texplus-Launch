@@ -2667,14 +2667,15 @@
       });
 
       /* Common Bottom Navigation Bar Events */
-      $("#cn-prev").addEventListener("click", () => sendFrameCmd("prev"));
-      $("#cn-next").addEventListener("click", () => sendFrameCmd("next"));
-      cnPlay.addEventListener("click", () => sendFrameCmd("togglePlay"));
+      $("#cn-prev").addEventListener("click", e => { e.currentTarget.blur(); sendFrameCmd("prev"); });
+      $("#cn-next").addEventListener("click", e => { e.currentTarget.blur(); sendFrameCmd("next"); });
+      cnPlay.addEventListener("click", e => { e.currentTarget.blur(); sendFrameCmd("togglePlay"); });
       cnSegs.addEventListener("click", e => {
         const seg = e.target.closest(".cn-seg");
-        if (seg) sendFrameCmd("goto", { index: Number(seg.dataset.idx) });
+        if (seg) { seg.blur(); sendFrameCmd("goto", { index: Number(seg.dataset.idx) }); }
       });
-      $("#cn-fs").addEventListener("click", () => {
+      $("#cn-fs").addEventListener("click", e => {
+        e.currentTarget.blur();
         try {
           if (document.fullscreenElement) document.exitFullscreen();
           else enterShellFullscreen();
@@ -2700,7 +2701,8 @@
           cnMore.setAttribute("aria-expanded", "false");
         }
       });
-      cnNextProj.addEventListener("click", () => {
+      cnNextProj.addEventListener("click", e => {
+        e.currentTarget.blur();
         const { project } = nextInfoOf(activeId || PROJECTS[0].id);
         goToProject(project.id, Boolean(document.fullscreenElement));
       });
@@ -2751,7 +2753,19 @@
       });
 
       document.addEventListener("keydown", e => {
-        if (e.key === "Escape") closeSidebarNow();
+        if (e.key === "Escape") { closeSidebarNow(); return; }
+        const tag = document.activeElement ? document.activeElement.tagName : "";
+        if (["INPUT", "TEXTAREA", "SELECT"].includes(tag) || projectsSection.getBoundingClientRect().top > 80) return;
+        if (e.key === " ") {
+          e.preventDefault();
+          sendFrameCmd("togglePlay");
+        } else if (e.key === "ArrowRight" || e.key === "PageDown") {
+          e.preventDefault();
+          sendFrameCmd("next");
+        } else if (e.key === "ArrowLeft" || e.key === "PageUp") {
+          e.preventDefault();
+          sendFrameCmd("prev");
+        }
       });
 
       const observer = new IntersectionObserver(entries => {

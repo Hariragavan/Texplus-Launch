@@ -1077,6 +1077,7 @@ function setPlay(p){
   $("fit").classList.toggle("paused",!p);
   $("bt").innerHTML=p?"&#10074;&#10074;":"&#9654;";
   syncAnimations();
+  document.querySelectorAll("svg").forEach(svg=>{try{if(!p)svg.pauseAnimations();else svg.unpauseAnimations();}catch(_){}});
   reportState();
 }
 
@@ -1217,7 +1218,7 @@ function fs(){
 }
 
 addEventListener("keydown",e=>{
-  if(!started)return;
+  if(!started){if(e.key===" "){e.preventDefault();startAt(0);}return;}
   if(e.key===" "){e.preventDefault();$("bt").click()}
   else if(e.key==="ArrowRight"||e.key==="PageDown")$("bn").click();
   else if(e.key==="ArrowLeft"||e.key==="PageUp")$("bp").click();

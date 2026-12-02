@@ -1566,7 +1566,15 @@ td.ppm-n{background:#f1f5f9!important;color:#64748b!important;font-weight:700;te
     'Client value'
   ];
 
+  function tpSetFrozen(frozen) {
+    document.body.classList.toggle('tp-frozen', !!frozen);
+    document.querySelectorAll('svg').forEach(svg => {
+      try { if (frozen) svg.pauseAnimations(); else svg.unpauseAnimations(); } catch (_) {}
+    });
+  }
+
   function updateAutoBtn() {
+    tpSetFrozen(!autoPlay);
     if (!autoBtn) return;
     autoBtn.innerHTML = autoPlay ? '&#10074;&#10074; Auto: On' : '&#9654; Auto: Off';
     autoBtn.className = autoPlay ? 'auto-on' : 'auto-off';
@@ -1707,6 +1715,7 @@ td.ppm-n{background:#f1f5f9!important;color:#64748b!important;font-weight:700;te
       e.preventDefault();
       autoPlay = !autoPlay;
       updateAutoBtn();
+      reportState();
     } else if (e.key === 'Home') {
       e.preventDefault();
       show(0);
@@ -2071,10 +2080,15 @@ td.ppm-n{background:#f1f5f9!important;color:#64748b!important;font-weight:700;te
     };
     window.addEventListener('resize', resizeHero3D);
 
+    let hero3dSimMs = 0, hero3dLastMs = 0;
     function animateHero3D(ms) {
       requestAnimationFrame(animateHero3D);
       if (n !== 0) return;
-      const t = ms * 0.001;
+      const dtMs = hero3dLastMs ? Math.min(50, ms - hero3dLastMs) : 16;
+      hero3dLastMs = ms;
+      if (document.body.classList.contains('tp-frozen')) return;
+      hero3dSimMs += dtMs;
+      const t = hero3dSimMs * 0.001;
       if (orbit3dActive && !isDragging) orbitAngle += 0.004;
       if (orbit3dActive) {
         // Sewing machine handwheel & reciprocating needle bar
@@ -2508,6 +2522,6 @@ td.ppm-n{background:#f1f5f9!important;color:#64748b!important;font-weight:700;te
   window.addEventListener('touchstart',e=>{if(e.touches&&e.touches[0]&&e.touches[0].clientX<=14)hitWall()},{passive:true});
 })();
 </script>
-<style>.footer{display:none!important}.slide{bottom:52px!important}</style>
+<style>.footer{display:none!important}.slide{bottom:52px!important}body.tp-frozen *,body.tp-frozen *::before,body.tp-frozen *::after{animation-play-state:paused!important}</style>
 </body>
 </html>

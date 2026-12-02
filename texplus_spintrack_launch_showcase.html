@@ -1061,6 +1061,10 @@ function animate3DStudio(now = 0) {
   last3DStamp = now;
   const { renderer, scene, camera, cam, bobbins, rollers, ringRails, spindles, rfidKiosks, pulses } = twin3D;
   if (!renderer || !scene || !camera) return;
+  if (document.body.classList.contains('tp-frozen')) {
+    renderer.render(scene, camera);
+    return;
+  }
   if (cam.autoOrbit && !cam.dragging) cam.targetTheta += rawDt * 0.1 * Math.max(0.45, app.speedMult);
   cam.theta += (cam.targetTheta - cam.theta) * 0.07;
   cam.phi += (cam.targetPhi - cam.phi) * 0.07;
@@ -1516,11 +1520,12 @@ function point(sel, label) {
     tip.classList.remove('show'); void tip.offsetWidth; tip.classList.add('show');
   }, 1050));
 }
+let spinEvents = [];
 function runTour(i) {
   if (i === 0) $('#lbls').classList.add('show');
   const st = TOURS[i]; if (!st) return;
-  st.forEach((s, k) => tm.push(setTimeout(() => point(s[0], s[1]), 3000 + k * 3200)));
-  tm.push(setTimeout(stopTour, 3000 + st.length * 3200));
+  st.forEach((s, k) => spinEvents.push({ atMs: 3000 + k * 3200, done: false, fn: () => point(s[0], s[1]) }));
+  spinEvents.push({ atMs: 3000 + st.length * 3200, done: false, fn: stopTour });
 }
 
 /* ===== Slide Engine ===== */
@@ -1529,7 +1534,7 @@ slides.forEach((_, i) => { const d = document.createElement('i'); d.onclick = ()
 
 let cur = -1, playing = true, tm = [], started = false, gen = 0;
 let playbackRate = 1, slideDurMs = 15000, slideElapsed = 0, lastTickTs = 0, lastStateTs = 0;
-const clearT = () => { tm.forEach(clearTimeout); tm = []; };
+const clearT = () => { tm.forEach(clearTimeout); tm = []; spinEvents = []; };
 
 function reportState() {
   if (window.parent === window) return;
@@ -1561,7 +1566,7 @@ function show(i) {
   const tot = sent.join('').length; let t = 450;
   cap.textContent = '';
   sent.forEach(s => {
-    tm.push(setTimeout(() => { if (g === gen) cap.textContent = s.trim(); }, t / playbackRate));
+    spinEvents.push({ atMs: t, done: false, fn: () => { if (g === gen) cap.textContent = s.trim(); } });
     t += dur * 1000 * 0.88 * s.length / tot;
   });
 
@@ -1598,6 +1603,10 @@ function show(i) {
   const dt = Math.min(100, Math.max(0, now - lastTickTs)); lastTickTs = now;
   if (started && playing && cur >= 0) {
     slideElapsed += dt * playbackRate;
+    for (let k = 0; k < spinEvents.length; k++) {
+      const ev = spinEvents[k];
+      if (!ev.done && slideElapsed >= ev.atMs) { ev.done = true; ev.fn(); }
+    }
     if (now - lastStateTs >= 180) { lastStateTs = now; reportState(); }
     if (slideElapsed >= slideDurMs && window.__spinNext) { window.__spinNext(); window.__spinNext = null; }
   }
@@ -1611,11 +1620,19 @@ $('#go').onclick = () => {
 $('#bnext').onclick = () => show(cur + 1);
 $('#bprev').onclick = () => show(cur - 1);
 $('#bplay').onclick = togglePlay;
+function tpSetFrozen(frozen) {
+  document.body.classList.toggle('tp-frozen', !!frozen);
+  document.querySelectorAll('svg').forEach(svg => {
+    try { if (frozen) svg.pauseAnimations(); else svg.unpauseAnimations(); } catch (_) {}
+  });
+}
+
 function togglePlay() {
   playing = !playing;
   $('#bplay').textContent = playing ? '❚❚' : '▶';
-  if (playing) show(cur);
-  else { clearT(); const cDot = dots.querySelector('.cur'); if (cDot) cDot.style.animationPlayState = 'paused'; }
+  tpSetFrozen(!playing);
+  const cDot = dots.querySelector('.cur');
+  if (cDot) cDot.style.animationPlayState = playing ? 'running' : 'paused';
   reportState();
 }
 $('#bfs').onclick = () => {
@@ -1704,6 +1721,6 @@ if (window.parent !== window) {
 }
 reportState();
 </script>
-<style>#bar{display:none!important}#cap{bottom:calc(66px + env(safe-area-inset-bottom,0px))!important}</style>
+<style>#bar{display:none!important}#cap{bottom:calc(66px + env(safe-area-inset-bottom,0px))!important}body.tp-frozen *,body.tp-frozen *::before,body.tp-frozen *::after{animation-play-state:paused!important}</style>
 </body>
 </html>

@@ -5412,6 +5412,15 @@ h2{
 
   let autoPlaying = (window.parent !== window), playbackSpeed = 1, slideElapsed = 0;
   const SLIDE_DUR = 9000;
+  function tpSetFrozen(frozen) {
+    document.body.classList.toggle('tp-frozen', !!frozen);
+    document.querySelectorAll('svg').forEach(svg => {
+      try { if (frozen) svg.pauseAnimations(); else svg.unpauseAnimations(); } catch (_) {}
+    });
+    if (window.qPulseSlide10 && window.qPulseSlide10.setPaused) {
+      window.qPulseSlide10.setPaused(!!frozen);
+    }
+  }
   function reportState() {
     if (window.parent === window) return;
     window.parent.postMessage({
@@ -5453,6 +5462,7 @@ h2{
         } else stepNext();
       } else if (a === 'togglePlay') {
         autoPlaying = !autoPlaying;
+        tpSetFrozen(!autoPlaying);
         reportState();
       } else if (a === 'goto') {
         go(Number(e.data.index) || 0);
@@ -5524,6 +5534,11 @@ h2{
     } else if (e.key === 'End') {
       e.preventDefault();
       go(total - 1);
+    } else if (e.key === ' ') {
+      e.preventDefault();
+      autoPlaying = !autoPlaying;
+      tpSetFrozen(!autoPlaying);
+      reportState();
     }
   });
 
@@ -5581,6 +5596,10 @@ h2{
     }
 
     function drawFrame() {
+      if (document.body.classList.contains('tp-frozen')) {
+        if (!reducedMotion) requestAnimationFrame(drawFrame);
+        return;
+      }
       ctx.clearRect(0, 0, width, height);
       const maxDist = Math.min(180, Math.max(120, width * 0.13));
 
@@ -10815,24 +10834,26 @@ createViewerV5({
     raf = requestAnimationFrame(loop);
     const dt = Math.min(0.05, (now - lastNow) / 1000);
     lastNow = now;
+
+    if (paused || document.body.classList.contains('tp-frozen')) {
+      return;
+    }
+
     totalT += dt;
     fadeT = Math.min(1, fadeT + dt / 0.85);
+    elapsed += dt;
+    const dur = SCENES[curIdx].dur;
+    const pct = Math.min(100, (elapsed / dur) * 100);
+    const curFill = stepBtns[curIdx] && stepBtns[curIdx].querySelector('i');
+    if (curFill) curFill.style.width = pct.toFixed(1) + '%';
 
-    if (!paused) {
-      elapsed += dt;
-      const dur = SCENES[curIdx].dur;
-      const pct = Math.min(100, (elapsed / dur) * 100);
-      const curFill = stepBtns[curIdx] && stepBtns[curIdx].querySelector('i');
-      if (curFill) curFill.style.width = pct.toFixed(1) + '%';
-
-      if (elapsed >= dur) {
-        if (curIdx < SCENES.length - 1) {
-          goScene(curIdx + 1);
-        } else {
-          stopSlide10();
-          if (window.qPulseGo) window.qPulseGo(10);
-          return;
-        }
+    if (elapsed >= dur) {
+      if (curIdx < SCENES.length - 1) {
+        goScene(curIdx + 1);
+      } else {
+        stopSlide10();
+        if (window.qPulseGo) window.qPulseGo(10);
+        return;
       }
     }
 
@@ -10886,6 +10907,10 @@ createViewerV5({
   window.qPulseSlide10 = {
     start: startSlide10,
     stop: stopSlide10,
+    setPaused: (p) => {
+      paused = !!p;
+      if (playBtn) playBtn.textContent = paused ? '▶ Play' : '⏸ Pause';
+    },
     stepNext: () => {
       if (curIdx < SCENES.length - 1) { goScene(curIdx + 1); return true; }
       return false;
@@ -10914,6 +10939,6 @@ createViewerV5({
   window.addEventListener('touchstart',e=>{if(e.touches&&e.touches[0]&&e.touches[0].clientX<=14)hitWall()},{passive:true});
 })();
 </script>
-<style>#nav,.tp-next-btn{display:none!important}</style>
+<style>#nav,.tp-next-btn{display:none!important}body.tp-frozen *,body.tp-frozen *::before,body.tp-frozen *::after{animation-play-state:paused!important}</style>
 </body>
 </html>

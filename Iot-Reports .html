@@ -1532,6 +1532,10 @@
 
       let t = 0;
       function renderCanvas() {
+        if (document.body.classList.contains('tp-frozen')) {
+          requestAnimationFrame(renderCanvas);
+          return;
+        }
         t += 0.012;
         pointer.x += (pointer.tx - pointer.x) * 0.05;
         pointer.y += (pointer.ty - pointer.y) * 0.05;
@@ -2002,9 +2006,14 @@
       }
 
       const startRender = () => {
-        const startTime = performance.now();
+        let elapsed = 0;
+        let lastTime = performance.now();
         function step(now) {
-          const elapsed = now - startTime;
+          const dt = now - lastTime;
+          lastTime = now;
+          if (!document.body.classList.contains('tp-frozen')) {
+            elapsed += dt;
+          }
           const progress = Math.min(elapsed / duration, 1);
           const eased = 1 - Math.pow(1 - progress, 3);
           const current = target * eased;
@@ -2023,7 +2032,18 @@
       };
 
       if (delay > 0) {
-        setTimeout(startRender, delay);
+        let waitLeft = delay;
+        let lastWait = performance.now();
+        function waitTick(now) {
+          const dt = now - lastWait;
+          lastWait = now;
+          if (!document.body.classList.contains('tp-frozen')) {
+            waitLeft -= dt;
+          }
+          if (waitLeft <= 0) startRender();
+          else requestAnimationFrame(waitTick);
+        }
+        requestAnimationFrame(waitTick);
       } else {
         startRender();
       }
@@ -2516,7 +2536,8 @@
       // Synchronized 0° -> 360° clockwise radial sweep across all 3 annular wedges
       const wedgeEls = sliceSpecs.map(sp => container.querySelector(`#donutWedge${sp.idx}`));
       const labelEls = sliceSpecs.map(sp => container.querySelector(`#donutLabel${sp.idx}`));
-      const sweepStart = performance.now() + 80;
+      let sweepElapsed = -80;
+      let lastSweepNow = performance.now();
       const sweepDuration = 1050;
 
       function animateDonutSweep(now) {
@@ -2524,7 +2545,12 @@
           donutSweepAnimFrame = null;
           return;
         }
-        const raw = Math.max(0, Math.min((now - sweepStart) / sweepDuration, 1));
+        const dt = now - lastSweepNow;
+        lastSweepNow = now;
+        if (!document.body.classList.contains('tp-frozen')) {
+          sweepElapsed += dt;
+        }
+        const raw = Math.max(0, Math.min(sweepElapsed / sweepDuration, 1));
         const eased = 1 - Math.pow(1 - raw, 3);
         const currentHeadDeg = eased * 360;
 
@@ -2559,12 +2585,19 @@
       const phaseLabel = container.querySelector('#simPhaseLabel');
       const loopStart = performance.now();
 
+      let cycleElapsed = 0;
+      let lastCycleNow = performance.now();
       function animateCycle(now) {
         if (!container.classList.contains('active')) {
           motionCycleAnimFrame = null;
           return;
         }
-        const cyclePct = (((now - loopStart) / 4800) % 1) * 100;
+        const dt = now - lastCycleNow;
+        lastCycleNow = now;
+        if (!document.body.classList.contains('tp-frozen')) {
+          cycleElapsed += dt;
+        }
+        const cyclePct = ((cycleElapsed / 4800) % 1) * 100;
         const p0 = Math.min(cyclePct, 16.5);
         const p1 = Math.max(0, Math.min(cyclePct - 16.5, 37));
         const p2 = Math.max(0, Math.min(cyclePct - 53.5, 30));
@@ -4092,9 +4125,20 @@
         requestAnimationFrame(progressLoop);
       }
 
+      function tpSetFrozen(frozen) {
+        document.body.classList.toggle('tp-frozen', !!frozen);
+        document.querySelectorAll('svg').forEach(svg => {
+          try {
+            if (frozen) svg.pauseAnimations();
+            else svg.unpauseAnimations();
+          } catch (_) {}
+        });
+      }
+
       btnPlayPause.addEventListener('click', () => {
         isPlaying = !isPlaying;
         slideshowIsPlaying = isPlaying;
+        tpSetFrozen(!isPlaying);
         btnPlayPause.textContent = isPlaying ? '❚❚ Pause' : '▶ Play';
         btnPlayPause.classList.toggle('active', isPlaying);
         reportState();
@@ -4187,7 +4231,7 @@
       requestAnimationFrame(progressLoop);
     })();
   </script>
-  <style>.bottom-dock{display:none!important}.app-shell{padding-bottom:58px!important}</style>
+  <style>.bottom-dock{display:none!important}.app-shell{padding-bottom:58px!important}body.tp-frozen *,body.tp-frozen *::before,body.tp-frozen *::after{animation-play-state:paused!important}</style>
   <script>
   (function(){
     if(window.parent===window)return;
